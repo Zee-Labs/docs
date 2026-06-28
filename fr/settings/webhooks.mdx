@@ -50,6 +50,9 @@ Chaque livraison de webhook est une requête HTTP POST avec un en-tête `Content
   {
     "id": "post-uuid",
     "content": "Post text content...",
+    "state": "PUBLISHED",
+    "releaseId": "17895695668004550",
+    "releaseURL": "https://www.instagram.com/p/Cabc123/",
     "publishDate": "2026-04-29T15:00:00Z",
     "integration": {
       "id": "channel-uuid",
@@ -59,6 +62,8 @@ Chaque livraison de webhook est une requête HTTP POST avec un en-tête `Content
   }
 ]
 ```
+
+`releaseId` est l'ID natif du post sur la plateforme (par ex. l'ID du media Instagram) et `releaseURL` est le permalien public — utilisez-les pour rapprocher un post Postzee du contenu publié sur le réseau social.
 
 Les webhooks sont regroupés par lots : si plusieurs publications sont diffusées à peu près au même moment, elles peuvent être livrées ensemble dans une seule requête.
 

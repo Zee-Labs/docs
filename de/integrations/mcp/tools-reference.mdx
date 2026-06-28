@@ -22,7 +22,7 @@ Alle Tools akzeptieren den API-Key, der in Ihrer MCP-URL eingebettet ist. Sie si
 | **Generierung** | `POSTZEE_GENERATE_IMAGE`, `POSTZEE_GENERATE_VIDEO`, `POSTZEE_CHECK_JOB` |
 | **Bilder und Karussells** | `POSTZEE_RENDER_IMAGE`, `POSTZEE_RENDER_CAROUSEL`, `POSTZEE_REPLACE_CAROUSEL_SLIDE`, `POSTZEE_APPEND_CAROUSEL_SLIDE` |
 | **HeyGen** | `POSTZEE_LIST_HEYGEN_AVATARS`, `POSTZEE_LIST_HEYGEN_VOICES`, `POSTZEE_GENERATE_HEYGEN_VIDEO` |
-| **Veroeffentlichung** | `POSTZEE_CREATE_POST` |
+| **Veroeffentlichung** | `POSTZEE_CREATE_POST`, `POSTZEE_GET_POST` |
 | **Legacy (veraltet)** | `POSTZEE_LIST_IMAGE_MODELS`, `POSTZEE_LIST_VIDEO_MODELS` |
 
 ---
@@ -813,8 +813,10 @@ Erstellt, plant oder veroeffentlicht einen Post auf einem Social-Media-Kanal.
 
 **Gibt zurueck (Erfolg):**
 ```json
-{ "success": true, "postId": "post-uuid", "message": "Post published successfully." }
+{ "success": true, "postId": "post-uuid", "message": "Post queued for immediate publishing successfully. Poll POSTZEE_GET_POST with this postId until state is \"PUBLISHED\"..." }
 ```
+
+Die Veroeffentlichung ist **asynchron**: `POSTZEE_CREATE_POST` gibt sofort eine `postId` zurueck, der Post ist aber noch nicht live. Pollen Sie `POSTZEE_GET_POST` mit dieser `postId`, bis `state` den Wert `"PUBLISHED"` hat, um die Plattform-Post-ID (`releaseId`) und den Permalink (`releaseURL`) zu erhalten.
 
 **Gibt zurueck (Fehler):**
 ```json
@@ -830,6 +832,49 @@ Erstellt, plant oder veroeffentlicht einen Post auf einem Social-Media-Kanal.
 | `invalid_date` | Der `date`-String ist kein gueltiges UTC-ISO-Timestamp. |
 | `organization_not_found` | Der MCP-Key wurde zu einer nicht existierenden Organisation aufgeloest (selten). |
 | `post_failed` | Provider-/Netzwerkfehler waehrend der Veroeffentlichung. Einmal wiederholen; bei Persistenz die `message` anzeigen. |
+
+---
+
+### POSTZEE_GET_POST
+
+Ruft den Veroeffentlichungsstatus eines einzelnen Posts ab — pollen Sie dies nach `POSTZEE_CREATE_POST`, um die Plattform-Post-ID und den Permalink zu erhalten, sobald der Post live geht.
+
+**Parameter:**
+
+| Parameter | Typ | Erforderlich | Beschreibung |
+|-----------|-----|:---:|--------------|
+| `postId` | string | Ja | Die von `POSTZEE_CREATE_POST` zurueckgegebene Post-ID |
+
+**Gibt zurueck (Erfolg):**
+```json
+{
+  "success": true,
+  "id": "post-uuid",
+  "state": "PUBLISHED",
+  "published": true,
+  "releaseId": "17895695668004550",
+  "releaseURL": "https://www.instagram.com/p/Cabc123/",
+  "platform": "instagram",
+  "channelId": "channel-uuid",
+  "channelName": "My Instagram",
+  "publishDate": "2026-04-29T15:00:00Z",
+  "message": "Post is published. releaseId is the native platform post id; releaseURL is the public permalink."
+}
+```
+
+| Feld | Beschreibung |
+|------|--------------|
+| `state` | `QUEUE` (wartet), `PUBLISHED`, `ERROR` oder `DRAFT` |
+| `published` | `true`, wenn `state` den Wert `PUBLISHED` hat |
+| `releaseId` | Die native Plattform-Post-ID (z.B. die Instagram-Media-ID). `null` bis veroeffentlicht |
+| `releaseURL` | Der oeffentliche Permalink zum Post. `null` bis veroeffentlicht |
+
+Solange der Post noch veroeffentlicht wird, ist `state` `"QUEUE"` und `releaseId`/`releaseURL` sind `null` — pollen Sie weiter, bis `state` `"PUBLISHED"` ist (oder `"ERROR"`, falls die Veroeffentlichung fehlgeschlagen ist).
+
+**Gibt zurueck (Fehler):**
+```json
+{ "success": false, "error": "post_not_found", "message": "Post <id> not found for this organization." }
+```
 
 ---
 

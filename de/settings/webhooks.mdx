@@ -50,6 +50,9 @@ Jede Webhook-Zustellung ist ein HTTP POST mit einem `Content-Type: application/j
   {
     "id": "post-uuid",
     "content": "Post text content...",
+    "state": "PUBLISHED",
+    "releaseId": "17895695668004550",
+    "releaseURL": "https://www.instagram.com/p/Cabc123/",
     "publishDate": "2026-04-29T15:00:00Z",
     "integration": {
       "id": "channel-uuid",
@@ -59,6 +62,8 @@ Jede Webhook-Zustellung ist ein HTTP POST mit einem `Content-Type: application/j
   }
 ]
 ```
+
+`releaseId` ist die native Plattform-Post-ID (z.B. die Instagram-Media-ID) und `releaseURL` ist der oeffentliche Permalink — verwenden Sie diese, um einen Postzee-Post mit dem Inhalt im sozialen Netzwerk abzugleichen.
 
 Webhooks werden gebuendelt: Wenn mehrere Posts ungefaehr zur gleichen Zeit veroeffentlicht werden, koennen sie zusammen in einer einzigen Anfrage zugestellt werden.
 

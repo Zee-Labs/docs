@@ -50,6 +50,9 @@ Cada entrega de webhook es un HTTP POST con el header `Content-Type: application
   {
     "id": "post-uuid",
     "content": "Post text content...",
+    "state": "PUBLISHED",
+    "releaseId": "17895695668004550",
+    "releaseURL": "https://www.instagram.com/p/Cabc123/",
     "publishDate": "2026-04-29T15:00:00Z",
     "integration": {
       "id": "channel-uuid",
@@ -59,6 +62,8 @@ Cada entrega de webhook es un HTTP POST con el header `Content-Type: application
   }
 ]
 ```
+
+`releaseId` es el id nativo del post en la plataforma (ej., el id del medio en Instagram) y `releaseURL` es el enlace público permanente — úsalos para reconciliar un post de Postzee con el contenido en la red social.
 
 Los webhooks se entregan en lote: si varias publicaciones se publican aproximadamente al mismo tiempo, pueden entregarse juntas en una sola solicitud.
 

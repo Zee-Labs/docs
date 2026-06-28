@@ -147,6 +147,8 @@ curl -H "Authorization: YOUR_API_KEY" \
       "id": "post-uuid",
       "content": "Conteúdo do post...",
       "state": "PUBLISHED",
+      "releaseId": "17895695668004550",
+      "releaseURL": "https://www.instagram.com/p/Cabc123/",
       "publishDate": "2026-04-15T14:00:00Z",
       "channel": {
         "id": "channel-uuid",
@@ -158,6 +160,59 @@ curl -H "Authorization: YOUR_API_KEY" \
   ]
 }
 ```
+
+---
+
+## Status do post
+
+```
+GET /public/v1/posts/:id
+```
+
+Recupere o status de publicação de um único post. Como a publicação é **assíncrona**, use este endpoint para fazer poll de um post após criá-lo: assim que `state` for `PUBLISHED`, a resposta traz o ID do post na plataforma (`releaseId`) e o permalink público (`releaseURL`).
+
+### Requisição
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/posts/post-uuid-here
+```
+
+### Parâmetros
+
+| Parâmetro | Tipo | Obrigatório | Descrição |
+|-----------|------|:---:|-----------|
+| `id` | string (path) | Sim | O ID do post retornado por **Criar post** |
+
+### Resposta
+
+```json
+{
+  "id": "post-uuid",
+  "state": "PUBLISHED",
+  "published": true,
+  "releaseId": "17895695668004550",
+  "releaseURL": "https://www.instagram.com/p/Cabc123/",
+  "publishDate": "2026-04-15T14:00:00Z",
+  "createdAt": "2026-04-15T13:58:00Z",
+  "channel": {
+    "id": "channel-uuid",
+    "platform": "instagram",
+    "name": "My Instagram"
+  }
+}
+```
+
+| Campo | Descrição |
+|-------|-----------|
+| `state` | `QUEUE` (aguardando publicação), `PUBLISHED`, `ERROR` ou `DRAFT` |
+| `published` | `true` quando `state` é `PUBLISHED` |
+| `releaseId` | O ID nativo do post na plataforma (ex.: o ID da mídia no Instagram). `null` até ser publicado |
+| `releaseURL` | O permalink público do post. `null` até ser publicado |
+
+<Note>
+A publicação acontece em segundo plano, então logo após **Criar post** o estado é `QUEUE` e `releaseId` é `null`. Faça poll deste endpoint (ou use um [webhook](/pt-BR/settings/webhooks)) até `state` ser `PUBLISHED` para ler o `releaseId`.
+</Note>
 
 ---
 

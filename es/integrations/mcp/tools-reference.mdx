@@ -22,7 +22,7 @@ Todas las herramientas aceptan la clave de API embebida en tu URL MCP. Están li
 | **Generación** | `POSTZEE_GENERATE_IMAGE`, `POSTZEE_GENERATE_VIDEO`, `POSTZEE_CHECK_JOB` |
 | **Imágenes y Carruseles** | `POSTZEE_RENDER_IMAGE`, `POSTZEE_RENDER_CAROUSEL`, `POSTZEE_REPLACE_CAROUSEL_SLIDE`, `POSTZEE_APPEND_CAROUSEL_SLIDE` |
 | **HeyGen** | `POSTZEE_LIST_HEYGEN_AVATARS`, `POSTZEE_LIST_HEYGEN_VOICES`, `POSTZEE_GENERATE_HEYGEN_VIDEO` |
-| **Publicación** | `POSTZEE_CREATE_POST` |
+| **Publicación** | `POSTZEE_CREATE_POST`, `POSTZEE_GET_POST` |
 | **Legacy (deprecadas)** | `POSTZEE_LIST_IMAGE_MODELS`, `POSTZEE_LIST_VIDEO_MODELS` |
 
 ---
@@ -813,8 +813,10 @@ Crea, programa o publica un post en un canal de redes sociales.
 
 **Devuelve (éxito):**
 ```json
-{ "success": true, "postId": "post-uuid", "message": "Post published successfully." }
+{ "success": true, "postId": "post-uuid", "message": "Post queued for immediate publishing successfully. Poll POSTZEE_GET_POST with this postId until state is \"PUBLISHED\"..." }
 ```
+
+La publicación es **asíncrona**: `POSTZEE_CREATE_POST` devuelve un `postId` de inmediato, pero el post aún no está en vivo. Haz polling de `POSTZEE_GET_POST` con ese `postId` hasta que `state` sea `"PUBLISHED"` para obtener el id del post en la plataforma (`releaseId`) y el enlace permanente (`releaseURL`).
 
 **Devuelve (falla):**
 ```json
@@ -830,6 +832,49 @@ Crea, programa o publica un post en un canal de redes sociales.
 | `invalid_date` | El string `date` no es un timestamp UTC ISO válido. |
 | `organization_not_found` | La clave MCP resolvió a una organización que no existe (raro). |
 | `post_failed` | Error de provider/red durante la publicación. Reintenta una vez; si persiste, surface el `message`. |
+
+---
+
+### POSTZEE_GET_POST
+
+Obtiene el estado de publicación de un solo post — haz polling de esta herramienta después de `POSTZEE_CREATE_POST` para obtener el id del post en la plataforma y el enlace permanente una vez que el post esté en vivo.
+
+**Parámetros:**
+
+| Parámetro | Tipo | Requerido | Descripción |
+|-----------|------|:---:|-------------|
+| `postId` | string | Sí | El id del post devuelto por `POSTZEE_CREATE_POST` |
+
+**Devuelve (éxito):**
+```json
+{
+  "success": true,
+  "id": "post-uuid",
+  "state": "PUBLISHED",
+  "published": true,
+  "releaseId": "17895695668004550",
+  "releaseURL": "https://www.instagram.com/p/Cabc123/",
+  "platform": "instagram",
+  "channelId": "channel-uuid",
+  "channelName": "My Instagram",
+  "publishDate": "2026-04-29T15:00:00Z",
+  "message": "Post is published. releaseId is the native platform post id; releaseURL is the public permalink."
+}
+```
+
+| Campo | Descripción |
+|-------|-------------|
+| `state` | `QUEUE` (esperando), `PUBLISHED`, `ERROR` o `DRAFT` |
+| `published` | `true` cuando `state` es `PUBLISHED` |
+| `releaseId` | El id nativo del post en la plataforma (ej., el id del medio en Instagram). `null` hasta que se publique |
+| `releaseURL` | El enlace público permanente al post. `null` hasta que se publique |
+
+Mientras el post se está publicando, `state` es `"QUEUE"` y `releaseId`/`releaseURL` son `null` — sigue haciendo polling hasta que `state` sea `"PUBLISHED"` (o `"ERROR"` si la publicación falló).
+
+**Devuelve (falla):**
+```json
+{ "success": false, "error": "post_not_found", "message": "Post <id> not found for this organization." }
+```
 
 ---
 
