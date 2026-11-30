@@ -35,7 +35,7 @@
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dashboard.postzee.app"
+      "href": "https://postzee.app"
     }
   },
   "navigation": {
