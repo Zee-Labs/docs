@@ -1,133 +1,80 @@
 ---
-title: Bildgenerierung
-description: "Generieren Sie KI-Bilder mit GPT Image 2, Recraft V4, Nano Banana, Ideogram V3, FLUX und mehr. Unterstützt Image-to-Image, Farbpaletten und Stapelgenerierung."
+title: Bilder
+description: "Generiere Bilder aus Text, bearbeite sie per Prompt, nutze Referenzbilder und erstelle mehrere Varianten auf einmal."
 icon: image
 ---
 
-Generieren Sie professionelle KI-Bilder direkt in Zee Studio. Wählen Sie aus 16 Modellen, die für verschiedene Stile optimiert sind — Fotorealismus, Logos, Vektorgrafiken, Illustrationen und mehr.
+Erstelle Bilder für Beiträge, Anzeigen, Thumbnails und Karussells mit den neuesten KI-Modellen, und bearbeite jedes Bild, indem du einfach die Änderung beschreibst.
 
-## So generieren Sie ein Bild
+## Ein Bild erstellen
 
-1. Öffnen Sie **Zee Studio** über die obere Navigationsleiste (klicken Sie auf **Zee Studio**)
-2. Wählen Sie den Modus **AI Image** im Erstellungspanel
-3. Wählen Sie Ihren Generierungsmodus:
-   - **Text to Image** — beschreiben Sie im Prompt-Feld, was Sie möchten
-   - **Image to Image** — hängen Sie ein Referenzbild an und beschreiben Sie die gewünschten Änderungen
-4. Geben Sie Ihren Prompt ein (z. B. „Ein professionelles Porträtfoto einer selbstbewussten Frau in einem modernen Büro")
-5. *(Optional)* Klicken Sie auf die Schaltfläche **Enhance with AI** (✨), um Ihren Prompt zu optimieren — dies verbessert die Ergebnisse erheblich
-6. Klicken Sie auf den Modell-Chip, um ein KI-Modell auszuwählen und Einstellungen anzupassen
-7. Überprüfen Sie die Kreditkosten auf der Schaltfläche **Generate**
-8. Klicken Sie auf **Generate**
-9. Warten Sie 10–30 Sekunden — Ihr Bild erscheint unter **Creations**, sobald es fertig ist
+1. Öffne in der oberen Leiste **Bild** › **Bild erstellen** oder klicke auf der Seite **Start** auf die Creator-Leiste
+2. Prüfe, dass der Creator im Modus **KI-Bild** ist
+3. Beschreibe das Bild (zum Beispiel „Ein professionelles Porträt einer selbstbewussten Frau in einem modernen Büro“)
+4. *(Optional)* Klicke auf **Mit KI verbessern**, um einen ausführlicheren Prompt zu erhalten
+5. Klicke auf den Modell-Chip, um ein Modell zu wählen, und passe die Einstellungen an (Seitenverhältnis, Qualität oder Stil, je nach Modell)
+6. Klicke auf **Generieren**. Der Button zeigt die Kosten in Credits, bevor du bestätigst
+
+Das Bild erscheint in **Bibliothek** › **Kreationen**, meist innerhalb weniger Sekunden.
+
+## Ein Bild per Prompt bearbeiten
+
+Du kannst ein vorhandenes Bild verändern, indem du beschreibst, was anders sein soll:
+
+1. Klicke im Creator auf **Medien hinzufügen** und wähle ein Bild aus deiner Bibliothek oder von deinem Gerät. Der Creator wechselt zu **Bild zu Bild**
+2. Beschreibe die Änderung: „mach daraus ein Aquarell“, „ersetze den Hintergrund durch einen Strand bei Sonnenuntergang“, „stell dieses Produkt auf einen Marmortisch“
+3. Wähle ein Modell, das Referenzbilder akzeptiert, und klicke auf **Generieren**
+
+Manche Modelle akzeptieren mehrere Referenzbilder gleichzeitig (zum Beispiel eine Person und ein Produkt). Zieh die Vorschaubilder, um ihre Reihenfolge zu ändern.
+
+<Tip>
+Du willst lieber von Hand Text hinzufügen, zuschneiden oder Farben anpassen? Dann nutze den [Bildeditor](/de/zee-studio/image-editor).
+</Tip>
 
 ## Das richtige Modell wählen
 
-### Nano Banana-Familie
+Jedes Modell hat seine Stärken. Die Modellliste zeigt eine kurze Beschreibung und den Startpreis.
 
-| Modell | Ideal für | Kreditkosten |
-|--------|-----------|--------------|
-| **Nano Banana** | Schnelle Allzweck-Bildgenerierung | ~78 Kredite |
-| **Nano Banana 2** | Bestes Preis-Leistungs-Verhältnis — schnell und vielseitig | ~160 Kredite |
-| **Nano Banana Pro** | Fotorealistische Premium-Qualität | ~300 Kredite |
+| Bedarf | Gute Wahl |
+|--------|-----------|
+| Fotorealismus, Menschen und Produkte | Nano Banana Pro, Nano Banana 2.1, Seedream |
+| Text im Bild (Poster, Anzeigen, Social-Grafiken) | GPT Image, Ideogram, Nano Banana Pro |
+| Bearbeitungen mit mehreren Referenzbildern | Nano Banana 2.1, Seedream, GPT Image |
+| Logos, Icons und Vektor-Design | Recraft |
+| Hochauflösende Fotografie | FLUX |
 
-### GPT Image-Familie
+Die vollständige Liste mit Preisen findest du unter [Bildmodelle](/de/ai-models/image-models).
 
-| Modell | Ideal für | Kreditkosten |
-|--------|-----------|--------------|
-| **GPT Image 2** | Kreative, erzählerische Bilder (3 Qualitätsstufen) | ~20–440 Kredite |
-| **GPT Image 1.5** | Modernste Qualität | ~68–100 Kredite |
-| **GPT Image 1** | Hochwertige Allzweck-Generierung | ~84–126 Kredite |
-| **GPT Image Mini** | Schnell und erschwinglich | ~22–32 Kredite |
+## Mehrere Varianten auf einmal
 
-### FLUX-Familie
+Im Modus **KI-Bild** kannst du mit der Steuerung **Anzahl der zu generierenden Bilder** bis zu **4 Bilder** auf einmal generieren. Jedes Bild ist eine eigene Generierung und wird einzeln berechnet: 4 Bilder kosten also das Vierfache eines Bildes.
 
-| Modell | Ideal für | Kreditkosten |
-|--------|-----------|--------------|
-| **FLUX.2 Pro** | Fotorealismus mit Referenzbild-Unterstützung | ~60–90 Kredite |
-| **FLUX 1.1 Pro** | Schnelle, konsistente Bildgenerierung | ~80–160 Kredite |
-| **FLUX 1.1 Ultra** | Hochauflösender Fotorealismus (bis 2K) | ~120 Kredite |
+## Einen Avatar verwenden
 
-### Recraft-Familie
+Damit in jedem Bild dieselbe Person zu sehen ist, nutzt du einen [Avatar](/de/zee-studio/avatars):
 
-| Modell | Ideal für | Kreditkosten |
-|--------|-----------|--------------|
-| **Recraft V4** | Logos, Icons, Vektor-Illustrationen, Design | ~80–160 Kredite |
-| **Recraft V4 Pro** | Premium-Design — höchste Vektorqualität | ~500–600 Kredite |
-| **Recraft V3** | Design mit über 70 Stil-Voreinstellungen | ~80–160 Kredite |
-
-### Ideogram-Familie
-
-| Modell | Ideal für | Kreditkosten |
-|--------|-----------|--------------|
-| **Ideogram V3** | Text in Bildern (Poster, Banner, Social-Media-Grafiken) | ~60–180 Kredite |
-| **Ideogram V2** | Allzweck mit Textdarstellung | ~160 Kredite |
-
-<Note>
-Die Kreditkosten variieren je nach Modell, Auflösung, Seitenverhältnis und Qualitätseinstellungen. Die genauen Kosten werden immer auf der Schaltfläche **Generate** angezeigt, bevor Sie bestätigen. Recraft-Modelle kosten bei Vektor-Ausgabe (SVG) mehr als bei Raster-Ausgabe (PNG).
-</Note>
-
-Die vollständige Preisreferenz finden Sie unter [KI-Modell-Preise](/ai-models/pricing).
-
-## Modelleinstellungen
-
-Klicken Sie auf den Modell-Chip (z. B. **Nano Banana Pro**), um das Einstellungspanel zu öffnen:
-
-- **Modellauswahl** — verfügbare Modelle durchsuchen und wechseln
-- **Seitenverhältnis** — wählen Sie zwischen Querformat (16:9), Hochformat (9:16), Quadrat (1:1) und anderen Formaten
-- **Qualität/Geschwindigkeit** — einige Modelle bieten Qualitätsstufen (z. B. GPT Image: Low, Medium, High)
-- **Stil** — einige Modelle unterstützen Stil-Voreinstellungen (z. B. Ideogram: realistic, design, 3D, anime)
-- **Negativer Prompt** — beschreiben Sie, was Sie im Bild nicht möchten (von einigen Modellen unterstützt)
-
-## Referenzbilder verwenden
-
-Im Modus **Image to Image**:
-
-1. Klicken Sie auf das Bildsymbol im Erstellungspanel, um ein Referenzbild anzuhängen
-2. Das KI-Modell verwendet Ihr Bild als Ausgangspunkt
-3. Beschreiben Sie im Prompt, welche Änderungen Sie wünschen (z. B. „Verwandle dies in ein Aquarell-Gemälde")
-
-<Note>
-Nicht alle Modelle unterstützen Referenzbilder. Überprüfen Sie das Modelleinstellungen-Panel — Modelle mit Referenz-Unterstützung zeigen eine Bild-Anhang-Option.
-</Note>
-
-## Mehrere Bilder gleichzeitig generieren
-
-Benötigen Sie Variationen desselben Prompts? Generieren Sie bis zu **4 Bilder gleichzeitig** mit einem einzigen Klick.
-
-1. Stellen Sie im Erstellungspanel die **Anzahl** auf 2, 3 oder 4
-2. Klicken Sie auf **Generate**
-3. Jedes Bild erscheint als eigene Karte in der Galerie — mit allen verfügbaren Aktionen (animieren, bearbeiten, Prompt wiederverwenden, zum Post hinzufügen, etc.)
-
-Jedes Bild zählt als eine Generierung — Ihre Kredite werden entsprechend abgezogen. Die Generierung von 4 Bildern kostet das 4-fache der Kreditkosten eines einzelnen Bildes.
-
-<Note>
-Stapelgenerierung eignet sich hervorragend, um die beste Variante auszuwählen. Die KI generiert jedes Bild unabhängig mit demselben Prompt, sodass Sie verschiedene Interpretationen Ihrer Idee erhalten.
-</Note>
+1. Wähle den Avatar aus (**Mit … erstellen** unter **Bibliothek** › **Avatare** oder **Diesen Avatar verwenden** in Entdecken)
+2. Der Avatar erscheint als Chip im Creator, und es werden nur kompatible Modelle angeboten
+3. Beschreibe die Szene und nutze bei Bedarf **Umgebung oder Produkt hinzufügen**, um ein Produktfoto oder einen Ort einzubinden
+4. Klicke auf **Generieren**
 
 ## Tipps für bessere Ergebnisse
 
-- **Seien Sie spezifisch** — „Ein Golden-Retriever-Welpe am Strand bei Sonnenuntergang" funktioniert besser als „Hund am Strand"
-- **Nutzen Sie den Prompt Optimizer** — er fügt automatisch professionelle Fotografiedetails hinzu (Beleuchtung, Kamera, Komposition)
-- **Erwähnen Sie den Stil** — „Redaktionelle Vogue-Fotografie", „Filmisches Standbild", „Minimalistisches Flat Design"
-- **Qualität angeben** — „Ultra-fotorealistisch 8K", „Professionelle Studiobeleuchtung"
-- **Probieren Sie verschiedene Modelle** — jedes Modell hat Stärken. Nano Banana glänzt bei Fotos, Recraft bei Design, Ideogram bei Text
+- **Sei konkret**: „ein Golden-Retriever-Welpe am Strand bei Sonnenuntergang“ funktioniert besser als „Hund am Strand“
+- **Nenn den Stil**: „Editorial-Fotografie“, „Filmstill“, „flache Illustration“, „3D-Render“
+- **Beschreib Licht und Bildausschnitt**: „weiches Fensterlicht“, „Nahaufnahme“, „Totale“
+- **Setz Text in Anführungszeichen**: `ein Poster mit der Aufschrift "Neueröffnung"` hilft den Modellen, ihn richtig zu schreiben
+- **Nutze das Feld Negativer Prompt** (bei Modellen, die es unterstützen), um zu sagen, was nicht vorkommen soll
 
 ## Nach der Generierung
 
-Sobald Ihr Bild fertig ist, klicken Sie darauf für folgende Optionen:
-
-- **Download** — auf Ihrem Gerät speichern
-- **Create Post** — den Beitragseditor mit angehängtem Bild öffnen
-- **Recreate** — dasselbe Modell und dieselben Einstellungen mit einem neuen Prompt verwenden
-- **Use prompt** — den Prompt in das Erstellungsfeld kopieren
-- **Animate** — das Bild in ein Video umwandeln (Image-to-Video-Modus)
-- **Publish** — in der öffentlichen Explore-Galerie teilen
+Öffne das Bild und nutze **Zum Beitrag hinzufügen**, **Neu erstellen**, **Animieren** (macht ein Video daraus), **Prompt verwenden**, **Bild bearbeiten** oder **Herunterladen**. Du kannst es auch in [Entdecken](/de/zee-studio/explore) öffentlich machen.
 
 <CardGroup cols={2}>
-  <Card title="Videogenerierung" icon="video" href="/zee-studio/video-generation">
-    Generieren Sie KI-Videos aus Text oder Bildern.
+  <Card title="Videos" icon="video" href="/de/zee-studio/video-generation">
+    Animiere dein Bild oder erstelle ein Video aus Text.
   </Card>
-  <Card title="Prompt Optimizer" icon="sparkles" href="/zee-studio/prompt-optimizer">
-    Erfahren Sie, wie die KI-Prompt-Verbesserung funktioniert.
+  <Card title="Mit KI verbessern" icon="sparkles" href="/de/zee-studio/prompt-optimizer">
+    Aus kurzen Ideen werden ausführliche Prompts.
   </Card>
 </CardGroup>

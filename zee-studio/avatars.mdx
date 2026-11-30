@@ -1,74 +1,79 @@
 ---
-title: Digital Avatars
+title: Avatars
+description: "Create a consistent character, from attributes or from your own photos, and reuse the same face in any image or video."
 icon: address-card
-description: Create a consistent digital character and reuse it across your images and videos.
 ---
 
-Digital Avatars are AI-generated characters with a **consistent identity** you can reuse across images and videos — so the same person shows up in every post, wearing your product, in any scene.
+An avatar is a character with a **consistent identity**. Create it once and the same face shows up in every post: holding your product, in any setting, in photos and in videos.
 
 <Note>
-Different from **HeyGen Avatars** (talking-head lip-sync videos). A Digital Avatar is a reusable *character* for image and video generation, billed in Postzee credits.
+Avatars are different from [talking avatars made with HeyGen](/zee-studio/heygen-avatars), which read a script on camera. Postzee avatars are used in your image and video generations and are billed in Postzee credits.
 </Note>
 
-## What you can do
+## Create an avatar
 
-- Create a unique character (realistic or illustrated) from attributes — no photos needed
-- Or build one from your own photos
-- Reuse the avatar to generate images/videos where the character keeps the same face and look
-- Publish your avatar to the public **Explore** catalog (after moderation), or use avatars shared by others
+1. Open **Avatar** › **Create avatar** in the top bar (or switch the creator to **Avatar** mode)
+2. Choose the **style**: **Realistic**, or **Illustration** in 2D or 3D
+3. Define the identity in one of two ways:
+   - **From attributes**: gender, age range, ethnicity, skin tone, body type, hair, eyes, facial hair, accessories, outfit and expression. Turn on **Tattoos** to choose their style and placement. All fields are optional, and you can add a free description
+   - **From photos**: add photos under **Person's photos** and choose how they are used (see below)
+4. *(Optional)* Give it a name. If you don't, Postzee picks one, and you can rename it later
+5. Check the cost and click **Generate avatar**
 
-## Creating an avatar
+The avatar appears in **Library** › **Avatars** as **Generating** and becomes **Ready** after a few minutes.
 
-1. Open **Zee Studio** and select **Avatar** mode
-2. Choose a **style**:
-   - **Realistic** — a photorealistic person
-   - **Illustration** — a 2D or 3D stylized character
-3. Set the **attributes** (all optional): gender, age range, ethnicity, skin tone, body type, hair (color / style / length), eyes, facial hair, accessories, outfit style, expression — and **tattoos** (style + placement)
-4. Optionally add a free-text description and/or reference photos
-5. Review the **credit cost** and generate
+### Avatars from your photos
 
-### Angles generated
+| Option | What happens | Cost |
+|--------|--------------|------|
+| **Use my photos** | The avatar is ready right away, using the photos you uploaded | Free |
+| **Generate 360° angles** | AI creates 6 professional photos (front, profiles, back, full body) preserving the face | Credits |
+| **Style only** | The photos are a style reference; you describe the rest | Credits |
 
-Each avatar is created as a set of angles, so it can be reused from any view:
+<Warning>
+Only use photos of yourself or of people who agreed to it. Avatars made from photos of real people can't be published to the community.
+</Warning>
 
-| Angle | Use |
-|-------|-----|
-| Front | Cover / main identity |
-| Face close-up | Facial detail |
-| Right / Left profile | Side views |
-| Back | From behind |
-| Full body | Pose / outfit |
-| Tattoo detail | Sharp tattoo close-up (only if tattooed) |
+### Angles
 
-A tattooed avatar generates one extra image (the tattoo close-up), so the design is preserved whenever you reuse the avatar.
+Generated avatars come as a set of angles (front, face close-up, both profiles, back and full body) so they can be reused from any point of view. A tattooed avatar gets one extra close-up of the tattoo, which keeps the design consistent.
 
 ### Cost
 
-Avatar creation is billed per generated image, in credits ($1 = 1,000 credits). A standard avatar is 6 images; a tattooed one is 7. The exact cost is always shown before you confirm.
+Avatar generation is billed per image created, in credits ($1 = 1,000 credits). The estimated cost appears before you confirm.
 
-## Using an avatar to generate
+## Use an avatar
 
-Once your avatar is **ready**, use it as a consistent character:
+1. In **Library** › **Avatars**, click **Create with** on the avatar. From Explore, click **Use this avatar**
+2. The creator opens with the avatar as a chip. Only models compatible with avatars are offered
+3. Describe the scene: "holding a coffee cup in a cozy cafe", "presenting on a stage"
+4. *(Optional)* Click **Add scene or product** to include a product photo or a location
+5. Click **Generate**
 
-1. In **Zee Studio** (Image mode), pick the avatar — **Recreate** from your gallery, or **Use** from Explore
-2. The avatar appears as an identity chip in the creator
-3. Write your prompt (e.g. *"holding the product on a beach"*)
-4. **Reference angles** — by default we automatically pick the best angles from your prompt (ask for a *"side view"* and the profile is used). You can also pin specific angles manually.
-5. Add your own product/scene photo if needed, then generate
+By default Postzee chooses the best reference angles from your prompt (ask for a "side view" and the profile is used). You can also pick the angles by hand.
 
-<Note>
-Avatars work with reference-capable models (e.g. Nano Banana, GPT Image). The model picker only offers compatible models while an avatar is active.
-</Note>
+To put the avatar in motion, open one of its images and click **Animate**.
 
-## The Explore catalog
+## Community avatars
 
-In **Explore** (Avatar mode) you can browse public avatars, see who published each one, **like** and **favorite** them, and use any of them as your character. To share your own avatar, open it and toggle **Public** — it goes through moderation before appearing in the catalog.
+**Explore** › **Avatars** (or **Avatar** › **Community** in the top bar) lists public avatars made by other people. Filter by **Style**, **Gender** and **Age**, sort by **Most used**, **Newest** or **Most liked**, and click **Use this avatar** to create with it. You can like, save to favorites or **Report** any avatar.
+
+Community avatars are approved by moderation and don't depict real people.
+
+### Publish your avatar
+
+1. Open the avatar in **Library** › **Avatars**
+2. Click **Publish to the community**
+3. Confirm that it doesn't depict a real person, a celebrity or a minor, and that you hold the rights to it
+4. Click **Send for review**
+
+The avatar shows **In review** until moderation approves it. You can **Unpublish** it at any time. Only team admins can publish avatars.
 
 <CardGroup cols={2}>
-  <Card title="Image Generation" icon="image" href="/zee-studio/image-generation">
-    Generate images with your avatar as a consistent character.
+  <Card title="Images" icon="image" href="/zee-studio/image-generation">
+    Create images with your avatar.
   </Card>
   <Card title="Explore" icon="compass" href="/zee-studio/explore">
-    Browse and reuse public avatars and media.
+    Community creations and avatars.
   </Card>
 </CardGroup>

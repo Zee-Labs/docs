@@ -1,142 +1,106 @@
 ---
 title: Quickstart
-description: "Get started with Postzee in minutes. Connect your social media accounts, generate your first AI image or video, and publish to 30+ platforms."
+description: "Create your account, generate your first image or video, connect a channel and publish, all in a few minutes."
 icon: rocket
 ---
 
-Get up and running with Postzee in 5 minutes. This guide walks you through creating your account, connecting a social channel, generating AI content, and publishing your first post.
+This guide takes you from sign-up to your first published post.
 
 ## 1. Create your account
 
-1. Go to [postzee.app](https://postzee.app)
-2. Sign up with your email or social login (Google, GitHub)
-3. Choose your plan — you can start with **Free** to explore AI features, or select a paid plan (**Standard**, **Team**, **Pro**, or **Ultimate**) to unlock the full social media suite
+1. Go to [postzee.app](https://postzee.app) and click **Create free account**
+2. Sign up with your email or with **Continue with Google**
+3. Confirm your email if asked
+
+You start on the **Free** plan: you can buy credits and use every AI feature right away. Scheduling and publishing to social networks are part of the paid plans (**Standard**, **Team**, **Pro** and **Ultimate**). See current prices at [postzee.app/billing](https://postzee.app/billing).
 
 <Note>
-New paid plans include a **7-day free trial**. No charge during the trial period — cancel anytime.
+Paid plans are charged from the first day. You can cancel at any time and keep access until the end of the period you paid for.
 </Note>
 
-## 2. Connect your first channel
+## 2. Get credits
 
-1. Click **Channels** in the top navigation bar
-2. Click **Add Channel**
-3. Select your social platform (e.g., Instagram, LinkedIn, X)
-4. Complete the OAuth authorization to grant Postzee access
-5. Your channel appears in the channels list
+AI generation uses credits: **$1 = 1,000 credits**. Paid plans include a monthly allowance, and anyone can buy credit packs.
+
+1. Click your credit balance in the top bar
+2. Click **Buy**, or open **Credits and history** from the account menu
+3. Pick a pack and complete the payment
+
+Purchased credits never expire, even if you cancel your plan. [Learn more about credits](/billing/credits).
+
+## 3. Generate an image
+
+1. On **Home**, click the creator bar at the bottom ("Describe what you want to create…"), or open **Image** in the top bar and pick **Create image**
+2. Make sure the creator is in **AI Image** mode
+3. Describe the image, for example: "A golden retriever wearing sunglasses at the beach"
+4. *(Optional)* Click **Enhance with AI** to turn your idea into a detailed prompt
+5. Click the model chip to pick a model and adjust the format
+6. Click **Generate**. The button shows the cost in credits before you confirm
+
+You can keep browsing while it generates. The result lands in **Library** › **Creations**.
+
+<Tip>
+For a video, switch the creator to **AI Video**. For a consistent face across posts, create an [avatar](/zee-studio/avatars) first.
+</Tip>
+
+## 4. Connect a channel
+
+1. Open **Publish** › **Channels**
+2. Click **Connect a network**
+3. Pick the network (Instagram, TikTok, LinkedIn, X, YouTube…) and sign in with the official login
+4. The channel appears in your list, ready to receive posts
 
 <Note>
-You need at least one connected channel to publish posts. You can connect multiple accounts across different platforms.
+Connecting channels requires a paid plan. Each plan has a channel limit. See [Channels](/channels/connecting) for details per network.
 </Note>
 
-## 3. Generate an AI image
+## 5. Create and publish a post
 
-1. Click **Zee Studio** in the top navigation bar
-2. You'll see the creator panel at the bottom — select **AI Image** mode
-3. Type a prompt describing what you want (e.g., "A golden retriever wearing sunglasses at the beach")
-4. Click the **Enhance with AI** button (sparkle icon) to automatically optimize your prompt for better results
-5. Choose an AI model (e.g., **Nano Banana Pro** for photorealism or **Recraft V4** for design)
-6. Click **Generate**
-7. Wait 10-30 seconds — your image appears in the gallery when ready
+1. Open your image in **Library** and click **Add to post**. The creator switches to **Create Post** with the media attached
+2. Write the caption, or click **Generate caption with AI**
+3. Select the channels
+4. Choose when to publish:
+   - **Schedule**: pick a date and time, or use **Find best time**
+   - **Post Now**: publishes right away
+   - **Draft**: saves without publishing
+5. Confirm
 
-<Note>
-Each generation costs AI credits. Check your balance in the account drawer (click your avatar in the top-right). Free plan users can purchase credits to use AI features.
-</Note>
-
-## 4. Create and publish a post
-
-1. Once your image is generated, click on it in the gallery
-2. Click **Create Post** from the media actions
-3. Write your post caption in the text editor — or click the sparkle icon to **generate a caption with AI**
-4. Select which channels to publish to
-5. Choose when to publish:
-   - **Publish now** — posts immediately
-   - **Schedule** — pick a date and time
-   - **Draft** — save for later
-6. Click **Schedule** or **Publish now**
-
-Your post is created! Check the **Calendar** page to see it on your schedule.
-
-## 5. Check your analytics
-
-1. Click **Metrics** in the top navigation bar
-2. View engagement rates, follower counts, and post performance across all your connected channels
-3. Filter by time period and platform
+Your post shows up in **Publish** › **Calendar**. After it goes out, follow reach and engagement in **Publish** › **Analytics**.
 
 ---
 
-## Faster path — drive Postzee from your AI agent
+## Prefer to chat? Use Postzee from Claude
 
-If you use **Claude Code**, **OpenClaw**, **Hermes Agent**, or any MCP-compatible AI agent, you can skip the dashboard for most operations and just chat in natural language.
+You can do all of the above by talking to an AI agent.
 
 <Steps>
-  <Step title="Get your MCP URL">
-    Go to [Postzee Settings](https://postzee.app/settings) → **API Pública** tab → copy your **MCP URL** (HTTP Streamable).
+  <Step title="Connect Claude">
+    Click **Claude** in the top bar, then **Connect to Claude**. You sign in and choose which Team Claude can use. No API key to copy.
   </Step>
-  <Step title="Install the Postzee Skill">
-    The skill teaches your agent how to brief, generate, caption, and post — like a creative director, copywriter, and social media manager rolled into one.
-
-    ```bash
-    # Claude Code
-    gh skill install Zee-Labs/postzee-skill
-
-    # OpenClaw
-    clawhub install postzee
-
-    # Hermes Agent
-    hermes skills install https://github.com/Zee-Labs/postzee-skill --path skills/postzee
-    ```
-  </Step>
-  <Step title="Configure the MCP connection">
-    ```bash
-    # Claude Code
-    claude mcp add postzee YOUR_MCP_URL
-    ```
-
-    For OpenClaw and Hermes, follow the [client-specific setup](/integrations/mcp/overview).
-  </Step>
-  <Step title="Start chatting">
-    > *"Generate a coffee shop photo and post it to Instagram with a punchy caption."*
+  <Step title="Ask">
+    > *"Generate a coffee shop photo and post it to Instagram tomorrow at 9 am with a short caption."*
     >
-    > *"Create a 10-slide LinkedIn carousel: '7 mistakes founders make in their first year'."*
-    >
-    > *"Make a 15-second cinematic dialogue scene for TikTok."*
+    > *"Create a 5-slide LinkedIn carousel with tips for first-time founders."*
 
-    The agent will brief you, validate cost in credits, generate, and (if your plan allows) publish.
-
-    For carousels specifically, the agent runs an editorial workflow: brief → script (with hook + caption variants) → your approval → render → optional single-slide iteration → publish. You always see and approve the script before any render happens.
+    Claude checks the cost in credits, generates and, if your plan allows, schedules the post.
   </Step>
 </Steps>
 
-<CardGroup cols={2}>
-  <Card title="Skill Overview" icon="sparkles" href="/integrations/mcp/skill-overview">
-    What the Postzee Skill actually does — full feature tour.
-  </Card>
-  <Card title="MCP Overview" icon="robot" href="/integrations/mcp/overview">
-    Connect Postzee to any MCP-compatible AI agent.
-  </Card>
-</CardGroup>
-
----
+Using Claude Code, OpenClaw, Hermes Agent or another MCP client? Open the account menu, go to **API, webhooks and MCP** and copy your MCP address. See [AI Agents (MCP)](/integrations/mcp/overview).
 
 ## What's next?
 
 <CardGroup cols={2}>
-  <Card title="Explore AI Models" icon="wand-magic-sparkles" href="/ai-models/image-models">
-    Discover 46+ image and video AI models available in Zee Studio.
+  <Card title="Creating with Postzee" icon="wand-magic-sparkles" href="/zee-studio/overview">
+    The home, the creator and every creation mode.
   </Card>
-  <Card title="Learn about Credits" icon="coins" href="/billing/credits">
-    Understand how AI credits work and how to manage your balance.
+  <Card title="Credits" icon="coins" href="/billing/credits">
+    How credits are charged and how to manage your balance.
   </Card>
   <Card title="Connect more channels" icon="plug" href="/channels/connecting">
-    Add Instagram, TikTok, LinkedIn, YouTube, and 25+ more platforms.
-  </Card>
-  <Card title="Automate with n8n" icon="gears" href="/integrations/n8n/overview">
-    Set up workflow automations with the Postzee n8n node.
-  </Card>
-  <Card title="Drive Postzee with AI agents" icon="robot" href="/integrations/mcp/overview">
-    Connect Claude Code, OpenClaw, or Hermes via MCP and chat your way to published posts.
+    Instagram, TikTok, LinkedIn, YouTube and 20+ other networks.
   </Card>
   <Card title="Postzee Skill" icon="sparkles" href="/integrations/mcp/skill-overview">
-    The skill that turns your AI agent into a world-class creative director.
+    Turn your AI agent into a creative director.
   </Card>
 </CardGroup>

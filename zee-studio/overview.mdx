@@ -1,71 +1,82 @@
 ---
-title: Zee Studio Overview
-description: "Zee Studio is Postzee's AI media creation hub. Generate stunning images and videos with 15+ image models and 30+ video models, all in one interface."
+title: Creating with Postzee
+sidebarTitle: Overview
+description: "The Home page is Postzee's creation hub. One creator generates images, videos and avatars and turns them into posts."
 icon: wand-magic-sparkles
 ---
 
-**Zee Studio** is Postzee's all-in-one content creation hub. Generate AI images, AI videos, create social media posts, manage your media library, and discover community content — all from a single interface.
+Everything you create in Postzee starts in the same place: the **creator**. It lives at the bottom of **Home** and opens from any shortcut in the top bar.
 
-## How to access
+## Home
 
-Click **Zee Studio** in the top navigation bar. You'll see the creator panel at the bottom of the screen with your media gallery above it.
+**Home** is the first thing you see at [postzee.app](https://postzee.app). It brings together:
 
-## Creation modes
+- **Trending now**: popular formats you can remake with your own face, product or brand. Click **Recreate** (or **Recreate with my product**) and the creator opens with everything filled in
+- **Community rows**: creations made with each featured model. Hover a row and click **Try** to use that model
+- **Avatars, publishing and Claude**: quick ways to create your avatar, connect your networks or use Postzee from Claude
 
-The creator panel supports three modes, selectable from the top row:
+Videos in the galleries play by themselves, muted. To stop them, open the account menu and turn on **Pause videos**. They also stay paused when your device asks for reduced motion or data saving.
+
+## Opening the creator
+
+- **Creator bar**: click "Describe what you want to create…" at the bottom of the page
+- **Image** and **Video** menus: pick a shortcut (**Create image**, **Edit image**, **Animate image**, **Recreate a trend**…) or a specific model
+- **Avatar** menu: **Create avatar**, browse **Community** avatars or open **My avatars**
+- **Create** menu: on medium-sized screens, Image, Video, Avatar and Post are grouped under **Create**
+- **Recreate** or **Use as base** on any creation in Explore or in your Library
+
+## Creator modes
 
 | Mode | What it does |
-|------|-------------|
-| **AI Image** | Generate images using 16 AI models |
-| **AI Video** | Generate videos using models like Sora 2, Veo 3.1, Kling |
-| **Create Post** | Write and publish social media posts with text, images, and videos |
+|------|--------------|
+| **AI Image** | Generates images from text, or edits and transforms images you attach |
+| **AI Video** | Generates videos from text, or animates a start image |
+| **Avatar** | Creates a consistent character you can reuse in images and videos |
+| **Create Post** | Writes, schedules and publishes posts to your channels |
 
-Each mode has its own generation options:
+## Creator controls
 
-- **Text to Image** / **Image to Image** — generate from a text prompt or transform an existing image
-- **Text to Video** / **Image to Video** — create a video from scratch or animate a still image
+- **Prompt**: describe what you want. In image and video modes you can attach media with **Add media**: the mode switches to **Image to Image** or **Image to Video**
+- **Model chip**: opens the model list with each model's description and starting price
+- **Settings**: aspect ratio, duration, resolution, **Generate audio**, quality or style, depending on the model
+- **Number of images**: generate up to 4 variations at once (image mode)
+- **Enhance with AI**: rewrites your idea as a detailed prompt. [Learn more](/zee-studio/prompt-optimizer)
+- **Speak to type**: dictate the prompt. [Learn more](/zee-studio/voice-input)
+- **Generate**: the button shows the cost in credits (for example "Generate · 80") before anything is charged
 
-## Gallery tabs
+## While it generates
 
-Above the creator panel, your content is organized into tabs:
+You don't need to wait. The creator folds into a small bar that says "Generating your creation" and you can keep browsing. When it's ready:
 
-| Tab | Content |
-|-----|---------|
-| **Explore** | Public gallery of community-created AI media. Save items to your own library. |
-| **Favorites** | Media you've liked or favorited from the Explore gallery. |
-| **Creations** | Images and videos you've generated with AI. |
-| **Files** | Files you've uploaded manually (drag-and-drop or upload button). |
+- the result appears in **Library** › **Creations**
+- the **Library** button shows how many new generations you have
+- click **View** on the bar to open it
 
-## Key features
+## What to do with a creation
 
-- **Prompt Optimizer** — Click the sparkle icon (✨) to automatically enhance your prompt for dramatically better results. Free, no credit cost. [Learn more →](/zee-studio/prompt-optimizer)
-- **Voice Input** — Tap the microphone icon to dictate your prompt by voice. Works on mobile and desktop. [Learn more →](/zee-studio/voice-input)
-- **Model Settings** — Click the model chip (e.g., "Nano Banana Pro") to open the settings panel where you can switch models, adjust parameters, and see credit costs.
-- **Source Images** — In **Image to Image** or **Image to Video** mode, attach a reference image that the AI model will use as a starting point.
-- **Credit Cost Preview** — The **Generate** button shows the estimated credit cost before you confirm (e.g., "Generate · 80").
+Open any creation to see its prompt, model and settings, then:
 
-## Workflow: Generate and Post
-
-The typical flow in Zee Studio:
-
-1. Select a mode (**AI Image**, **AI Video**, or **Create Post**)
-2. Write your prompt or post content
-3. Optionally enhance with the Prompt Optimizer
-4. Choose a model and adjust settings
-5. Click **Generate** (for AI content) or select channels and click **Schedule** / **Publish now** (for posts)
-6. After generation completes, click on the media to view, download, or create a post from it
+| Action | What it does |
+|--------|--------------|
+| **Add to post** | Opens **Create Post** with the media attached |
+| **Recreate** | Loads the same model and settings so you can make a new version |
+| **Animate** | Turns an image into a video |
+| **Use prompt** | Copies the prompt back into the creator |
+| **Edit image** | Opens the [image editor](/zee-studio/image-editor) |
+| **Copy link** | Copies a shareable link (public creations only) |
+| **Download** | Saves the file (or **Download all** for a carousel) |
 
 <CardGroup cols={2}>
-  <Card title="Generate Images" icon="image" href="/zee-studio/image-generation">
-    Step-by-step guide for AI image generation.
+  <Card title="Images" icon="image" href="/zee-studio/image-generation">
+    Create and edit images with AI.
   </Card>
-  <Card title="Generate Videos" icon="video" href="/zee-studio/video-generation">
-    Step-by-step guide for AI video generation.
+  <Card title="Videos" icon="video" href="/zee-studio/video-generation">
+    Create videos from text or animate images.
   </Card>
-  <Card title="HeyGen Avatars" icon="user" href="/zee-studio/heygen-avatars">
-    Create videos with talking AI avatars.
+  <Card title="Avatars" icon="address-card" href="/zee-studio/avatars">
+    The same face in any scene.
   </Card>
-  <Card title="Prompt Optimizer" icon="sparkles" href="/zee-studio/prompt-optimizer">
-    How the AI prompt enhancement works.
+  <Card title="Library" icon="images" href="/zee-studio/gallery">
+    Everything you created and uploaded.
   </Card>
 </CardGroup>

@@ -1,185 +1,73 @@
 ---
-title: Generación de Videos
-description: "Crea videos con IA usando Veo 3.1, Sora 2, Kling, Luma Ray, Seedance y más de 25 modelos. Text-to-video e image-to-video con múltiples duraciones."
+title: Videos
+description: "Crea videos a partir de texto o anima una imagen fija, con audio nativo en los modelos compatibles."
 icon: video
 ---
 
-Genera videos con IA directamente en Zee Studio. Elige entre múltiples modelos optimizados para diferentes estilos — movimiento cinematográfico, iteraciones rápidas, calidad profesional y más.
+Crea Reels, TikToks, Shorts y anuncios a partir de un prompt, o dale vida a una imagen.
 
-## Cómo generar un video
+## Crear un video a partir de texto
 
-1. Abre **Zee Studio** desde la barra de navegación superior (haz clic en **Zee Studio**)
-2. Selecciona el modo **AI Video** en el panel de creación
-3. Elige tu modo de generación:
-   - **Texto a Video** — describe la escena que deseas en el campo de prompt
-   - **Imagen a Video** — adjunta una imagen de referencia y describe el movimiento que deseas
-4. Escribe tu prompt (ej., "Un atardecer dorado sobre un océano en calma con olas suaves")
-5. *(Opcional)* Haz clic en el botón **Mejorar con IA** (✨) para optimizar tu prompt para video — esto agrega automáticamente movimientos de cámara, iluminación y descripciones de movimiento
-6. Haz clic en el chip del modelo para seleccionar un modelo de IA y ajustar la configuración
-7. Verifica el costo en créditos mostrado en el botón **Generar**
-8. Haz clic en **Generar**
-9. Espera el procesamiento — la generación de video típicamente toma de 1 a 5 minutos dependiendo del modelo y la duración
-10. Tu video aparece en **Creations** cuando esté listo
+1. Abre **Video** › **Crear video** en la barra superior, o cambia el creador a **Video con IA**
+2. Describe la escena y el movimiento (por ejemplo, "Travelling lento de un barista haciendo latte art, luz cálida de la mañana")
+3. *(Opcional)* Haz clic en **Mejorar con IA**: agrega movimiento de cámara, iluminación y ritmo a tu prompt
+4. Haz clic en el chip del modelo para elegir un modelo
+5. Ajusta las configuraciones: **Proporción**, **Duración**, **Resolución** y, en los modelos compatibles, **Generar audio**
+6. Haz clic en **Generar**. El botón muestra el costo en créditos antes de que confirmes
 
-<Note>
-La generación de video toma más tiempo que la generación de imágenes. Puedes cerrar Zee Studio y volver más tarde — tu video estará esperando en **Creations** cuando termine.
-</Note>
+Los videos tardan más que las imágenes, normalmente entre uno y algunos minutos. Puedes cerrar el creador y seguir trabajando: el video aparece en **Biblioteca** › **Creaciones** cuando está listo.
 
-## Elegir el modelo adecuado
+## Animar una imagen
 
-### Familia Sora 2
+1. Abre **Video** › **Animar imagen**, o haz clic en **Animar** en cualquier imagen de tu Biblioteca
+2. La imagen se convierte en el fotograma inicial (**Imagen a Video**)
+3. Describe el movimiento: "la cámara se acerca lentamente mientras las hojas se mecen con el viento"
+4. Elige un modelo y haz clic en **Generar**
 
-| Modelo | Ideal para | Duración | Costo en créditos |
-|-------|----------|----------|-------------|
-| **Sora 2** | Generación de video rápida y económica | 10s, 15s | ~300-350 créditos |
-| **Sora 2 Pro (720p)** | Calidad cinematográfica premium, profundidad y movimiento mejorados | 10s, 15s | ~1,500-2,700 créditos |
-| **Sora 2 Pro (1080p)** | Máxima calidad, resultados de nivel profesional | 10s, 15s | ~3,300-6,300 créditos |
+<Tip>
+Usa una imagen nítida y bien iluminada. El modelo conserva su estilo y composición y agrega el movimiento que describas.
+</Tip>
 
-### Familia Veo 3.1
+## Elegir un modelo
 
-Veo 3.1 usa **precios por segundo** — el costo depende de la duración, resolución y si se genera audio.
+| Necesidad | Buenas opciones |
+|-----------|-----------------|
+| Calidad cinematográfica con audio nativo | Veo 3.1, Seedance 2.5, Gemini Omni Flash |
+| Borradores rápidos y económicos | Veo 3.1 Fast, Seedance 2.5 Flash |
+| Varias tomas en un solo video | Kling O3, Seedance 2.5 |
+| Movimiento realista en 1080p | Kling 4.0, MiniMax H3 Max, Wan 3.0 |
+| Personajes consistentes entre clips | Kling 3.0 |
 
-| Modelo | Duración | 720p/1080p (sin audio) | 720p/1080p (con audio) |
-|-------|----------|-----------------------|-------------------------|
-| **Veo 3.1** | 4s, 6s, 8s | ~1,600 créditos (8s) | ~3,200 créditos (8s) |
-| **Veo 3.1 Fast** | 4s, 6s, 8s | ~800 créditos (8s) | ~1,200 créditos (8s) |
+Los precios dependen del modelo, la duración y la resolución, y algunos modelos cobran por segundo. El costo exacto siempre aparece en el botón **Generar**. Consulta todos los modelos en [Modelos de video](/es/ai-models/video-models).
 
-### Familia Kling
+## Configuraciones
 
-| Modelo | Ideal para | Costo en créditos |
-|-------|----------|-------------|
-| **Kling 3.0 Pro** | Última generación, movimiento de alta fidelidad | Varía según duración |
-| **Kling 2.6 Pro** | Física y movimiento realistas | Varía según duración |
-| **Kling 2.5 Turbo Pro** | Generación rápida con buena calidad | Varía según duración |
-| **Kling O3 Standard** | Calidad estándar, económico | Varía según duración |
-| **Kling 2.1 Master** | Estilos artísticos y cinematográficos | Varía según duración |
+- **Duración**: las duraciones que acepta cada modelo
+- **Proporción**: vertical 9:16 para Reels, TikTok y Shorts; horizontal 16:9 para YouTube; cuadrada 1:1 para el feed (las opciones dependen del modelo)
+- **Resolución**: desde 480p hasta 1080p, y 4K en algunos modelos
+- **Generar audio**: efectos de sonido, música o voz generados junto con el video, en los modelos compatibles
+- **Prompt Negativo**: lo que no debe aparecer, en los modelos compatibles
 
-### Familia Luma Ray
+## Recrear una tendencia
 
-| Modelo | Ideal para | Costo en créditos |
-|-------|----------|-------------|
-| **Luma Ray 2** | Video artístico y onírico de alta calidad | Varía según duración |
-| **Luma Ray 2 Flash** | Generación rápida de video artístico | Varía según duración |
+**Video** › **Recrear tendencia** y la sección **Tendencias ahora** de Inicio reúnen los formatos que están funcionando en este momento. Haz clic en **Recrear** y pon tu rostro, producto o marca.
 
-### Familia Seedance
+## Consejos para mejores videos
 
-| Modelo | Ideal para | Costo en créditos |
-|-------|----------|-------------|
-| **Seedance 2.0** | Animación de danza y personajes | Varía según duración |
-| **Seedance 1.0 Pro** | Animación profesional de personajes | Varía según duración |
-| **Seedance 1.0 Lite** | Animación ligera y rápida de personajes | Varía según duración |
+- **Describe el movimiento, no solo la escena**: "la cámara gira a la izquierda y revela las montañas"
+- **Nombra el movimiento de cámara**: "zoom lento", "plano de seguimiento", "toma aérea con dron"
+- **Una idea por clip** funciona mejor que una larga secuencia de acontecimientos
+- **Escribe los diálogos entre comillas** en los modelos con voz
 
-### Familia Wan
+## Después de generar
 
-| Modelo | Ideal para | Costo en créditos |
-|-------|----------|-------------|
-| **Wan 2.5** | Video de uso general más reciente | Varía según duración |
-| **Wan 2.1 Pro** | Video de calidad profesional | Varía según duración |
-| **Wan 2.1** | Video de calidad estándar | Varía según duración |
-
-### Otros modelos
-
-| Modelo | Ideal para | Costo en créditos |
-|-------|----------|-------------|
-| **PixVerse V4.5** | Efectos creativos de video | Varía según duración |
-| **Vidu Q1** | Generación de video de uso general | Varía según duración |
-| **MiniMax Video** | Generación versátil de video | Varía según duración |
-| **MiniMax Video Live** | Video en estilo tiempo real | Varía según duración |
-| **Hunyuan Video** | Video cinematográfico de alta calidad | Varía según duración |
-
-<Note>
-Los costos en créditos varían según el modelo, duración, resolución y configuración de calidad. El costo exacto siempre se muestra en el botón **Generar** antes de confirmar. Sora 2 usa precios fijos por video. Veo 3.1 usa precios por segundo que varían según resolución y audio.
-</Note>
-
-Consulta la referencia completa de precios en [Precios de Modelos de IA](/ai-models/pricing).
-
-## Configuración del modelo
-
-Haz clic en el chip del modelo (ej., **Sora 2**) para abrir el panel de configuración:
-
-- **Selector de modelo** — navega y cambia entre los modelos de video disponibles
-- **Duración** — elige la duración del video:
-  - Modelos Sora 2: 10 segundos o 15 segundos
-  - Modelos Veo 3.1: 4, 6 u 8 segundos
-- **Proporción** — paisaje (16:9), retrato (9:16) o cuadrado (1:1)
-- **Resolución** — 720p (HD) o 1080p (Full HD) donde sea compatible
-- **Generación de audio** — habilitar audio sincronizado (disponible en Veo 3.1 Fast)
-- **Prompt Negativo** — describe lo que no quieres en el video (soportado por algunos modelos)
-
-### Proporciones recomendadas por plataforma
-
-| Plataforma | Recomendado |
-|----------|-------------|
-| Instagram Reels, TikTok, YouTube Shorts | Retrato 9:16 |
-| YouTube, Facebook Video | Paisaje 16:9 |
-| Instagram Feed, LinkedIn | Cuadrado 1:1 |
-
-## Modo Storyboard (Sora 2 Pro)
-
-El modo Storyboard te permite componer videos de múltiples tomas describiendo escenas individuales con sus propias duraciones. Disponible en **Sora 2 Pro**.
-
-### Cómo usar storyboard
-
-1. Cambia al modo **AI Video** y selecciona **Sora 2 Pro**
-2. Habilita **Storyboard** en la configuración del modelo
-3. Agrega múltiples **escenas** — cada una con su propia descripción y duración
-4. Duración total del video: 10s, 15s o 25s (suma de todas las duraciones de escenas)
-5. Haz clic en **Generar**
-
-### Ejemplo de storyboard
-
-| Escena | Descripción | Duración |
-|-------|-------------|----------|
-| 1 | Plano amplio de un océano en calma al amanecer | 5s |
-| 2 | La cámara hace una panorámica hacia un velero en el horizonte | 5s |
-| 3 | Primer plano de las olas rompiendo en la orilla | 5s |
-
-La IA genera un único video cohesivo que transiciona naturalmente entre tus escenas.
-
-<Note>
-El modo Storyboard es ideal para contenido narrativo, presentaciones de productos y videos sociales de mayor duración. Cada descripción de escena debe ser clara y específica para asegurar transiciones fluidas.
-</Note>
-
-## Animar imágenes (Imagen a Video)
-
-En modo **Imagen a Video**, puedes dar vida a cualquier imagen estática:
-
-1. Cambia a **Imagen a Video** en el panel de creación
-2. Haz clic en el icono de imagen para adjuntar tu imagen fuente
-3. Describe el movimiento que deseas en el prompt (ej., "La cámara hace zoom lento mientras las hojas se mecen suavemente con el viento")
-4. Selecciona un modelo que soporte imagen a video:
-   - **Sora 2** (Image to Video)
-   - **Veo 3.1** (Image to Video)
-5. Haz clic en **Generar**
-
-<Note>
-Para mejores resultados, usa imágenes fuente de alta calidad. La IA preserva el estilo y la composición de tu imagen original mientras agrega movimiento natural.
-</Note>
-
-## Consejos para mejores resultados en video
-
-- **Describe el movimiento** — "La cámara se desplaza a la izquierda revelando una cadena montañosa" funciona mejor que "montañas"
-- **Usa el Optimizador de Prompts** — agrega automáticamente movimientos de cámara, transiciones de luz y dinámicas de movimiento
-- **Especifica el trabajo de cámara** — "zoom lento", "plano de seguimiento", "vista aérea con drone", "dolly hacia adelante"
-- **Menciona las transiciones** — "la escena se transforma del amanecer al alba con luz dorada cálida"
-- **Mantén el enfoque** — una escena clara por generación funciona mejor que descripciones complejas de múltiples escenas
-- **Prueba diferentes duraciones** — videos cortos (4-6s) son ideales para loops en redes sociales, los más largos (10-15s) para narrativa
-
-## Después de la generación
-
-Una vez que tu video esté listo, haz clic en él para:
-
-- **Descargar** — guardar en tu dispositivo como MP4
-- **Crear Post** — abrir el editor de posts con el video adjunto
-- **Recrear** — reutilizar el mismo modelo y configuración con un nuevo prompt
-- **Usar prompt** — copiar el prompt al campo de creación
-- **Publicar** — compartir en la galería pública Explore
+Abre el video para **Agregar a publicación**, **Recrear**, **Usar prompt** o **Descargar** en MP4.
 
 <CardGroup cols={2}>
-  <Card title="Generación de Imágenes" icon="image" href="/zee-studio/image-generation">
-    Genera imágenes con IA a partir de texto o imágenes de referencia.
+  <Card title="Avatares" icon="address-card" href="/es/zee-studio/avatars">
+    Pon el mismo rostro en tus videos.
   </Card>
-  <Card title="Avatares HeyGen" icon="user" href="/zee-studio/heygen-avatars">
-    Crea videos con avatares de IA que hablan.
+  <Card title="Avatares parlantes (HeyGen)" icon="user" href="/es/zee-studio/heygen-avatars">
+    Un presentador que lee tu guion.
   </Card>
 </CardGroup>

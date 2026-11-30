@@ -1,6 +1,6 @@
 # Postzee Documentation
 
-Official documentation for [Postzee](https://postzee.app) — AI-powered social media management platform.
+Official documentation for [Postzee](https://postzee.app), the AI creation and social media platform by Zee Labs LLC.
 
 **Live:** [docs.postzee.app](https://docs.postzee.app)
 
@@ -17,7 +17,7 @@ Opens at [localhost:3004](http://localhost:3004).
 
 ```
 get-started/       → Introduction, quickstart, supported platforms
-zee-studio/        → AI image/video generation, prompt optimizer, gallery
+zee-studio/        → Create: home and creator, images, videos, avatars, editor, Explore, Library
 calendar/          → Scheduling, post editor, post lifecycle
 channels/          → Connecting social accounts, platform settings
 analytics/         → Engagement metrics

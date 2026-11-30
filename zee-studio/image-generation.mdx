@@ -1,133 +1,80 @@
 ---
-title: Image Generation
-description: "Generate AI images with GPT Image 2, Recraft V4, Nano Banana, Ideogram V3, FLUX, and more. Supports image-to-image, color palettes, and batch generation."
+title: Images
+description: "Generate images from text, edit them with a prompt, use reference images and create several variations at once."
 icon: image
 ---
 
-Generate professional AI images directly in Zee Studio. Choose from 16 models optimized for different styles — photorealism, logos, vector art, illustrations, and more.
+Create images for posts, ads, thumbnails and carousels with the latest AI models, and edit any image just by describing the change.
 
-## How to generate an image
+## Create an image
 
-1. Open **Zee Studio** from the top navigation bar (click **Zee Studio**)
-2. Select **AI Image** mode in the creator panel
-3. Choose your generation mode:
-   - **Text to Image** — describe what you want in the prompt field
-   - **Image to Image** — attach a reference image and describe the changes you want
-4. Type your prompt (e.g., "A professional headshot of a confident woman in a modern office")
-5. *(Optional)* Click the **Enhance with AI** button (✨) to optimize your prompt — this dramatically improves results
-6. Click the model chip to select an AI model and adjust settings
-7. Check the credit cost displayed on the **Generate** button
-8. Click **Generate**
-9. Wait 10-30 seconds — your image appears in **Creations** when ready
+1. Open **Image** › **Create image** in the top bar, or click the creator bar on **Home**
+2. Check that the creator is in **AI Image** mode
+3. Describe the image (for example, "A professional headshot of a confident woman in a modern office")
+4. *(Optional)* Click **Enhance with AI** to get a more detailed prompt
+5. Click the model chip to choose a model, then adjust the settings (aspect ratio, quality or style, depending on the model)
+6. Click **Generate**. The button shows the cost in credits before you confirm
 
-## Choosing the right model
+The image appears in **Library** › **Creations**, usually within a few seconds.
 
-### Nano Banana family
+## Edit an image with a prompt
 
-| Model | Best for | Credit cost |
-|-------|----------|-------------|
-| **Nano Banana** | Fast general-purpose image generation | ~78 credits |
-| **Nano Banana 2** | Best value — fast and versatile | ~160 credits |
-| **Nano Banana Pro** | Premium photorealistic quality | ~300 credits |
+You can change an existing image by describing what should be different:
 
-### GPT Image family
+1. Click **Add media** in the creator and pick an image from your Library or your device. The creator switches to **Image to Image**
+2. Describe the change: "make it a watercolor painting", "replace the background with a beach at sunset", "put this product on a marble table"
+3. Pick a model that accepts reference images and click **Generate**
 
-| Model | Best for | Credit cost |
-|-------|----------|-------------|
-| **GPT Image 2** | Creative, narrative-driven images (3 quality tiers) | ~20-440 credits |
-| **GPT Image 1.5** | State-of-the-art quality | ~68-100 credits |
-| **GPT Image 1** | High-quality general purpose | ~84-126 credits |
-| **GPT Image Mini** | Fast and affordable | ~22-32 credits |
+Some models accept several reference images at once (for example, a person and a product). Drag the thumbnails to reorder them.
 
-### FLUX family
+<Tip>
+Want to add text, crop or adjust colors by hand instead? Use the [image editor](/zee-studio/image-editor).
+</Tip>
 
-| Model | Best for | Credit cost |
-|-------|----------|-------------|
-| **FLUX.2 Pro** | Photorealism with reference image support | ~60-90 credits |
-| **FLUX 1.1 Pro** | Fast, consistent image generation | ~80-160 credits |
-| **FLUX 1.1 Ultra** | High-resolution photorealism (up to 2K) | ~120 credits |
+## Choosing a model
 
-### Recraft family
+Each model has strengths. The model list shows a short description and the starting price of each one.
 
-| Model | Best for | Credit cost |
-|-------|----------|-------------|
-| **Recraft V4** | Logos, icons, vector illustrations, design | ~80-160 credits |
-| **Recraft V4 Pro** | Premium design — highest quality vectors | ~500-600 credits |
-| **Recraft V3** | Design with 70+ style presets | ~80-160 credits |
+| Need | Good choices |
+|------|--------------|
+| Photorealism, people and products | Nano Banana Pro, Nano Banana 2.1, Seedream |
+| Text inside the image (posters, ads, social graphics) | GPT Image, Ideogram, Nano Banana Pro |
+| Edits with several reference images | Nano Banana 2.1, Seedream, GPT Image |
+| Logos, icons and vector-style design | Recraft |
+| High-resolution photography | FLUX |
 
-### Ideogram family
+See the full list, with prices, in [Image Models](/ai-models/image-models).
 
-| Model | Best for | Credit cost |
-|-------|----------|-------------|
-| **Ideogram V3** | Text inside images (posters, banners, social graphics) | ~60-180 credits |
-| **Ideogram V2** | General purpose with text rendering | ~160 credits |
+## Several variations at once
 
-<Note>
-Credit costs vary by model, resolution, aspect ratio, and quality settings. The exact cost is always shown on the **Generate** button before you confirm. Recraft models cost more for vector (SVG) output than raster (PNG).
-</Note>
+In **AI Image** mode, use the **Number of images** control to generate up to **4 images** in one go. Each image is a separate generation and is charged on its own, so 4 images cost 4 times the price of one.
 
-See the complete pricing reference in [AI Models Pricing](/ai-models/pricing).
+## Using an avatar
 
-## Model settings
+To keep the same person in every image, use an [avatar](/zee-studio/avatars):
 
-Click the model chip (e.g., **Nano Banana Pro**) to open the settings panel:
-
-- **Model selector** — browse and switch between available models
-- **Aspect ratio** — choose between landscape (16:9), portrait (9:16), square (1:1), and other formats
-- **Quality/Speed** — some models offer quality tiers (e.g., GPT Image: Low, Medium, High)
-- **Style** — some models support style presets (e.g., Ideogram: realistic, design, 3D, anime)
-- **Negative prompt** — describe what you don't want in the image (supported by some models)
-
-## Using reference images
-
-In **Image to Image** mode:
-
-1. Click the image icon in the creator panel to attach a reference image
-2. The AI model will use your image as a starting point
-3. Describe what changes you want in the prompt (e.g., "Transform this into a watercolor painting")
-
-<Note>
-Not all models support reference images. Check the model settings panel — models with reference support show an image attachment option.
-</Note>
-
-## Generating multiple images at once
-
-Need variations of the same prompt? Generate up to **4 images at once** in a single click.
-
-1. In the creator panel, set the **quantity** to 2, 3, or 4
-2. Click **Generate**
-3. Each image appears as its own card in the gallery — with all actions available (animate, edit, reuse prompt, add to post, etc.)
-
-Each image counts as one generation — your credits are deducted accordingly. Generating 4 images costs 4× the credit cost of one image.
-
-<Note>
-Batch generation is great for choosing the best variation. The AI generates each image independently with the same prompt, so you'll get different interpretations of your idea.
-</Note>
+1. Pick the avatar (**Create with** in **Library** › **Avatars**, or **Use this avatar** in Explore)
+2. The avatar appears as a chip in the creator, and only compatible models are offered
+3. Describe the scene and, if you want, use **Add scene or product** to include a product photo or a location
+4. Click **Generate**
 
 ## Tips for better results
 
-- **Be specific** — "A golden retriever puppy on a beach at sunset" works better than "dog on beach"
-- **Use the Prompt Optimizer** — it adds professional photography details (lighting, camera, composition) automatically
-- **Mention the style** — "editorial Vogue photography", "cinematic film still", "minimalist flat design"
-- **Specify quality** — "ultra-photorealistic 8K", "professional studio lighting"
-- **Try different models** — each model has strengths. Nano Banana excels at photos, Recraft at design, Ideogram at text
+- **Be specific**: "a golden retriever puppy on a beach at sunset" works better than "dog on beach"
+- **Name the style**: "editorial photography", "cinematic still", "flat illustration", "3D render"
+- **Describe the light and framing**: "soft window light", "close-up", "wide shot"
+- **Put text in quotes**: `a poster that says "Grand Opening"` helps models write it correctly
+- **Use the Negative Prompt** (on models that support it) to say what should not appear
 
 ## After generation
 
-Once your image is ready, click on it to:
-
-- **Download** — save to your device
-- **Create Post** — open the post editor with the image attached
-- **Recreate** — reuse the same model and settings with a new prompt
-- **Use prompt** — copy the prompt to the creator field
-- **Animate** — transform the image into a video (Image to Video mode)
-- **Publish** — share to the public Explore gallery
+Open the image to **Add to post**, **Recreate**, **Animate** it into a video, **Use prompt**, **Edit image** or **Download** it. You can also make it public in [Explore](/zee-studio/explore).
 
 <CardGroup cols={2}>
-  <Card title="Video Generation" icon="video" href="/zee-studio/video-generation">
-    Generate AI videos from text or images.
+  <Card title="Videos" icon="video" href="/zee-studio/video-generation">
+    Animate your image or create a video from text.
   </Card>
-  <Card title="Prompt Optimizer" icon="sparkles" href="/zee-studio/prompt-optimizer">
-    Learn how the AI prompt enhancement works.
+  <Card title="Enhance with AI" icon="sparkles" href="/zee-studio/prompt-optimizer">
+    Turn short ideas into detailed prompts.
   </Card>
 </CardGroup>

@@ -20,7 +20,7 @@
       "og:locale": "en_US",
       "twitter:card": "summary_large_image",
       "twitter:image": "/images/og-image.jpg",
-      "keywords": "AI image generation, AI video generation, social media management, social media scheduler, MCP server, AI content creation, Instagram automation, TikTok automation, HeyGen avatar, Postzee",
+      "keywords": "AI image generation, AI video generation, AI avatars, social media management, social media scheduler, MCP server, Claude, AI content creation, Instagram automation, TikTok automation, Postzee",
       "author": "Zee Labs LLC"
     },
     "indexing": "all"
@@ -34,7 +34,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
+      "label": "Open Postzee",
       "href": "https://postzee.app"
     }
   },
@@ -56,17 +56,18 @@
                 ]
               },
               {
-                "group": "Zee Studio",
+                "group": "Create",
                 "pages": [
                   "zee-studio/overview",
                   "zee-studio/image-generation",
                   "zee-studio/video-generation",
                   "zee-studio/avatars",
                   "zee-studio/heygen-avatars",
+                  "zee-studio/image-editor",
                   "zee-studio/prompt-optimizer",
                   "zee-studio/voice-input",
-                  "zee-studio/gallery",
                   "zee-studio/explore",
+                  "zee-studio/gallery",
                   "zee-studio/upload"
                 ]
               },
@@ -197,6 +198,7 @@
                   "api-reference/posts",
                   "api-reference/channels",
                   "api-reference/media",
+                  "api-reference/avatars",
                   "api-reference/credits",
                   "api-reference/jobs"
                 ]
@@ -220,17 +222,18 @@
                 ]
               },
               {
-                "group": "Zee Studio",
+                "group": "Criar",
                 "pages": [
                   "pt-BR/zee-studio/overview",
                   "pt-BR/zee-studio/image-generation",
                   "pt-BR/zee-studio/video-generation",
                   "pt-BR/zee-studio/avatars",
                   "pt-BR/zee-studio/heygen-avatars",
+                  "pt-BR/zee-studio/image-editor",
                   "pt-BR/zee-studio/prompt-optimizer",
                   "pt-BR/zee-studio/voice-input",
-                  "pt-BR/zee-studio/gallery",
                   "pt-BR/zee-studio/explore",
+                  "pt-BR/zee-studio/gallery",
                   "pt-BR/zee-studio/upload"
                 ]
               },
@@ -361,6 +364,7 @@
                   "pt-BR/api-reference/posts",
                   "pt-BR/api-reference/channels",
                   "pt-BR/api-reference/media",
+                  "pt-BR/api-reference/avatars",
                   "pt-BR/api-reference/credits",
                   "pt-BR/api-reference/jobs"
                 ]
@@ -384,17 +388,18 @@
                 ]
               },
               {
-                "group": "Zee Studio",
+                "group": "Crear",
                 "pages": [
                   "es/zee-studio/overview",
                   "es/zee-studio/image-generation",
                   "es/zee-studio/video-generation",
                   "es/zee-studio/avatars",
                   "es/zee-studio/heygen-avatars",
+                  "es/zee-studio/image-editor",
                   "es/zee-studio/prompt-optimizer",
                   "es/zee-studio/voice-input",
-                  "es/zee-studio/gallery",
                   "es/zee-studio/explore",
+                  "es/zee-studio/gallery",
                   "es/zee-studio/upload"
                 ]
               },
@@ -525,6 +530,7 @@
                   "es/api-reference/posts",
                   "es/api-reference/channels",
                   "es/api-reference/media",
+                  "es/api-reference/avatars",
                   "es/api-reference/credits",
                   "es/api-reference/jobs"
                 ]
@@ -548,17 +554,18 @@
                 ]
               },
               {
-                "group": "Zee Studio",
+                "group": "Créer",
                 "pages": [
                   "fr/zee-studio/overview",
                   "fr/zee-studio/image-generation",
                   "fr/zee-studio/video-generation",
                   "fr/zee-studio/avatars",
                   "fr/zee-studio/heygen-avatars",
+                  "fr/zee-studio/image-editor",
                   "fr/zee-studio/prompt-optimizer",
                   "fr/zee-studio/voice-input",
-                  "fr/zee-studio/gallery",
                   "fr/zee-studio/explore",
+                  "fr/zee-studio/gallery",
                   "fr/zee-studio/upload"
                 ]
               },
@@ -689,6 +696,7 @@
                   "fr/api-reference/posts",
                   "fr/api-reference/channels",
                   "fr/api-reference/media",
+                  "fr/api-reference/avatars",
                   "fr/api-reference/credits",
                   "fr/api-reference/jobs"
                 ]
@@ -712,17 +720,18 @@
                 ]
               },
               {
-                "group": "Zee Studio",
+                "group": "Erstellen",
                 "pages": [
                   "de/zee-studio/overview",
                   "de/zee-studio/image-generation",
                   "de/zee-studio/video-generation",
                   "de/zee-studio/avatars",
                   "de/zee-studio/heygen-avatars",
+                  "de/zee-studio/image-editor",
                   "de/zee-studio/prompt-optimizer",
                   "de/zee-studio/voice-input",
-                  "de/zee-studio/gallery",
                   "de/zee-studio/explore",
+                  "de/zee-studio/gallery",
                   "de/zee-studio/upload"
                 ]
               },
@@ -853,6 +862,7 @@
                   "de/api-reference/posts",
                   "de/api-reference/channels",
                   "de/api-reference/media",
+                  "de/api-reference/avatars",
                   "de/api-reference/credits",
                   "de/api-reference/jobs"
                 ]

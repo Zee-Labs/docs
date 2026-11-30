@@ -1,83 +1,55 @@
 ---
-title: Uploader des Médias
+title: Fichiers importés
+description: "Importez vos propres photos et vidéos pour les utiliser dans vos posts ou comme base pour les générations IA."
 icon: cloud-arrow-up
 ---
 
-Uploadez vos propres images et vidéos dans Zee Studio. Utilisez-les dans des posts sur les réseaux sociaux, comme images de référence pour la génération IA, ou simplement pour garder vos médias organisés en un seul endroit.
+Importez vos photos, vidéos, logos et éléments de marque pour les utiliser dans vos posts, les modifier avec l'IA ou les animer.
 
-## Comment uploader
+## Comment importer
 
-Il existe trois façons d'uploader des médias dans Zee Studio :
+Ouvrez **Bibliothèque** › **Importés** et :
 
-### Glisser-déposer
+- **Glisser-déposer** : faites glisser vos photos et vidéos sur la page (**Glissez photos et vidéos ici**)
+- **Choisir des fichiers** : sélectionnez un ou plusieurs fichiers sur votre appareil
+- **Appareil photo** (mobile) : prenez une photo ou filmez une vidéo directement
 
-1. Ouvrez **Zee Studio** depuis la barre de navigation supérieure (cliquez sur **Zee Studio**)
-2. Passez à l'onglet **Files**
-3. Glissez des fichiers depuis votre ordinateur directement sur la zone de la galerie
-4. Une zone de dépôt apparaît — relâchez pour uploader
-5. Les fichiers commencent à s'uploader immédiatement avec une barre de progression
+Vous pouvez aussi cliquer sur **Importer des fichiers** dans l'en-tête de la Bibliothèque, ou joindre un fichier directement depuis le créateur avec **Ajouter média**. Les fichiers apparaissent dans l'onglet dès que l'import est terminé.
 
-### Cliquer pour parcourir
+## Formats pris en charge
 
-1. Cliquez sur la **zone d'upload** dans l'onglet Files
-2. Votre sélecteur de fichiers s'ouvre — sélectionnez un ou plusieurs fichiers
-3. Cliquez sur **Ouvrir** pour démarrer l'upload
+| Type | Formats | Taille max. par fichier |
+|------|---------|-------------------------|
+| **Images** | JPG, PNG, WEBP, GIF | 25 Mo |
+| **Vidéos** | MP4, MOV, WEBM | 500 Mo |
 
-### Bouton d'upload
+Chaque réseau social a ses propres limites de durée, de taille et de format. Postzee vous prévient dans l'éditeur de post quand un fichier ne convient pas à un réseau.
 
-1. Cliquez sur le **bouton d'upload** dans la barre d'outils de la galerie
-2. Sélectionnez les fichiers depuis votre appareil
-3. L'upload démarre automatiquement
+## Utiliser vos fichiers
 
-## Formats supportés
+- **Ajouter à la publication** : joindre le fichier à un post
+- **Utiliser comme base** : le modifier avec l'IA en mode **Image vers Image**
+- **Animer** : transformer une photo en vidéo
+- **Modifier l'image** : l'ouvrir dans l'[éditeur d'images](/fr/zee-studio/image-editor)
+- **Télécharger** ou **Supprimer**
 
-| Type | Formats | Taille max |
-|------|---------|------------|
-| **Images** | PNG, JPG, JPEG, WEBP | 30 Mo par fichier |
-| **Vidéos** | MP4, MOV | 400 Mo par fichier |
+## Stockage
 
-Vous pouvez uploader jusqu'à **5 fichiers** à la fois.
+Les fichiers importés comptent dans le stockage de votre forfait, visible dans le menu du compte (**Stockage**). Quand vous approchez de la limite, supprimez les fichiers dont vous n'avez plus besoin ou passez à un forfait supérieur.
 
-## Progression de l'upload
+## Si un import échoue
 
-Pendant l'upload, vous verrez :
-
-- Une icône d'upload animée
-- Une barre de progression montrant l'avancement de l'upload
-- Un texte de statut "Uploading..."
-
-Quand l'upload est terminé, vos fichiers apparaissent immédiatement dans l'onglet **Files**.
-
-## Gestion des erreurs
-
-Si un upload échoue, vous verrez une notification toast expliquant le problème :
-
-| Erreur | Cause | Solution |
-|--------|-------|----------|
-| **Format non supporté** | Type de fichier absent de la liste supportée | Convertissez en PNG, JPG, WEBP, MP4 ou MOV |
-| **Image trop grande** | L'image dépasse 30 Mo | Compressez ou redimensionnez l'image |
-| **Vidéo trop grande** | La vidéo dépasse 400 Mo | Compressez la vidéo ou réduisez la résolution |
-| **Trop de fichiers** | Plus de 5 fichiers sélectionnés | Uploadez par lots de 5 fichiers ou moins |
-
-## Utilisation des médias uploadés
-
-Une fois vos fichiers dans **Files**, vous pouvez :
-
-- **Créer un Post** — joignez le média à un post sur les réseaux sociaux
-- **Image à Image** — utilisez une image uploadée comme référence pour la génération IA
-- **Image à Vidéo** — animez une image fixe avec les modèles de vidéo IA
-- **Télécharger** — re-téléchargez le fichier sur votre appareil
-- **Supprimer** — supprimez le fichier de votre bibliothèque
-
-<Note>
-Les médias uploadés sont stockés de manière sécurisée dans le cloud et disponibles depuis n'importe quel appareil où vous êtes connecté à Postzee.
-</Note>
+| Message | Que faire |
+|---------|-----------|
+| Format non pris en charge | Convertissez le fichier dans l'un des formats ci-dessus |
+| Fichier trop volumineux | Compressez l'image ou la vidéo, ou réduisez sa résolution |
+| Stockage plein | Libérez de l'espace dans la Bibliothèque ou passez à un forfait supérieur |
 
 <CardGroup cols={2}>
-  <Card title="Creations et Files" icon="images" href="/zee-studio/gallery">
-    Gérez votre bibliothèque média complète.
+  <Card title="Bibliothèque" icon="images" href="/fr/zee-studio/gallery">
+    Organisez tout ce que vous avez créé et importé.
   </Card>
-  <Card title="Génération d'Images" icon="image" href="/zee-studio/image-generation">
-    Générez des images IA à partir de texte ou de références.
+  <Card title="Images" icon="image" href="/fr/zee-studio/image-generation">
+    Modifiez vos photos avec l'IA.
   </Card>
 </CardGroup>
