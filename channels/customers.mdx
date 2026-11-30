@@ -1,85 +1,62 @@
 ---
-title: Customers (Agency Mode)
+title: Customers
+description: "Group channels by customer on the Channels page, send connection links, and filter the Calendar and Analytics by customer."
 icon: users-rectangle
 ---
 
-If you manage social media for multiple clients (agency mode), Postzee lets you organize your channels into **customers**. Each customer is a group of channels belonging to a single client, making it easy to filter, schedule, and report per client.
+If you manage social media for several brands or clients, **customers** keep each one's channels together. A customer is a group of channels inside your team: you create it, give it a name, photo and color, and move channels into it.
 
-## What is a customer?
+Customers live on the **Channels** page. There is no separate page for them.
 
-A customer is a logical grouping of channels. For example, if you manage:
+## What you can do with customers
 
-- 3 Instagram accounts for **Coffee Brand X**
-- 2 LinkedIn pages for **Tech Startup Y**
-- 1 TikTok and 1 YouTube for **Restaurant Z**
+- See each customer's channels together, with how many need a reconnect
+- Filter the **Calendar** by customer (the **Customer** filter in the side panel)
+- Filter **Analytics** by customer
+- Filter the channel picker in the post editor by customer
+- Send a customer a **connection link** so they connect their own accounts
 
-You can create three customers (one per client) and assign their respective channels to each.
+Customers are available on every paid plan. They do not change your channel limit: the channels of all customers count toward your plan's total.
 
-## Creating a customer
+## Create a customer
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Customer**
-3. Enter the customer name (e.g., "Coffee Brand X")
-4. Click **Save**
+1. Go to **Publish** > **Channels**.
+2. Click **New customer**.
+3. Enter the **Customer name** (1 to 60 characters, unique in your team).
+4. Optionally add a **Photo** (PNG, JPG or WebP, up to 5 MB) and pick a **Color**.
+5. Click **Create customer**.
 
-The customer appears in your customer list, ready to receive channels.
+## Add channels to a customer
 
-## Assigning channels to a customer
+- **Drag** a channel card onto a customer group (in the **By customer** view), or
+- open the channel menu, choose **Move to customer** and pick the customer. Choose **No customer** to take it out of a group.
+- When you connect a new network from inside a customer group (**Add channel**), the channel goes straight into that customer.
 
-When connecting a new channel:
+Channels without a customer are listed under **No customer**.
 
-1. Click **Add Channel**
-2. After authorization, select the customer this channel belongs to
-3. The channel is now grouped under that customer
+## Let the customer connect their accounts
 
-For existing channels:
+You don't need your customer's passwords. On the customer group, click **Connection link**, choose the **Network** and click **Create link**. The customer opens the link, signs in on the network and authorizes the account, with no Postzee login. The channel shows up on your Channels page already inside that customer.
 
-1. Open the channel's settings
-2. Click **Customer**
-3. Select the customer from the dropdown (or create a new one)
-4. Save
+Each link works once and expires after 24 hours. See [Connecting Channels](/channels/connecting#connection-link-for-customers).
 
-## Filtering by customer
+## Edit a customer
 
-Once your channels are organized:
+Open the customer group's menu and choose **Edit customer** to change the name, photo or color. The change applies everywhere right away.
 
-- **Calendar** — filter posts by customer to see only one client's schedule
-- **Channels** — filter the channels list by customer
-- **Analytics** — view metrics per customer
-- **API** — pass `customer` as a query parameter when listing posts
+## Delete a customer
 
-This makes agency-style operations much easier than scrolling through mixed content from all clients.
+1. Move or delete the customer's channels first. A customer that still has channels cannot be deleted.
+2. Open the customer group's menu and choose **Delete customer**.
+3. Confirm.
 
-## Renaming a customer
-
-1. Open the customer in the **Channels** page
-2. Click **Edit** next to the customer name
-3. Update the name and save
-
-The new name applies everywhere immediately.
-
-## Deleting a customer
-
-1. **Reassign or delete all channels** under the customer first (a customer cannot be deleted with active channels)
-2. Open the customer
-3. Click **Delete**
-4. Confirm
-
-Posts published in the past remain on their respective platforms — only the customer grouping is removed in Postzee.
-
-## Plan availability
-
-Customers (agency mode) is available on **Team**, **Pro**, and **Ultimate** plans.
-
-<Note>
-The number of channels per customer is unlimited within your plan's total channel limit. For example, on the Pro plan (30 channels total), you could have 5 customers with 6 channels each, or 10 customers with 3 channels each.
-</Note>
+Deleting a customer does not affect any channel or post.
 
 <CardGroup cols={2}>
   <Card title="Channels Overview" icon="share-nodes" href="/channels/overview">
-    Manage your connected social media channels.
+    Manage your connected channels.
   </Card>
   <Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-    Add new accounts to your team.
+    Connect accounts and send connection links.
   </Card>
 </CardGroup>

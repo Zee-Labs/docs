@@ -1,133 +1,103 @@
 ---
-title: Conectando Canais
+title: Conectando canais
+description: "Conecte suas contas sociais pelo login oficial de cada rede, envie um link de conexão para um cliente e reconecte canais quando o acesso expirar."
 icon: plug
 ---
 
-Conecte suas contas de redes sociais ao Postzee para publicar conteúdo a partir de um único painel. Cada plataforma usa um fluxo seguro de autorização OAuth — o Postzee nunca vê ou armazena sua senha.
+O Postzee se conecta a cada rede pelo **login oficial** dela. Você entra na página da própria rede e escolhe o que o Postzee pode fazer. O Postzee nunca vê as senhas das suas redes sociais.
 
-## Como conectar um canal
+## Conectar um canal
 
-1. Vá para **Canais** na barra de navegação superior
-2. Clique em **Adicionar Canal**
-3. Selecione a plataforma que deseja conectar (ex.: Instagram, LinkedIn, TikTok)
-4. Você será redirecionado para a página de login da plataforma
-5. Faça login e **autorize** o Postzee a acessar sua conta
-6. Você é redirecionado de volta ao Postzee — seu canal agora está conectado
+1. Acesse **Publicar** > **Canais**.
+2. Clique em **Conectar nova rede**.
+3. Escolha a rede. A lista é dividida em **Redes sociais**, **Comunidades** e **Blogs e newsletters**, e mostra quantas vagas ainda restam no seu plano.
+4. Entre na rede e aprove o acesso.
+5. Se a rede pedir para escolher uma página, perfil, empresa ou local, selecione na janela que abrir.
+6. O canal aparece na página Canais, pronto para uso.
 
 <Note>
-Algumas plataformas (como Instagram e Facebook) compartilham o mesmo fluxo de autorização via Facebook Business. Conectar uma pode dar acesso para conectar a outra.
+**Threads** e **Google Meu Negócio** estão marcados como **Em breve**: eles aguardam aprovação da Meta e do Google e ainda não podem ser conectados.
 </Note>
 
-## Instruções específicas por plataforma
+## Como cada tipo de rede se conecta
+
+| Tipo | Exemplos | Como funciona |
+|------|----------|--------------|
+| Login oficial | Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Pinterest, Reddit, VK | Você entra na rede e aprova o acesso |
+| Escolher página ou perfil após o login | Facebook (Página), Instagram (via Facebook), LinkedIn (página da empresa) | Depois do login, você escolhe qual página ou perfil conectar |
+| Sua própria instância | Mastodon | Você informa o endereço da sua instância (por exemplo `https://mastodon.social`) antes de entrar |
+| Bot ou comando | Telegram | Adicione o bot do Postzee como administrador do seu grupo ou canal e envie o comando mostrado no Postzee |
+| Dados de acesso | Bluesky, Lemmy, WordPress, Medium, Dev.to, Hashnode, ListMonk, Nostr | Você preenche os dados solicitados (por exemplo, usuário e senha de app, endereço do site ou chave de API). Eles são armazenados criptografados |
+| Servidor ou workspace | Discord, Slack | Você aprova o app do Postzee no seu servidor ou workspace |
+| Farcaster | Warpcast | Você entra com o Farcaster em uma janela segura da Neynar |
+
+Para os detalhes de cada rede, veja os [guias das plataformas](/pt-BR/integrations/channels/instagram) e [Plataformas suportadas](/pt-BR/get-started/supported-platforms).
 
 ### Instagram
 
-1. Clique em **Adicionar Canal** → **Instagram**
-2. Faça login com sua conta do **Facebook** (perfis business do Instagram são gerenciados pelo Facebook)
-3. Selecione o perfil Business ou Creator do Instagram que deseja conectar
-4. Autorize as permissões necessárias
-5. Seu canal do Instagram aparece na lista
+Há duas formas de conectar o Instagram:
 
-<Note>
-O Instagram requer um perfil **Business** ou **Creator** conectado a uma Página do Facebook. Contas pessoais do Instagram não podem ser conectadas via API.
-</Note>
+- **Instagram (Comercial via Facebook)**: para contas profissionais vinculadas a uma Página do Facebook. Você entra com o Facebook e escolhe a conta do Instagram.
+- **Instagram Standalone (Conta profissional)**: entre direto com o Instagram, sem precisar de Página do Facebook.
 
-### Facebook
-
-1. Clique em **Adicionar Canal** → **Facebook**
-2. Faça login com sua conta do Facebook
-3. Selecione a **Página** ou **Grupo** que deseja gerenciar
-4. Autorize as permissões
-5. Seu canal do Facebook está pronto
-
-### TikTok
-
-1. Clique em **Adicionar Canal** → **TikTok**
-2. Faça login com sua conta do TikTok
-3. Autorize o Postzee
-4. Configure as configurações de divulgação de conteúdo (exigido pela API do TikTok)
-5. Seu canal do TikTok está conectado
+Contas pessoais do Instagram não podem ser conectadas. Antes, mude para uma conta profissional (Comercial ou Criador de conteúdo) no app do Instagram.
 
 ### LinkedIn
 
-1. Clique em **Adicionar Canal** → **LinkedIn**
-2. Faça login com sua conta do LinkedIn
-3. Escolha entre seu **Perfil Pessoal** ou uma **Página de Empresa**
-4. Autorize as permissões
-5. Seu canal do LinkedIn está pronto
+Conecte seu **Perfil pessoal** com **LinkedIn**, ou uma **Página da empresa** com **Página LinkedIn** (você precisa ser administrador da página).
 
-### YouTube
+## Várias contas da mesma rede
 
-1. Clique em **Adicionar Canal** → **YouTube**
-2. Faça login com sua conta Google
-3. Selecione o canal do YouTube que deseja gerenciar
-4. Autorize as permissões
-5. Seu canal do YouTube está conectado
+Você pode conectar quantas contas de uma rede o seu plano permitir, por exemplo dois perfis do Instagram e três páginas do LinkedIn. Cada uma usa uma vaga de canal.
 
-### X (Twitter)
+## Link de conexão para clientes
 
-1. Clique em **Adicionar Canal** → **X (Twitter)**
-2. Faça login com sua conta X
-3. Autorize o Postzee
-4. Seu canal X está pronto
+Se você gerencia as redes sociais de um cliente, não precisa da senha dele. Envie um **link de conexão**:
 
-### Outras plataformas
+1. Na página Canais, clique em **Link** ao lado de uma rede em **Conectar nova rede**, ou em **Link de conexão** no grupo de um cliente.
+2. Escolha a **Rede** e, se quiser, o **Cliente** ao qual o canal vai pertencer.
+3. Clique em **Gerar link** e em **Copiar link**.
+4. Envie o link para o seu cliente. Ele abre o link, entra na rede e autoriza a conta dele. Não é preciso ter conta no Postzee.
+5. O canal aparece na sua página Canais, já dentro do cliente escolhido.
 
-Para plataformas como Pinterest, Bluesky, Discord, Telegram, Slack, Reddit, Mastodon e outras — o fluxo é similar:
-
-1. Clique em **Adicionar Canal** → selecione a plataforma
-2. Complete a autorização da plataforma ou forneça as credenciais necessárias
-3. O canal aparece na sua lista
-
-Algumas plataformas (Discord, Telegram, Slack) usam conexões **baseadas em webhook** em vez de OAuth — você será guiado durante a configuração.
-
-Para plataformas auto-hospedadas como **Mastodon** ou **WordPress**, você precisará fornecer a URL da sua instância durante a configuração.
-
-## Múltiplas contas
-
-Você pode conectar múltiplas contas da mesma plataforma. Por exemplo:
-
-- 2 perfis Business do Instagram
-- 3 Páginas de Empresa do LinkedIn
-- 1 conta do TikTok
-
-Cada conexão conta como um canal no limite do seu plano.
+Cada link funciona **uma vez** e expira após **24 horas**. Se expirar, gere outro.
 
 ## Reconectando um canal
 
-Tokens OAuth podem expirar ou ser revogados. Quando isso acontece, o canal mostra um indicador de **Precisa Reconexão**.
+As redes expiram ou revogam o acesso de tempos em tempos (por exemplo, depois de uma troca de senha, ou quando um token chega à data de validade). Quando isso acontece:
 
-Para corrigir:
+- o canal mostra **Reconectar** na página Canais,
+- um aviso mostra quantos posts agendados estão pausados,
+- o Calendário marca os posts que vão falhar,
+- você recebe uma notificação.
 
-1. Vá para **Canais** na barra de navegação superior
-2. Encontre o canal com o aviso de reconexão
-3. Clique em **Reconectar**
-4. Complete o fluxo OAuth novamente
-5. O canal é restaurado com todas as suas configurações intactas
+Para resolver:
 
-<Note>
-Posts agendados para um canal desconectado falharão quando o horário de publicação chegar. Reconecte o canal antes do horário agendado para evitar erros.
-</Note>
+1. Clique em **Reconectar** no canal (ou em **Reconectar agora** no aviso).
+2. Entre na rede **com a mesma conta** à qual o canal pertence e aprove o acesso novamente.
+3. O canal volta a **Conectado** e os posts agendados saem normalmente, mantendo todas as configurações, o cliente e o histórico.
 
 <Warning>
-Se a reconexão falhar, a plataforma pode exigir uma nova conexão. Nesse caso, **remova o canal** e **conecte novamente** do zero. Seus posts agendados precisarão ser reassociados ao novo canal.
+Se você entrar com outra conta daquela rede, o Postzee não altera nada e avisa que essa não é a conta deste canal. Saia da outra conta no site da rede primeiro. Para adicionar a outra conta como um novo canal, use **Conectar nova rede**.
 </Warning>
 
 ## Solução de problemas
 
-| Problema | Solução |
-|----------|---------|
-| Autorização falha | Certifique-se de que está fazendo login na conta correta na plataforma |
-| Instagram não aparece | Certifique-se de que seu Instagram é um perfil Business ou Creator vinculado a uma Página do Facebook |
-| Canal mostra "Precisa Reconexão" | O token expirou — clique em Reconectar para reautorizar |
-| Reconexão falha | A plataforma pode exigir uma nova conexão — remova o canal e conecte novamente |
-| Plataforma não está na lista | Verifique as [Plataformas Suportadas](/get-started/supported-platforms) para a lista completa, ou entre em contato com o suporte |
+| Problema | O que fazer |
+|---------|------------|
+| A rede está marcada como **Em breve** | Ela aguarda a aprovação da plataforma (Threads, Google Meu Negócio) |
+| "Limite do plano atingido" | Faça upgrade do plano ou exclua um canal. Canais desativados também ocupam vaga |
+| A conta do Instagram não aparece | Ela precisa ser uma conta profissional. Com **Instagram (Comercial via Facebook)**, ela também precisa estar vinculada a uma Página do Facebook que você gerencia |
+| Nenhuma página encontrada após o login | Confirme que você aprovou todas as páginas e empresas durante o login e que é administrador da página |
+| A reconexão diz que não é a conta deste canal | Entre com a conta à qual o canal pertence |
+
+Mais soluções em [Problemas de conexão de canais](/pt-BR/troubleshooting/channel-problems).
 
 <CardGroup cols={2}>
-  <Card title="Visão Geral dos Canais" icon="share-nodes" href="/channels/overview">
-    Gerencie e organize seus canais conectados.
+  <Card title="Visão geral dos Canais" icon="share-nodes" href="/pt-BR/channels/overview">
+    Gerencie os canais que você conectou.
   </Card>
-  <Card title="Configurações de Plataforma" icon="gear" href="/channels/platform-settings">
-    Configure opções por plataforma após conectar.
+  <Card title="Clientes" icon="users-rectangle" href="/pt-BR/channels/customers">
+    Agrupe canais por cliente.
   </Card>
 </CardGroup>

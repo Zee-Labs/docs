@@ -1,89 +1,77 @@
 ---
-title: Problemes de compte et d'acces
-description: "Resolvez les problemes de connexion, reinitialisation de mot de passe, parametres de compte et gestion d'equipe."
+title: Problèmes de compte et d'accès
+description: "Résolvez les problèmes de connexion, de réinitialisation du mot de passe, d'activation du compte, d'invitations d'équipe et de modifications du compte."
 icon: user-lock
 ---
 
-## J'ai oublie mon mot de passe
+Postzee est accessible sur [postzee.app](https://postzee.app). Vous pouvez vous connecter avec votre e-mail et votre mot de passe ou avec **Continuer avec Google**.
 
-1. Allez sur la page de connexion
-2. Cliquez sur **Mot de passe oublie ?**
-3. Entrez votre adresse email
-4. Verifiez votre boite de reception pour un lien de reinitialisation de mot de passe (verifiez aussi le dossier spam/courrier indesirable)
-5. Cliquez sur le lien et definissez un nouveau mot de passe
+## J'ai oublié mon mot de passe
+
+1. Sur la page de connexion, cliquez sur **Mot de passe oublié ?**
+2. Saisissez votre e-mail et cliquez sur **Envoyer le Lien de Réinitialisation**.
+3. Ouvrez l'e-mail (vérifiez aussi les spams) et cliquez sur le lien.
+4. Définissez un nouveau mot de passe (au moins 6 caractères).
 
 <Note>
-Le lien de reinitialisation expire au bout de **20 minutes**. S'il a expire, demandez-en un nouveau.
+Le lien de réinitialisation est valable **20 minutes** et ne fonctionne qu'une seule fois. S'il a expiré, demandez-en un nouveau.
 </Note>
 
-<Warning>
-La reinitialisation du mot de passe ne fonctionne que pour les comptes crees avec email/mot de passe. Si vous vous etes inscrit avec **Google**, utilisez le bouton "Se connecter avec Google" a la place — il n'y a pas de mot de passe a reinitialiser.
-</Warning>
+Si vous vous êtes inscrit avec Google, utilisez **Continuer avec Google**. Vous pourrez créer un mot de passe plus tard dans **Paramètres** > **Sécurité**.
 
-## Je n'arrive pas a me connecter
+## Je n'arrive pas à me connecter
 
-**Verifiez ces problemes courants :**
-
-| Probleme | Solution |
+| Problème | Solution |
 |----------|----------|
-| Mauvais mot de passe | Utilisez le lien "Mot de passe oublie ?" pour reinitialiser |
-| Mauvais email | Assurez-vous d'utiliser le meme email avec lequel vous vous etes inscrit |
-| Inscription via Google | Cliquez sur "Se connecter avec Google" au lieu d'entrer un mot de passe |
-| Compte non active | Verifiez votre email pour le lien d'activation (envoye lors de l'inscription) |
-| Compte bloque | Votre paiement a peut-etre echoue — verifiez votre email pour les notifications de paiement |
+| « E-mail ou mot de passe incorrect » | Vérifiez l'e-mail avec lequel vous vous êtes inscrit, ou réinitialisez votre mot de passe |
+| Vous vous êtes inscrit avec Google | Utilisez **Continuer avec Google** |
+| « Votre compte n'a pas encore été activé » | Utilisez le lien d'activation envoyé par e-mail, ou **Renvoyer l'e-mail d'activation** |
+| « Votre connexion Google a expiré » | Reconnectez-vous avec Google |
+| E-mail contenant un signe « + » | Les adresses contenant « + » ne sont pas acceptées. Utilisez l'e-mail sans ce signe |
 
-## Je me suis inscrit avec Google mais je veux definir un mot de passe
+## Mon compte doit être activé
 
-Si vous vous etes inscrit avec Google et souhaitez egalement avoir un mot de passe :
+Après l'inscription, nous envoyons un lien d'activation à votre adresse e-mail.
 
-1. Connectez-vous avec Google
-2. Cliquez sur votre **photo de profil** (en haut a droite) → **Mon Compte**
-3. Dans la section mot de passe, definissez un nouveau mot de passe
+1. Vérifiez votre boîte de réception et votre dossier spam.
+2. Cliquez sur le lien d'activation.
+3. Vous ne l'avez pas reçu ? Cliquez sur **Renvoyer l'e-mail d'activation**. Attendez la fin du compte à rebours entre deux tentatives ; après plusieurs essais, patientez quelques minutes.
 
-Apres cela, vous pouvez vous connecter avec Google ou avec votre email/mot de passe.
+## Je me suis inscrit avec Google et je veux un mot de passe
 
-## Je veux changer mon email
+1. Connectez-vous avec Google.
+2. Ouvrez **Paramètres** > **Sécurité**.
+3. Utilisez **Définir le mot de passe**.
 
-Actuellement, votre adresse email ne peut pas etre modifiee apres la creation du compte. Si vous devez utiliser un email different :
+Vous pourrez ensuite vous connecter avec Google ou avec votre e-mail et votre mot de passe.
 
-1. Creez un nouveau compte avec l'email souhaite
-2. Contactez le support pour transferer votre abonnement et vos donnees
+## Je veux changer d'adresse e-mail
+
+Votre e-mail est votre identifiant de connexion et ne peut pas être modifié dans les Paramètres. Écrivez à **support@postzee.app** depuis votre e-mail enregistré en nous indiquant la nouvelle adresse.
+
+## Je n'arrive pas à ouvrir une invitation d'équipe
+
+- Les invitations sont valables **7 jours** et ne fonctionnent qu'une seule fois. Si le message « Invitation non disponible » s'affiche, demandez-en une nouvelle au Super Admin de l'équipe.
+- Connectez-vous avec **l'e-mail auquel l'invitation a été envoyée**. Si vous êtes connecté avec un autre compte, Postzee vous demande d'en changer.
+- Si la page indique que l'équipe ne peut pas ajouter de membres, l'offre de l'équipe n'inclut plus de membres : le propriétaire doit passer à une offre supérieure.
+
+## Je ne vois pas l'équipe à laquelle j'ai été invité
+
+Ouvrez le menu du compte, cliquez sur le nom de l'équipe et utilisez **Changer d'équipe** pour la choisir. Chaque équipe a ses propres canaux, posts, crédits et offre.
+
+## Une page indique que je n'ai pas l'autorisation
+
+Certaines pages dépendent de votre rôle dans l'équipe :
+
+- le **Super Admin** gère les membres, les invitations, l'offre et le paiement ;
+- le **Super Admin** et les **Administrateurs** voient la clé API et modifient le fuseau horaire.
+
+Demandez au Super Admin de votre équipe si vous avez besoin d'un accès. Voir [Paramètres de l'équipe](/fr/settings/team).
 
 ## Je veux supprimer mon compte
 
-Pour supprimer votre compte et toutes les donnees associees, contactez le support via le widget de chat. Incluez :
-- L'email de votre compte
-- La confirmation que vous souhaitez la suppression de toutes les donnees
+Écrivez à **support@postzee.app** depuis votre e-mail enregistré avec l'objet « Demande de suppression de compte ». Voir [Paramètres du compte](/fr/settings/account).
 
-Nous traiterons votre demande conformement aux exigences LGPD/GDPR.
+## Le problème persiste ?
 
-## Je n'arrive pas a acceder a mon equipe
-
-**Si vous avez ete invite dans une equipe :**
-1. Verifiez votre email pour le lien d'invitation
-2. Cliquez sur le lien pour accepter l'invitation
-3. Si le lien a expire, demandez a l'administrateur de l'equipe de le renvoyer
-
-**Si vous etes l'administrateur :**
-1. Allez dans **Parametres** → **Equipe**
-2. Consultez les membres de votre equipe
-3. Envoyez de nouvelles invitations si necessaire
-
-## Mon compte affiche "Activation requise"
-
-Apres l'inscription, vous devez activer votre compte :
-
-1. Verifiez votre boite de reception (et le dossier spam) pour l'email d'activation
-2. Cliquez sur le lien d'activation
-3. Si l'email n'est pas arrive, allez sur la page de connexion et demandez un nouvel email d'activation
-
-<Note>
-Vous pouvez demander un nouvel email d'activation jusqu'a 3 fois. Attendez au moins 60 secondes entre chaque demande.
-</Note>
-
-## Vous avez toujours des problemes ?
-
-Contactez le support via le widget de chat avec :
-- L'email de votre compte
-- Une description du probleme
-- Tout message d'erreur que vous voyez sur la page de connexion
+Contactez le support via le chat dans l'application ou à **support@postzee.app** en indiquant l'e-mail de votre compte, ce que vous essayiez de faire et le message affiché à l'écran.

@@ -1,125 +1,90 @@
 ---
-title: Beitrags-Lebenszyklus
+title: Lebenszyklus eines Posts
+description: "Was mit einem Post vom Entwurf bis zur Veröffentlichung passiert, wie Fehler gemeldet und behoben werden und wie Instagram-Test-Reels verfolgt werden."
 icon: arrows-rotate
 ---
 
-Jeder Beitrag in Postzee durchlaeuft einen Lebenszyklus von der Erstellung bis zur Veroeffentlichung. Das Verstaendnis dieser Status hilft Ihnen, Ihre Content-Pipeline zu verwalten und Probleme zu beheben.
+Jeder Post durchläuft zwischen dem Speichern und dem Moment, in dem er online ist, einige Status. Wenn Sie sie kennen, erkennen Sie Probleme früh und beheben sie schnell.
 
-## Beitragsstatus
-
-Ein Beitrag durchlaeuft folgende Status:
+## Status
 
 ```
-Entwurf → Geplant → Warteschlange → Veroeffentlicht
-                                └→ Fehler
+Draft → Scheduled → Publishing → Published
+                         ├→ Late (time passed, not sent yet)
+                         └→ Failed
 ```
 
-| Status | Farbe | Beschreibung |
-|--------|-------|--------------|
-| **Entwurf** | Grau | Beitrag ist gespeichert, aber nicht geplant. Er wird erst veroeffentlicht, wenn Sie ihn planen. |
-| **Geplant** | Blau | Beitrag ist zur Veroeffentlichung zu einem bestimmten Datum/Uhrzeit eingestellt. Wartet auf den geplanten Zeitpunkt. |
-| **Warteschlange** | Blau | Der geplante Zeitpunkt ist erreicht. Der Beitrag wird verarbeitet und an die API der Plattform gesendet. |
-| **Veroeffentlicht** | Lila | Beitrag wurde erfolgreich an die Plattform zugestellt. Er ist live. |
-| **Fehler** | Rot | Beitrag konnte nicht veroeffentlicht werden. Pruefen Sie die Fehlerdetails fuer den Grund. |
+| Status | Bedeutung | Was Sie tun können |
+|--------|-----------|--------------------|
+| **Entwurf** | Ohne Datum gespeichert oder mit Datum, aber nicht geplant | Bearbeiten, planen, duplizieren, löschen |
+| **Geplant** | Wartet auf seinen Zeitpunkt | Bearbeiten, verschieben, ziehen, zu Entwurf machen, duplizieren, löschen |
+| **Wird veröffentlicht** | Der Zeitpunkt ist gekommen und Postzee sendet den Post | Einen Moment warten. Während des Sendens kann er weder bearbeitet noch gelöscht werden |
+| **Verspätet** | Der Zeitpunkt liegt mehr als ein paar Minuten zurück und der Post wurde nicht gesendet | **Jetzt veröffentlichen**, bearbeiten, verschieben, löschen |
+| **Veröffentlicht** | Online im Netzwerk | **Kopie bearbeiten**, duplizieren, **Auf [network] ansehen**, aus dem Kalender löschen |
+| **Fehlgeschlagen** | Das Netzwerk hat ihn abgelehnt oder er konnte nicht gesendet werden | **Fehler ansehen**, **Erneut senden**, **Bearbeiten und erneut senden**, **Neu verbinden**, löschen |
 
-## Statusuebergaenge
+## Posts auf mehreren Kanälen
 
-### Entwurf zu Geplant
+Ein Post, der an mehrere Kanäle geht, wird **Kanal für Kanal** verarbeitet:
 
-Wenn Sie Datum/Uhrzeit festlegen und auf **Planen** klicken, wechselt der Beitrag von Entwurf zu Geplant. Er erscheint in Ihrem Kalender mit einem blauen Indikator.
+- jeder Kanal veröffentlicht für sich, ein Fehler auf einem Kanal hält die anderen also nicht auf;
+- der Kalender zeigt eine Karte mit einem kombinierten Status, zum Beispiel „1 von 3 fehlgeschlagen“;
+- Sie beheben und senden nur die fehlgeschlagenen Kanäle erneut.
 
-Sie koennen den Inhalt in diesem Status weiterhin bearbeiten und neu planen.
+**Beispiel:** Sie planen einen Post für Instagram, LinkedIn und X. Instagram und LinkedIn veröffentlichen; X schlägt fehl, weil der Kanal neu verbunden werden muss. Verbinden Sie X neu und verwenden Sie dann **Erneut senden** für diesen Kanal. Instagram und LinkedIn bleiben unberührt.
 
-### Geplant zu Warteschlange
+## Wenn ein Post fehlschlägt
 
-Zum geplanten Zeitpunkt tritt der Beitrag automatisch in die Warteschlange ein. Postzees Hintergrund-Worker uebernehmen ihn und beginnen den Veroeffentlichungsprozess.
+1. Sie erhalten eine Benachrichtigung über die Glocke (und eine E-Mail, wenn Sie **E-Mail bei Fehler** aktiviert haben, siehe [Präferenzen](/de/settings/preferences)).
+2. Im Kalender zeigt die Übersichtsleiste die fehlgeschlagenen Posts mit einer Schaltfläche **Beheben**.
+3. Öffnen Sie den Post und verwenden Sie **Fehler ansehen**, um den Grund in verständlicher Sprache zu sehen, gefolgt von der Originalmeldung des Netzwerks.
+4. Beheben Sie die Ursache und verwenden Sie dann:
+   - **Erneut senden**, wenn der Post unverändert gesendet werden kann (zum Beispiel nach einem vorübergehenden Netzwerkfehler),
+   - **Neu verbinden**, wenn der Zugriff des Kanals abgelaufen ist oder eine Berechtigung fehlt,
+   - **Bearbeiten und erneut senden**, wenn sich der Inhalt ändern muss (Text zu lang, nicht unterstützte Medien, Richtlinien).
 
-Dieser Uebergang erfolgt automatisch — es ist keine Aktion Ihrerseits erforderlich.
-
-### Warteschlange zu Veroeffentlicht
-
-Der Worker sendet Ihren Inhalt an die API der Plattform (Instagram, TikTok, LinkedIn usw.). Bei Erfolg wechselt der Beitrag zu Veroeffentlicht und der lila Indikator erscheint in Ihrem Kalender.
-
-### Warteschlange zu Fehler
-
-Wenn die API der Plattform den Beitrag ablehnt oder ein Verbindungsproblem auftritt, wechselt der Beitrag zum Fehlerstatus. Der spezifische Fehlergrund wird gespeichert, damit Sie das Problem diagnostizieren koennen.
-
-## Was Sie bei jedem Status tun koennen
-
-| Aktion | Entwurf | Geplant | Veroeffentlicht | Fehler |
-|--------|:---:|:---:|:---:|:---:|
-| Inhalt bearbeiten | Ja | Ja | — | — |
-| Neu planen | Ja | Ja | — | — |
-| Im Kalender ziehen | Ja | Ja | — | — |
-| Loeschen | Ja | Ja | Ja | Ja |
-| Wiederholen | — | — | — | Ja |
-| Details anzeigen | Ja | Ja | Ja | Ja |
-
-## Fehlerbehandlung
-
-Wenn ein Beitrag fehlschlaegt, gehen Sie wie folgt vor:
-
-1. Finden Sie den Beitrag in Ihrem Kalender (er hat einen roten Indikator)
-2. Klicken Sie darauf, um die **Fehlerdetails** zu sehen
-3. Beheben Sie das zugrunde liegende Problem basierend auf dem Fehlergrund
-4. Klicken Sie auf **Wiederholen**, um die Veroeffentlichung erneut zu versuchen
-
-### Haeufige Fehlergruende
-
-| Fehler | Ursache | Loesung |
-|--------|---------|---------|
-| **Channel getrennt** | OAuth-Token abgelaufen oder widerrufen | Gehen Sie zu **Channels** → Konto neu verbinden |
-| **Channel deaktiviert** | Der Channel wurde manuell deaktiviert | Gehen Sie zu **Channels** → Channel aktivieren |
-| **Inhalt abgelehnt** | Plattform hat den Inhalt abgelehnt (Format, Groesse, Richtlinie) | Bearbeiten Sie den Beitrag, um den Anforderungen der Plattform zu entsprechen |
-| **Rate-Limit erreicht** | Zu viele Beitraege in kurzer Zeit an die Plattform gesendet | Warten Sie einige Minuten und versuchen Sie es erneut |
-| **Konto blockiert** | Ihr Postzee-Konto hat ein Abrechnungs- oder Richtlinienproblem | Pruefen Sie Ihren Kontostatus in den **Einstellungen** |
-
-## Multi-Channel-Beitragsverhalten
-
-Wenn Sie auf mehreren Channels gleichzeitig veroeffentlichen:
-
-- Jeder Channel wird unabhaengig verarbeitet
-- Wenn ein Channel fehlschlaegt, werden die anderen trotzdem erfolgreich veroeffentlicht
-- Fehlgeschlagene Channels zeigen einen Fehlerstatus — Sie koennen diese einzeln wiederholen
-- Alle Beitraege derselben Gruppe teilen eine **Gruppen-ID**, die sie miteinander verknuepft
-
-### Beispiel
-
-Sie planen einen Beitrag fuer Instagram, LinkedIn und X (Twitter) um 10:00 Uhr:
-
-| Channel | Ergebnis | Status |
-|---------|----------|--------|
-| Instagram | Erfolgreich zugestellt | Veroeffentlicht |
-| LinkedIn | Erfolgreich zugestellt | Veroeffentlicht |
-| X (Twitter) | Token abgelaufen | Fehler |
-
-In diesem Fall muessen Sie nur Ihr X (Twitter)-Konto neu verbinden und diesen einzelnen Beitrag wiederholen. Instagram und LinkedIn sind bereits live.
-
-## Loeschung
-
-Wenn Sie einen Beitrag loeschen:
-
-- **Entwurf / Geplant** — der Beitrag wird aus Ihrem Kalender entfernt. Es wurde nichts veroeffentlicht.
-- **Veroeffentlicht** — der Beitrag wird aus dem Postzee-Kalender entfernt, aber der Inhalt **bleibt auf der Plattform live**. Um ihn von der Plattform zu entfernen, muessen Sie ihn direkt bei Instagram, LinkedIn usw. loeschen.
-- **Fehler** — der Beitrag wird entfernt. Da er nie veroeffentlicht wurde, gibt es nichts aufzuraeumen.
+Die häufigsten Gründe und Lösungen finden Sie unter [Fehler beim Veröffentlichen](/de/troubleshooting/post-errors).
 
 <Note>
-Das Loeschen eines Beitrags in Postzee loescht ihn nicht von der Social-Media-Plattform. Wenn ein Beitrag bereits veroeffentlicht wurde, muessen Sie ihn direkt auf der Plattform entfernen.
+Muss ein Kanal neu verbunden werden, wird jeder noch darauf geplante Post im Kalender vor seinem Zeitpunkt markiert, und die Seite Kanäle zeigt, wie viele Posts pausiert sind. Verbinden Sie den Kanal vor dem Veröffentlichungszeitpunkt neu, um Fehler zu vermeiden.
 </Note>
 
-## Beitragskommentare
+## Löschen
 
-Teammitglieder koennen Kommentare zu jedem Beitrag hinterlassen, um die Zusammenarbeit zu foerdern:
+- **Entwurf, geplant oder verspätet**: Der Post wird entfernt und nicht veröffentlicht. Sie können das einige Sekunden lang rückgängig machen.
+- **Veröffentlicht**: Der Post wird nur aus Postzee entfernt. Er **bleibt im Netzwerk online**. Löschen Sie ihn in der App des Netzwerks, wenn er verschwinden soll.
+- **Fehlgeschlagen**: Der Post wird entfernt. Auf den fehlgeschlagenen Kanälen wurde nichts veröffentlicht.
 
-- Oeffnen Sie einen Beitrag ueber den Kalender
-- Fuegen Sie einen Kommentar im Kommentarbereich hinzu
-- Kommentare sind fuer alle Teammitglieder sichtbar
+Beim Löschen eines Posts wird er von allen Kanälen entfernt, für die er geplant war. Wenn er auf einigen Kanälen bleiben soll, bearbeiten Sie stattdessen den Post und entfernen die Kanäle, die Sie nicht mehr möchten.
+
+## Wiederkehrende Posts
+
+Ein Post mit aktiviertem **Beitrag wiederholen** wird im gewählten Intervall erneut veröffentlicht. Im Kalender wirkt sich eine Änderung des Datums oder das Löschen auf die ganze Serie aus. Wiederkehrende Posts lassen sich daher nicht einzeln pro Termin ziehen oder zu einem Entwurf machen.
+
+## Instagram-Test-Reels
+
+Ein Test-Reel wird vor allem Personen gezeigt, die Ihnen noch nicht folgen, und erscheint während der Testphase nicht in Ihrem Profil. Sie aktivieren es in den Instagram-Einstellungen des Editors (siehe [Plattformeinstellungen](/de/channels/platform-settings)).
+
+Nach der Veröffentlichung trägt der Post im Kalender eine Markierung **Test**, und seine Details zeigen das **Testergebnis**:
+
+- die ersten Zahlen kommen etwa 24 Stunden nach der Veröffentlichung: Aufrufe, Reichweite, Likes, geteilte Inhalte, Speicherungen und Wiedergabezeit;
+- das Ergebnis wird mit Ihren früheren Tests oder Ihren regulären Reels verglichen;
+- Sie können die Zahlen von Zeit zu Zeit mit **Aktualisieren** neu laden.
+
+Wie der Test endet, hängt vom Modus ab, den Sie beim Veröffentlichen gewählt haben:
+
+| Modus | Was passiert |
+|-------|--------------|
+| **Automatisch** | Läuft das Reel in den ersten 72 Stunden gut, zeigt Instagram es auch Ihren Followern |
+| **Manuell** | Sie entscheiden. Mit **Mit Followern teilen** erhalten Sie einen QR-Code, der das Reel in der Instagram-App öffnet, wo Sie es teilen |
+
+Lehnt Instagram den Test ab (zum Beispiel, weil das Konto weniger als 200 Follower hat oder kein professionelles Konto ist), wird nichts veröffentlicht. Die Details bieten dann **Als normales Reel veröffentlichen** an.
 
 <CardGroup cols={2}>
-  <Card title="Kalender-Uebersicht" icon="calendar" href="/calendar/overview">
-    Navigieren und verwalten Sie Ihren Content-Kalender.
+  <Card title="Kalender im Überblick" icon="calendar" href="/de/calendar/overview">
+    Ihre Posts finden und verwalten.
   </Card>
-  <Card title="Channels verbinden" icon="plug" href="/channels/connecting">
-    Beheben Sie Channel-Verbindungsprobleme.
+  <Card title="Fehler beim Veröffentlichen" icon="triangle-exclamation" href="/de/troubleshooting/post-errors">
+    Gründe und Lösungen für fehlgeschlagene Posts.
   </Card>
 </CardGroup>

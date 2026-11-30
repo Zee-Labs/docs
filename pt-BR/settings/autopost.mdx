@@ -1,88 +1,67 @@
 ---
-title: Autopost (RSS)
+title: Auto Post e assinaturas
+description: "Transforme automaticamente cada novo item de um feed RSS em um post, e salve textos padrão como assinaturas de post."
 icon: rss
 ---
 
-O Autopost permite importar conteúdo automaticamente de feeds RSS e publicá-lo nos seus canais sociais. Conecte um blog, podcast ou qualquer fonte compatível com RSS, e o Postzee criará posts sempre que novos itens forem detectados.
+O grupo **Publicação** das Configurações tem duas ferramentas: **Auto Post (RSS)**, que publica automaticamente os novos itens de um feed, e **Assinaturas de post**, que mantém textos padrão prontos para os seus posts.
 
-## Como acessar
+## Auto Post (RSS)
 
-Abra o drawer da conta (clique no seu avatar no canto superior direito) → **Configurações** → aba **Autopost**.
+O Auto Post acompanha um feed RSS (seu blog, newsletter, podcast ou canal do YouTube) e transforma cada novo item em um post nos canais que você escolher.
 
-## O que é o Autopost?
-
-O Autopost monitora os feeds RSS que você configura e cria automaticamente posts no Postzee sempre que um novo item é publicado no feed. Você decide para quais canais cada feed publica e como os posts são formatados.
-
-Casos de uso comuns:
-
-- **Compartilhar automaticamente posts de blog** nos seus canais sociais ao publicar
-- **Cross-postar episódios de podcast** no LinkedIn e no X
-- **Distribuir notícias** de feeds externos para a sua comunidade
-- **Republicar seu próprio conteúdo** de uma plataforma para outra
-
-## Como configurar
-
-1. Acesse **Configurações** → **Autopost**
-2. Clique em **Adicionar Autopost**
-3. Informe:
-   - **Título** — um nome amigável para este autopost
-   - **URL** RSS — o feed a ser monitorado (o Postzee valida a URL antes de salvar)
-   - **Canais** — escolha **Todos os canais** ou selecione canais específicos
-4. Configure as opções de publicação:
-   - **Publicar no horário programado** — publica nos horários configurados pelo seu time (ou imediatamente, se desativado)
-   - **Sincronizar últimas entradas** — também importa itens recentes que já existem no feed (padrão: apenas itens novos a partir de agora)
-   - **Gerar conteúdo com IA** — deixa a IA escrever a legenda da rede social a partir do item do feed
-   - **Adicionar imagem** — anexa uma imagem extraída do item do feed
-5. *(Opcional)* **Conteúdo personalizado** — forneça um template caso não queira usar conteúdo gerado por IA
-6. Clique em **Salvar**
-
-## Filtragem por canal
-
-Você pode restringir cada feed de autopost a canais específicos:
-
-- **Todos os canais** — publica cada novo item em todos os canais conectados
-- **Canais específicos** — publica apenas nos canais selecionados (útil para alinhar conteúdo à plataforma)
-
-## Conteúdo gerado por IA vs. conteúdo personalizado
-
-Por padrão, o Autopost usa IA para gerar a legenda de rede social a partir de cada item do feed, otimizando-a para o estilo e os limites de caracteres de cada plataforma.
-
-Se você prefere controle manual:
-
-- Desative **Gerar conteúdo com IA**
-- Forneça seu próprio template no campo **Conteúdo personalizado**
-- Use o título e o link do item do feed no seu template
-
-## Validando o feed
-
-Antes de salvar, clique em **Testar** para verificar se o Postzee consegue ler o seu feed RSS. A validação confere:
-
-- Se a URL está acessível
-- Se o feed está em formato RSS/Atom válido
-- Se os itens contêm os campos obrigatórios
-
-## Disponibilidade por plano
-
-O Autopost está disponível nos planos **Team**, **Pro** e **Ultimate**.
+Acesse **Configurações** > **Auto Post (RSS)**.
 
 <Note>
-O Autopost consome a sua cota mensal de posts. Cada item publicado a partir de um feed conta como um post. Conteúdo gerado por IA consome créditos — veja [Créditos](/billing/credits) para mais detalhes.
+O Auto Post está disponível nos planos **Team**, **Pro** e **Ultimate**.
 </Note>
 
-## Desativando ou excluindo um feed
+### Adicionar um feed
 
-Para pausar o autoposting:
+1. Clique em **Adicionar Auto Post**.
+2. Preencha:
+   - **Título**: um nome para o feed;
+   - **URL do Feed RSS**: o endereço do feed.
+3. Clique em **Testar**. O Postzee verifica se consegue ler o feed. Você só pode salvar depois de um teste bem-sucedido.
+4. Escolha as opções:
 
-1. Abra o feed em **Configurações** → **Autopost**
-2. Clique em **Editar** → desative o toggle, ou clique em **Excluir** para remover permanentemente
+| Opção | Escolhas |
+|--------|---------|
+| **Sincronizar último post?** | **Sim - Buscar apenas novos posts** (daqui em diante), ou **Não - Buscar todos os posts** (inclusive os itens que já estão no feed) |
+| **Quando publicar?** | **No próximo horário disponível** (usa os horários de publicação dos canais) ou **Imediatamente** |
+| **Gerar conteúdo automaticamente?** | **Sim**: a IA escreve o post a partir do item do feed. **Não - Usar conteúdo personalizado**: você escreve o **Conteúdo do Post** |
+| **Gerar imagem?** | **Sim** cria uma imagem para o post, **Não** publica sem imagem |
+| **Canais** | **Todos os canais** ou os canais específicos em que publicar |
 
-Posts já enfileirados continuarão sendo publicados, mas nenhum novo item será detectado após a desativação.
+5. Clique em **Salvar**.
+
+### Gerenciar feeds
+
+A lista **Feeds** mostra cada feed com o status (**Ativo** ou **Inativo**), o próximo horário livre e se ele usa texto da IA ou texto fixo e se cria imagens.
+
+- Desative um feed para pausá-lo sem perder a configuração, e ative de novo para retomar.
+- Use **Editar** para alterá-lo, ou **Excluir** para removê-lo.
+
+Os posts criados pelo Auto Post aparecem no Calendário como qualquer outro post e contam no limite de posts por mês do seu plano.
+
+## Assinaturas de post
+
+Uma assinatura é um texto padrão que você reutiliza nos posts, como suas hashtags, uma chamada para ação ou um convite para o link da bio.
+
+Acesse **Configurações** > **Assinaturas de post**. As assinaturas estão disponíveis em todos os planos pagos.
+
+1. Clique em **Adicionar Assinatura**.
+2. Escreva o **Conteúdo**.
+3. Ative **Adicionar automaticamente às publicações** se essa assinatura deve ser adicionada aos novos posts. Apenas uma assinatura pode ser adicionada automaticamente; ativar em uma desativa nas outras.
+4. Clique em **Salvar**.
+
+A lista mostra cada assinatura com **Auto adicionar** ou **Manual** e o tamanho dela. Use **Editar** ou **Excluir** para alterá-la.
 
 <CardGroup cols={2}>
-  <Card title="Visão geral dos canais" icon="share-nodes" href="/channels/overview">
-    Conecte canais para autoposting.
+  <Card title="Visão geral dos Canais" icon="share-nodes" href="/pt-BR/channels/overview">
+    Defina os horários de publicação dos seus canais.
   </Card>
-  <Card title="Visão geral do calendário" icon="calendar" href="/calendar/overview">
-    Veja o conteúdo autopostado no seu calendário.
+  <Card title="Visão geral do Calendário" icon="calendar" href="/pt-BR/calendar/overview">
+    Veja os posts criados a partir dos seus feeds.
   </Card>
 </CardGroup>

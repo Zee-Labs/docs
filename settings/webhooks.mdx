@@ -1,49 +1,48 @@
 ---
 title: Webhooks
+description: "Get an HTTP POST on your server every time a post is published, for all channels or only the ones you choose."
 icon: webhook
 ---
 
-Webhooks let you receive real-time notifications from Postzee whenever a post is published. Build custom integrations and automations by connecting Postzee to your own systems.
+A webhook is a URL on your server that Postzee calls (HTTP `POST`) whenever a post is published. Use it to notify your team, update a CRM, log events or sync data to your own systems.
 
 ## How to access
 
-Open the account drawer (click your avatar in the top-right) → **Settings** → **Webhooks** tab.
+Go to **Settings** > **Webhooks** (in the **Connections & API** group), or choose **API, webhooks and MCP** in the account menu.
 
-## What is a webhook?
+## Plan limits
 
-A webhook is a URL that Postzee calls (HTTP POST) when posts are published in your account. Postzee sends a JSON payload with the post details, and your server can react to it however you want.
+| Plan | Webhooks |
+|------|----------|
+| Free | Not available |
+| Standard | 2 |
+| Team | 10 |
+| Pro | 30 |
+| Ultimate | Unlimited |
 
-Common use cases:
+The page shows how many you use out of your plan's limit.
 
-- **Notify your team in Slack/Discord** when a post is published
-- **Update a CRM** when a customer's content goes live
-- **Log events** to your analytics or monitoring system
-- **Sync data** to a custom database
+## Adding a webhook
 
-## How to configure
+1. Click **Add Webhook**.
+2. Fill in:
+   - **Name**: a label for you, for example "Slack alerts";
+   - **URL**: the address that receives the events. It must be a public `http://` or `https://` address (local and private network addresses are not accepted);
+   - **Channels**: **All channels** or **Specific channels**.
+3. Click **Save**.
 
-1. Go to **Settings** → **Webhooks**
-2. Click **Add Webhook**
-3. Enter:
-   - **URL** — the endpoint your server exposes to receive events
-   - **Name** — a friendly label for this webhook
-   - **Channels** — choose **All channels** or select specific channels to monitor
-4. Click **Save**
+## Testing
 
-Postzee will start sending published posts to your URL.
+Use **Send test** on a webhook to send a sample payload to your URL and check that your server receives it.
 
-## Channel filtering
+## Channel filter
 
-You can scope each webhook to specific channels:
+- **All channels**: the webhook fires for posts published on any channel, including channels you connect later.
+- **Specific channels**: it fires only for the channels you select. Useful to send each customer's posts to a different system.
 
-- **All channels** — receive events for every connected channel
-- **Specific channels** — only fire when posts are published to selected channels
+## Payload
 
-This is useful when you want different webhooks for different platforms or clients.
-
-## Payload format
-
-Every webhook delivery is an HTTP POST with a `Content-Type: application/json` header. The body is a JSON array of recently published posts:
+Each delivery is an HTTP `POST` with `Content-Type: application/json`. The body is a JSON array of published posts:
 
 ```json
 [
@@ -63,27 +62,19 @@ Every webhook delivery is an HTTP POST with a `Content-Type: application/json` h
 ]
 ```
 
-`releaseId` is the native platform post id (e.g. the Instagram media id) and `releaseURL` is the public permalink — use them to reconcile a Postzee post with the content on the social network.
+- `releaseId` is the post's ID on the network (for example the Instagram media ID) and `releaseURL` is its public link. Use them to match a Postzee post with the content on the network.
+- `integration` is the channel the post was published on.
+- Posts published at about the same time may arrive together in one request.
 
-Webhooks are batched: if multiple posts publish around the same time, they may be delivered together in a single request.
+## Editing and deleting
 
-## Plan availability
-
-Webhook support varies by plan:
-
-| Plan | Webhooks |
-|------|----------|
-| Free | Not available |
-| Standard | 2 |
-| Team | 10 |
-| Pro | 30 |
-| Ultimate | 10,000 |
+Use **Edit** to change a webhook's name, URL or channels, and **Delete** to remove it.
 
 <CardGroup cols={2}>
-  <Card title="API Keys" icon="key" href="/settings/api-keys">
-    Manage your API keys for authenticated requests.
+  <Card title="API, MCP and Claude" icon="key" href="/settings/api-keys">
+    Your API key and MCP address.
   </Card>
   <Card title="API Reference" icon="code" href="/api-reference/authentication">
-    Build custom integrations with the public REST API.
+    Build your own integrations.
   </Card>
 </CardGroup>

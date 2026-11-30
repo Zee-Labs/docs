@@ -1,99 +1,96 @@
 ---
-title: Problemas com Conexão de Canais
-description: "Resolva problemas ao conectar, reconectar e gerenciar canais de redes sociais."
+title: Problemas de conexão de canais
+description: "Resolva problemas para conectar, reconectar e gerenciar canais de redes sociais."
 icon: plug-circle-exclamation
 ---
 
-## Meu canal mostra "Precisa Reconectar"
+## Meu canal mostra "Reconectar"
 
-**Causa:** Tokens OAuth expiram periodicamente (geralmente a cada 60 dias para Facebook/Instagram). Quando isso acontece, o Postzee não consegue mais publicar em seu nome.
-
-**Solução:**
-1. Vá até **Canais**
-2. Encontre o canal com o indicador de aviso
-3. Clique no menu **⋮** → **Reconectar**
-4. Complete o fluxo de autorização OAuth
-5. Seu canal é restaurado com todas as configurações intactas
-
-<Note>
-Posts agendados para um canal desconectado falharão quando o horário de publicação chegar. Reconecte antes do horário agendado para evitar erros.
-</Note>
-
-## A reconexão falhou
-
-**Causa:** A plataforma pode exigir uma conexão completamente nova em vez de uma reconexão. Isso pode acontecer quando a plataforma revoga completamente sua autorização anterior.
+**Por quê:** o acesso da rede expirou ou foi revogado (por exemplo, depois de uma troca de senha, de uma verificação de segurança na rede, ou quando o acesso chega à data de validade). Os posts agendados no canal ficam pausados até você reconectar.
 
 **Solução:**
-1. Vá até **Canais**
-2. **Remova** o canal problemático (clique em ⋮ → Remover)
-3. Clique em **Adicionar Canal** e conecte-o novamente do zero
-4. Reatribua qualquer post agendado ao novo canal
+1. Acesse **Publicar** > **Canais**.
+2. Clique em **Reconectar** no canal, ou em **Reconectar agora** no aviso no topo.
+3. Entre na rede com **a mesma conta** à qual o canal pertence e aprove todas as permissões.
+4. O canal volta a **Conectado**. Os posts agendados saem normalmente, e os que falharam podem ser reenviados pelo Calendário.
 
-## Não consigo conectar meu Instagram
+## A reconexão diz "Essa não é a conta deste canal"
 
-**Causas comuns:**
+**Por quê:** você entrou com outra conta daquela rede. O Postzee não alterou nada.
+
+**Solução:** saia da outra conta no site da rede (ou use uma janela anônima), depois reconecte e entre com a conta do canal. Para adicionar a outra conta como um novo canal, use **Conectar nova rede**.
+
+## A reconexão continua falhando
+
+**Por quê:** a página ou o perfil não está mais disponível para a conta que você usou (por exemplo, você perdeu o acesso de administrador à Página do Facebook).
+
+**Solução:**
+1. Confira na rede se a sua conta ainda gerencia a página ou o perfil.
+2. Reconecte e aprove todas as páginas e empresas durante o login.
+3. Se continuar falhando, exclua o canal e conecte-o de novo. Lembre-se de que excluir um canal também exclui os posts agendados dele, então reagende-os depois.
+
+## Não consigo conectar o Instagram
 
 | Problema | Solução |
-|----------|---------|
-| Instagram não aparece | Seu Instagram deve ser um perfil **Business** ou **Criador de Conteúdo**. Perfis pessoais não podem ser conectados via API. |
-| Nenhuma página aparece após o login | Seu perfil Business do Instagram deve estar vinculado a uma **Página do Facebook**. Vá em Configurações do Instagram → Conta → Contas Vinculadas → Facebook. |
-| Erro de autorização | Certifique-se de que está fazendo login com a **conta do Facebook** que gerencia o perfil do Instagram, não com as credenciais do Instagram diretamente. |
-| "Permissões insuficientes" | Durante a autorização, certifique-se de marcar **todas** as caixas de permissão que o Postzee solicita. |
+|---------|-----|
+| A conta não aparece | Ela precisa ser uma conta **profissional** (Comercial ou Criador de conteúdo). Mude no app do Instagram |
+| Nenhuma conta encontrada com **Instagram (Comercial via Facebook)** | A conta do Instagram precisa estar vinculada a uma Página do Facebook que você gerencia, e você precisa aprovar essa Página durante o login |
+| Você não usa Página do Facebook | Conecte com **Instagram Standalone (Conta profissional)** |
+| Erro de permissão | Aprove todas as permissões que o Postzee pede durante o login |
 
-## Não consigo conectar minha Página do Facebook
-
-**Causas comuns:**
+## Não consigo conectar uma Página do Facebook
 
 | Problema | Solução |
-|----------|---------|
-| Nenhuma página aparece | Você deve ser **Administrador** da Página do Facebook. Funções de Editor ou Moderador não são suficientes. |
-| Página errada conectada | Você pode conectar várias páginas. Se conectou a errada, remova-a e adicione a correta. |
-| "Página não acessível" | Certifique-se de que a página está publicada (não despublicada/rascunho) e que você tem acesso de administrador. |
+|---------|-----|
+| Nenhuma página aparece | Você precisa ter controle total da Página no Meta Business (acesso de administrador) e selecioná-la durante o login |
+| Página errada conectada | Exclua esse canal e conecte de novo, escolhendo a página correta |
 
 ## Não consigo conectar o TikTok
 
-**Causas comuns:**
-
 | Problema | Solução |
-|----------|---------|
-| Autorização falha | Certifique-se de que está usando uma conta **TikTok Business** ou **Criador de Conteúdo**. Contas pessoais têm acesso limitado à API. |
-| Divulgação de conteúdo necessária | O TikTok exige configurações de divulgação de conteúdo. O Postzee solicitará que você configure isso durante a conexão. |
+|---------|-----|
+| A autorização falha | Entre com a conta do TikTok que você quer conectar e aprove todas as permissões |
+| A conta não consegue publicar | O TikTok pode limitar as publicações de algumas contas (limite diário ou restrição). Confira a conta no app do TikTok |
 
-## Conectei a conta errada
+## Não consigo conectar o Threads ou o Google Meu Negócio
 
-1. Vá até **Canais**
-2. Encontre o canal incorreto
-3. Clique em ⋮ → **Remover**
-4. Clique em **Adicionar Canal** e conecte a conta correta
+Eles estão marcados como **Em breve**: o Postzee aguarda aprovação da Meta e do Google. Eles ainda não podem ser conectados.
 
-Remover um canal **não** exclui nenhum post já publicado na plataforma. Apenas desconecta o acesso do Postzee.
-
-## Meu canal aparece desativado
-
-**Causa:** O limite de canais do seu plano foi excedido, ou um administrador desativou o canal.
-
-**Solução:**
-1. Verifique o limite de canais do seu plano em sua **foto de perfil** → **Cobrança** → aba **Planos**
-2. Se você excedeu seu limite, faça upgrade do plano ou remova canais não utilizados
-3. Se um administrador desativou, peça para reativar em **Canais** → ⋮ → **Ativar**
-
-## Limite de canais atingido
+## "Limite do plano atingido"
 
 Cada plano tem um número máximo de canais:
 
-| Plano | Máx. de Canais |
-|-------|----------------|
+| Plano | Canais |
+|------|----------|
 | Free | 0 |
 | Standard | 5 |
 | Team | 10 |
 | Pro | 30 |
 | Ultimate | 100 |
 
-Para conectar mais canais, faça upgrade do seu plano em sua **foto de perfil** → **Cobrança** → aba **Planos**.
+Canais desativados também ocupam vaga. Para conectar outro canal, exclua um que você não usa mais ou faça upgrade em **Assinatura e planos** (menu da conta).
+
+## Meu canal está desativado
+
+Alguém do seu time o desativou. Abra o menu do canal e escolha **Reativar canal**. Se o seu plano não tiver vaga livre, exclua outro canal ou faça upgrade antes.
+
+## Conectei a conta errada
+
+Na página Canais, abra o menu do canal, escolha **Excluir canal** e confirme. Depois conecte a conta certa com **Conectar nova rede**. Excluir um canal não exclui nada que já foi publicado na rede, mas exclui os posts agendados do canal no Postzee.
+
+## O link de conexão de um cliente não funciona
+
+Os links de conexão funcionam **uma vez** e expiram após **24 horas**. Gere um novo na página Canais e envie de novo.
 
 ## Ainda com problemas?
 
-Entre em contato com o suporte pelo chat com:
-- A plataforma que você está tentando conectar (Instagram, Facebook, etc.)
-- A mensagem de erro que você vê
-- O nome da conta/página que está tentando conectar
+Fale com o suporte pelo chat no app ou em **support@postzee.app**, informando a rede, o nome da conta ou da página e a mensagem que aparece.
+
+<CardGroup cols={2}>
+  <Card title="Conectando canais" icon="plug" href="/pt-BR/channels/connecting">
+    Conexão e reconexão passo a passo.
+  </Card>
+  <Card title="Visão geral dos Canais" icon="share-nodes" href="/pt-BR/channels/overview">
+    Gerencie seus canais.
+  </Card>
+</CardGroup>

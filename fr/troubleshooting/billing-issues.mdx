@@ -1,101 +1,91 @@
 ---
-title: Problemes de facturation et paiement
-description: "Resolvez les problemes de paiement, les achats de credits, la gestion d'abonnement et les questions de facturation."
+title: Problèmes de facturation et de paiement
+description: "Résolvez les problèmes de paiement, les achats de crédits qui n'apparaissent pas, les cartes refusées, les changements d'offre et les résiliations."
 icon: credit-card
 ---
 
-Tous les paiements Postzee sont traites de maniere securisee via **Stripe**. Les prix sont en **USD** quel que soit votre emplacement.
-
-## Mon achat de credits n'apparait pas
-
-**Cause :** Le paiement est peut-etre encore en cours de traitement, ou la session de paiement ne s'est pas terminee.
-
-**Correction :**
-1. Verifiez votre email pour une confirmation de paiement de Stripe
-2. Cliquez sur votre **photo de profil** (en haut a droite) → **Credits** — votre solde devrait se mettre a jour en quelques secondes
-3. Si aucun email de confirmation n'est arrive, le paiement n'a probablement pas abouti — reessayez
-4. Si vous avez recu une confirmation mais que les credits n'apparaissent pas, attendez quelques minutes et rafraichissez la page
+Tous les paiements sont traités par **Stripe**. Postzee ne stocke jamais les informations de votre carte. Les prix sont en dollars américains, sauf au Brésil, où vous pouvez payer en réais (R$) par carte ou par Pix.
 
 <Note>
-Les credits apparaissent instantanement apres un paiement reussi. S'ils n'apparaissent pas apres 5 minutes et que vous avez une confirmation de paiement, contactez le support avec votre email pour que nous puissions verifier.
+Seul le propriétaire de l'équipe (**Super Admin**) peut gérer l'offre, l'abonnement et les moyens de paiement. Les Administrateurs peuvent aussi acheter des crédits. Si vous êtes un autre membre, adressez-vous au propriétaire.
 </Note>
 
-## Ma carte a ete refusee
+## Mon achat de crédits n'apparaît pas
 
-**Cause :** Votre banque ou l'emetteur de la carte a rejete la transaction. Raisons courantes :
-- Fonds insuffisants
-- Transaction internationale bloquee (Postzee facture en USD)
-- Carte expiree
-- Plafond de depenses journalier atteint
+1. Ouvrez le menu du compte et vérifiez les **Crédits Disponibles**, ou l'**Historique** de la page Crédits.
+2. Par carte, les crédits arrivent généralement en quelques secondes après la confirmation du paiement par Stripe.
+3. Avec **Pix**, les crédits arrivent dès que votre banque confirme le paiement, ce qui peut prendre quelques minutes.
+4. Cherchez le reçu Stripe dans vos e-mails. L'absence de reçu signifie généralement que le paiement n'est pas passé : réessayez.
 
-**Correction :**
-1. Contactez votre banque pour autoriser les transactions internationales en USD
-2. Essayez une autre carte
-3. Assurez-vous que votre carte est activee pour les achats en ligne/internationaux
+Si vous avez un reçu et que les crédits n'apparaissent toujours pas après quelques minutes, contactez le support avec l'e-mail de votre compte.
 
-## J'ai ete debite mais mon abonnement ne s'est pas active
+## Ma carte a été refusée
 
-**Cause :** Il peut y avoir eu un delai entre le paiement et l'activation du compte.
+Causes fréquentes : fonds insuffisants, achats internationaux bloqués (en dehors du Brésil, Postzee facture en dollars américains), carte expirée ou plafond de dépenses atteint.
 
-**Correction :**
-1. Deconnectez-vous et reconnectez-vous — votre plan peut necessite un rafraichissement de session
-2. Verifiez **Facturation** dans les parametres pour confirmer le statut de votre abonnement
-3. Si le plan affiche toujours Gratuit apres 10 minutes, contactez le support avec votre email
+**Solution :**
+1. Demandez à votre banque d'autoriser les achats en ligne internationaux.
+2. Essayez une autre carte.
+3. Au Brésil, vous pouvez payer en réais par carte ou par Pix.
 
-## Comment annuler mon abonnement ?
+## Le paiement de mon renouvellement a échoué
 
-1. Cliquez sur votre **photo de profil** (en haut a droite) pour ouvrir le menu du compte
-2. Cliquez sur **Facturation**
-3. Allez dans l'onglet **Apercu**
-4. Cliquez sur **Annuler l'Abonnement**
-5. Suivez les instructions pour confirmer
+La page Abonnement affiche **Paiement refusé**. Stripe réessaie automatiquement.
 
-**Ce qui se passe apres l'annulation :**
-- Vous conservez l'acces jusqu'a la fin de la periode de facturation en cours
-- Les **credits IA mensuels** sont supprimes a la fin de la periode
-- Les **credits achetes** (achetes separement) ne sont **jamais supprimes** — ils restent sur votre compte indefiniment
-- Vous pouvez toujours utiliser les credits achetes avec le plan Gratuit
+1. Cliquez sur **Mettre à jour le paiement** (ou sur **Modifier dans le portail Stripe** dans **Paiement et reçus**).
+2. Mettez à jour votre carte dans le portail Stripe.
+3. Stripe réessaie avec la nouvelle carte. Vos crédits achetés sont conservés.
 
-## Comment changer ma carte de paiement ?
+## J'ai payé mais mon offre n'a pas changé
 
-1. Cliquez sur votre **photo de profil** (en haut a droite) pour ouvrir le menu du compte
-2. Cliquez sur **Facturation**
-3. Allez dans l'onglet **Apercu**
-4. Cliquez sur **Mettre a jour le Paiement**
-5. Vous serez redirige vers le portail Stripe pour mettre a jour vos informations de carte
+1. Patientez quelques secondes : la page confirme le changement auprès de Stripe avant de se mettre à jour.
+2. Rechargez la page, ou déconnectez-vous puis reconnectez-vous.
+3. Vérifiez **Abonnement et forfaits** dans le menu du compte.
 
-Si le paiement de votre abonnement a echoue :
-1. Mettez a jour votre carte en suivant les etapes ci-dessus
-2. Stripe retentera automatiquement le paiement avec votre nouvelle carte
-3. Une fois le paiement reussi, votre compte est debloque automatiquement
+Si l'ancienne offre s'affiche toujours au bout de 10 minutes, contactez le support avec l'e-mail de votre compte.
 
-## Pourquoi mon compte a-t-il ete bloque ?
+## Comment résilier ?
 
-Votre compte peut etre bloque si :
-- **Echec de paiement** — le paiement de votre abonnement n'a pas abouti. Mettez a jour votre carte et le compte est debloque automatiquement lorsque le paiement reussit.
-- **Litige de remboursement** — si vous avez conteste un debit aupres de votre banque, le compte est bloque jusqu'a la resolution du litige.
+1. Ouvrez le menu du compte et choisissez **Abonnement et forfaits**.
+2. Dans **Paiement et reçus**, cliquez sur **Annuler l'Abonnement**.
+3. Indiquez-nous pourquoi et cliquez sur **Je veux toujours annuler**.
 
-## Je souhaite un remboursement
+Votre offre reste active jusqu'à la fin de la période payée. Ensuite, les crédits du plan sont retirés et l'équipe passe à l'offre Free. **Les crédits achetés ne sont jamais retirés** : vous pouvez continuer à les utiliser avec l'offre Free. Vous pouvez utiliser **Réactiver l’abonnement** jusqu'à la date de fin. Voir [Gérer votre abonnement](/fr/billing/managing-subscription).
 
-- **Remboursements d'abonnement :** Contactez le support avec l'email de votre compte. L'eligibilite au remboursement depend de votre utilisation et de votre cycle de facturation.
-- **Achats de credits :** Les credits ne sont pas remboursables une fois utilises. Les soldes de credits non utilises peuvent etre eligibles a un remboursement — contactez le support.
-- **Generations IA echouees :** Les credits sont **automatiquement rembourses** lorsqu'une generation IA echoue. Vous n'avez pas besoin de le demander — cela se fait instantanement.
+## Comment changer de carte ?
 
-## Pourquoi suis-je facture en USD ?
+Dans **Paiement et reçus**, cliquez sur **Modifier dans le portail Stripe** et mettez à jour votre moyen de paiement sur place.
 
-Postzee traite tous les paiements en **dollars americains (USD)**. Votre banque peut convertir le montant dans votre devise locale et appliquer des frais de conversion. Ceci est standard pour les plateformes SaaS internationales et garantit une tarification coherente dans le monde entier.
+## Où sont mes factures ?
 
-## Mon essai gratuit est termine mais je ne veux pas payer
+Dans **Paiement et reçus**, sous **Reçus**. Téléchargez chacune avec l'icône en fin de ligne. Le portail Stripe liste aussi les factures détaillées.
 
-Pendant l'**essai gratuit de 7 jours**, vous avez un acces complet aux fonctionnalites du plan sauf les credits IA (les credits ne sont accordes qu'apres le premier paiement). A la fin de l'essai :
-- Si vous ne fournissez pas de moyen de paiement → l'abonnement est annule, vous revenez au plan Gratuit
-- Si vous fournissez un moyen de paiement → le premier debit a lieu et vous recevez vos credits IA mensuels
+## Pourquoi ai-je été facturé dans une autre devise ?
 
-Vous pouvez annuler avant la fin de l'essai pour eviter d'etre facture.
+En dehors du Brésil, Postzee facture en dollars américains. Lors du paiement, Stripe peut afficher le montant dans votre devise locale, et votre banque peut ajouter des frais de conversion. Au Brésil, la devise (US$ ou R$) est définie par votre premier paiement. Pix, en tant qu'achat international, est soumis à une taxe IOF de 3,5 % prélevée par votre banque.
 
-## Vous avez toujours des problemes ?
+## Y a-t-il un essai gratuit ?
 
-Contactez le support via le widget de chat avec :
-- L'email de votre compte
-- Le type de probleme (paiement, abonnement, credits)
-- Tout message d'erreur que vous voyez
+Non. Les abonnements sont payants dès le premier jour, et vous pouvez résilier à tout moment. Avec l'offre Free, vous pouvez acheter des crédits et essayer le créateur IA avant de vous abonner.
+
+## Remboursements
+
+- **Générations IA échouées** et posts sur X non publiés : les crédits sont **restitués automatiquement**.
+- **Abonnements et achats de crédits** : contactez le support avec l'e-mail de votre compte et nous étudierons votre situation.
+
+## La recharge automatique m'a débité
+
+La recharge automatique achète le pack choisi lorsque votre solde atteint le minimum que vous avez défini. Désactivez-la ou modifiez-la dans la section **Recharge Automatique** de la page Crédits (propriétaire de l'équipe uniquement). Après 3 tentatives échouées d'affilée, elle se désactive d'elle-même.
+
+## Le problème persiste ?
+
+Contactez le support via le chat dans l'application (**Contacter le support** sur la page Abonnement) ou à **support@postzee.app** avec l'e-mail de votre compte et une description du problème.
+
+<CardGroup cols={2}>
+  <Card title="Gérer votre abonnement" icon="arrows-rotate" href="/fr/billing/managing-subscription">
+    Changez, résiliez ou réactivez votre offre.
+  </Card>
+  <Card title="Acheter des crédits" icon="cart-shopping" href="/fr/billing/purchasing-credits">
+    Packs et recharge automatique.
+  </Card>
+</CardGroup>

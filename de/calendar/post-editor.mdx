@@ -1,162 +1,86 @@
 ---
-title: Beitragseditor
+title: Post-Editor
+description: "Schreiben Sie einen Post einmal, fügen Sie Medien hinzu, wählen Sie Kanäle, passen Sie die Optionen jedes Netzwerks an, sehen Sie die Vorschau und veröffentlichen, planen oder speichern Sie ihn als Entwurf."
 icon: pen-to-square
 ---
 
-Der Beitragseditor ist der Ort, an dem Sie Ihre Social-Media-Inhalte verfassen, anpassen und veroeffentlichen. Schreiben Sie einmal, passen Sie pro Plattform an und veroeffentlichen Sie auf mehreren Channels gleichzeitig.
+Im Post-Editor schreiben Sie einen Post, hängen Medien an, wählen die Kanäle und legen fest, wann er veröffentlicht wird. Er ist der Modus **Beitrag erstellen** des Postzee-Creators. Sie können also im selben Fenster zu **KI-Bild** oder **KI-Video** wechseln und das Ergebnis in Ihrem Post verwenden.
 
-## Den Beitragseditor oeffnen
+## Den Editor öffnen
 
-Sie koennen den Beitragseditor von mehreren Stellen aus oeffnen:
+- **Kalender**: Klicken Sie auf **Neuer Post**, einen Tag oder ein Zeitfenster
+- **Obere Navigation**: **Erstellen** > **Post**
+- **Kanäle**: die Aktion **Post erstellen** auf einer Kanalkarte (dieser Kanal ist bereits ausgewählt)
+- **Bibliothek**: die Schaltfläche **Posten** bei jeder Kreation oder jedem Upload (das Medium ist bereits angehängt)
 
-- **Kalender** — klicken Sie auf ein Datum oder einen bestehenden Beitrag
-- **Zee Studio** — waehlen Sie den Modus **Beitrag erstellen**, oder klicken Sie bei einem generierten Bild/Video auf **Beitrag erstellen**
+Um einen bestehenden Post zu ändern, öffnen Sie ihn im Kalender und wählen **Bearbeiten** (oder **Kopie bearbeiten** bei einem veröffentlichten Post).
 
-## Ihren Beitrag verfassen
+## Die Bildunterschrift schreiben
 
-### Inhaltsfeld
+- Geben Sie Ihren Text im Feld **Bildunterschrift** ein
+- **Bildunterschrift mit KI generieren** schreibt eine Bildunterschrift für Sie, basierend auf Thema, Tonalität und Länge, die Sie wählen
+- Mit den Auswahlfeldern **Emoji** und **Hashtags** fügen Sie Emojis und beliebte Hashtags hinzu
 
-Der Haupttexteditor unterstuetzt:
+Der Editor prüft vor dem Veröffentlichen die Regeln jedes ausgewählten Netzwerks und warnt Sie, wenn etwas abgelehnt würde:
 
-- **Rich Text** mit plattformgerechter Formatierung
-- **Bis zu 2.200 Zeichen** — ein Zaehler zeigt die verbleibenden Zeichen an
-- **Emoji-Unterstuetzung** — verwenden Sie die Emoji-Auswahl oder geben Sie Emojis direkt ein
-- **Hashtag-Vorschlaege** — beliebte Hashtags nach Kategorie (Marketing, Business, Technologie, Lifestyle)
+| Netzwerk | Zeichenlimit der Bildunterschrift | Weitere Limits |
+|----------|-----------------------------------|----------------|
+| Instagram | 2.200 Zeichen | 30 Hashtags, bis zu 20 Medien |
+| TikTok | 2.200 Zeichen | bis zu 35 Fotos |
+| LinkedIn | 3.000 Zeichen | bis zu 20 Medien |
+| Facebook | 63.206 Zeichen | bis zu 10 Medien |
+| Bluesky | 300 Zeichen | bis zu 4 Medien |
+| X | abhängig vom Konto | bis zu 4 Medien |
+| Pinterest | | bis zu 5 Medien |
 
-<Note>
-Zeichenlimits variieren je nach Plattform. Instagram erlaubt 2.200 Zeichen, X (Twitter) erlaubt 280, LinkedIn erlaubt 3.000. Postzee warnt Sie, wenn Ihr Inhalt das Limit einer Plattform ueberschreitet.
-</Note>
+## Medien hinzufügen
 
-### Medien anhaengen
+Unter **Medien** können Sie mit **Medien hinzufügen**:
 
-Fuegen Sie Ihrem Beitrag Bilder und Videos hinzu:
+- Dateien aus Ihrer **Bibliothek** auswählen (KI-Kreationen und Uploads),
+- neue Bilder oder Videos von Ihrem Computer oder Smartphone hochladen,
+- mit Ihrer Kamera ein Foto aufnehmen oder ein Video aufzeichnen.
 
-- **Aus Zee Studio** — klicken Sie bei einem generierten Bild oder Video auf **Beitrag erstellen**
-- **Aus Dateien** — waehlen Sie hochgeladene Dateien aus Ihrer Bibliothek
-- **Direkter Upload** — per Drag-and-Drop oder durch Klicken zum Hochladen neuer Dateien
+Ein Post kann bis zu 10 Mediendateien enthalten. Ziehen Sie sie, um die Reihenfolge zu ändern (die erste ist in den meisten Netzwerken das Titelbild). Bilder lassen sich im **Bildeditor** anpassen.
 
-Unterstuetzte Medientypen haengen von der Plattform ab:
+## Kanäle auswählen
 
-| Plattform | Einzelbild | Mehrere Bilder | Video | Karussell |
-|-----------|:---:|:---:|:---:|:---:|
-| Instagram | Ja | Ja | Ja (Reels) | Ja |
-| Facebook | Ja | Ja | Ja | — |
-| X (Twitter) | Ja | Ja (bis zu 4) | Ja | — |
-| LinkedIn | Ja | Ja | Ja | Ja |
-| TikTok | — | — | Ja | — |
-| YouTube | — | — | Ja | — |
-| Pinterest | Ja | — | — | — |
-| Threads (demnächst) | Ja | Ja | — | — |
+Öffnen Sie **Kanäle auswählen**, um festzulegen, wohin der Post geht. Sie können suchen, nach Kunde oder Plattform filtern und alle auf einmal auswählen. Jeder Kanal zeigt sein Profilbild, seinen Namen und sein Netzwerk.
 
-## Channels auswaehlen
-
-Waehlen Sie, welche Channels diesen Beitrag erhalten sollen:
-
-1. Haken Sie im Channel-Selektor die Channels an, auf denen Sie veroeffentlichen moechten
-2. Ausgewaehlte Channels zeigen ein Haekchen und die Anzahl wird aktualisiert (z. B. "Channels (3)")
-3. Jeder Channel zeigt seinen Avatar, Namen und die Plattform
-
-Sie koennen Channels verschiedener Plattformen auswaehlen — Postzee handhabt die Formatunterschiede automatisch.
+- Kanäle, die neu verbunden werden müssen, zeigen eine Schaltfläche **Erneut verbinden**. Ein darauf geplanter Post schlägt fehl, bis der Kanal wieder verbunden ist.
+- Deaktivierte Kanäle erscheinen nicht. Aktivieren Sie sie unter [Kanäle](/de/channels/overview) wieder.
 
 <Note>
-Nur aktivierte Channels erscheinen im Selektor. Wenn ein Channel eine erneute Verbindung benoetigt, wird er als deaktiviert angezeigt. Gehen Sie zu **Channels**, um die Verbindung zu reparieren.
+Das Veröffentlichen auf X verbraucht Postzee-Credits: 40 Credits pro Post oder 400, wenn der Text einen Link enthält. Der Editor zeigt die genauen Kosten vor dem Veröffentlichen an. Siehe [KI-Credits](/de/billing/credits).
 </Note>
 
-## Plattformspezifische Einstellungen
+## Plattformeinstellungen
 
-Einige Plattformen erfordern oder unterstuetzen zusaetzliche Einstellungen. Diese erscheinen, wenn Sie einen Channel dieser Plattform auswaehlen:
-
-### TikTok
-
-| Einstellung | Optionen |
-|-------------|----------|
-| **Titel** | Bis zu 90 Zeichen |
-| **Privatsphaere** | Oeffentlich, Gemeinsame Follower, Nur Follower, Privat |
-| **Duette erlauben** | An / Aus |
-| **Stitches erlauben** | An / Aus |
-| **Kommentare erlauben** | An / Aus |
-| **Musik automatisch hinzufuegen** | Ja / Nein |
-| **Markeninhalt** | Umschalter fuer die Offenlegung von Marken-/Werbeinhalten |
-| **Mit KI erstellt** | Umschalter fuer die Offenlegung von KI-generierten Inhalten |
-
-### YouTube
-
-| Einstellung | Optionen |
-|-------------|----------|
-| **Titel** | 2-100 Zeichen (erforderlich) |
-| **Sichtbarkeit** | Oeffentlich, Privat, Nicht gelistet |
-| **Vorschaubild** | Ein benutzerdefiniertes Vorschaubild hochladen |
-| **Tags** | Durchsuchbare Tags hinzufuegen |
-
-### Instagram
-
-| Einstellung | Optionen |
-|-------------|----------|
-| **Beitragstyp** | Feed-Beitrag oder Story |
-| **Mitwirkende** | Mitwirkende-Konten markieren |
-
-### LinkedIn
-
-| Einstellung | Optionen |
-|-------------|----------|
-| **Karussell** | Umschalter, um mehrere Bilder als Karussell anzuzeigen |
+Wenn Sie einen Kanal eines Netzwerks mit zusätzlichen Optionen auswählen, erscheint ein Bereich **Plattformeinstellungen** mit einem Tab pro Netzwerk. Jeder Tab zeigt einen Status: **Erforderlich** (etwas muss ausgefüllt werden), **Prüfen** (vor dem Veröffentlichen kontrollieren), **Konfiguriert** oder **Standardwerte**. TikTok, YouTube und Pinterest haben Pflichtfelder. Alle Optionen finden Sie unter [Plattformeinstellungen](/de/channels/platform-settings).
 
 ## Tags
 
-Organisieren Sie Ihre Beitraege mit Tags fuer einfaches Filtern:
+Mit **Tags** kennzeichnen Sie Posts (zum Beispiel nach Kampagne). Sie können Tags mit Namen und Farbe direkt im Editor anlegen. Tags werden von Ihrem ganzen Team gemeinsam genutzt.
 
-1. Klicken Sie im Beitragseditor auf das Feld **Tags**
-2. Waehlen Sie vorhandene Tags aus oder erstellen Sie neue
-3. Tags erscheinen als farbige Chips auf Ihrem Beitrag
-4. Verwenden Sie Tags, um Beitraege in der Kalenderansicht zu filtern
+## Vorschau
 
-Tags werden im gesamten Team geteilt — jeder kann Tags erstellen, bearbeiten oder danach filtern.
+Die **Vorschau** zeigt, wie der Post auf jedem ausgewählten Kanal aussehen wird. Wechseln Sie mit den Pfeilen zwischen den Kanälen oder wählen Sie **Raster**, um alle nebeneinander zu sehen (mit **Einzeln** kehren Sie zurück). Die Vorschau markiert Text, der das Limit eines Netzwerks überschreitet.
 
-## Kurzlinks
+## Veröffentlichungsoptionen
 
-Postzee kann URLs in Ihren Beitraegen automatisch kuerzen, fuer sauberere Formatierung und Klick-Tracking:
+| Schaltfläche | Funktion |
+|--------------|----------|
+| **Veröffentlichen** | Sendet den Post sofort an die ausgewählten Kanäle |
+| **Planen** | Veröffentlicht zum gewählten Datum und zur gewählten Uhrzeit |
+| **Entwurf** | Speichert den Post, ohne ihn zu planen |
 
-- Aktivieren Sie **Kurzlinks** im Beitragseditor
-- Gekuerzte Links werden getrackt — sehen Sie Klickstatistiken in den Beitragsdetails
-
-## Vorschau Ihres Beitrags
-
-Bevor Sie veroeffentlichen oder planen, koennen Sie genau sehen, wie Ihr Beitrag auf jeder Plattform aussehen wird:
-
-1. Nachdem Sie Ihren Beitrag geschrieben und Channels ausgewaehlt haben, klicken Sie auf **Vorschau**
-2. Eine Nebeneinander-Vorschau zeigt Ihren Inhalt gerendert fuer jede ausgewaehlte Plattform
-3. Wechseln Sie zwischen den Plattform-Tabs, um zu sehen, wie Ihr Beitrag auf Instagram, TikTok, LinkedIn, X, YouTube, Facebook oder Threads (demnächst) aussehen wird
-
-### Warum die Vorschau wichtig ist
-
-Jede Plattform hat unterschiedliche Formatierung:
-
-- **Instagram** — quadratische oder Hochformat-Bilder, emoji-freundliche Bildunterschriften, Hashtags
-- **TikTok** — vertikale Videos, Bildunterschriften werden unterschiedlich gekuerzt
-- **LinkedIn** — Langtext-Formatierung, Link-Vorschau, Karussell-Layout
-- **X (Twitter)** — 280-Zeichen-Limit, Link-Vorschau
-- **YouTube** — Vorschaubild- und Titelprominenz, Beschreibungssichtbarkeit
-- **Facebook** — Link-Vorschau, Bildbeschneidung
-- **Threads** (demnächst) — minimale Formatierung, Konversationsstil-Anzeige
-
-Die Vorschau hilft Ihnen, Probleme wie abgeschnittenen Text, schlecht zugeschnittene Bilder oder ueberschrittene Zeichenlimits zu erkennen — bevor Ihr Beitrag online geht.
-
-## Inhalte aus Zee Studio
-
-Der schnellste Weg, Beitraege mit KI-Inhalten zu erstellen:
-
-1. Generieren Sie ein Bild oder Video in **Zee Studio**
-2. Klicken Sie beim generierten Medium auf **Beitrag erstellen**
-3. Der Beitragseditor oeffnet sich mit dem bereits angehaengten Medium
-4. Schreiben Sie Ihre Bildunterschrift, waehlen Sie Channels und planen Sie
-
-Sie koennen den Modus **Beitrag erstellen** auch direkt in Zee Studio verwenden, um Ihren Beitrag neben den KI-Generierungswerkzeugen zu verfassen.
+Zum Planen legen Sie **Datum und Uhrzeit** fest (nicht in der Vergangenheit) oder verwenden **Beste Zeit finden**. Mit **Beitrag wiederholen** können Sie denselben Post außerdem in einem festen Intervall erneut veröffentlichen. Siehe [Posts planen](/de/calendar/scheduling).
 
 <CardGroup cols={2}>
-  <Card title="Beitraege planen" icon="clock" href="/calendar/scheduling">
-    Erfahren Sie mehr ueber Planung und Timing Ihrer Beitraege.
+  <Card title="Posts planen" icon="clock" href="/de/calendar/scheduling">
+    Daten, beste Zeiten und wiederkehrende Posts.
   </Card>
-  <Card title="Beitrags-Lebenszyklus" icon="arrows-rotate" href="/calendar/post-lifecycle">
-    Verstehen Sie, was nach der Veroeffentlichung passiert.
+  <Card title="Plattformeinstellungen" icon="gear" href="/de/channels/platform-settings">
+    Alle Optionen pro Netzwerk.
   </Card>
 </CardGroup>

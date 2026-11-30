@@ -1,119 +1,95 @@
 ---
 title: Team Settings
+description: "Invite members by email or link, understand the Super Admin, Administrator and User roles, rename your team and switch between teams."
 icon: users
 ---
 
-Invite team members to collaborate on your social media content. Assign roles to control what each person can access and manage.
+A **team** is where your channels, posts, credits, media and plan live. You can invite people to work in your team, and you can belong to several teams at once.
 
-## How to access
+Open the account menu and choose **Team and members**, or go to **Settings** > **Team members**.
 
-Open the account drawer (click your avatar in the top-right) → **Settings** → **Team** tab.
-
-## Plans with team support
+## Plans with team members
 
 | Plan | Team members |
-|------|-------------|
-| **Free** | — |
-| **Standard** | — |
+|------|--------------|
+| **Free** | No |
+| **Standard** | No (only the account owner) |
 | **Team** | Unlimited |
 | **Pro** | Unlimited |
 | **Ultimate** | Unlimited |
 
-<Note>
-Team members are available on **Team**, **Pro**, and **Ultimate** plans. If you're on Standard or Free, upgrade to Team or higher to invite collaborators.
-</Note>
-
-## Inviting team members
-
-1. Go to **Settings** → **Team**
-2. Click **Invite Member**
-3. Enter the person's **email address**
-4. Select a **role** (User or Admin)
-5. Choose whether to **send an email invitation**
-6. Click **Invite**
-
-The invited person receives an email with a link to join your team. Alternatively, you can copy the invite link and share it directly.
+On Standard you can rename the team, but inviting people needs the Team plan or higher.
 
 ## Roles
 
-Each team member has a role that controls their permissions:
+| Role | What they can do |
+|------|------------------|
+| **Super Admin** | The team owner. Everything, including the plan, subscription, payment methods, auto-recharge, team members, invites and the team name |
+| **Administrator** | Manages posts, channels and settings, changes the team time zone, buys credits, sees and rotates the API key |
+| **User** | Creates content and posts, uses AI with the team's credits and sees results |
 
-| Role | Permissions |
-|------|------------|
-| **User** | Create posts, view calendar, use AI generation, view analytics |
-| **Admin** | Everything User can do, plus: manage channels, manage team members, access billing, manage settings |
-| **Super Admin** | Everything Admin can do, plus: delete the team, manage API keys, change team name |
+| Action | User | Administrator | Super Admin |
+|--------|:---:|:---:|:---:|
+| Create, schedule and publish posts | Yes | Yes | Yes |
+| Generate images and videos with the team's credits | Yes | Yes | Yes |
+| Connect and manage channels | Yes | Yes | Yes |
+| See Analytics | Yes | Yes | Yes |
+| Change the team time zone | No | Yes | Yes |
+| Buy credits | No | Yes | Yes |
+| See the API key and MCP address, rotate the key | No | Yes | Yes |
+| Invite and remove members, rename the team | No | No | Yes |
+| Subscription, payment methods and auto-recharge | No | No | Yes |
 
-<Note>
-The account creator is automatically the **Super Admin**. This role cannot be removed or transferred.
-</Note>
+The person who created the team is its **Super Admin**. This role cannot be removed.
 
-### What each role can do
+## Inviting members
 
-| Action | User | Admin | Super Admin |
-|--------|:----:|:-----:|:-----------:|
-| Create and schedule posts | Yes | Yes | Yes |
-| Generate AI images/videos | Yes | Yes | Yes |
-| View analytics | Yes | Yes | Yes |
-| Connect/manage channels | — | Yes | Yes |
-| Invite/remove team members | — | Yes | Yes |
-| Access billing | — | Yes | Yes |
-| Manage API keys | — | — | Yes |
-| Change team name | — | — | Yes |
+1. Go to **Settings** > **Team members** and click **Invite member**.
+2. Enter the person's **Email**.
+3. Choose the **Role**: **Administrator** or **User**.
+4. Keep **Send invite by email?** on to email the invite, or turn it off to create an invite link that is copied for you to share however you like.
+5. Click **Send Invite** (or **Copy Link**).
 
-## Managing team members
+The invite is valid for **7 days**. Pending invites are listed under **Invites** with their expiry date, and you can **Cancel invite** at any time.
 
-### Change a member's role
+### Accepting an invite
 
-1. Find the member in the team list
-2. Click the role dropdown next to their name
-3. Select the new role
-4. The change takes effect immediately
+The person opens the link and signs in (or creates an account) with the invited email, then clicks **Join the team**. If they already have their own Postzee team, it stays as it is: they are added to your team too and can switch between teams.
 
-### Remove a member
+## Removing a member
 
-1. Find the member in the team list
-2. Click the **Remove** button
-3. Confirm the removal
-4. The member immediately loses access to the team
+In the members list, use **Remove member** next to the person and confirm. They lose access to the team immediately. To change someone's role, remove them and invite them again with the new role.
 
-<Note>
-Higher-role members can manage lower-role members. A User cannot remove an Admin, but an Admin can remove a User.
-</Note>
+## Team name
+
+The Super Admin can rename the team in **Team members**. The name appears in the team switcher and in invites.
 
 ## Switching between teams
 
-If you belong to multiple teams (e.g., your own team and a team you were invited to), you can switch between them:
+If you belong to more than one team:
 
-1. Click your **avatar** in the top-right corner to open the account drawer
-2. Click the **team selector** at the top of the drawer (shows the current team name)
-3. Choose another team from the list
-4. The dashboard reloads with the selected team's channels, posts, and analytics
+1. Open the account menu.
+2. Click the team name at the top and choose **Switch team**.
+3. Pick the team. The app reloads with that team's channels, posts, credits and plan.
 
-Each team has its own:
-- Connected channels
-- Posts and calendar
-- AI credit balance
-- Members and roles
-- Subscription and billing
+Your own profile (name, email, language) is the same in every team.
 
-Your account (email, name, language) remains the same across teams.
+## What the team shares
 
-## Shared resources
-
-All team members share:
-
-- **Channels** — everyone can post to the team's connected channels (based on their role)
-- **Calendar** — all posts from all members appear on the same calendar
-- **AI credits** — the team's credit balance is shared across all members
-- **Media library** — generated and uploaded media is accessible to the team
-- **Storage** — the plan's storage limit is shared
+| Shared | Notes |
+|--------|-------|
+| **Channels** | Every member can publish to the team's channels |
+| **Calendar** | All posts from all members appear in the same calendar |
+| **Credits** | One balance for the whole team |
+| **Library** | Creations and uploads are available to the team |
+| **Storage** | The plan's storage limit is shared |
+| **Plan** | Members use the team's plan while working in it |
 
 <CardGroup cols={2}>
   <Card title="Account Settings" icon="user-gear" href="/settings/account">
-    Manage your personal profile.
+    Your profile and password.
   </Card>
   <Card title="Plans" icon="credit-card" href="/billing/plans">
-    Compare plans with team features.
+    Plans with team members.
   </Card>
 </CardGroup>

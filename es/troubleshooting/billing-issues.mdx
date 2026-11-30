@@ -1,101 +1,91 @@
 ---
-title: Problemas de Facturación y Pagos
-description: "Soluciona problemas de pago, compras de créditos, gestión de suscripciones y preguntas de facturación."
+title: Problemas de facturación y pago
+description: "Resuelve problemas de pago, compras de créditos que no aparecen, tarjetas rechazadas, cambios de plan y cancelaciones."
 icon: credit-card
 ---
 
-Todos los pagos de Postzee se procesan de forma segura a través de **Stripe**. Los precios están en **USD** independientemente de tu ubicación.
-
-## Mi compra de créditos no apareció
-
-**Causa:** El pago puede estar aún procesándose, o la sesión de pago no se completó.
-
-**Solución:**
-1. Revisa tu correo electrónico buscando una confirmación de pago de Stripe
-2. Haz clic en tu **foto de perfil** (esquina superior derecha) → **Créditos** — tu saldo debería actualizarse en pocos segundos
-3. Si no llegó un correo de confirmación, es probable que el pago no se haya procesado — intenta de nuevo
-4. Si recibiste una confirmación pero los créditos no aparecen, espera unos minutos y actualiza la página
+Todos los pagos los procesa **Stripe**. Postzee nunca guarda los datos de tu tarjeta. Los precios están en dólares estadounidenses, excepto en Brasil, donde puedes pagar en reales (R$) con tarjeta o Pix.
 
 <Note>
-Los créditos aparecen instantáneamente después de un pago exitoso. Si no se muestran después de 5 minutos y tienes una confirmación de pago, contacta a soporte con tu correo electrónico para que podamos verificar.
+Solo el propietario del equipo (**Super Admin**) puede gestionar el plan, la suscripción y las formas de pago. Los Administradores también pueden comprar créditos. Si eres otro miembro, pídeselo al propietario.
 </Note>
+
+## Mi compra de créditos no aparece
+
+1. Abre el menú de la cuenta y consulta **Créditos Disponibles**, o el **Historial** en la página de Créditos.
+2. Con tarjeta, los créditos suelen llegar en segundos después de que Stripe confirma el pago.
+3. Con **Pix**, los créditos llegan en cuanto tu banco confirma el pago, lo que puede tardar unos minutos.
+4. Busca en tu email el recibo de Stripe. Si no hay recibo, normalmente significa que el pago no se completó: vuelve a intentarlo.
+
+Si tienes un recibo y los créditos siguen sin aparecer después de unos minutos, contacta al soporte con el email de tu cuenta.
 
 ## Mi tarjeta fue rechazada
 
-**Causa:** Tu banco o emisor de tarjeta rechazó la transacción. Razones comunes:
-- Fondos insuficientes
-- Transacción internacional bloqueada (Postzee cobra en USD)
-- Tarjeta expirada
-- Límite de gasto diario alcanzado
+Motivos comunes: fondos insuficientes, compras internacionales bloqueadas (fuera de Brasil, Postzee cobra en dólares estadounidenses), una tarjeta vencida o un límite de gasto.
 
 **Solución:**
-1. Contacta a tu banco para autorizar transacciones internacionales en USD
-2. Intenta con una tarjeta diferente
-3. Asegúrate de que tu tarjeta esté habilitada para compras online/internacionales
+1. Pide a tu banco que permita las compras internacionales en línea.
+2. Prueba otra tarjeta.
+3. En Brasil, puedes pagar en reales con tarjeta o Pix.
 
-## Me cobraron pero mi suscripción no se activó
+## Falló el pago de mi renovación
 
-**Causa:** Puede haber habido un retraso entre el pago y la activación de la cuenta.
+La página de Suscripción muestra **Pago rechazado**. Stripe vuelve a intentarlo automáticamente.
 
-**Solución:**
-1. Cierra sesión y vuelve a iniciar sesión — tu plan puede necesitar una actualización de sesión
-2. Revisa **Facturación** en configuración para verificar el estado de tu suscripción
-3. Si aún muestra Free después de 10 minutos, contacta a soporte con tu correo electrónico
+1. Haz clic en **Actualizar pago** (o en **Cambiar en el portal de Stripe** en **Pago y recibos**).
+2. Actualiza tu tarjeta en el portal de Stripe.
+3. Stripe vuelve a intentarlo con la nueva tarjeta. Tus créditos comprados se conservan.
 
-## ¿Cómo cancelo mi suscripción?
+## Pagué pero mi plan no cambió
 
-1. Haz clic en tu **foto de perfil** (esquina superior derecha) para abrir el menú de cuenta
-2. Haz clic en **Facturación**
-3. Ve a la pestaña **Resumen**
-4. Haz clic en **Cancelar Suscripción**
-5. Sigue las indicaciones para confirmar
+1. Espera unos segundos: la página confirma el cambio con Stripe antes de actualizarse.
+2. Recarga la página, o cierra sesión y vuelve a entrar.
+3. Revisa **Suscripción y planes** en el menú de la cuenta.
 
-**Qué sucede después de la cancelación:**
-- Mantienes el acceso hasta el final del período de facturación actual
-- Los **créditos mensuales de IA** se eliminan al final del período
-- Los **créditos comprados** (adquiridos por separado) **nunca se eliminan** — permanecen en tu cuenta para siempre
-- Puedes seguir usando los créditos comprados en el plan Free
+Si después de 10 minutos sigue mostrando el plan anterior, contacta al soporte con el email de tu cuenta.
 
-## ¿Cómo cambio mi tarjeta de pago?
+## ¿Cómo cancelo?
 
-1. Haz clic en tu **foto de perfil** (esquina superior derecha) para abrir el menú de cuenta
-2. Haz clic en **Facturación**
-3. Ve a la pestaña **Resumen**
-4. Haz clic en **Actualizar Pago**
-5. Serás redirigido al portal de Stripe para actualizar los datos de tu tarjeta
+1. Abre el menú de la cuenta y elige **Suscripción y planes**.
+2. En **Pago y recibos**, haz clic en **Cancelar Suscripción**.
+3. Cuéntanos el motivo y haz clic en **Todavía quiero cancelar**.
 
-Si el pago de tu suscripción falló:
-1. Actualiza tu tarjeta siguiendo los pasos anteriores
-2. Stripe reintentará automáticamente el pago con tu nueva tarjeta
-3. Una vez que el pago se procese, tu cuenta se desbloquea automáticamente
+Tu plan sigue activo hasta el final del período pagado. Después, los créditos del plan se quitan y el equipo pasa al plan Free. **Los créditos comprados nunca se quitan**: puedes seguir usándolos en el plan Free. Puedes usar **Reactivar suscripción** hasta la fecha de fin. Consulta [Gestionar tu suscripción](/es/billing/managing-subscription).
 
-## ¿Por qué mi cuenta fue bloqueada?
+## ¿Cómo cambio mi tarjeta?
 
-Tu cuenta puede estar bloqueada si:
-- **Pago fallido** — el pago de tu suscripción no se procesó. Actualiza tu tarjeta y la cuenta se desbloquea automáticamente cuando el pago se complete.
-- **Disputa de contracargo** — si disputaste un cargo con tu banco, la cuenta se bloquea hasta que se resuelva la disputa.
+En **Pago y recibos**, haz clic en **Cambiar en el portal de Stripe** y actualiza allí tu forma de pago.
 
-## Quiero un reembolso
+## ¿Dónde están mis facturas?
 
-- **Reembolsos de suscripción:** Contacta a soporte con el correo de tu cuenta. La elegibilidad para reembolso depende de tu uso y ciclo de facturación.
-- **Compras de créditos:** Los créditos no son reembolsables una vez usados. Los saldos de créditos no utilizados pueden ser elegibles para reembolso — contacta a soporte.
-- **Generaciones de IA fallidas:** Los créditos se **reembolsan automáticamente** cuando una generación de IA falla. No necesitas solicitarlo — sucede instantáneamente.
+En **Pago y recibos**, en **Recibos**. Descarga cada una con el ícono al final de la fila. El portal de Stripe también lista las facturas detalladas.
 
-## ¿Por qué me cobran en USD?
+## ¿Por qué me cobraron en otra moneda?
 
-Postzee procesa todos los pagos en **Dólares Estadounidenses (USD)**. Tu banco puede convertir el monto a tu moneda local y aplicar una tarifa de conversión. Esto es estándar para plataformas SaaS internacionales y garantiza precios consistentes en todo el mundo.
+Fuera de Brasil, Postzee cobra en dólares estadounidenses. En el checkout, Stripe puede mostrar el monto en tu moneda local, y tu banco puede agregar una comisión de conversión. En Brasil, la moneda (US$ o R$) queda fijada por tu primer pago. Pix, al ser una compra internacional, lleva un impuesto IOF del 3,5% que cobra tu banco.
 
-## Mi prueba gratuita terminó pero no quiero pagar
+## ¿Hay prueba gratuita?
 
-Durante la **prueba gratuita de 7 días**, tienes acceso completo a las funciones del plan excepto créditos de IA (los créditos solo se otorgan después del primer pago). Cuando termina la prueba:
-- Si no proporcionas un método de pago → la suscripción se cancela, regresas al plan Free
-- Si proporcionas un método de pago → se realiza el primer cobro y recibes tus créditos mensuales de IA
+No. Las suscripciones se pagan desde el primer día, y puedes cancelar en cualquier momento. En el plan Free puedes comprar créditos y probar el creador con IA antes de suscribirte.
 
-Puedes cancelar antes de que termine la prueba para evitar que se te cobre.
+## Reembolsos
+
+- **Generaciones de IA fallidas** y publicaciones en X que no se publicaron: los créditos se **devuelven automáticamente**.
+- **Suscripciones y compras de créditos**: contacta al soporte con el email de tu cuenta y revisaremos tu caso.
+
+## La recarga automática me cobró
+
+La recarga automática compra el paquete elegido cuando tu saldo llega al mínimo que definiste. Desactívala o cámbiala en la sección **Recarga Automática** de la página de Créditos (solo el propietario del equipo). Después de 3 intentos fallidos seguidos, se desactiva sola.
 
 ## ¿Sigues teniendo problemas?
 
-Contacta a soporte a través del widget de chat con:
-- El correo de tu cuenta
-- El tipo de problema (pago, suscripción, créditos)
-- Cualquier mensaje de error que veas
+Contacta al soporte en el chat de la app (**Hablar con soporte** en la página de Suscripción) o en **support@postzee.app** con el email de tu cuenta y una descripción del problema.
+
+<CardGroup cols={2}>
+  <Card title="Gestionar tu suscripción" icon="arrows-rotate" href="/es/billing/managing-subscription">
+    Cambia, cancela o reactiva tu plan.
+  </Card>
+  <Card title="Comprar créditos" icon="cart-shopping" href="/es/billing/purchasing-credits">
+    Paquetes y recarga automática.
+  </Card>
+</CardGroup>

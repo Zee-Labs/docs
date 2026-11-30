@@ -1,115 +1,97 @@
 ---
-title: Gerer votre abonnement
+title: Gérer votre abonnement
+description: "Abonnez-vous, passez à une offre supérieure ou inférieure, basculez entre mensuel et annuel, mettez à jour votre moyen de paiement, téléchargez vos reçus et résiliez ou réactivez votre offre."
 icon: arrows-rotate
 ---
 
-Passez a un plan superieur, inferieur, changez de periode de facturation ou annulez votre abonnement Postzee a tout moment. Toutes les modifications d'abonnement sont gerees de maniere securisee via Stripe.
-
-## Essai gratuit
-
-Les nouveaux utilisateurs sur les plans payants commencent avec un **essai gratuit de 7 jours** :
-
-- Aucun frais pendant la periode d'essai
-- Acces complet aux fonctionnalites du plan
-- Annulation possible a tout moment pendant l'essai sans frais
-- Apres 7 jours, la facturation commence automatiquement
-- Si vous avez deja utilise un essai, la facturation commence immediatement
+Tout ce qui concerne votre offre se trouve sur une seule page : ouvrez le menu du compte et choisissez **Abonnement et forfaits**, ou rendez-vous sur [postzee.app/billing](https://postzee.app/billing). La page comporte quatre sections : **Plans**, **Crédits**, **Paiement et reçus** et **Questions**.
 
 <Note>
-Vous pouvez terminer votre essai plus tot si vous souhaitez demarrer votre abonnement payant immediatement.
+Seul le propriétaire de l'équipe (**Super Admin**) gère l'abonnement et les moyens de paiement. Les membres de l'équipe utilisent l'offre de l'équipe et voient « L'offre de votre équipe est gérée par son propriétaire ».
 </Note>
 
-## Passer a un plan superieur
+## S'abonner
 
-Pour passer a un plan superieur :
+1. Dans **Plans**, choisissez **Mensuel** ou **Annuel**.
+2. Cliquez sur **S’abonner à [offre]**.
+3. Payez dans le paiement sécurisé Stripe.
+4. Votre offre est active dès la confirmation du paiement, et ses crédits sont ajoutés à votre solde.
 
-1. Ouvrez le panneau de compte (cliquez sur votre avatar) → **Subscription**, puis allez dans **Plans**
-2. Selectionnez le plan vers lequel vous souhaitez passer
-3. Verifiez le prix au prorata (vous ne payez que la difference pour la periode de facturation restante)
-4. Confirmez la mise a niveau
-5. Les nouvelles fonctionnalites et limites sont disponibles immediatement
+Il n'y a pas d'essai gratuit : le premier paiement est prélevé lors de l'abonnement. Vous pouvez résilier à tout moment.
 
-### Ce qui se passe lors d'une mise a niveau
+## Passer à une offre supérieure
 
-- **Canaux** — vous pouvez connecter plus de canaux immediatement
-- **Posts** — les limites de posts plus elevees prennent effet immediatement
-- **Credits** — votre allocation mensuelle de credits augmente (au prorata pour le cycle en cours)
-- **Stockage** — le stockage supplementaire est disponible immediatement
-- **Membres d'equipe** — invitez plus de personnes si le nouveau plan le permet
+1. Dans **Plans**, cliquez sur **Passer à [offre]** sur l'offre souhaitée.
+2. Vérifiez le montant dans la fenêtre de confirmation et confirmez.
+3. La nouvelle offre s'applique immédiatement : plus de canaux, plus de crédits et les fonctionnalités de la nouvelle offre.
 
-## Passer a un plan inferieur
+Si vous payez par carte, vous ne payez maintenant que la différence au prorata pour le reste du cycle en cours ; le prochain renouvellement se fait au nouveau prix plein. Votre date de facturation ne change pas.
 
-Pour passer a un plan inferieur :
+## Passer à une offre inférieure
 
-1. Allez a la page **Facturation** → **Plans**
-2. Selectionnez le plan inferieur
-3. Verifiez les changements
-4. Confirmez le passage au plan inferieur
+1. Dans **Plans**, cliquez sur **Passer à [offre]** sur une offre inférieure.
+2. Vérifiez la fenêtre de confirmation et confirmez.
 
-### Ce qui se passe lors d'un passage a un plan inferieur
+Le changement s'applique immédiatement. La partie non utilisée de votre offre actuelle devient un avoir sur votre prochaine facture : rien n'est donc prélevé maintenant. Vous pouvez perdre l'accès aux canaux, aux membres d'équipe et aux crédits du plan qui dépassent les limites de la nouvelle offre. Si vous avez plus de canaux que la nouvelle offre n'en permet, vous ne pourrez ni réactiver ni connecter de canaux tant que vous ne serez pas revenu dans la limite.
 
-- Le passage prend effet **a la fin de votre periode de facturation en cours**
-- Vous conservez l'acces aux fonctionnalites de votre plan actuel jusque-la
-- Si vous avez plus de canaux connectes que ne le permet le nouveau plan, vous devrez en deconnecter certains avant que le changement ne prenne effet
+## Basculer entre mensuel et annuel
 
-## Changer la periode de facturation
+Choisissez **Passer à l’annuel** (ou sélectionnez l'autre période sur la carte d'une offre). Avant que vous ne confirmiez, la fenêtre affiche le montant et l'effet sur les crédits de ce cycle : vos crédits du plan deviennent le montant de la nouvelle période moins ce que vous avez déjà utilisé dans le cycle en cours. La facturation annuelle permet d'économiser jusqu'à 22 %.
 
-Passez de la facturation **mensuelle** a **annuelle** :
+## Évolution des crédits du plan
 
-1. Allez a la page **Facturation** → **Plans**
-2. Basculez entre Mensuel et Annuel
-3. Verifiez le changement de prix et l'impact sur les credits
-4. Confirmez le changement
+| Changement | Crédits du plan |
+|------------|-----------------|
+| Nouvel abonnement | Les crédits de l'offre pour la période sont ajoutés |
+| Renouvellement mensuel | Réinitialisés au montant mensuel de l'offre |
+| Renouvellement annuel | Réinitialisés à douze mois de crédits de l'offre |
+| Passage à une offre supérieure ou inférieure, ou changement de période | Montant de la nouvelle offre moins ce que vous avez déjà utilisé dans ce cycle (jamais en dessous de zéro) |
+| Résiliation | Retirés à la fin de la période payée |
 
-La facturation annuelle permet d'economiser jusqu'a 21 %. Le changement est ajuste au prorata automatiquement.
+Les crédits achetés ne sont jamais affectés par ces changements. Voir [Crédits IA](/fr/billing/credits).
 
-## Annuler votre abonnement
+## Paiement au Brésil
 
-Pour annuler :
+Au Brésil, vous pouvez payer en réais (R$) par carte ou par Pix, avec des prix fixés pour le Brésil. La devise (US$ ou R$) est définie par votre premier paiement. Avec Pix, changer d'offre ou de période de facturation peut ouvrir un nouveau paiement pour le prix plein de la nouvelle offre ; la fenêtre vous l'indique avant que vous ne confirmiez.
 
-1. Allez a la page **Facturation**
-2. Cliquez sur **Annuler l'abonnement**
-3. Fournissez un retour optionnel (cela nous aide a nous ameliorer)
-4. Confirmez l'annulation
+## Moyen de paiement et reçus
 
-### Ce qui se passe lors de l'annulation
+Dans **Paiement et reçus**, vous voyez :
 
-- Vous **conservez l'acces** aux fonctionnalites de votre plan jusqu'a la fin de la periode payee
-- Apres la fin de la periode, votre compte revient au **plan Gratuit**
-- **Les credits achetes ne sont jamais perdus** — ils restent sur votre compte
-- **Les credits du plan sont retires** — l'allocation mensuelle s'arrete
-- Vos donnees (posts, medias, analytiques) sont conservees
-- Les canaux connectes deviennent inactifs (vous ne pouvez pas publier, mais les donnees ne sont pas supprimees)
+- le **Moyen de paiement** enregistré et sa date d'expiration,
+- la date du **Prochain renouvellement**,
+- la **Devise** de facturation et les moyens acceptés,
+- votre utilisation du stockage,
+- les **Reçus** : chaque paiement avec sa date, sa description, son numéro, son statut et son montant. Téléchargez un reçu avec l'icône en fin de ligne.
 
-### Reactivation
+Pour changer de carte, cliquez sur **Modifier dans le portail Stripe**. Le portail Stripe s'ouvre dans un nouvel onglet, où vous pouvez aussi consulter les factures détaillées.
 
-Vous avez change d'avis ? Vous pouvez **reactiver** votre abonnement avant que l'annulation ne prenne effet :
+### Paiements refusés
 
-1. Allez a la page **Facturation**
-2. Cliquez sur **Reactiver l'abonnement**
-3. Votre plan reprend comme si vous n'aviez jamais annule
+Si un paiement de renouvellement est refusé, la page affiche **Paiement refusé**. Stripe réessaie automatiquement. Utilisez **Mettre à jour le paiement** pour changer de carte et conserver votre accès. Vos crédits achetés sont conservés.
 
-## Gerer les moyens de paiement
+## Résilier
 
-Pour mettre a jour votre carte de credit ou moyen de paiement :
+1. Dans **Paiement et reçus**, cliquez sur **Annuler l'Abonnement**.
+2. Dites-nous pourquoi vous partez (un court message est obligatoire) et cliquez sur **Je veux toujours annuler**.
 
-1. Allez a la page **Facturation**
-2. Cliquez sur **Gerer la facturation** (ouvre le portail de facturation Stripe)
-3. Mettez a jour vos informations de paiement dans l'interface securisee de Stripe
+Après la résiliation :
 
-## Consulter les factures
+- votre offre **reste active jusqu'à la fin de la période payée** ;
+- ensuite, votre équipe passe à l'offre **Free** ;
+- les **crédits du plan sont retirés** à la fin de la période ;
+- les **crédits achetés restent sur votre compte** et peuvent toujours servir à la création par IA ;
+- vos canaux cessent de publier (la suite réseaux sociaux ne fait pas partie de l'offre Free) ; vos posts, médias et historique sont conservés.
 
-Accedez a votre historique de factures :
+### Réactiver
 
-1. Allez a la page **Facturation**
-2. Cliquez sur **Factures** ou ouvrez le portail de facturation Stripe
-3. Telechargez les factures au format PDF pour vos archives
+Tant que la résiliation est programmée, un avis **Résiliation programmée** affiche la date de fin. Cliquez sur **Réactiver l’abonnement** pour conserver votre offre, vos canaux et vos crédits du plan comme si vous n'aviez jamais résilié.
 
 <CardGroup cols={2}>
-  <Card title="Plans" icon="credit-card" href="/billing/plans">
-    Comparer tous les plans disponibles.
+  <Card title="Offres" icon="credit-card" href="/fr/billing/plans">
+    Comparez les offres.
   </Card>
-  <Card title="Acheter des credits" icon="cart-shopping" href="/billing/purchasing-credits">
-    Acheter des packs de credits IA supplementaires.
+  <Card title="Acheter des crédits" icon="cart-shopping" href="/fr/billing/purchasing-credits">
+    Achetez des crédits et configurez la recharge automatique.
   </Card>
 </CardGroup>

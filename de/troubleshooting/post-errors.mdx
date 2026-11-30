@@ -1,103 +1,113 @@
 ---
-title: Fehler beim Veroeffentlichen von Beitraegen
-description: "Haeufige Probleme beim Veroeffentlichen von Beitraegen in sozialen Netzwerken — Fehlerstatus, fehlgeschlagene Beitraege und deren Behebung."
+title: Fehler beim Veröffentlichen
+description: "Warum ein Post nicht veröffentlicht wird, wie Sie den Fehler lesen und wie Sie ihn beheben und erneut senden."
 icon: triangle-exclamation
 ---
 
-Wenn ein Beitrag nicht veroeffentlicht werden kann, zeigt er im Kalender den Status **Fehler** an. Hier sind die haeufigsten Ursachen und deren Loesungen.
+Wenn ein Netzwerk einen Post ablehnt, zeigt der Post im Kalender **Fehlgeschlagen** und Sie erhalten eine Benachrichtigung. Die Fehlermeldung erklärt den Grund in verständlicher Sprache, gefolgt von der Originalmeldung des Netzwerks.
 
-## Mein Beitrag zeigt den Status "Fehler"
+## Den Fehler finden
 
-1. Oeffnen Sie den **Kalender**
-2. Klicken Sie auf den Beitrag mit dem Fehlersymbol
-3. Klicken Sie auf **Fehler anzeigen**, um die Fehlermeldung zu sehen
-4. Befolgen Sie die untenstehende Loesung je nach Fehler
+1. Öffnen Sie den **Kalender**. Die Übersichtsleiste oben zeigt fehlgeschlagene Posts mit einer Schaltfläche **Beheben**.
+2. Öffnen Sie den fehlgeschlagenen Post und klicken Sie auf **Fehler ansehen**.
+3. Folgen Sie unten der Lösung für den jeweiligen Grund und verwenden Sie dann die beim Post angebotene Aktion:
+   - **Erneut senden**: sendet den Post unverändert noch einmal,
+   - **Neu verbinden**: erneuert den Zugriff des Kanals,
+   - **Bearbeiten und erneut senden**: öffnet den Editor, damit Sie den Post vor dem erneuten Senden ändern können.
 
-## Kanal-Token abgelaufen
+Ein Post auf mehreren Kanälen schlägt nur auf den Kanälen mit einem Problem fehl. Die anderen sind bereits veröffentlicht, und Sie beheben und senden nur die fehlgeschlagenen erneut.
 
-**Symptome:** Der Beitrag schlaegt mit einem Autorisierungs- oder Token-Fehler fehl.
+## Der Kanal muss neu verbunden werden
 
-**Ursache:** OAuth-Tokens von sozialen Plattformen laufen regelmaessig ab (typischerweise alle 60 Tage bei Facebook/Instagram). Wenn der Token ablaeuft, kann Postzee nicht mehr in Ihrem Namen veroeffentlichen.
+**Was Sie sehen:** Der Fehler besagt, dass der Zugriff abgelaufen ist, widerrufen wurde oder eine Berechtigung fehlt, und der Post bietet **Neu verbinden** an.
 
-**Loesung:**
-1. Gehen Sie zu **Kanaele**
-2. Finden Sie den Kanal, der "Erneute Verbindung erforderlich" anzeigt
-3. Klicken Sie auf **Erneut verbinden**
-4. Schliessen Sie den Autorisierungsvorgang ab
-5. Planen Sie den fehlgeschlagenen Beitrag neu
+**Warum:** Netzwerke lassen den Zugriff von Zeit zu Zeit ablaufen (zum Beispiel nach einer Passwortänderung oder wenn ein Token sein Ablaufdatum erreicht), oder eine Berechtigung wurde beim Login nicht erteilt.
+
+**Lösung:**
+1. Klicken Sie auf **Neu verbinden** (oder gehen Sie zu **Kanäle** und verbinden Sie den Kanal neu).
+2. Melden Sie sich mit demselben Konto an, zu dem der Kanal gehört, und bestätigen Sie alle Berechtigungen.
+3. Verwenden Sie zurück im Kalender **Erneut senden** für den fehlgeschlagenen Post.
 
 <Note>
-Postzee sendet Ihnen eine Benachrichtigung, wenn ein Kanal erneut verbunden werden muss. Verbinden Sie ihn erneut, bevor Ihr naechster geplanter Beitrag faellig ist, um Fehler zu vermeiden.
+Postzee warnt Sie, wenn ein Kanal den Zugriff verliert: Die Seite Kanäle zeigt, wie viele geplante Posts pausiert sind, und der Kalender markiert Posts, die fehlschlagen werden. Verbinden Sie den Kanal vor deren Veröffentlichungszeitpunkt neu, um Fehler zu vermeiden.
 </Note>
 
-## Inhalt von der Plattform abgelehnt
+## Der Kanal ist deaktiviert
 
-**Symptome:** Der Beitrag schlaegt mit einem Inhaltsrichtlinien- oder Moderationsfehler fehl.
+**Warum:** Jemand in Ihrem Team hat den Kanal deaktiviert.
 
-**Ursache:** Die soziale Plattform (Instagram, TikTok usw.) hat festgestellt, dass der Inhalt gegen ihre Community-Richtlinien verstoesst.
+**Lösung:** Öffnen Sie auf der Seite Kanäle das Kanalmenü und wählen Sie **Kanal aktivieren** (Ihr Plan braucht einen freien Platz). Senden Sie den Post dann erneut.
 
-**Loesung:**
-1. Ueberpruefen Sie die Fehlermeldung auf spezifische Details
-2. Bearbeiten Sie den Beitragsinhalt — entfernen Sie markierten Text oder Medien
-3. Planen Sie den Beitrag neu
+## Text oder Medien verstoßen gegen eine Regel des Netzwerks
 
-Haeufige Gruende fuer die Ablehnung:
-- Explizite oder sensible Inhalte
-- Urheberrechtlich geschuetzte Musik in Videos
-- Spam-aehnlicher Text oder uebermassige Hashtags
-- Textueberlagerungen, die zu viel des Bildes bedecken (Instagram)
+**Was Sie sehen:** Die Bildunterschrift ist zu lang, es gibt zu viele Hashtags oder Mediendateien, oder das Medium hat ein nicht unterstütztes Format, eine unzulässige Größe, Dauer oder ein unzulässiges Seitenverhältnis.
 
-## Nicht unterstuetztes Medienformat
+**Lösung:** Verwenden Sie **Bearbeiten und erneut senden**, passen Sie den Post an und senden Sie ihn erneut. Der Editor warnt Sie vor den meisten dieser Limits bereits vor dem Veröffentlichen:
 
-**Symptome:** Der Beitrag schlaegt mit einem Format- oder Dateifehler fehl.
+| Netzwerk | Bildunterschrift | Medien pro Post |
+|----------|------------------|-----------------|
+| Instagram | 2.200 Zeichen, 30 Hashtags | bis zu 20 |
+| TikTok | 2.200 Zeichen | bis zu 35 Fotos |
+| LinkedIn | 3.000 Zeichen | bis zu 20 |
+| Facebook | 63.206 Zeichen | bis zu 10 |
+| Bluesky | 300 Zeichen | bis zu 4 |
+| X | abhängig vom Konto | bis zu 4 |
 
-**Ursache:** Das Medienformat wird von der Plattform nicht unterstuetzt.
+Upload-Formate: Bilder als JPG, PNG, WebP oder GIF; Videos als MP4, MOV oder WebM. Jedes Netzwerk hat außerdem eigene Regeln für Videolänge und Proportionen (zum Beispiel sind Instagram Stories und Reels vertikale Videos).
 
-**Loesung:**
-- **Videos:** Muessen im **MP4**-Format vorliegen. Konvertieren Sie andere Formate (MOV, AVI, MKV) vor dem Hochladen in MP4.
-- **Bilder:** Verwenden Sie **JPG, PNG oder WebP**. Die meisten Plattformen akzeptieren kein BMP, TIFF oder SVG.
-- Ueberpruefen Sie plattformspezifische Einschraenkungen (z.B. erfordert TikTok Videos zwischen 3-60 Sekunden)
+## Inhalt vom Netzwerk abgelehnt
 
-## Beitrag veroeffentlicht, wird aber als Fehler angezeigt
+**Warum:** Die Moderation des Netzwerks hat den Inhalt beanstandet (heikle Inhalte, urheberrechtlich geschützte Musik, spamähnlicher Text) oder ihn als Duplikat eines kürzlich veröffentlichten Posts erkannt.
 
-**Symptome:** Der Beitrag erschien tatsaechlich im sozialen Netzwerk, aber Postzee zeigt ihn als "Fehler" an.
+**Lösung:** Lesen Sie die Meldung des Netzwerks, ändern Sie Text oder Medien und verwenden Sie **Bearbeiten und erneut senden**.
 
-**Ursache:** Die Plattform hat den Beitrag akzeptiert, aber ein unerwartetes Antwortformat zurueckgegeben. Dies ist selten und wird normalerweise durch voruebergehende API-Probleme verursacht.
+## Zu viele Posts in kurzer Zeit
 
-**Loesung:**
-- Ueberpruefen Sie das soziale Netzwerk direkt, um zu bestaetigten, dass der Beitrag online ist
-- Der Beitrag bleibt in Postzee als "Fehler" bestehen, aber es ist keine Aktion erforderlich
-- Wenn dies haeufig vorkommt, kontaktieren Sie den Support
+**Was Sie sehen:** „rate limit“, „too many requests“ oder ein erreichtes Tageslimit (zum Beispiel das tägliche Post-Limit eines TikTok-Kontos).
 
-## Rate-Limit ueberschritten
+**Lösung:** Warten Sie und senden Sie später erneut, und verteilen Sie Ihre geplanten Posts in diesem Netzwerk zeitlich besser.
 
-**Symptome:** Mehrere Beitraege schlagen in kurzer Zeit fehl, die Fehlermeldung erwaehnt "Rate-Limit" oder "zu viele Anfragen".
+## Nicht genug Credits zum Posten auf X
 
-**Ursache:** Sie veroeffentlichen zu viele Beitraege in kurzer Zeit. Jede Plattform hat Limits fuer die Anzahl der Beitraege pro Stunde/Tag.
+**Warum:** Jeder Post auf X verbraucht Postzee-Credits (40 pro Post, 400, wenn der Text einen Link enthält), und das Guthaben war zu niedrig. Es wurde nichts veröffentlicht.
 
-**Loesung:**
-- Verteilen Sie Ihre geplanten Beitraege (mindestens 5-10 Minuten Abstand)
-- Reduzieren Sie die Anzahl der Beitraege pro Tag fuer diese Plattform
-- Warten Sie 1-2 Stunden und planen Sie die fehlgeschlagenen Beitraege neu
+**Lösung:** [Kaufen Sie Credits](/de/billing/purchasing-credits) oder schalten Sie das automatische Aufladen ein und senden Sie dann erneut.
 
-## Beitrag war geplant, wurde aber nie veroeffentlicht
+## Instagram-Test-Reel nicht akzeptiert
 
-**Symptome:** Der Beitrag bleibt im Status "Geplant", auch nachdem die Veroeffentlichungszeit verstrichen ist.
+**Warum:** Instagram akzeptiert Test-Reels nur von professionellen Konten mit mindestens 200 Followern und mit einem einzelnen Video. Es wurde nichts veröffentlicht.
 
-**Ursache:** Der Kanal war zum Zeitpunkt der Veroeffentlichung getrennt oder deaktiviert.
+**Lösung:** Wählen Sie in den Post-Details **Als normales Reel veröffentlichen**, oder bearbeiten Sie den Post und wählen Sie einen anderen Instagram-Kanal.
 
-**Loesung:**
-1. Ueberpruefen Sie, ob der Kanal in **Kanaele** verbunden und aktiv ist
-2. Verbinden Sie ihn bei Bedarf erneut
-3. Planen Sie den Beitrag auf einen zukuenftigen Zeitpunkt um
+## TikTok verlangt eine Prüfung
 
-<Warning>
-Beitraege koennen nicht rueckwirkend veroeffentlicht werden. Wenn ein geplanter Beitrag sein Zeitfenster verpasst hat, muessen Sie ihn auf ein neues Datum/eine neue Uhrzeit umplanen.
-</Warning>
+**Warum:** TikTok verlangt, dass Sie seine Optionen (Privatsphäre, Interaktionen, Offenlegung) für jeden Post bestätigen.
 
-## Immer noch Probleme?
+**Lösung:** Öffnen Sie den Post, prüfen Sie die TikTok-Einstellungen im Editor und planen oder veröffentlichen Sie erneut.
 
-Wenn keine der oben genannten Loesungen funktioniert:
-1. Lesen Sie die Fehlermeldung sorgfaeltig — sie enthaelt oft spezifische Hinweise
-2. Versuchen Sie, den betroffenen Kanal zu trennen und erneut zu verbinden
-3. Kontaktieren Sie den Support ueber das Chat-Widget mit der Fehlermeldung
+## Der Post ist „Verspätet“
+
+**Was Sie sehen:** Der Veröffentlichungszeitpunkt ist verstrichen und der Post zeigt weiterhin **Verspätet**.
+
+**Warum:** Meist war ein Kanal zum Veröffentlichungszeitpunkt getrennt oder deaktiviert.
+
+**Lösung:** Prüfen Sie den Kanal auf der Seite Kanäle (neu verbinden oder wieder aktivieren) und verwenden Sie dann **Jetzt veröffentlichen** oder planen Sie den Post neu.
+
+## Das Netzwerk ist vorübergehend nicht verfügbar
+
+**Warum:** Die API des Netzwerks hatte einen Fehler oder hat zu lange gebraucht, um die Medien zu verarbeiten.
+
+**Lösung:** Warten Sie einige Minuten und verwenden Sie **Erneut senden**.
+
+## Schlägt es weiterhin fehl?
+
+Wenn derselbe Fehler immer wieder auftritt, kontaktieren Sie den Support im In-App-Chat oder unter **support@postzee.app** und senden Sie die unter **Fehler ansehen** angezeigte Fehlermeldung mit.
+
+<CardGroup cols={2}>
+  <Card title="Lebenszyklus eines Posts" icon="arrows-rotate" href="/de/calendar/post-lifecycle">
+    Status und wie Fehler behandelt werden.
+  </Card>
+  <Card title="Probleme mit Kanalverbindungen" icon="plug-circle-exclamation" href="/de/troubleshooting/channel-problems">
+    Verbindungsprobleme beheben.
+  </Card>
+</CardGroup>

@@ -1,125 +1,90 @@
 ---
-title: Ciclo de Vida del Post
+title: Ciclo de vida de las publicaciones
+description: "Qué le pasa a una publicación desde el borrador hasta que se publica, cómo se informan y corrigen los fallos y cómo se siguen los Reels de prueba de Instagram."
 icon: arrows-rotate
 ---
 
-Cada post en Postzee sigue un ciclo de vida desde la creación hasta la publicación. Comprender estos estados te ayuda a gestionar tu flujo de contenido y resolver problemas.
+Cada publicación pasa por algunos estados entre el momento en que la guardas y el momento en que está en línea. Conocerlos te ayuda a detectar problemas a tiempo y a resolverlos rápido.
 
-## Estados del post
-
-Un post progresa a través de estos estados:
+## Estados
 
 ```
-Borrador → Programado → Cola → Publicado
-                           └→ Error
+Draft → Scheduled → Publishing → Published
+                         ├→ Late (time passed, not sent yet)
+                         └→ Failed
 ```
 
-| Estado | Color | Descripción |
-|--------|-------|-------------|
-| **Borrador** | Gris | El post está guardado pero no programado. No se publicará hasta que lo programes. |
-| **Programado** | Azul | El post está configurado para publicarse en una fecha/hora específica. Esperando el momento programado. |
-| **Cola** | Azul | La hora programada ha llegado. El post está siendo procesado y enviado a la API de la plataforma. |
-| **Publicado** | Morado | El post fue entregado exitosamente a la plataforma. Está en línea. |
-| **Error** | Rojo | El post falló al publicarse. Revisa los detalles del error para conocer la razón. |
+| Estado | Qué significa | Qué puedes hacer |
+|--------|---------------|------------------|
+| **Borrador** | Guardada sin fecha, o con fecha pero sin programar | Editar, programar, duplicar, eliminar |
+| **Programado** | Esperando su hora | Editar, reprogramar, arrastrar, mover a borrador, duplicar, eliminar |
+| **Publicando** | Llegó su hora y Postzee la está enviando | Espera un momento. No se puede editar ni eliminar mientras se envía |
+| **Atrasado** | Su hora pasó hace más de unos minutos y no salió | **Publicar ahora**, editar, reprogramar, eliminar |
+| **Publicado** | En línea en la red | **Editar copia**, duplicar, **Ver en [red]**, eliminar del calendario |
+| **Falló** | La red la rechazó o no se pudo enviar | **Ver error**, **Reenviar**, **Editar y reenviar**, **Reconectar**, eliminar |
 
-## Transiciones de estado
+## Publicaciones en varios canales
 
-### De Borrador a Programado
+Una publicación enviada a varios canales se procesa **canal por canal**:
 
-Cuando estableces una fecha/hora y haces clic en **Programar**, el post pasa de Borrador a Programado. Aparece en tu Calendario con un indicador azul.
+- cada canal publica por su cuenta, así que un fallo en uno no detiene a los demás;
+- el calendario muestra una sola tarjeta con un estado combinado, por ejemplo "1 de 3 falló";
+- corriges y reenvías solo los canales que fallaron.
 
-Aún puedes editar el contenido y reprogramar mientras esté en este estado.
+**Ejemplo:** programas una publicación para Instagram, LinkedIn y X. Instagram y LinkedIn publican; X falla porque el canal necesita reconexión. Reconecta X y luego usa **Reenviar** en ese canal. Instagram y LinkedIn no se tocan.
 
-### De Programado a Cola
+## Cuando una publicación falla
 
-A la hora programada, el post entra automáticamente en la Cola. Los workers en segundo plano de Postzee lo recogen e inician el proceso de publicación.
+1. Recibes una notificación en la campana (y un email si activaste **Email en caso de fallo**, consulta [Preferencias](/es/settings/preferences)).
+2. En el Calendario, la banda de resumen muestra las publicaciones fallidas con un botón **Resolver**.
+3. Abre la publicación y usa **Ver error** para ver el motivo en lenguaje claro, seguido del mensaje de la propia red.
+4. Corrige la causa y luego:
+   - **Reenviar** cuando la publicación puede salir tal como está (por ejemplo, después de un error temporal de la red),
+   - **Reconectar** cuando el acceso del canal expiró o falta un permiso,
+   - **Editar y reenviar** cuando hay que cambiar el contenido (texto demasiado largo, medio no compatible, políticas).
 
-Esta transición es automática — no se requiere acción de tu parte.
-
-### De Cola a Publicado
-
-El worker envía tu contenido a la API de la plataforma (Instagram, TikTok, LinkedIn, etc.). Si tiene éxito, el post pasa a Publicado y el indicador morado aparece en tu Calendario.
-
-### De Cola a Error
-
-Si la API de la plataforma rechaza el post o hay un problema de conexión, el post pasa al estado Error. La razón específica del error se guarda para que puedas diagnosticar el problema.
-
-## Qué puedes hacer en cada estado
-
-| Acción | Borrador | Programado | Publicado | Error |
-|--------|:---:|:---:|:---:|:---:|
-| Editar contenido | Sí | Sí | — | — |
-| Reprogramar | Sí | Sí | — | — |
-| Arrastrar en calendario | Sí | Sí | — | — |
-| Eliminar | Sí | Sí | Sí | Sí |
-| Reintentar | — | — | — | Sí |
-| Ver detalles | Sí | Sí | Sí | Sí |
-
-## Manejar errores
-
-Cuando un post falla, así es como puedes solucionarlo:
-
-1. Encuentra el post en tu Calendario (tiene un indicador rojo)
-2. Haz clic en él para ver los **detalles del error**
-3. Corrige el problema subyacente según la razón del error
-4. Haz clic en **Reintentar** para intentar publicar nuevamente
-
-### Razones de error comunes
-
-| Error | Causa | Solución |
-|-------|-------|----------|
-| **Canal desconectado** | Token OAuth expirado o revocado | Ve a **Canales** → reconecta la cuenta |
-| **Canal deshabilitado** | El canal fue deshabilitado manualmente | Ve a **Canales** → habilita el canal |
-| **Contenido rechazado** | La plataforma rechazó el contenido (formato, tamaño, política) | Edita el post para cumplir con los requisitos de la plataforma |
-| **Límite de tasa** | Demasiados posts enviados a la plataforma en poco tiempo | Espera unos minutos y reintenta |
-| **Cuenta bloqueada** | Tu cuenta de Postzee tiene un problema de facturación o política | Revisa el estado de tu cuenta en **Configuración** |
-
-## Comportamiento de posts multicanal
-
-Cuando publicas en múltiples canales simultáneamente:
-
-- Cada canal se procesa de forma independiente
-- Si un canal falla, los demás se publican exitosamente
-- Los canales fallidos muestran un estado de Error — puedes reintentarlos individualmente
-- Todos los posts del mismo grupo comparten un **ID de grupo** que los vincula
-
-### Ejemplo
-
-Programas un post para Instagram, LinkedIn y X (Twitter) a las 10:00 AM:
-
-| Canal | Resultado | Estado |
-|---------|--------|--------|
-| Instagram | Entregado exitosamente | Publicado |
-| LinkedIn | Entregado exitosamente | Publicado |
-| X (Twitter) | Token expirado | Error |
-
-En este caso, solo necesitas reconectar tu cuenta de X (Twitter) y reintentar ese único post. Instagram y LinkedIn ya están en línea.
-
-## Eliminación
-
-Cuando eliminas un post:
-
-- **Borrador / Programado** — el post se elimina de tu Calendario. Nada fue publicado.
-- **Publicado** — el post se elimina del Calendario de Postzee, pero el contenido **permanece en línea en la plataforma**. Para eliminarlo de la plataforma, necesitas borrarlo directamente desde Instagram, LinkedIn, etc.
-- **Error** — el post se elimina. Como nunca fue publicado, no hay nada que limpiar.
+Los motivos más comunes y sus soluciones están en [Errores al publicar](/es/troubleshooting/post-errors).
 
 <Note>
-Eliminar un post en Postzee no lo elimina de la plataforma de redes sociales. Si un post ya fue publicado, debes eliminarlo directamente desde la plataforma.
+Si un canal necesita reconexión, cada publicación todavía programada en él queda marcada en el Calendario antes de su hora, y la página de Canales muestra cuántas publicaciones están en pausa. Reconecta antes de la hora de publicación para evitar fallos.
 </Note>
 
-## Comentarios en posts
+## Eliminar
 
-Los miembros del equipo pueden dejar comentarios en cualquier post para colaborar:
+- **Borrador, programada o atrasada**: la publicación se elimina y no se publicará. Puedes deshacerlo durante unos segundos.
+- **Publicado**: la publicación se elimina solo de Postzee. **Sigue en línea en la red**. Elimínala en la app de la red si quieres que desaparezca.
+- **Falló**: la publicación se elimina. No se publicó nada en los canales que fallaron.
 
-- Abre un post desde el Calendario
-- Agrega un comentario en la sección de comentarios
-- Los comentarios son visibles para todos los miembros del equipo
+Eliminar una publicación la quita de todos los canales en los que estaba programada. Para mantenerla en algunos canales, edita la publicación y quita los canales que ya no quieras.
+
+## Publicaciones recurrentes
+
+Una publicación con **Repetir publicación** activado se vuelve a publicar en el intervalo elegido. En el Calendario, cambiar su fecha o eliminarla afecta a toda la serie, por eso las publicaciones recurrentes no se pueden arrastrar ni mover a borrador una ocurrencia a la vez.
+
+## Reels de prueba de Instagram
+
+Un Reel de prueba se muestra principalmente a personas que todavía no te siguen y no aparece en tu perfil mientras es una prueba. Lo activas en la configuración de Instagram del editor (consulta [Configuración de plataforma](/es/channels/platform-settings)).
+
+Después de publicar, la publicación muestra un marcador **Prueba** en el Calendario y su detalle muestra el **Resultado de la prueba**:
+
+- los primeros números llegan unas 24 horas después de publicar: visualizaciones, alcance, me gusta, compartidos, guardados y tiempo de reproducción;
+- el resultado se compara con tus pruebas anteriores o con tus Reels normales;
+- puedes **Actualizar** los números de vez en cuando.
+
+Cómo termina la prueba depende del modo elegido al publicar:
+
+| Modo | Qué pasa |
+|------|----------|
+| **Automático** | Si el Reel funciona bien en las primeras 72 horas, Instagram también lo muestra a tus seguidores |
+| **Manual** | Tú decides. Usa **Compartir con seguidores** para obtener un código QR que abre el Reel en la app de Instagram, donde lo compartes |
+
+Si Instagram rechaza la prueba (por ejemplo, la cuenta tiene menos de 200 seguidores o no es una cuenta profesional), no se publica nada. El detalle ofrece entonces **Publicar como Reel normal**.
 
 <CardGroup cols={2}>
-  <Card title="Resumen del Calendario" icon="calendar" href="/calendar/overview">
-    Navega y gestiona tu calendario de contenido.
+  <Card title="Visión general del Calendario" icon="calendar" href="/es/calendar/overview">
+    Encuentra y gestiona tus publicaciones.
   </Card>
-  <Card title="Conectar Canales" icon="plug" href="/channels/connecting">
-    Soluciona problemas de conexión de canales.
+  <Card title="Errores al publicar" icon="triangle-exclamation" href="/es/troubleshooting/post-errors">
+    Motivos y soluciones para publicaciones fallidas.
   </Card>
 </CardGroup>

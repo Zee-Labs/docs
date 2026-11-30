@@ -1,125 +1,90 @@
 ---
-title: Cycle de Vie d'un Post
+title: Cycle de vie d'un post
+description: "Ce qui arrive à un post du brouillon à la publication, comment les échecs sont signalés et corrigés, et comment les Reels test Instagram sont suivis."
 icon: arrows-rotate
 ---
 
-Chaque post dans Postzee suit un cycle de vie de la création à la publication. Comprendre ces statuts vous aide à gérer votre pipeline de contenu et à résoudre les problèmes.
+Chaque post passe par plusieurs statuts entre le moment où vous l'enregistrez et celui où il est en ligne. Les connaître vous aide à repérer les problèmes tôt et à les corriger rapidement.
 
-## Statuts d'un post
-
-Un post progresse à travers ces statuts :
+## Statuts
 
 ```
-Brouillon → Programmé → File d'attente → Publié
-                              └→ Erreur
+Draft → Scheduled → Publishing → Published
+                         ├→ Late (time passed, not sent yet)
+                         └→ Failed
 ```
 
-| Statut | Couleur | Description |
-|--------|---------|-------------|
-| **Brouillon** | Gris | Le post est enregistré mais non programmé. Il ne sera pas publié tant que vous ne le programmez pas. |
-| **Programmé** | Bleu | Le post est prévu pour publication à une date/heure spécifique. En attente du moment programmé. |
-| **File d'attente** | Bleu | L'heure programmée est arrivée. Le post est en cours de traitement et d'envoi à l'API de la plateforme. |
-| **Publié** | Violet | Le post a été livré avec succès à la plateforme. Il est en ligne. |
-| **Erreur** | Rouge | Le post n'a pas pu être publié. Consultez les détails de l'erreur pour la raison. |
+| Statut | Signification | Ce que vous pouvez faire |
+|--------|---------------|--------------------------|
+| **Brouillon** | Enregistré sans date, ou avec une date mais non programmé | Modifier, programmer, dupliquer, supprimer |
+| **Programmé** | En attente de son heure | Modifier, reprogrammer, faire glisser, passer en brouillon, dupliquer, supprimer |
+| **Publication** | Son heure est arrivée et Postzee l'envoie | Patientez un instant. Il ne peut être ni modifié ni supprimé pendant l'envoi |
+| **En retard** | Son heure est passée depuis plus de quelques minutes et il n'est pas parti | **Publier maintenant**, modifier, reprogrammer, supprimer |
+| **Publié** | En ligne sur le réseau | **Modifier une copie**, dupliquer, **Voir sur [réseau]**, supprimer du calendrier |
+| **Échec** | Le réseau l'a refusé ou il n'a pas pu être envoyé | **Voir l'erreur**, **Renvoyer**, **Modifier et renvoyer**, **Reconnecter**, supprimer |
 
-## Transitions de statut
+## Posts sur plusieurs canaux
 
-### Brouillon vers Programmé
+Un post envoyé sur plusieurs canaux est traité **canal par canal** :
 
-Quand vous définissez une date/heure et cliquez sur **Programmer le Post**, le post passe de Brouillon à Programmé. Il apparaît sur votre Calendrier avec un indicateur bleu.
+- chaque canal publie de son côté, donc un échec sur l'un n'arrête pas les autres ;
+- le calendrier affiche une seule carte avec un statut combiné, par exemple « 1 sur 3 en échec » ;
+- vous corrigez et renvoyez uniquement les canaux en échec.
 
-Vous pouvez encore modifier le contenu et reprogrammer dans ce statut.
+**Exemple :** vous programmez un post pour Instagram, LinkedIn et X. Instagram et LinkedIn publient ; X échoue parce que le canal doit être reconnecté. Reconnectez X, puis utilisez **Renvoyer** sur ce canal. Instagram et LinkedIn ne sont pas touchés.
 
-### Programmé vers File d'attente
+## Quand un post échoue
 
-À l'heure programmée, le post entre automatiquement dans la File d'attente. Les workers en arrière-plan de Postzee le prennent en charge et commencent le processus de publication.
+1. Vous recevez une notification dans la **cloche** (et un e-mail si vous avez activé **Email en cas d'échec**, voir [Préférences](/fr/settings/preferences)).
+2. Dans le Calendrier, le bandeau récapitulatif affiche les posts en échec avec un bouton **Résoudre**.
+3. Ouvrez le post et utilisez **Voir l'erreur** pour lire la raison en langage clair, suivie du message du réseau lui-même.
+4. Corrigez la cause, puis :
+   - **Renvoyer** lorsque le post peut partir tel quel (par exemple après une erreur temporaire du réseau),
+   - **Reconnecter** lorsque l'accès du canal a expiré ou qu'une autorisation manque,
+   - **Modifier et renvoyer** lorsque le contenu doit changer (texte trop long, média non pris en charge, règles du réseau).
 
-Cette transition est automatique — aucune action de votre part n'est nécessaire.
+Les causes les plus fréquentes et leurs solutions sont listées dans [Erreurs de publication](/fr/troubleshooting/post-errors).
 
-### File d'attente vers Publié
-
-Le worker envoie votre contenu à l'API de la plateforme (Instagram, TikTok, LinkedIn, etc.). En cas de succès, le post passe à Publié et l'indicateur violet apparaît sur votre Calendrier.
-
-### File d'attente vers Erreur
-
-Si l'API de la plateforme rejette le post ou qu'un problème de connexion survient, le post passe au statut Erreur. La raison spécifique de l'erreur est enregistrée pour que vous puissiez diagnostiquer le problème.
-
-## Ce que vous pouvez faire à chaque statut
-
-| Action | Brouillon | Programmé | Publié | Erreur |
-|--------|:---:|:---:|:---:|:---:|
-| Modifier le contenu | Oui | Oui | — | — |
-| Reprogrammer | Oui | Oui | — | — |
-| Glisser sur le calendrier | Oui | Oui | — | — |
-| Supprimer | Oui | Oui | Oui | Oui |
-| Réessayer | — | — | — | Oui |
-| Voir les détails | Oui | Oui | Oui | Oui |
-
-## Gestion des erreurs
-
-Quand un post échoue, voici comment le corriger :
-
-1. Trouvez le post sur votre Calendrier (il a un indicateur rouge)
-2. Cliquez dessus pour voir les **détails de l'erreur**
-3. Corrigez le problème sous-jacent en fonction de la raison de l'erreur
-4. Cliquez sur **Réessayer** pour tenter à nouveau la publication
-
-### Raisons d'erreur courantes
-
-| Erreur | Cause | Solution |
-|--------|-------|----------|
-| **Canal déconnecté** | Token OAuth expiré ou révoqué | Allez dans **Canaux** → reconnectez le compte |
-| **Canal désactivé** | Le canal a été manuellement désactivé | Allez dans **Canaux** → activez le canal |
-| **Contenu rejeté** | La plateforme a rejeté le contenu (format, taille, politique) | Modifiez le post pour correspondre aux exigences de la plateforme |
-| **Limite de débit** | Trop de posts envoyés à la plateforme en peu de temps | Attendez quelques minutes et réessayez |
-| **Compte bloqué** | Votre compte Postzee a un problème de facturation ou de politique | Vérifiez le statut de votre compte dans **Paramètres** |
-
-## Comportement des posts multi-canaux
-
-Quand vous publiez sur plusieurs canaux simultanément :
-
-- Chaque canal est traité indépendamment
-- Si un canal échoue, les autres publient quand même avec succès
-- Les canaux en échec affichent un statut Erreur — vous pouvez les réessayer individuellement
-- Tous les posts du même groupe partagent un **identifiant de groupe** les reliant ensemble
-
-### Exemple
-
-Vous programmez un post pour Instagram, LinkedIn et X (Twitter) à 10h00 :
-
-| Canal | Résultat | Statut |
-|-------|----------|--------|
-| Instagram | Livré avec succès | Publié |
-| LinkedIn | Livré avec succès | Publié |
-| X (Twitter) | Token expiré | Erreur |
-
-Dans ce cas, vous devez uniquement reconnecter votre compte X (Twitter) et réessayer ce seul post. Instagram et LinkedIn sont déjà en ligne.
+<Note>
+Si un canal doit être reconnecté, chaque post encore programmé sur ce canal est signalé dans le Calendrier avant son heure, et la page Canaux indique combien de posts sont en pause. Reconnectez avant l'heure de publication pour éviter les échecs.
+</Note>
 
 ## Suppression
 
-Quand vous supprimez un post :
+- **Brouillon, programmé ou en retard** : le post est supprimé et ne sera pas publié. Vous pouvez annuler pendant quelques secondes.
+- **Publié** : le post est supprimé de Postzee uniquement. Il **reste en ligne sur le réseau**. Supprimez-le dans l'application du réseau si vous voulez qu'il disparaisse.
+- **Échec** : le post est supprimé. Rien n'a été publié sur les canaux en échec.
 
-- **Brouillon / Programmé** — le post est retiré de votre Calendrier. Rien n'a été publié.
-- **Publié** — le post est retiré du Calendrier de Postzee, mais le contenu **reste en ligne sur la plateforme**. Pour le retirer de la plateforme, vous devez le supprimer directement depuis Instagram, LinkedIn, etc.
-- **Erreur** — le post est supprimé. Puisqu'il n'a jamais été publié, il n'y a rien à nettoyer.
+Supprimer un post le retire de tous les canaux sur lesquels il était programmé. Pour le conserver sur certains canaux, modifiez plutôt le post et retirez les canaux dont vous ne voulez plus.
 
-<Note>
-Supprimer un post dans Postzee ne le supprime pas de la plateforme de réseaux sociaux. Si un post a déjà été publié, vous devez le retirer directement depuis la plateforme.
-</Note>
+## Posts récurrents
 
-## Commentaires sur les posts
+Un post avec **Répéter la publication** activé est republié à l'intervalle choisi. Dans le Calendrier, modifier sa date ou le supprimer affecte toute la série : les posts récurrents ne peuvent donc pas être déplacés ni passés en brouillon une occurrence à la fois.
 
-Les membres de l'équipe peuvent laisser des commentaires sur n'importe quel post pour la collaboration :
+## Reels test Instagram
 
-- Ouvrez un post depuis le Calendrier
-- Ajoutez un commentaire dans la section de commentaires
-- Les commentaires sont visibles par tous les membres de l'équipe
+Un Reel test est montré principalement à des personnes qui ne vous suivent pas encore, et n'apparaît pas sur votre profil tant qu'il est en test. Vous l'activez dans les paramètres Instagram de l'éditeur (voir [Paramètres de plateforme](/fr/channels/platform-settings)).
+
+Après la publication, le post affiche un marqueur **Test** dans le Calendrier et son détail présente le **Résultat du test** :
+
+- les premiers chiffres arrivent environ 24 heures après la publication : vues, couverture, mentions J'aime, partages, enregistrements et durée de visionnage ;
+- le résultat est comparé à vos tests précédents ou à vos Reels classiques ;
+- vous pouvez **Actualiser** les chiffres de temps en temps.
+
+La façon dont le test se termine dépend du mode choisi à la publication :
+
+| Mode | Ce qui se passe |
+|------|-----------------|
+| **Automatique** | Si le Reel fonctionne bien pendant les 72 premières heures, Instagram le montre aussi à vos abonnés |
+| **Manuel** | C'est vous qui décidez. Utilisez **Partager avec les abonnés** pour obtenir un QR code qui ouvre le Reel dans l'application Instagram, où vous le partagez |
+
+Si Instagram refuse le test (par exemple, le compte a moins de 200 abonnés ou n'est pas un compte professionnel), rien n'est publié. Le détail propose alors **Publier en Reel classique**.
 
 <CardGroup cols={2}>
-  <Card title="Vue d'ensemble du Calendrier" icon="calendar" href="/calendar/overview">
-    Naviguez et gérez votre calendrier de contenu.
+  <Card title="Vue d'ensemble du calendrier" icon="calendar" href="/fr/calendar/overview">
+    Retrouvez et gérez vos posts.
   </Card>
-  <Card title="Connexion des Canaux" icon="plug" href="/channels/connecting">
-    Corrigez les problèmes de connexion des canaux.
+  <Card title="Erreurs de publication" icon="triangle-exclamation" href="/fr/troubleshooting/post-errors">
+    Causes et solutions des posts en échec.
   </Card>
 </CardGroup>

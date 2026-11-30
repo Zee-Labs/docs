@@ -1,133 +1,103 @@
 ---
 title: Connecting Channels
+description: "Connect your social accounts with each network's official login, send a connection link to a customer, and reconnect channels when access expires."
 icon: plug
 ---
 
-Connect your social media accounts to Postzee so you can publish content from one dashboard. Each platform uses a secure OAuth authorization flow — Postzee never sees or stores your password.
+Postzee connects to each network through its **official login**. You sign in on the network's own page and choose what Postzee may do. Postzee never sees your social media passwords.
 
-## How to connect a channel
+## Connect a channel
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel**
-3. Select the platform you want to connect (e.g., Instagram, LinkedIn, TikTok)
-4. You'll be redirected to the platform's login page
-5. Log in and **authorize** Postzee to access your account
-6. You're redirected back to Postzee — your channel is now connected
+1. Go to **Publish** > **Channels**.
+2. Click **Connect a network**.
+3. Choose the network. The list is split into **Social networks**, **Communities** and **Blogs and newsletters**, and shows how many slots your plan has left.
+4. Sign in on the network and approve the access.
+5. If the network asks you to choose a page, profile, business or location, pick it in the window that opens.
+6. The channel appears on the Channels page, ready to use.
 
 <Note>
-Some platforms (like Instagram and Facebook) share the same authorization flow via Facebook Business. Connecting one may give you access to connect the other.
+**Threads** and **Google Business Profile** are marked **Soon**: they are waiting for approval from Meta and Google and cannot be connected yet.
 </Note>
 
-## Platform-specific instructions
+## How each kind of network connects
+
+| Kind | Examples | How it works |
+|------|----------|--------------|
+| Official login | Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Pinterest, Reddit, VK | You sign in on the network and approve access |
+| Choose a page or profile after login | Facebook (Page), Instagram (via Facebook), LinkedIn (company page) | After login, you pick which page or profile to connect |
+| Your own instance | Mastodon | You enter your instance address (for example `https://mastodon.social`) before signing in |
+| Bot or command | Telegram | Add the Postzee bot as an admin of your group or channel, then send the command shown in Postzee |
+| Access details | Bluesky, Lemmy, WordPress, Medium, Dev.to, Hashnode, ListMonk, Nostr | You fill in the details asked for (for example handle and app password, site address or API key). They are stored encrypted |
+| Server or workspace | Discord, Slack | You approve the Postzee app in your server or workspace |
+| Farcaster | Warpcast | You sign in with Farcaster in a secure Neynar window |
+
+For the details of each network, see the [platform guides](/integrations/channels/instagram) and [Supported Platforms](/get-started/supported-platforms).
 
 ### Instagram
 
-1. Click **Add Channel** → **Instagram**
-2. Log in with your **Facebook** account (Instagram business profiles are managed through Facebook)
-3. Select the Instagram Business or Creator profile you want to connect
-4. Authorize the required permissions
-5. Your Instagram channel appears in the list
+There are two ways to connect Instagram:
 
-<Note>
-Instagram requires a **Business** or **Creator** profile connected to a Facebook Page. Personal Instagram accounts cannot be connected via the API.
-</Note>
+- **Instagram (Business via Facebook)**: for professional accounts linked to a Facebook Page. You sign in with Facebook and choose the Instagram account.
+- **Instagram Standalone (Professional account)**: sign in directly with Instagram, no Facebook Page needed.
 
-### Facebook
-
-1. Click **Add Channel** → **Facebook**
-2. Log in with your Facebook account
-3. Select the **Page** or **Group** you want to manage
-4. Authorize permissions
-5. Your Facebook channel is ready
-
-### TikTok
-
-1. Click **Add Channel** → **TikTok**
-2. Log in with your TikTok account
-3. Authorize Postzee
-4. Configure content disclosure settings (required by TikTok's API)
-5. Your TikTok channel is connected
+Personal Instagram accounts cannot be connected. Switch to a professional account (Business or Creator) in the Instagram app first.
 
 ### LinkedIn
 
-1. Click **Add Channel** → **LinkedIn**
-2. Log in with your LinkedIn account
-3. Choose between your **Personal Profile** or a **Company Page**
-4. Authorize permissions
-5. Your LinkedIn channel is ready
+Connect your **Personal profile** with **LinkedIn**, or a **Company page** with **LinkedIn Page** (you must be an admin of the page).
 
-### YouTube
+## Several accounts of the same network
 
-1. Click **Add Channel** → **YouTube**
-2. Log in with your Google account
-3. Select the YouTube channel you want to manage
-4. Authorize permissions
-5. Your YouTube channel is connected
+You can connect as many accounts of a network as your plan allows, for example two Instagram profiles and three LinkedIn pages. Each one uses one channel slot.
 
-### X (Twitter)
+## Connection link for customers
 
-1. Click **Add Channel** → **X (Twitter)**
-2. Log in with your X account
-3. Authorize Postzee
-4. Your X channel is ready
+If you manage a customer's social media, you don't need their password. Send them a **connection link**:
 
-### Other platforms
+1. On the Channels page, click **Link** next to a network in **Connect a network**, or **Connection link** on a customer group.
+2. Choose the **Network** and, optionally, the **Customer** the channel will belong to.
+3. Click **Create link** and **Copy link**.
+4. Send the link to your customer. They open it, sign in on the network and authorize their account. No Postzee account is needed.
+5. The channel appears on your Channels page, already inside the chosen customer.
 
-For platforms like Pinterest, Bluesky, Discord, Telegram, Slack, Reddit, Mastodon, and others — the flow is similar:
-
-1. Click **Add Channel** → select the platform
-2. Complete the platform's authorization or provide the required credentials
-3. The channel appears in your list
-
-Some platforms (Discord, Telegram, Slack) use **webhook-based** connections instead of OAuth — you'll be guided through the setup.
-
-For self-hosted platforms like **Mastodon** or **WordPress**, you'll need to provide your instance URL during setup.
-
-## Multiple accounts
-
-You can connect multiple accounts from the same platform. For example:
-
-- 2 Instagram Business profiles
-- 3 LinkedIn Company Pages
-- 1 TikTok account
-
-Each connection counts as one channel toward your plan's limit.
+Each link works **once** and expires after **24 hours**. If it expires, create another one.
 
 ## Reconnecting a channel
 
-OAuth tokens can expire or be revoked. When this happens, the channel shows a **Needs Reconnection** indicator.
+Networks expire or revoke access from time to time (for example after a password change, or when a token reaches its expiry date). When that happens:
+
+- the channel shows **Reconnect** on the Channels page,
+- an alert shows how many scheduled posts are paused,
+- the Calendar marks the posts that will fail,
+- you get a notification.
 
 To fix it:
 
-1. Go to **Channels** in the top navigation bar
-2. Find the channel with the reconnection warning
-3. Click **Reconnect**
-4. Complete the OAuth flow again
-5. The channel is restored with all its settings intact
-
-<Note>
-Scheduled posts for a disconnected channel will fail when their publish time arrives. Reconnect the channel before the scheduled time to avoid errors.
-</Note>
+1. Click **Reconnect** on the channel (or **Reconnect now** in the alert).
+2. Sign in on the network **with the same account** the channel belongs to and approve access again.
+3. The channel goes back to **Connected** and its scheduled posts go out as usual, with all its settings, customer and history kept.
 
 <Warning>
-If reconnection fails, the platform may require a fresh connection. In that case, **remove the channel** and **connect it again** from scratch. Your scheduled posts will need to be reassigned to the new channel.
+If you sign in with a different account of that network, Postzee does not change anything and tells you it is not this channel's account. Sign out of the other account on the network's site first. To add the other account as a new channel, use **Connect a network** instead.
 </Warning>
 
 ## Troubleshooting
 
-| Problem | Solution |
-|---------|----------|
-| Authorization fails | Make sure you're logging into the correct account on the platform |
-| Instagram not showing | Ensure your Instagram is a Business or Creator profile linked to a Facebook Page |
-| Channel shows "Needs Reconnection" | The token expired — click Reconnect to re-authorize |
-| Reconnection fails | The platform may require a fresh connection — remove the channel and connect it again |
-| Platform not in the list | Check [Supported Platforms](/get-started/supported-platforms) for the full list, or contact support |
+| Problem | What to do |
+|---------|------------|
+| The network is marked **Soon** | It is waiting for the platform's approval (Threads, Google Business Profile) |
+| "Plan limit reached" | Upgrade your plan or delete a channel. Disabled channels also use a slot |
+| Instagram account does not appear | It must be a professional account. With **Instagram (Business via Facebook)**, it must also be linked to a Facebook Page you manage |
+| No pages found after login | Make sure you approved all pages and businesses during login, and that you are an admin of the page |
+| Reconnect says it is not this channel's account | Sign in with the account the channel belongs to |
+
+More fixes in [Channel Connection Problems](/troubleshooting/channel-problems).
 
 <CardGroup cols={2}>
   <Card title="Channels Overview" icon="share-nodes" href="/channels/overview">
-    Manage and organize your connected channels.
+    Manage the channels you connected.
   </Card>
-  <Card title="Platform Settings" icon="gear" href="/channels/platform-settings">
-    Configure per-platform options after connecting.
+  <Card title="Customers" icon="users-rectangle" href="/channels/customers">
+    Group channels by customer.
   </Card>
 </CardGroup>

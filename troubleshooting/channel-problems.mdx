@@ -1,99 +1,96 @@
 ---
 title: Channel Connection Problems
-description: "Fix issues with connecting, reconnecting, and managing social media channels."
+description: "Fix problems connecting, reconnecting and managing social media channels."
 icon: plug-circle-exclamation
 ---
 
-## My channel shows "Needs Reconnection"
+## My channel shows "Reconnect"
 
-**Cause:** OAuth tokens expire periodically (usually every 60 days for Facebook/Instagram). When this happens, Postzee can no longer publish on your behalf.
-
-**Fix:**
-1. Go to **Channels**
-2. Find the channel with the warning indicator
-3. Click the **⋮** menu → **Reconnect**
-4. Complete the OAuth authorization flow
-5. Your channel is restored with all settings intact
-
-<Note>
-Scheduled posts for a disconnected channel will fail when their publish time arrives. Reconnect before the scheduled time to avoid errors.
-</Note>
-
-## Reconnection failed
-
-**Cause:** The platform may require a completely new connection instead of a reconnection. This can happen when the platform revokes your previous authorization entirely.
+**Why:** the network's access expired or was revoked (for example after a password change, a security check on the network, or when the access reaches its expiry date). Scheduled posts on the channel are paused until you reconnect.
 
 **Fix:**
-1. Go to **Channels**
-2. **Remove** the problematic channel (click ⋮ → Remove)
-3. Click **Add Channel** and connect it again from scratch
-4. Reassign any scheduled posts to the new channel
+1. Go to **Publish** > **Channels**.
+2. Click **Reconnect** on the channel, or **Reconnect now** in the alert at the top.
+3. Sign in on the network with **the same account** the channel belongs to and approve all permissions.
+4. The channel goes back to **Connected**. Scheduled posts go out as usual, and failed ones can be resent from the Calendar.
 
-## I can't connect my Instagram
+## Reconnecting says it is "not this channel's account"
 
-**Common causes:**
+**Why:** you signed in with a different account of that network. Postzee did not change anything.
 
-| Issue | Solution |
-|-------|----------|
-| Instagram not showing up | Your Instagram must be a **Business** or **Creator** profile. Personal profiles cannot be connected via the API. |
-| No pages appear after login | Your Instagram Business profile must be linked to a **Facebook Page**. Go to Instagram Settings → Account → Linked Accounts → Facebook. |
-| Authorization error | Make sure you're logging in with the **Facebook account** that manages the Instagram profile, not the Instagram credentials directly. |
-| "Insufficient permissions" | During authorization, make sure you check **all** the permission boxes that Postzee requests. |
+**Fix:** sign out of the other account on the network's website (or in a private window), then reconnect and sign in with the channel's account. To add the other account as a new channel, use **Connect a network**.
 
-## I can't connect my Facebook Page
+## Reconnecting keeps failing
 
-**Common causes:**
+**Why:** the page or profile is no longer available to the account you used (for example, you lost admin access to the Facebook Page).
 
-| Issue | Solution |
-|-------|----------|
-| No pages appear | You must be an **Admin** of the Facebook Page. Editor or Moderator roles are not sufficient. |
-| Wrong page connected | You can connect multiple pages. If you connected the wrong one, remove it and add the correct one. |
-| "Page not accessible" | Ensure the page is published (not unpublished/draft) and you have admin access. |
+**Fix:**
+1. Check on the network that your account still manages the page or profile.
+2. Reconnect and approve all pages and businesses during login.
+3. If it still fails, delete the channel and connect it again. Note that deleting a channel also deletes its scheduled posts, so reschedule them afterwards.
+
+## I can't connect Instagram
+
+| Problem | Fix |
+|---------|-----|
+| The account does not appear | It must be a **professional** account (Business or Creator). Switch in the Instagram app |
+| No account found with **Instagram (Business via Facebook)** | The Instagram account must be linked to a Facebook Page you manage, and you must approve that Page during login |
+| You don't use a Facebook Page | Connect with **Instagram Standalone (Professional account)** instead |
+| Permission error | Approve every permission Postzee asks for during login |
+
+## I can't connect a Facebook Page
+
+| Problem | Fix |
+|---------|-----|
+| No pages appear | You need full control of the Page in Meta Business (admin access) and must select it during login |
+| Wrong page connected | Delete that channel and connect again, choosing the correct page |
 
 ## I can't connect TikTok
 
-**Common causes:**
+| Problem | Fix |
+|---------|-----|
+| Authorization fails | Sign in with the TikTok account you want to connect and approve all permissions |
+| The account cannot post | TikTok may limit posting for some accounts (daily limit or restriction). Check the account in the TikTok app |
 
-| Issue | Solution |
-|-------|----------|
-| Authorization fails | Make sure you're using a **TikTok Business** or **Creator** account. Personal accounts have limited API access. |
-| Content disclosure required | TikTok requires content disclosure settings. Postzee will prompt you to configure these during connection. |
+## I can't connect Threads or Google Business Profile
 
-## I connected the wrong account
+They are marked **Soon**: Postzee is waiting for approval from Meta and Google. They cannot be connected yet.
 
-1. Go to **Channels**
-2. Find the incorrect channel
-3. Click ⋮ → **Remove**
-4. Click **Add Channel** and connect the correct account
-
-Removing a channel does **not** delete any posts already published on the platform. It only disconnects Postzee's access.
-
-## My channel appears disabled
-
-**Cause:** Your plan's channel limit was exceeded, or an admin disabled the channel.
-
-**Fix:**
-1. Check your plan's channel limit via your **profile picture** → **Billing** → **Plans** tab
-2. If you've exceeded your limit, upgrade your plan or remove unused channels
-3. If an admin disabled it, ask them to re-enable it in **Channels** → ⋮ → **Enable**
-
-## Channel limit reached
+## "Plan limit reached"
 
 Each plan has a maximum number of channels:
 
-| Plan | Max Channels |
-|------|-------------|
+| Plan | Channels |
+|------|----------|
 | Free | 0 |
 | Standard | 5 |
 | Team | 10 |
 | Pro | 30 |
 | Ultimate | 100 |
 
-To connect more channels, upgrade your plan via your **profile picture** → **Billing** → **Plans** tab.
+Disabled channels also use a slot. To connect another channel, delete one you no longer use or upgrade in **Subscription and plans** (account menu).
+
+## My channel is disabled
+
+Someone on your team disabled it. Open the channel menu and choose **Re-enable channel**. If your plan has no free slot, delete another channel or upgrade first.
+
+## I connected the wrong account
+
+On the Channels page, open the channel menu, choose **Delete channel** and confirm. Then connect the right account with **Connect a network**. Deleting a channel does not delete anything already published on the network, but it does delete the channel's scheduled posts in Postzee.
+
+## A customer's connection link doesn't work
+
+Connection links work **once** and expire after **24 hours**. Create a new one on the Channels page and send it again.
 
 ## Still having issues?
 
-Contact support through the chat widget with:
-- The platform you're trying to connect (Instagram, Facebook, etc.)
-- The error message you see
-- The account/page name you're trying to connect
+Contact support in the in-app chat or at **support@postzee.app** with the network, the account or page name and the message you see.
+
+<CardGroup cols={2}>
+  <Card title="Connecting Channels" icon="plug" href="/channels/connecting">
+    Connection and reconnection step by step.
+  </Card>
+  <Card title="Channels Overview" icon="share-nodes" href="/channels/overview">
+    Manage your channels.
+  </Card>
+</CardGroup>

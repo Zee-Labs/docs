@@ -1,85 +1,62 @@
 ---
-title: Clientes (Modo Agencia)
+title: Clientes
+description: "Agrupa canales por cliente en la página de Canales, envía enlaces de conexión y filtra el Calendario y las Métricas por cliente."
 icon: users-rectangle
 ---
 
-Si gestionas redes sociales para varios clientes (modo agencia), Postzee te permite organizar tus canales en **clientes**. Cada cliente es un grupo de canales que pertenecen a un único cliente, lo que facilita filtrar, programar y reportar por cliente.
+Si gestionas redes sociales para varias marcas o clientes, los **Clientes** mantienen juntos los canales de cada uno. Un cliente es un grupo de canales dentro de tu equipo: lo creas, le das un nombre, una foto y un color, y mueves canales a él.
 
-## ¿Qué es un cliente?
+Los clientes están en la página de **Canales**. No tienen una página aparte.
 
-Un cliente es una agrupación lógica de canales. Por ejemplo, si gestionas:
+## Qué puedes hacer con los clientes
 
-- 3 cuentas de Instagram para **Coffee Brand X**
-- 2 páginas de LinkedIn para **Tech Startup Y**
-- 1 TikTok y 1 YouTube para **Restaurant Z**
+- Ver juntos los canales de cada cliente, con cuántos necesitan reconexión
+- Filtrar el **Calendario** por cliente (el filtro **Cliente** del panel lateral)
+- Filtrar las **Métricas** por cliente
+- Filtrar por cliente el selector de canales del editor de publicaciones
+- Enviar a un cliente un **Enlace de conexión** para que conecte sus propias cuentas
 
-Puedes crear tres clientes (uno por cada cliente) y asignarles sus respectivos canales.
+Los clientes están disponibles en todos los planes de pago. No cambian tu límite de canales: los canales de todos los clientes cuentan para el total de tu plan.
 
-## Creando un cliente
+## Crear un cliente
 
-1. Ve a **Canales** en la barra de navegación superior
-2. Haz clic en **Agregar Cliente**
-3. Ingresa el nombre del cliente (por ejemplo, "Coffee Brand X")
-4. Haz clic en **Guardar**
+1. Ve a **Publicar** > **Canales**.
+2. Haz clic en **Nuevo cliente**.
+3. Ingresa el **Nombre del cliente** (de 1 a 60 caracteres, único en tu equipo).
+4. Opcionalmente agrega una **Foto** (PNG, JPG o WebP, hasta 5 MB) y elige un **Color**.
+5. Haz clic en **Crear cliente**.
 
-El cliente aparece en tu lista de clientes, listo para recibir canales.
+## Agregar canales a un cliente
 
-## Asignando canales a un cliente
+- **Arrastra** la tarjeta de un canal a un grupo de cliente (en la vista **Por cliente**), o
+- abre el menú del canal, elige **Mover a cliente** y selecciona el cliente. Elige **Sin cliente** para sacarlo de un grupo.
+- Cuando conectas una red nueva desde dentro de un grupo de cliente (**Añadir canal**), el canal entra directamente en ese cliente.
 
-Al conectar un nuevo canal:
+Los canales sin cliente aparecen en **Sin cliente**.
 
-1. Haz clic en **Agregar Canal**
-2. Después de la autorización, selecciona el cliente al que pertenece este canal
-3. El canal queda agrupado bajo ese cliente
+## Permitir que el cliente conecte sus cuentas
 
-Para canales existentes:
+No necesitas las contraseñas de tu cliente. En el grupo del cliente, haz clic en **Enlace de conexión**, elige la **Red** y haz clic en **Crear enlace**. El cliente abre el enlace, inicia sesión en la red y autoriza la cuenta, sin iniciar sesión en Postzee. El canal aparece en tu página de Canales ya dentro de ese cliente.
 
-1. Abre la configuración del canal
-2. Haz clic en **Customer**
-3. Selecciona el cliente del menú desplegable (o crea uno nuevo)
-4. Guarda
+Cada enlace funciona una sola vez y expira después de 24 horas. Consulta [Conectar canales](/es/channels/connecting).
 
-## Filtrando por cliente
+## Editar un cliente
 
-Una vez que tus canales estén organizados:
+Abre el menú del grupo del cliente y elige **Editar cliente** para cambiar el nombre, la foto o el color. El cambio se aplica en todas partes de inmediato.
 
-- **Calendario** — filtra publicaciones por cliente para ver solo la programación de un cliente
-- **Canales** — filtra la lista de canales por cliente
-- **Analítica** — visualiza métricas por cliente
-- **API** — pasa `customer` como parámetro de consulta al listar publicaciones
+## Eliminar un cliente
 
-Esto hace que las operaciones tipo agencia sean mucho más sencillas que desplazarse por contenido mezclado de todos los clientes.
+1. Primero mueve o elimina los canales del cliente. Un cliente que todavía tiene canales no se puede eliminar.
+2. Abre el menú del grupo del cliente y elige **Eliminar cliente**.
+3. Confirma.
 
-## Renombrando un cliente
-
-1. Abre el cliente en la página **Canales**
-2. Haz clic en **Editar** junto al nombre del cliente
-3. Actualiza el nombre y guarda
-
-El nuevo nombre se aplica en todas partes inmediatamente.
-
-## Eliminando un cliente
-
-1. **Reasigna o elimina todos los canales** del cliente primero (no se puede eliminar un cliente con canales activos)
-2. Abre el cliente
-3. Haz clic en **Eliminar**
-4. Confirma
-
-Las publicaciones publicadas en el pasado permanecen en sus respectivas plataformas — solo se elimina la agrupación del cliente en Postzee.
-
-## Disponibilidad por plan
-
-Los Clientes (modo agencia) están disponibles en los planes **Team**, **Pro** y **Ultimate**.
-
-<Note>
-El número de canales por cliente es ilimitado dentro del límite total de canales de tu plan. Por ejemplo, en el plan Pro (30 canales en total), podrías tener 5 clientes con 6 canales cada uno, o 10 clientes con 3 canales cada uno.
-</Note>
+Eliminar un cliente no afecta a ningún canal ni publicación.
 
 <CardGroup cols={2}>
-  <Card title="Resumen de Canales" icon="share-nodes" href="/channels/overview">
-    Gestiona tus canales de redes sociales conectados.
+  <Card title="Visión general de Canales" icon="share-nodes" href="/es/channels/overview">
+    Gestiona tus canales conectados.
   </Card>
-  <Card title="Conectando Canales" icon="plug" href="/channels/connecting">
-    Agrega nuevas cuentas a tu equipo.
+  <Card title="Conectar canales" icon="plug" href="/es/channels/connecting">
+    Conecta cuentas y envía enlaces de conexión.
   </Card>
 </CardGroup>

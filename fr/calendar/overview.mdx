@@ -1,97 +1,120 @@
 ---
-title: Vue d'ensemble du Calendrier
+title: Vue d'ensemble du calendrier
+description: "Retrouvez tous vos posts programmés, publiés, en brouillon ou en échec dans un seul calendrier, filtrez par canal, client et statut, et faites glisser les posts pour les reprogrammer."
 icon: calendar
 ---
 
-Le **Calendrier** est votre centre de commande pour le contenu des réseaux sociaux. Visualisez tous vos posts d'un coup d'oeil, glissez pour reprogrammer, filtrez par canal ou statut, et gérez l'ensemble de votre pipeline de contenu depuis une seule vue.
+Le **Calendrier** réunit tous les posts de votre équipe au même endroit : ce qui est programmé, ce qui est déjà en ligne, les brouillons et tout ce qui a échoué. Vous pouvez créer des posts depuis n'importe quel jour, les faire glisser vers un nouvel horaire et corriger les problèmes sans quitter la page.
 
 ## Comment y accéder
 
-Cliquez sur **Calendrier** dans la barre de navigation supérieure. Vos posts sont affichés sur un calendrier visuel avec des statuts codés par couleur.
-
-## Vues du calendrier
-
-Le calendrier supporte quatre vues, sélectionnables depuis la barre d'outils :
-
-| Vue | Ce qu'elle affiche |
-|-----|-------------------|
-| **Mois** | Grille mensuelle complète avec jusqu'à 3 posts par jour (par défaut sur desktop) |
-| **Semaine** | Vue sur 7 jours avec créneaux horaires |
-| **Jour** | Journée unique avec décomposition horaire détaillée |
-| **Agenda** | Liste chronologique des posts à venir (par défaut sur mobile) |
+Dans la navigation principale, ouvrez **Publier** puis choisissez **Calendrier**, ou rendez-vous sur [postzee.app/calendar](https://postzee.app/calendar).
 
 <Note>
-Sur les appareils mobiles, le calendrier passe automatiquement en vue **Agenda** pour une lecture plus facile. Sur desktop, il affiche par défaut la vue **Mois**.
+Le Calendrier fait partie de la suite réseaux sociaux, incluse dans toutes les offres payantes. Avec l'offre Free, vous voyez un calendrier d'exemple avec un bouton **Passer à une offre supérieure**, pour découvrir son fonctionnement avant de vous abonner.
 </Note>
 
-## Couleurs des statuts de post
+## Vues
 
-Chaque post sur le calendrier est codé par couleur selon son statut actuel :
+| Vue | Où | Ce qu'elle affiche |
+|-----|----|--------------------|
+| **Mois** | Ordinateur, tablette et téléphone | Le mois entier, avec vos posts sur chaque jour |
+| **Semaine** | Ordinateur | Sept jours découpés par heure. Les heures de nuit sans post sont repliées et peuvent être dépliées avec **Afficher** |
+| **Liste** | Ordinateur et tablette | Vos posts par ordre chronologique |
+| **Agenda** | Téléphone | La vue par défaut sur petit écran : la semaine jour par jour, sous forme de liste |
 
-| Couleur | Statut | Signification |
-|---------|--------|--------------|
-| **Gris** | Brouillon | Enregistré mais non programmé |
-| **Bleu** | Programmé | En file d'attente pour publication à une date/heure spécifique |
-| **Violet** | Publié | Publié avec succès sur la plateforme |
-| **Rouge** | Erreur | Échec de publication — action requise |
+Les semaines commencent toujours le lundi. Utilisez les flèches pour passer d'une période à l'autre et **Aujourd'hui** pour revenir à la date du jour.
 
-## Interagir avec le calendrier
+### Fuseau horaire
 
-### Voir un post
+Tous les horaires suivent le **fuseau horaire de l'équipe**, affiché dans l'en-tête du calendrier (par exemple « heure de São Paulo (UTC-03:00) »). Les administrateurs de l'équipe le modifient dans **Paramètres** > **Préférences**. Voir [Préférences](/fr/settings/preferences).
 
-Cliquez sur n'importe quel post dans le calendrier pour ouvrir les détails du post. De là, vous pouvez voir le contenu, modifier, reprogrammer ou supprimer.
+## Statuts des posts
+
+Chaque post affiche une icône et un libellé de statut :
+
+| Statut | Signification |
+|--------|---------------|
+| **Programmé** | En attente de son heure de publication |
+| **Publication** | Son heure est arrivée et Postzee l'envoie au réseau |
+| **En retard** | Son heure est passée depuis plus de quelques minutes et il n'est toujours pas parti. Vous pouvez utiliser **Publier maintenant** |
+| **Publié** | En ligne sur le réseau |
+| **Brouillon** | Enregistré, non programmé |
+| **Échec** | Le réseau l'a refusé ou il n'a pas pu être envoyé. Ouvrez-le pour voir la raison |
+
+Un post envoyé sur plusieurs canaux apparaît sous la forme d'une seule carte. Si seuls certains canaux échouent, la carte indique combien ont échoué, par exemple « 1 sur 3 en échec ».
+
+## Bandeau récapitulatif et panneau latéral
+
+Au-dessus du calendrier, un bandeau récapitulatif compte les posts programmés, en brouillon, publiés et en échec de la vue actuelle. En cas d'échec, un bouton **Résoudre** vous y mène directement.
+
+Le panneau latéral (ouvrez-le ou fermez-le avec **Afficher le panneau** / **Masquer le panneau**) contient les filtres :
+
+| Filtre | Ce qu'il fait |
+|--------|---------------|
+| **Canaux** | Cochez ou décochez des canaux pour afficher ou masquer leurs posts |
+| **Client** | N'affiche que les canaux d'un client (voir [Clients](/fr/channels/customers)) |
+| **Statut** | Programmé, Publié, Brouillon ou Échec. Les posts en retard et en cours de publication comptent comme programmés |
+
+Le panneau liste aussi vos brouillons **Sans date**. Faites-en glisser un sur un jour pour le programmer.
+
+## Travailler avec les posts
+
+### Créer un post
+
+- Cliquez sur **Nouveau post** dans l'en-tête, ou
+- cliquez sur un jour (ou sur un créneau horaire dans la vue Semaine) pour commencer un post à cette date.
+
+L'éditeur de post s'ouvre avec la date déjà renseignée. Voir [Éditeur de post](/fr/calendar/post-editor).
+
+### Meilleurs horaires sur les jours vides
+
+Sur les jours futurs vides, le calendrier suggère un horaire de publication, intitulé **Meilleur horaire** lorsqu'il provient des résultats de vos propres posts, ou **Horaire suggéré** lorsqu'il s'agit d'un pic habituel pour ce réseau. Cliquez dessus pour commencer un post à cet horaire. Les suggestions proviennent des données de meilleurs horaires des [Statistiques](/fr/analytics/overview) et des [horaires de publication](/fr/channels/overview) de chaque canal.
+
+### Ouvrir un post
+
+Cliquez sur une carte pour ouvrir son détail : légende, médias, canaux et statut sur chaque réseau. Vous y trouvez les actions disponibles selon son statut :
+
+| Action | Quand |
+|--------|-------|
+| **Modifier** | Posts programmés, en retard ou en brouillon |
+| **Modifier une copie** | Posts publiés (ouvre un duplicata, le post en ligne n'est pas modifié) |
+| **Modifier et renvoyer** | Posts en échec |
+| **Dupliquer** | N'importe quel post |
+| **Reprogrammer** | Posts programmés, en retard ou en brouillon qui ne sont pas récurrents |
+| **Publier maintenant** | Posts en retard |
+| **Passer en brouillon** | Posts programmés qui ne sont pas récurrents |
+| **Renvoyer** | Canaux en échec pouvant être renvoyés tels quels |
+| **Reconnecter** | Canaux en échec dont la connexion doit être renouvelée |
+| **Voir l'erreur** | Posts en échec |
+| **Voir sur [réseau]** | Posts publiés disposant d'un lien public |
+| **Supprimer** | Tout post qui n'est pas en cours de publication |
 
 ### Glisser pour reprogrammer
 
-Glissez un post programmé d'une date/heure à une autre pour le reprogrammer instantanément. Cela fonctionne dans les vues Mois, Semaine et Jour.
+Faites glisser une carte vers un autre jour ou un autre horaire pour la reprogrammer. Pendant le glissement, le calendrier affiche l'horaire de dépôt et met en évidence les meilleurs horaires. Vous ne pouvez pas déposer un post dans le passé, les posts publiés ne peuvent pas être déplacés, et les posts récurrents se reprogramment depuis l'éditeur (déplacer une occurrence déplacerait toute la série).
 
 <Note>
-Seuls les posts **Brouillon** et **Programmé** peuvent être reprogrammés par glissement. Les posts Publiés et en Erreur sont verrouillés.
+Les options TikTok des brouillons TikTok doivent être vérifiées avant de pouvoir les programmer. Si vous en faites glisser un, Postzee ouvre l'éditeur pour que vous les confirmiez.
 </Note>
 
-### Créer un nouveau post
+### Supprimer un post
 
-Cliquez sur n'importe quelle date dans le calendrier pour ouvrir l'éditeur de post avec cette date pré-sélectionnée. Ou utilisez le bouton **Créer un Post** dans la barre d'outils.
+La suppression retire le post du calendrier et annule sa publication sur tous les canaux de ce post. Un message vous permet d'**Annuler** pendant quelques secondes. Les posts déjà publiés restent en ligne sur les réseaux : supprimez-les dans l'application du réseau si nécessaire.
 
-### Naviguer dans les dates
+## Canaux qui demandent votre attention
 
-- Utilisez les **flèches gauche/droite** dans la barre d'outils pour naviguer entre les mois, semaines ou jours
-- Cliquez sur **Aujourd'hui** pour revenir à la date actuelle
+Si un canal perd sa connexion, une bannière en haut du calendrier vous indique combien de posts programmés échoueront si vous ne le reconnectez pas, avec un bouton **Reconnecter**. Les posts concernés sont signalés pour que vous les repériez avant leur heure. Voir [Connecter des canaux](/fr/channels/connecting).
 
-## Filtrage
+## Reels test Instagram
 
-Utilisez les contrôles de filtre au-dessus du calendrier pour affiner votre vue :
-
-| Filtre | Options |
-|--------|---------|
-| **Canal** | Afficher les posts pour des canaux spécifiques uniquement |
-| **Statut** | Filtrer par Brouillon, Programmé, Publié ou Erreur |
-| **Tags** | Filtrer par les tags de contenu que vous avez attribués |
-
-Les filtres actifs s'affichent sous forme de puces que vous pouvez effacer individuellement, ou utilisez **Réinitialiser les filtres** pour tout supprimer.
-
-## Groupes de posts récurrents
-
-Si vous avez des posts récurrents (posts qui se répètent à un intervalle défini), ils apparaissent avec des indicateurs de couleur correspondants sur le calendrier. Une légende sous le calendrier affiche :
-
-- L'indicateur de couleur pour chaque groupe récurrent
-- Le titre du groupe et le nombre de posts
-- La plage de dates de la série récurrente
-
-Survolez un groupe dans la légende pour mettre en surbrillance tous ses posts sur le calendrier. Cliquez pour naviguer vers un groupe spécifique.
-
-## Fonctionnalités clés
-
-- **La semaine commence le lundi** — la grille du calendrier commence toujours le lundi
-- **Sensible au fuseau horaire** — tous les horaires sont affichés dans le fuseau horaire configuré de votre équipe
-- **Responsive** — s'adapte au desktop, à la tablette et au mobile
-- **Multilingue** — les libellés et dates du calendrier respectent votre paramètre de langue (anglais, portugais, espagnol, français)
+Les posts publiés en Reel test Instagram affichent un marqueur **Test**. Leur détail montre les résultats du test dès qu'Instagram les communique. Voir [Cycle de vie d'un post](/fr/calendar/post-lifecycle).
 
 <CardGroup cols={2}>
-  <Card title="Programmer des Posts" icon="clock" href="/calendar/scheduling">
-    Apprenez à programmer et planifier vos posts.
+  <Card title="Programmer des posts" icon="clock" href="/fr/calendar/scheduling">
+    Choisissez les dates, les meilleurs horaires et les posts récurrents.
   </Card>
-  <Card title="Éditeur de Post" icon="pen-to-square" href="/calendar/post-editor">
-    Créez et personnalisez des posts pour toute plateforme.
+  <Card title="Éditeur de post" icon="pen-to-square" href="/fr/calendar/post-editor">
+    Rédigez une fois, publiez sur de nombreux canaux.
   </Card>
 </CardGroup>

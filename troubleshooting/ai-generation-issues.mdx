@@ -1,125 +1,72 @@
 ---
 title: AI Generation Issues
-description: "Fix problems with AI image and video generation — failed tasks, credits, quality issues, and model-specific tips."
+description: "Fix failed generations, refunds, content blocks, poor results and running out of credits."
 icon: wand-magic-sparkles
 ---
 
-## My AI generation failed — where are my credits?
+## My generation failed. Where are my credits?
 
-**Credits are automatically refunded** when a generation fails. You don't need to request a refund — it happens instantly.
+When a generation fails, its credits are **returned automatically**. You don't need to ask for a refund.
 
-Check your credit balance by clicking your **profile picture** (top right) → **Credits**. The refunded amount matches exactly what was deducted for that generation.
+You get a notification marked "Refunded" with the reason. Check your balance in the account menu (**Available credits**) or in the **History** of the Credits page, where the refund appears as **Refund**.
 
-<Note>
-You'll receive a notification when a generation fails. The notification includes the reason for the failure (content blocked, timeout, etc.).
-</Note>
-
-## Common failure reasons
+## Common reasons for a failure
 
 ### Content blocked
 
-**Cause:** The AI model's safety filter detected potentially inappropriate content in your prompt.
+The model's safety filter refused the prompt or the reference image.
 
-**Fix:**
-- Rephrase your prompt to avoid sensitive topics
-- Avoid requests for realistic depictions of real people
-- Remove explicit or violent descriptions
-- Try a different AI model — each model has different content policies
+- Rephrase the prompt and remove explicit, violent or sensitive descriptions.
+- Avoid realistic depictions of real people or celebrities.
+- Try another model: each one has its own content policy.
 
-### Generation timed out
+### The generation took too long
 
-**Cause:** The AI model took too long to generate. This is more common with video models and high-resolution images.
+Video and high-resolution generations can take a while and sometimes time out.
 
-**Fix:**
-- Try again — timeouts are usually temporary server load issues
-- For videos: try a shorter duration (e.g., 5 seconds instead of 10)
-- For images: try a lower resolution or different aspect ratio
-- Try during off-peak hours
+- Try again: it is usually temporary.
+- For videos, try a shorter duration or a lower resolution.
 
-### Image reference issues
+### The reference image could not be used
 
-**Cause:** The reference image you provided couldn't be processed — it may be too small, too large, or in an unsupported format.
+- Use JPG, PNG, WebP or GIF images (up to 25 MB).
+- Make sure the file opens correctly.
+- Try without the reference to see if the problem is the image.
 
-**Fix:**
-- Use images between 512×512 and 4096×4096 pixels
-- Use JPG, PNG, or WebP format
-- Ensure the image file is not corrupted
-- Try without the reference image to isolate the issue
+### The model returned nothing
 
-### No output generated
+Very abstract or contradictory prompts can fail. Describe the scene more concretely, or use **Enhance with AI** to rewrite the prompt.
 
-**Cause:** The AI model couldn't produce a result from your prompt. This can happen with very abstract or contradictory prompts.
+## I don't like the result
 
-**Fix:**
-- Be more specific in your description
-- Use the **Prompt Optimizer** (✨ button) to improve your prompt
-- Try a different model that may interpret your prompt better
+1. **Use Enhance with AI** before generating. It turns a short idea into a detailed prompt and usually improves the result a lot.
+2. **Be specific**: subject, setting, light, style and framing. "A golden retriever puppy on a beach at sunset, professional photo, shallow depth of field" works better than "dog on beach".
+3. **Pick the right model**: each model card says what it is good at (photorealism, text in images, illustration, speed). See [Image Models](/ai-models/image-models) and [Video Models](/ai-models/video-models).
+4. **Choose the right format**: 9:16 for Stories and Reels, 1:1 or 4:5 for the feed, 16:9 for YouTube.
 
-## My image quality is poor
+Successful generations are not refunded, even if you don't like the result.
 
-**Tips for better results:**
+## The text in my image is wrong
 
-1. **Use the Prompt Optimizer** — Click the ✨ button to let AI enhance your prompt. This dramatically improves results.
+Many models misspell text. Choose a model described as good at text in images, keep the text short and put it in quotes in the prompt, or generate the image without text and add it in the Photo Editor.
 
-2. **Be specific** — "A golden retriever puppy on a beach at sunset, professional photography, shallow depth of field" works better than "dog on beach."
+## My video has glitches
 
-3. **Choose the right model:**
-   - **Photorealism:** Nano Banana Pro, FLUX.2 Pro, GPT Image 2 (HD quality)
-   - **Illustrations/Art:** Recraft V4, Ideogram V3
-   - **Fast drafts:** GPT Image Mini, Nano Banana
-   - **Text in images:** Ideogram V3 (best at rendering text accurately)
-
-4. **Aspect ratio matters** — Use the aspect ratio that matches your target platform (9:16 for Stories/Reels, 1:1 for feed posts, 16:9 for YouTube).
-
-## My video has visual artifacts
-
-**Common causes:**
-- Very fast motion in the prompt — AI video models struggle with rapid movement
-- Very detailed scenes with many small elements
-- Unrealistic physics requests
-
-**Fix:**
-- Simplify the scene description
-- Use prompts that describe slow, smooth motion
-- Try a different video model (each has different strengths)
-- For best quality, use **Kling 2.0 Master** or **Veo 3.1**
-
-## The AI generated wrong text in the image
-
-**Cause:** Most AI models struggle with text rendering. They may misspell words or produce garbled text.
-
-**Best options for text in images:**
-1. Use **Ideogram V3** — it's specifically designed for accurate text rendering
-2. Use **Recraft V4** — excellent for logos and design with text
-3. Generate the image without text, then add text using the **Photo Editor**
+Fast motion, crowded scenes and impossible physics are hard for video models. Describe slower, simpler movement, reduce the number of elements, or try another video model.
 
 ## I ran out of credits
 
-**Options to get more credits:**
-1. **Purchase credit packages** — Click your **profile picture** (top right) → **Credits** → choose a package
-2. **Wait for monthly reset** — Paid plans receive fresh credits each billing cycle
-3. **Enable Auto-Recharge** — Click your **profile picture** → **Credits** → **Auto-Recharge** tab, set a threshold to automatically purchase more credits when your balance gets low
+- **Buy a package** in the account menu (**Buy**) or on the [Credits page](/billing/purchasing-credits). Purchased credits never expire.
+- **Turn on auto-recharge** on the Credits page so your balance tops up automatically (team owner only).
+- **Wait for your plan's renewal**: plan credits are granted again at each renewal.
+- **Upgrade** to a plan with more monthly credits.
 
-<Note>
-Monthly plan credits reset at each billing cycle. Purchased credits never expire, even if you cancel your subscription.
-</Note>
+Only the team owner and Administrators can buy credits for a team.
 
-## Which model should I use?
+## A generation asks me to confirm the cost
 
-| Goal | Recommended Model |
-|------|-------------------|
-| Photorealistic images | Nano Banana Pro, FLUX.2 Pro |
-| Logos and icons | Recraft V4 |
-| Text in images | Ideogram V3 |
-| Fast and cheap | GPT Image Mini, Nano Banana |
-| Best overall quality | GPT Image 2 (HD) |
-| Short videos (5-10s) | Kling 2.0, Wan 2.5 |
-| Cinematic videos | Veo 3.1 |
-| AI avatar videos | HeyGen |
+Very expensive generations show a confirmation with the cost and your balance afterwards. Confirm to continue, or go back and choose a cheaper model or setting.
 
 ## Still having issues?
 
-Contact support through the chat widget with:
-- The model you used
-- Your prompt (or a description of what you were trying to generate)
-- The error message from the notification
+Contact support in the in-app chat or at **support@postzee.app** with the model you used, your prompt and the message from the notification.

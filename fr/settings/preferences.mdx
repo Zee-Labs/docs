@@ -1,100 +1,77 @@
 ---
-title: Preferences
+title: Préférences
+description: "Définissez le format de l'heure, le fuseau horaire de votre équipe, la langue et le thème de l'interface, et choisissez les notifications que vous recevez par e-mail et dans l'application."
 icon: sliders
 ---
 
-Configurez le fuseau horaire, le nom de l'organisation et d'autres preferences globales de votre equipe qui affectent le fonctionnement de Postzee pour tous les membres de votre equipe.
+Ouvrez le menu du compte, choisissez **Paramètres** puis allez dans **Préférences** (dans le groupe **Compte**).
 
-## Comment y acceder
+## Format de l'heure
 
-Ouvrez le panneau de compte (cliquez sur votre avatar en haut a droite) → **Parametres** → onglet **Preferences**.
+Sous **Format de l'heure**, choisissez comment les horaires s'affichent dans le calendrier et l'éditeur : **AM / PM** ou **24 Heures**. Ce réglage est enregistré dans votre navigateur et peut donc différer d'un appareil à l'autre.
 
 ## Fuseau horaire
 
-Le parametre de fuseau horaire affecte toutes les fonctionnalites liees au temps de votre equipe :
+Le **Fuseau Horaire** définit le fuseau dans lequel votre équipe programme ses posts. Il s'applique à **toute l'équipe** :
 
-- **Calendrier** — les posts sont affiches a l'heure locale correcte
-- **Programmation** — le selecteur de date/heure utilise ce fuseau horaire
-- **Analytiques** — les donnees sont regroupees par ce fuseau horaire
-- **Cycle de facturation** — les reinitalisations de credits s'alignent sur ce fuseau horaire
+- le Calendrier et l'éditeur de post affichent les horaires dans ce fuseau ;
+- les posts programmés partent à cette heure locale ;
+- les meilleurs horaires des Statistiques l'utilisent.
 
-### Changer le fuseau horaire
-
-1. Allez dans **Parametres** → **Preferences**
-2. Trouvez le selecteur de **Fuseau horaire**
-3. Choisissez votre fuseau horaire dans le menu deroulant
-4. Cliquez sur **Enregistrer**
+Recherchez une ville ou une région, sélectionnez-la et enregistrez. La page affiche l'heure locale actuelle dans le fuseau sélectionné.
 
 <Note>
-Le parametre de fuseau horaire s'applique a toute l'equipe. Tous les membres de l'equipe voient les heures dans le fuseau horaire configure de l'equipe. Les remplacements de fuseau horaire individuels ne sont pas pris en charge — coordonnez-vous avec votre equipe lors du choix du fuseau horaire.
+Seuls le **Super Admin** et les **Administrateurs** peuvent modifier le fuseau horaire. Les autres membres le voient en lecture seule.
 </Note>
-
-## Nom de l'equipe
-
-Mettez a jour le nom d'affichage de votre equipe :
-
-1. Allez dans **Parametres** → **Preferences**
-2. Modifiez le champ **Nom de l'equipe**
-3. Cliquez sur **Enregistrer**
-
-<Note>
-Changer le nom de l'equipe necessite le role **Super Administrateur**.
-</Note>
-
-Le nom de l'equipe apparait dans :
-- La barre de navigation
-- Les invitations des membres d'equipe
-- Les notifications par e-mail
 
 ## Langue
 
-La langue de votre interface est configuree par utilisateur (pas par equipe) dans vos parametres de compte :
+Choisissez entre **English**, **Português**, **Español**, **Français** et **Deutsch**. La langue change immédiatement et s'applique à l'interface, aux e-mails et aux notifications. Vous pouvez aussi la changer depuis le menu du compte (**Langue**). Chaque membre de l'équipe choisit sa propre langue.
 
-- Allez dans **Mon Compte** → selecteur de **Langue**
-- Choisissez entre anglais, portugais (BR), espagnol ou francais
-- Consultez [Parametres du compte](/settings/account) pour plus de details
+## Apparence
 
-## Apparence (Mode sombre)
-
-Postzee prend en charge les themes clair et sombre :
-
-- Ouvrez le panneau de compte (cliquez sur votre avatar dans le coin superieur droit)
-- Cliquez sur **Apparence**
-- Choisissez :
-  - **Clair** — toujours utiliser le theme clair
-  - **Sombre** — toujours utiliser le theme sombre
-  - **Systeme** — suivre la preference de votre systeme d'exploitation
-
-Le parametre d'apparence est par utilisateur et conserve entre les sessions.
+Dans le menu du compte, **Apparence** bascule entre le thème **Clair** et le thème **Sombre**. Postzee mémorise votre choix.
 
 ## Notifications
 
-Postzee affiche des notifications in-app pour les evenements importants : post publie, post echoue, generation IA terminee, canal deconnecte, membre d'equipe ajoute, et plus encore.
+### La cloche de notifications
 
-### Panneau de notifications
+La cloche dans la barre supérieure affiche vos notifications, regroupées par jour. Vous pouvez :
 
-Cliquez sur l'**icone de cloche** dans le coin superieur droit de l'en-tete pour ouvrir le panneau de notifications :
+- basculer entre **Toutes** et **Non lues**,
+- filtrer par catégorie : **Publications**, **Canaux**, **IA** et **Compte**,
+- utiliser **Tout marquer comme lu**, ou marquer une seule notification comme lue ou non lue,
+- supprimer une notification,
+- couper une catégorie directement depuis le menu d'une notification.
 
-- **Onglet Non lues** — uniquement les notifications que vous n'avez pas encore vues
-- **Onglet Toutes** — historique complet des notifications
-- **Marquer comme lu** — les notifications que vous faites defiler sont marquees comme lues automatiquement lorsque vous fermez le panneau
-- **Tout marquer comme lu** — effacer toutes les notifications non lues d'un coup
+Les notifications qui demandent une action (par exemple « Reconnecter », « Acheter des crédits » ou « Mettre à jour la carte ») contiennent un bouton qui vous y mène.
 
-### Preferences de notifications
+### Paramètres de notification
 
-Vous pouvez configurer quelles notifications vous recevez :
+Allez dans **Paramètres** > **Notifications** :
 
-- Allez dans **Mon Compte** → onglet **Notifications**
-- Activez/desactivez chaque type de notification
-- Choisissez entre in-app, e-mail ou les deux
+| Paramètre | Ce qu'il fait |
+|-----------|---------------|
+| **Email en cas de succès** | Envoie un e-mail lorsqu'un post est publié |
+| **Email en cas d'échec** | Envoie un e-mail lorsque la publication d'un post échoue |
+| **Alertes dans l'app** | Active chaque catégorie de la cloche ou la met en **Coupées** |
 
-Les notifications par e-mail sont envoyees a l'adresse e-mail de votre compte.
+Les catégories dans l'application sont :
+
+| Catégorie | Comprend |
+|-----------|----------|
+| **Publications** | Post publié, en échec ou à vérifier |
+| **Canaux** | Canal déconnecté ou accès sur le point d'expirer |
+| **IA** | Images, vidéos et carrousels prêts |
+| **Compte** | Crédits bientôt épuisés, invitations et facturation |
+
+Les alertes qui demandent une action s'affichent toujours, même dans une catégorie coupée. Les e-mails sont envoyés à l'adresse de votre compte.
 
 <CardGroup cols={2}>
-  <Card title="Parametres du compte" icon="user-gear" href="/settings/account">
-    Gerer votre profil personnel et votre langue.
+  <Card title="Paramètres du compte" icon="user-gear" href="/fr/settings/account">
+    Profil, mot de passe et menu du compte.
   </Card>
-  <Card title="Parametres d'equipe" icon="users" href="/settings/team">
-    Gerer les membres de l'equipe et les roles.
+  <Card title="Paramètres de l'équipe" icon="users" href="/fr/settings/team">
+    Membres, rôles et invitations.
   </Card>
 </CardGroup>

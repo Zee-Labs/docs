@@ -1,162 +1,86 @@
 ---
 title: Post Editor
+description: "Write a post once, add media, pick channels, adjust each network's options, preview it and publish, schedule or save it as a draft."
 icon: pen-to-square
 ---
 
-The Post Editor is where you compose, customize, and publish your social media content. Write once, customize per platform, and publish to multiple channels simultaneously.
+The post editor is where you write a post, attach media, choose the channels and decide when it goes out. It is the **Create Post** mode of the Postzee creator, so you can switch to **AI Image** or **AI Video** in the same window and use the result in your post.
 
-## Opening the Post Editor
+## Opening the editor
 
-You can open the Post Editor from several places:
+- **Calendar**: click **New post**, a day or a time slot
+- **Top navigation**: **Create** > **Post**
+- **Channels**: the **Create post** action on a channel card (that channel comes selected)
+- **Library**: the **Post** button on any creation or upload (the media comes attached)
 
-- **Calendar** — click on a date or an existing post
-- **Zee Studio** — select **Create Post** mode, or click **Create Post** on a generated image/video
+To change an existing post, open it in the Calendar and choose **Edit** (or **Edit a copy** for a published post).
 
-## Writing your post
+## Writing the caption
 
-### Content field
+- Type your text in the **Caption** field
+- **Generate caption with AI** writes a caption for you from a topic, tone and length you choose
+- Use the **Emoji** and **Hashtags** pickers to add emoji and popular hashtags
 
-The main text editor supports:
+The editor checks each selected network's rules before you publish and warns you when something would be refused:
 
-- **Rich text** with platform-appropriate formatting
-- **Up to 2,200 characters** — a counter shows remaining characters
-- **Emoji support** — use the emoji picker or type emoji directly
-- **Hashtag suggestions** — popular hashtags by category (marketing, business, technology, lifestyle)
+| Network | Caption limit | Other limits |
+|---------|---------------|--------------|
+| Instagram | 2,200 characters | 30 hashtags, up to 20 media |
+| TikTok | 2,200 characters | up to 35 photos |
+| LinkedIn | 3,000 characters | up to 20 media |
+| Facebook | 63,206 characters | up to 10 media |
+| Bluesky | 300 characters | up to 4 media |
+| X | depends on the account | up to 4 media |
+| Pinterest | | up to 5 media |
 
-<Note>
-Character limits vary by platform. Instagram allows 2,200 characters, X (Twitter) allows 280, LinkedIn allows 3,000. Postzee will warn you if your content exceeds a platform's limit.
-</Note>
+## Adding media
 
-### Attaching media
+Under **Media**, use **Add media** to:
 
-Add images and videos to your post:
+- pick files from your **Library** (AI creations and uploads),
+- upload new images or videos from your computer or phone,
+- take a photo or record a video with your camera.
 
-- **From Zee Studio** — click **Create Post** on any generated image or video
-- **From Files** — select uploaded files from your library
-- **Direct upload** — drag and drop or click to upload new files
+A post can have up to 10 media files. Drag them to change the order (the first one is the cover on most networks). Images can be adjusted in the **Photo Editor**.
 
-Supported media types depend on the platform:
+## Choosing channels
 
-| Platform | Single Image | Multiple Images | Video | Carousel |
-|----------|:---:|:---:|:---:|:---:|
-| Instagram | Yes | Yes | Yes (Reels) | Yes |
-| Facebook | Yes | Yes | Yes | — |
-| X (Twitter) | Yes | Yes (up to 4) | Yes | — |
-| LinkedIn | Yes | Yes | Yes | Yes |
-| TikTok | — | — | Yes | — |
-| YouTube | — | — | Yes | — |
-| Pinterest | Yes | — | — | — |
-| Threads (coming soon) | Yes | Yes | — | — |
+Open **Select channels** to pick where the post goes. You can search, filter by customer or platform, and select all at once. Each channel shows its avatar, name and network.
 
-## Selecting channels
-
-Choose which channels receive this post:
-
-1. In the channel selector, check the channels you want to publish to
-2. Selected channels show a checkmark and the count updates (e.g., "Channels (3)")
-3. Each channel shows its avatar, name, and platform
-
-You can select channels from different platforms — Postzee handles the format differences automatically.
+- Channels that need a reconnect show a **Reconnect** button. A post scheduled on them will fail until the channel is reconnected.
+- Disabled channels do not appear. Re-enable them in [Channels](/channels/overview).
 
 <Note>
-Only enabled channels appear in the selector. If a channel needs reconnection, it will show as disabled. Go to **Channels** to fix the connection.
+Publishing on X uses Postzee credits: 40 credits per post, or 400 when the text has a link. The editor shows the exact cost before you publish. See [AI Credits](/billing/credits#publishing-on-x).
 </Note>
 
-## Platform-specific settings
+## Platform settings
 
-Some platforms require or support additional settings. These appear when you select a channel from that platform:
-
-### TikTok
-
-| Setting | Options |
-|---------|---------|
-| **Title** | Up to 90 characters |
-| **Privacy** | Public, Mutual Follow Friends, Followers Only, Private |
-| **Allow Duets** | On / Off |
-| **Allow Stitches** | On / Off |
-| **Allow Comments** | On / Off |
-| **Auto-add Music** | Yes / No |
-| **Brand Content** | Toggle for branded/sponsored content disclosure |
-| **Made with AI** | Toggle for AI-generated content disclosure |
-
-### YouTube
-
-| Setting | Options |
-|---------|---------|
-| **Title** | 2-100 characters (required) |
-| **Visibility** | Public, Private, Unlisted |
-| **Thumbnail** | Upload a custom thumbnail image |
-| **Tags** | Add searchable tags |
-
-### Instagram
-
-| Setting | Options |
-|---------|---------|
-| **Post Type** | Feed Post or Story |
-| **Collaborators** | Tag collaborator accounts |
-
-### LinkedIn
-
-| Setting | Options |
-|---------|---------|
-| **Carousel** | Toggle to display multiple images as a carousel |
+When you select a channel from a network with extra options, a **Platform Settings** panel appears with a tab per network. Each tab shows a status: **Required** (something must be filled in), **Review** (check before publishing), **Configured** or **Defaults**. TikTok, YouTube and Pinterest have required fields. See [Platform Settings](/channels/platform-settings) for every option.
 
 ## Tags
 
-Organize your posts with tags for easy filtering:
+Use **Tags** to label posts (for example by campaign). You can create tags with a name and color right in the editor. Tags are shared by your whole team.
 
-1. In the post editor, click the **Tags** field
-2. Select existing tags or create new ones
-3. Tags appear as colored chips on your post
-4. Use tags to filter posts in the Calendar view
+## Preview
 
-Tags are shared across your team — anyone can create, edit, or filter by tags.
+The **Preview** shows how the post will look on each selected channel. Switch between channels with the arrows, or choose **Grid** to see all of them side by side (**One at a time** goes back). The preview marks text that goes over a network's limit.
 
-## Short links
+## Publishing options
 
-Postzee can automatically shorten URLs in your posts for cleaner formatting and click tracking:
+| Button | What it does |
+|--------|--------------|
+| **Publish** | Sends the post to the selected channels right away |
+| **Schedule** | Publishes at the date and time you chose |
+| **Draft** | Saves the post without scheduling it |
 
-- Toggle **Short Links** in the post editor
-- Shortened links are tracked — view click statistics in the post details
-
-## Previewing your post
-
-Before publishing or scheduling, you can preview exactly how your post will look on each platform:
-
-1. After writing your post and selecting channels, click **Preview**
-2. A side-by-side preview shows your content rendered for each selected platform
-3. Switch between platform tabs to see how your post will appear on Instagram, TikTok, LinkedIn, X, YouTube, Facebook, or Threads (coming soon)
-
-### Why preview matters
-
-Each platform has different formatting:
-
-- **Instagram** — square or portrait images, emoji-friendly captions, hashtags
-- **TikTok** — vertical videos, captions trim differently
-- **LinkedIn** — long-form text formatting, link previews, carousel layout
-- **X (Twitter)** — 280-character limit, link previews
-- **YouTube** — thumbnail and title prominence, description visibility
-- **Facebook** — link previews, image cropping
-- **Threads** (coming soon) — minimal formatting, conversation-style display
-
-The preview helps you spot issues like text being truncated, images cropped poorly, or character limits exceeded — before your post goes live.
-
-## Content from Zee Studio
-
-The fastest way to create posts with AI content:
-
-1. Generate an image or video in **Zee Studio**
-2. Click **Create Post** on the generated media
-3. The post editor opens with the media already attached
-4. Write your caption, select channels, and schedule
-
-You can also use the **Create Post** mode directly in Zee Studio to write your post alongside AI generation tools.
+To schedule, set **Date and time** (it cannot be in the past) or use **Find best time**. You can also choose **Repeat post** to publish the same post again at a fixed interval. See [Scheduling Posts](/calendar/scheduling).
 
 <CardGroup cols={2}>
   <Card title="Scheduling Posts" icon="clock" href="/calendar/scheduling">
-    Learn about scheduling and timing your posts.
+    Dates, best times and recurring posts.
   </Card>
-  <Card title="Post Lifecycle" icon="arrows-rotate" href="/calendar/post-lifecycle">
-    Understand what happens after you publish.
+  <Card title="Platform Settings" icon="gear" href="/channels/platform-settings">
+    Every option per network.
   </Card>
 </CardGroup>

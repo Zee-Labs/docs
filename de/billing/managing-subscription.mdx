@@ -1,115 +1,97 @@
 ---
 title: Abonnement verwalten
+description: "Abonnieren, upgraden, downgraden, zwischen monatlich und jährlich wechseln, die Zahlungsmethode aktualisieren, Belege herunterladen und Ihren Plan kündigen oder reaktivieren."
 icon: arrows-rotate
 ---
 
-Upgraden, downgraden, Abrechnungszeitraum aendern oder Ihr Postzee-Abonnement jederzeit kuendigen. Alle Abonnementaenderungen werden sicher ueber Stripe abgewickelt.
-
-## Kostenlose Testphase
-
-Neue Nutzer kostenpflichtiger Tarife starten mit einer **7-taegigen kostenlosen Testphase**:
-
-- Keine Belastung waehrend der Testphase
-- Voller Zugang zu den Funktionen des Tarifs
-- Jederzeit waehrend der Testphase ohne Belastung kuendigen
-- Nach 7 Tagen beginnt die Abrechnung automatisch
-- Wenn Sie bereits eine Testphase genutzt haben, beginnt die Abrechnung sofort
+Alles rund um Ihren Plan finden Sie auf einer Seite: Öffnen Sie das Kontomenü und wählen Sie **Abo und Pläne**, oder rufen Sie [postzee.app/billing](https://postzee.app/billing) auf. Die Seite hat vier Bereiche: **Pläne**, **Credits**, **Zahlung und Belege** und **Fragen**.
 
 <Note>
-Sie koennen Ihre Testphase fruehzeitig beenden, wenn Sie Ihr kostenpflichtiges Abonnement sofort starten moechten.
+Nur der Inhaber des Teams (**Super-Admin**) verwaltet das Abonnement und die Zahlungsmethoden. Teammitglieder nutzen den Plan des Teams und sehen „Der Tarif dieses Teams wird vom Inhaber verwaltet“.
 </Note>
 
-## Ihren Tarif upgraden
+## Abonnieren
 
-Um auf einen hoeheren Tarif zu upgraden:
+1. Wählen Sie unter **Pläne** **Monatlich** oder **Jährlich**.
+2. Klicken Sie auf **[plan] abonnieren**.
+3. Bezahlen Sie im sicheren Stripe-Checkout.
+4. Ihr Plan ist aktiv, sobald die Zahlung bestätigt ist, und seine Credits werden Ihrem Guthaben hinzugefügt.
 
-1. Oeffnen Sie die Kontoschublade (klicken Sie auf Ihren Avatar) → **Abonnement**, dann gehen Sie zu **Tarife**
-2. Waehlen Sie den Tarif, auf den Sie upgraden moechten
-3. Pruefen Sie den anteiligen Preis (Sie zahlen nur die Differenz fuer den verbleibenden Abrechnungszeitraum)
-4. Bestaetigen Sie das Upgrade
-5. Neue Funktionen und Limits sind sofort verfuegbar
+Es gibt keine kostenlose Testphase: Die erste Zahlung wird beim Abonnieren abgebucht. Sie können jederzeit kündigen.
 
-### Was beim Upgrade passiert
+## Upgrade
 
-- **Channels** — Sie koennen sofort mehr Channels verbinden
-- **Beitraege** — hoehere Beitragslimits treten sofort in Kraft
-- **Credits** — Ihre monatliche Credit-Zuweisung erhoht sich (anteilig fuer den aktuellen Zyklus)
-- **Speicher** — zusaetzlicher Speicher ist sofort verfuegbar
-- **Teammitglieder** — laden Sie mehr Personen ein, wenn der neue Tarif dies unterstuetzt
+1. Klicken Sie unter **Pläne** beim gewünschten Plan auf **Upgrade auf [plan]**.
+2. Prüfen Sie den Betrag im Bestätigungsdialog und bestätigen Sie.
+3. Der neue Plan gilt sofort: mehr Kanäle, mehr Credits und die Funktionen des neuen Plans.
 
-## Ihren Tarif downgraden
+Bei Kartenzahlung zahlen Sie jetzt nur die anteilige Differenz für den Rest des aktuellen Zyklus; die nächste Verlängerung erfolgt zum vollen neuen Preis. Ihr Abrechnungsdatum ändert sich nicht.
 
-Um auf einen niedrigeren Tarif zu downgraden:
+## Downgrade
 
-1. Gehen Sie zur **Abrechnung**-Seite → **Tarife**
-2. Waehlen Sie den niedrigeren Tarif
-3. Pruefen Sie die Aenderungen
-4. Bestaetigen Sie das Downgrade
+1. Klicken Sie unter **Pläne** bei einem niedrigeren Plan auf **Zu [plan] wechseln**.
+2. Prüfen Sie den Dialog und bestätigen Sie.
 
-### Was beim Downgrade passiert
+Die Änderung gilt sofort. Der nicht genutzte Teil Ihres aktuellen Plans wird Ihrer nächsten Rechnung gutgeschrieben, sodass jetzt nichts abgebucht wird. Sie können den Zugriff auf Kanäle, Teammitglieder und Plan-Credits verlieren, die über die Limits des neuen Plans hinausgehen. Wenn Sie mehr Kanäle haben, als der neue Plan erlaubt, können Sie keine Kanäle wieder aktivieren oder verbinden, bis Sie innerhalb des Limits sind.
 
-- Das Downgrade tritt **am Ende Ihres aktuellen Abrechnungszeitraums** in Kraft
-- Sie behalten den Zugang zu den Funktionen Ihres aktuellen Tarifs bis dahin
-- Wenn Sie mehr Channels verbunden haben, als der neue Tarif erlaubt, muessen Sie einige trennen, bevor das Downgrade in Kraft tritt
+## Zwischen monatlich und jährlich wechseln
 
-## Abrechnungszeitraum aendern
+Wählen Sie **Zum Jahresplan wechseln** (oder den anderen Zeitraum auf einer Plankarte). Vor Ihrer Bestätigung zeigt der Dialog den Betrag und die Auswirkung auf die Credits dieses Zyklus: Ihre Plan-Credits entsprechen der Menge des neuen Zeitraums abzüglich dessen, was Sie im aktuellen Zyklus bereits verbraucht haben. Mit jährlicher Abrechnung sparen Sie bis zu 22 %.
 
-Wechseln Sie zwischen **monatlicher** und **jaehrlicher** Abrechnung:
+## Wie sich Plan-Credits ändern
 
-1. Gehen Sie zur **Abrechnung**-Seite → **Tarife**
-2. Wechseln Sie zwischen Monatlich und Jaehrlich
-3. Pruefen Sie die Preisaenderung und die Auswirkung auf Credits
-4. Bestaetigen Sie die Aenderung
+| Änderung | Plan-Credits |
+|----------|--------------|
+| Neues Abonnement | Die Credits des Plans für den Zeitraum werden hinzugefügt |
+| Monatliche Verlängerung | Zurückgesetzt auf die monatliche Menge des Plans |
+| Jährliche Verlängerung | Zurückgesetzt auf zwölf Monate an Plan-Credits |
+| Upgrade, Downgrade oder Wechsel des Zeitraums | Menge des neuen Plans abzüglich des in diesem Zyklus bereits Verbrauchten (nie unter null) |
+| Kündigung | Werden am Ende des bezahlten Zeitraums entfernt |
 
-Jaehrliche Abrechnung spart bis zu 21%. Die Aenderung wird automatisch anteilig berechnet.
+Gekaufte Credits werden von keiner dieser Änderungen berührt. Siehe [KI-Credits](/de/billing/credits).
 
-## Abonnement kuendigen
+## Zahlung in Brasilien
 
-Zum Kuendigen:
+In Brasilien können Sie in Reais (R$) per Karte oder Pix bezahlen, mit für Brasilien festgelegten Preisen. Die Währung (US$ oder R$) wird durch Ihre erste Zahlung festgelegt. Bei Pix kann ein Wechsel des Plans oder des Abrechnungszeitraums einen neuen Checkout zum vollen Preis des neuen Plans öffnen; der Dialog weist Sie vor der Bestätigung darauf hin.
 
-1. Gehen Sie zur **Abrechnung**-Seite
-2. Klicken Sie auf **Abonnement kuendigen**
-3. Geben Sie optionales Feedback (hilft uns bei der Verbesserung)
-4. Bestaetigen Sie die Kuendigung
+## Zahlungsmethode und Belege
 
-### Was bei der Kuendigung passiert
+Unter **Zahlung und Belege** sehen Sie:
 
-- Sie **behalten den Zugang** zu den Funktionen Ihres Tarifs bis zum Ende des bezahlten Zeitraums
-- Nach Ablauf des Zeitraums wird Ihr Konto auf den **Free-Tarif** zurueckgesetzt
-- **Gekaufte Credits gehen nie verloren** — sie bleiben in Ihrem Konto
-- **Tarif-Credits werden entfernt** — die monatliche Zuweisung endet
-- Ihre Daten (Beitraege, Medien, Analytics) bleiben erhalten
-- Verbundene Channels werden inaktiv (Sie koennen nicht veroeffentlichen, aber Daten werden nicht geloescht)
+- die hinterlegte **Zahlungsmethode** und ihr Ablaufdatum,
+- **Nächste Verlängerung**: das Datum der nächsten Verlängerung,
+- die Abrechnungs-**Währung** und die akzeptierten Methoden,
+- Ihre Speichernutzung,
+- **Belege**: jede Zahlung mit Datum, Beschreibung, Nummer, Status und Betrag. Laden Sie einen Beleg über das Symbol am Ende der Zeile herunter.
 
-### Reaktivierung
+Um Ihre Karte zu ändern, klicken Sie auf **Im Stripe-Portal ändern**. Das Stripe-Portal öffnet sich in einem neuen Tab, wo Sie auch detaillierte Rechnungen sehen.
 
-Haben Sie es sich anders ueberlegt? Sie koennen Ihr Abonnement **reaktivieren**, bevor die Kuendigung in Kraft tritt:
+### Fehlgeschlagene Zahlungen
 
-1. Gehen Sie zur **Abrechnung**-Seite
-2. Klicken Sie auf **Abonnement reaktivieren**
-3. Ihr Tarif wird fortgesetzt, als haetten Sie nie gekuendigt
+Wird eine Verlängerungszahlung abgelehnt, zeigt die Seite **Zahlung abgelehnt**. Stripe versucht es automatisch erneut. Mit **Zahlung aktualisieren** ändern Sie Ihre Karte und behalten den Zugriff. Ihre gekauften Credits bleiben erhalten.
 
-## Zahlungsmethoden verwalten
+## Kündigen
 
-Um Ihre Kreditkarte oder Zahlungsmethode zu aktualisieren:
+1. Klicken Sie unter **Zahlung und Belege** auf **Abonnement kündigen**.
+2. Teilen Sie uns mit, warum Sie gehen (eine kurze Nachricht ist erforderlich), und klicken Sie auf **Ich möchte trotzdem kündigen**.
 
-1. Gehen Sie zur **Abrechnung**-Seite
-2. Klicken Sie auf **Abrechnung verwalten** (oeffnet das Stripe-Abrechnungsportal)
-3. Aktualisieren Sie Ihre Zahlungsdaten in der sicheren Stripe-Oberflaeche
+Nach der Kündigung:
 
-## Rechnungen einsehen
+- **bleibt Ihr Plan bis zum Ende des bezahlten Zeitraums aktiv**;
+- danach wechselt Ihr Team in den **Free**-Plan;
+- **werden die Plan-Credits** am Ende des Zeitraums **entfernt**;
+- **bleiben gekaufte Credits in Ihrem Konto** und können weiterhin für KI-Kreationen genutzt werden;
+- hören Ihre Kanäle auf zu veröffentlichen (die Social-Media-Suite ist nicht Teil des Free-Plans); Ihre Posts, Medien und Ihr Verlauf bleiben erhalten.
 
-Greifen Sie auf Ihren Rechnungsverlauf zu:
+### Reaktivieren
 
-1. Gehen Sie zur **Abrechnung**-Seite
-2. Klicken Sie auf **Rechnungen** oder oeffnen Sie das Stripe-Abrechnungsportal
-3. Laden Sie Rechnungen als PDF fuer Ihre Unterlagen herunter
+Solange die Kündigung geplant ist, zeigt ein Hinweis **Kündigung geplant** das Enddatum. Klicken Sie auf **Abo reaktivieren**, um Ihren Plan, Ihre Kanäle und Plan-Credits so zu behalten, als hätten Sie nie gekündigt.
 
 <CardGroup cols={2}>
-  <Card title="Tarife" icon="credit-card" href="/billing/plans">
-    Alle verfuegbaren Tarife vergleichen.
+  <Card title="Pläne" icon="credit-card" href="/de/billing/plans">
+    Die Pläne vergleichen.
   </Card>
-  <Card title="Credits kaufen" icon="cart-shopping" href="/billing/purchasing-credits">
-    Zusaetzliche KI-Credit-Pakete kaufen.
+  <Card title="Credits kaufen" icon="cart-shopping" href="/de/billing/purchasing-credits">
+    Credits kaufen und automatisches Aufladen einrichten.
   </Card>
 </CardGroup>

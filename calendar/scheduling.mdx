@@ -1,107 +1,96 @@
 ---
 title: Scheduling Posts
+description: "Publish now, schedule for later or save as a draft. Use best times, posting times and recurring posts to keep a steady calendar."
 icon: clock
 ---
 
-Schedule your posts to publish automatically at the perfect time. Postzee handles timezone conversion, queue management, and delivery to all your connected channels.
+Postzee publishes your posts at the time you choose, on every selected channel, in your team's time zone.
 
 ## Publishing options
 
-When creating or editing a post, you have three publishing options:
+In the post editor you have three buttons:
 
-| Option | What it does |
-|--------|-------------|
-| **Publish now** | Sends the post immediately to your selected channels |
-| **Schedule** | Queues the post to publish at a specific date and time |
-| **Save as Draft** | Saves the post without scheduling — you can schedule it later |
+| Button | What it does |
+|--------|--------------|
+| **Publish** | Sends the post now |
+| **Schedule** | Queues it for the date and time you set |
+| **Draft** | Saves it without scheduling. It appears in the Calendar's **No date** list (or on its date, if you set one) |
 
-## How to schedule a post
+## Schedule a post
 
-1. Open the **Post Editor** (from Calendar, Zee Studio, or the **Create Post** button)
-2. Write your content and select your channels
-3. Pick a date and time using the **date/time picker**
-4. Click **Schedule**
-5. The post appears on your Calendar with a blue **Scheduled** indicator
-6. At the scheduled time, Postzee automatically publishes to all selected channels
+1. Open the editor (for example **New post** in the Calendar). See [Post Editor](/calendar/post-editor).
+2. Write the caption, add media and choose the channels.
+3. In **Date and time**, pick when it should go out. Past times cannot be selected.
+4. Click **Schedule**.
 
-<Note>
-The minimum scheduling time is the current moment. You cannot schedule posts in the past.
-</Note>
+The post appears in the Calendar as **Scheduled** and goes out automatically at that time.
 
-## Timezone handling
+<Tip>
+Starting from a day or time slot in the Calendar fills in the date for you.
+</Tip>
 
-All scheduled times respect your team's configured timezone:
+## Time zone
 
-- The date/time picker shows times in **your timezone**
-- When publishing, Postzee converts to UTC internally and delivers at the exact moment you selected
-- Team members in different timezones all see the same local time relative to the team's setting
+Scheduling uses the **team's time zone**, the same one shown in the Calendar header. Everyone on the team sees the same times. Admins change it in **Settings** > **Preferences** (see [Preferences](/settings/preferences)).
 
-To change your team's timezone, open the account drawer → **Settings** → **Preferences** tab → **Timezone**.
+## Find best time
 
-## Find the best time
+**Find best time** fills in the next free slot of the first selected channel, based on that channel's posting times. If the channel has no free slot, Postzee lets you know and you pick a time yourself.
 
-Not sure when to post? Use the **Find Best Time** feature:
+### Posting times
 
-1. In the post editor, click **Find Best Time** (or the clock icon)
-2. Postzee analyzes your calendar and finds the least congested time slots
-3. A suggested date/time is automatically filled in
-4. Adjust if needed, then click **Schedule**
+Each channel has its own **posting times**, the times of day you prefer to publish on it. Set them on the Channels page with the **Posting times** action of the channel. They are used by **Find best time** and by [Auto Post](/settings/autopost) feeds set to publish at the next available time slot.
 
-The algorithm looks at your existing scheduled posts across all channels and suggests times when your calendar is least busy, spreading your content evenly throughout the day.
+You can also add times straight from your results: in [Analytics](/analytics/overview#best-times), **Use in calendar** adds your best times as daily posting times.
 
-## Rescheduling
+### Best time suggestions in the Calendar
 
-There are two ways to reschedule a post:
+Empty future days in the Calendar show a suggested time per channel: **Best time** when it comes from how your own posts performed, or **Suggested time** when it is a typical peak for that network. Click one to start a post at that time.
 
-### Drag and drop (Calendar)
+## Reschedule
 
-1. Open the **Calendar** view (Month, Week, or Day)
-2. Click and drag the post to a new date or time slot
-3. The post is instantly rescheduled to the new time
+- **Drag** the card to another day or time in the Calendar, or
+- open the post and choose **Reschedule** (or **Edit** to change the date in the editor).
 
-### Edit the post
-
-1. Click on the post in the Calendar or Posts list
-2. Change the date/time in the editor
-3. Click **Save** or **Schedule**
-
-<Note>
-Only **Draft** and **Scheduled** posts can be rescheduled. Once a post is published, its date is locked.
-</Note>
+Published posts cannot be rescheduled, and you cannot move a post into the past. Recurring posts are rescheduled from the editor, because the change applies to the whole series.
 
 ## Recurring posts
 
-Set up posts that automatically repeat on a regular interval:
+Use **Repeat post** in the editor to publish the same post again at a fixed interval:
 
-1. Create your post and schedule the first occurrence
-2. Set the **Repeat interval** (in days) — for example, every 7 days for weekly
-3. Click **Schedule**
-4. Postzee automatically creates future occurrences at the specified interval
+| Option | Interval |
+|--------|----------|
+| **Don't repeat** | Publishes once |
+| **Every day** | Daily |
+| **Every 2 days** to **Every 6 days** | Every few days |
+| **Every week** | Weekly |
+| **Every 2 weeks** | Every 14 days |
+| **Every month** | Every 30 days |
 
-Recurring posts are grouped together on the calendar with matching color indicators. You can manage the entire series or edit individual occurrences.
+Recurring posts are marked in the Calendar. Editing the date or deleting one affects the whole series. Instagram trial Reels cannot repeat.
 
-## Multi-channel scheduling
+## Many channels at once
 
-When you select multiple channels, the same post is scheduled for all of them simultaneously:
+When you select several channels:
 
-- All channels receive the post at the same scheduled time
-- Platform-specific settings (TikTok privacy, YouTube visibility, etc.) are applied per channel
-- If one channel fails, the others still publish successfully — you can retry the failed one individually
+- the post goes out on all of them at the same time;
+- each network's settings (TikTok privacy, YouTube visibility and so on) apply to that network only;
+- if one channel fails, the others still publish, and you resend only the failed one.
 
-## Queue processing
+## What happens at publish time
 
-Here's what happens behind the scenes when your scheduled time arrives:
+1. When the time arrives, the post shows **Publishing**.
+2. Postzee sends it to each network.
+3. On success it becomes **Published**, with a link to the live post when the network provides one.
+4. If a network refuses it, that channel shows **Failed** with the reason. See [Post Lifecycle](/calendar/post-lifecycle#when-a-post-fails).
 
-1. The post moves from **Scheduled** to **Queue** status
-2. Postzee's worker processes the queue and sends content to each platform's API
-3. On success, the post moves to **Published** status
-4. On failure, the post moves to **Error** status with a specific error message
+If a post's time passes and it has not gone out (for example because a channel was disconnected), it shows **Late** and you can use **Publish now**.
 
 <CardGroup cols={2}>
   <Card title="Post Editor" icon="pen-to-square" href="/calendar/post-editor">
-    Learn how to create and customize your posts.
+    Write and set up your posts.
   </Card>
   <Card title="Post Lifecycle" icon="arrows-rotate" href="/calendar/post-lifecycle">
-    Understand post statuses and error recovery.
+    Statuses, failures and fixes.
   </Card>
 </CardGroup>

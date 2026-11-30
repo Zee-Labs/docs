@@ -1,73 +1,82 @@
 ---
 title: Channels Overview
+description: "Manage your connected social accounts: plan slots, connection health, posting times, customers, enabling, disabling and deleting channels."
 icon: share-nodes
 ---
 
-**Channels** are your connected social media accounts. Each channel represents one profile, page, or account where Postzee can publish content on your behalf.
-
-## What is a channel?
-
-A channel is a linked social media account — for example, your Instagram business profile, your LinkedIn company page, or your TikTok creator account. Once connected, you can schedule and publish posts to that channel directly from Postzee.
+A **channel** is one connected account where Postzee can publish for you: an Instagram profile, a Facebook Page, a LinkedIn company page, a TikTok profile, a YouTube channel, a Telegram group and so on.
 
 ## How to access
 
-Click **Channels** in the top navigation bar. You'll see all your connected channels with their status, platform, and profile information.
+In the top navigation, open **Publish** and choose **Channels**, or go to [postzee.app/channels](https://postzee.app/channels).
 
-## Channel information
+<Note>
+Channels are part of the social media suite, included in every paid plan. On the Free plan you can see the page with an upgrade prompt, but you cannot connect channels.
+</Note>
 
-Each channel card displays:
+## The Channels page
 
-| Field | Description |
-|-------|-------------|
-| **Profile picture** | The account's avatar from the platform |
-| **Name** | The display name of the account |
-| **Platform** | Which social network (Instagram, LinkedIn, etc.) |
-| **Status** | Enabled, Disabled, or Needs Reconnection |
+- **Plan channels** meter: how many channel slots you use out of your plan's limit, with how many are active, need a reconnect or are disabled.
+- **Connect a network**: opens the list of networks to connect. See [Connecting Channels](/channels/connecting).
+- **New customer**: creates a customer to group channels. See [Customers](/channels/customers).
+- Toolbar: switch between **By customer** and **Grid**, filter by **Connected**, **Reconnect** or **Disabled**, and search by channel or customer name.
+
+Each channel card shows the avatar, name and network, its status, audience numbers when the network provides them (followers, subscribers, members) and the next scheduled post.
+
+## Channel status
+
+| Status | Meaning |
+|--------|---------|
+| **Connected** | Working normally |
+| **Reconnect** | The network's access expired or was revoked. Scheduled posts on it are paused until you reconnect |
+| **Disabled** | Turned off by your team. It does not publish and is hidden from the calendar, but still takes a plan slot |
+
+When a channel loses its connection, an alert at the top of the page shows how many scheduled posts are at risk, with a **Reconnect now** button. Postzee also notifies you before a channel's access expires. See [Reconnecting a channel](/channels/connecting#reconnecting-a-channel).
 
 ## Channel limits by plan
 
-The number of channels you can connect depends on your plan:
-
 | Plan | Channels |
 |------|----------|
-| **Free** | 0 (AI features only) |
+| **Free** | 0 |
 | **Standard** | 5 |
 | **Team** | 10 |
 | **Pro** | 30 |
 | **Ultimate** | 100 |
 
-Each connection counts as one channel. For example, connecting 2 Instagram accounts and 1 LinkedIn page uses 3 of your channel slots.
+Every connected account counts as one channel, including disabled ones. A channel waiting for a reconnect does not block you from connecting a replacement. When you reach the limit, upgrade your plan or delete a channel to connect another one.
 
-## Managing channels
+## Channel actions
 
-### Enable / Disable
+Open the menu on a channel card for:
 
-Toggle a channel on or off without removing it. Disabled channels:
-- Don't appear in the post editor's channel selector
-- Keep their connection and settings intact
-- Can be re-enabled at any time
+| Action | What it does |
+|--------|--------------|
+| **Create post** | Opens the post editor with this channel selected |
+| **Posting times** | Sets the times of day you prefer to publish on this channel |
+| **View metrics** | Opens Analytics filtered to this channel |
+| **Move to customer** | Puts the channel in a customer group, or removes it from one |
+| **Copy channel ID** | Copies the ID used by the [API](/api-reference/channels), MCP and n8n |
+| **Disable channel** / **Re-enable channel** | Stops or resumes publishing without disconnecting |
+| **Reconnect** | Renews the network's access |
+| **Delete channel** | Removes the channel from Postzee |
 
-### Reconnect
+### Posting times
 
-If a channel shows **Needs Reconnection**, the OAuth token has expired or been revoked. Click **Reconnect** to re-authorize through the platform's login flow.
+Posting times are the preferred slots for each channel. Add them by hour and minute in **Edit Posting Times**. They are used by **Find best time** in the editor and by Auto Post feeds set to publish at the next available time slot. See [Scheduling Posts](/calendar/scheduling#posting-times).
+
+### Disable and re-enable
+
+Disabling a channel keeps its connection and settings but stops all publishing on it and hides it from the calendar and the channel picker. Re-enabling needs a free slot in your plan.
 
 ### Delete
 
-Remove a channel permanently. This disconnects the account and removes it from your channel list. Existing published posts are not affected.
-
-<Note>
-Deleting a channel from Postzee does not delete your social media account or any posts already published to it.
-</Note>
-
-## Supported platforms
-
-Postzee supports **30+ platforms** across social networks, messaging, communities, and blogging. See the [full list](/get-started/supported-platforms).
+Deleting a channel removes it from Postzee and **also deletes its scheduled posts** (the dialog tells you how many). Posts already published stay on the network, and the account itself is not affected.
 
 <CardGroup cols={2}>
   <Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-    Step-by-step guide for connecting your accounts.
+    Connect and reconnect your accounts.
   </Card>
-  <Card title="Platform Settings" icon="gear" href="/channels/platform-settings">
-    Configure platform-specific options per channel.
+  <Card title="Customers" icon="users-rectangle" href="/channels/customers">
+    Group channels by customer.
   </Card>
 </CardGroup>

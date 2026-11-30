@@ -1,100 +1,77 @@
 ---
 title: Preferences
+description: "Set the time format, your team's time zone, the interface language and theme, and choose which email and in-app notifications you receive."
 icon: sliders
 ---
 
-Configure your team's timezone, organization name, and other global preferences that affect how Postzee works for everyone on your team.
+Open the account menu, choose **Settings** and go to **Preferences** (in the **Account** group).
 
-## How to access
+## Time format
 
-Open the account drawer (click your avatar in the top-right) → **Settings** → **Preferences** tab.
+Under **Time format**, choose how times are shown in the calendar and the editor: **AM / PM** or **24 Hours**. This setting is saved in your browser, so it can differ between devices.
 
-## Timezone
+## Time zone
 
-The timezone setting affects all time-related features across your team:
+The **Timezone** sets the time zone your team schedules in. It applies to the **whole team**:
 
-- **Calendar** — posts are displayed at the correct local time
-- **Scheduling** — the date/time picker uses this timezone
-- **Analytics** — data is grouped by this timezone
-- **Billing cycle** — credit resets align with this timezone
+- the Calendar and the post editor show times in this time zone;
+- scheduled posts go out at that local time;
+- Analytics best times use it.
 
-### Changing the timezone
-
-1. Go to **Settings** → **Preferences**
-2. Find the **Timezone** selector
-3. Choose your timezone from the dropdown
-4. Click **Save**
+Search for a city or region, select it and save. The page shows the current local time in the selected zone.
 
 <Note>
-The timezone setting applies to the entire team. All team members see times in the team's configured timezone. Individual timezone overrides are not supported — coordinate with your team when choosing a timezone.
+Only the **Super Admin** and **Administrators** can change the time zone. Other members see it read-only.
 </Note>
-
-## Team name
-
-Update your team's display name:
-
-1. Go to **Settings** → **Preferences**
-2. Edit the **Team Name** field
-3. Click **Save**
-
-<Note>
-Changing the team name requires **Super Admin** role.
-</Note>
-
-The team name appears in:
-- The navigation bar
-- Team member invitations
-- Email notifications
 
 ## Language
 
-Your interface language is configured per user (not per team) in your Account settings:
+Choose between **English**, **Português**, **Español**, **Français** and **Deutsch**. The language changes right away and applies to the interface, emails and notifications. You can also change it from the account menu (**Language**). Each person on the team picks their own language.
 
-- Go to **Account** → **Language** selector
-- Choose between English, Portuguese (BR), Spanish, or French
-- See [Account Settings](/settings/account) for details
+## Appearance
 
-## Appearance (Dark mode)
-
-Postzee supports light and dark themes:
-
-- Open the account drawer (click your avatar in the top-right)
-- Click **Appearance**
-- Choose:
-  - **Light** — always use the light theme
-  - **Dark** — always use the dark theme
-  - **System** — follow your operating system's preference
-
-The appearance setting is per user and saved across sessions.
+In the account menu, **Appearance** switches between the **Light** and **Dark** theme. Postzee remembers your choice.
 
 ## Notifications
 
-Postzee shows in-app notifications for important events: post published, post failed, AI generation completed, channel disconnected, team member added, and more.
+### The notification bell
 
-### Notification drawer
+The bell in the top bar shows your notifications, grouped by day. You can:
 
-Click the **bell icon** in the top-right of the header to open the notifications drawer:
+- switch between **All** and **Unread**,
+- filter by category: **Posts**, **Channels**, **AI** and **Account**,
+- use **Mark all as read**, or mark a single notification as read or unread,
+- remove a notification,
+- mute a category straight from a notification's menu.
 
-- **Unread tab** — only notifications you haven't seen yet
-- **All tab** — full notification history
-- **Mark as read** — notifications you scroll past are marked as read automatically when you close the drawer
-- **Mark all as read** — clear all unread notifications at once
+Notifications that need an action (for example "Reconnect", "Buy credits" or "Update card") include a button that takes you there.
 
-### Notification preferences
+### Notification settings
 
-You can configure which notifications you receive:
+Go to **Settings** > **Notifications**:
 
-- Go to **Account** → **Notifications** tab
-- Toggle on/off for each notification type
-- Choose between in-app, email, or both
+| Setting | What it does |
+|---------|--------------|
+| **Email on success** | Sends an email when a post is published |
+| **Email on failure** | Sends an email when a post fails to publish |
+| **In-app alerts** | Turns each category of the bell on or **Muted** |
 
-Email notifications are sent to the email address on your account.
+The in-app categories are:
+
+| Category | Includes |
+|----------|----------|
+| **Posts** | Post published, failed or needs review |
+| **Channels** | Channel disconnected or access expiring |
+| **AI** | Images, videos and carousels ready |
+| **Account** | Credits running low, invites and billing |
+
+Alerts that need an action always show up, even in a muted category. Emails go to the address of your account.
 
 <CardGroup cols={2}>
   <Card title="Account Settings" icon="user-gear" href="/settings/account">
-    Manage your personal profile and language.
+    Profile, password and the account menu.
   </Card>
   <Card title="Team Settings" icon="users" href="/settings/team">
-    Manage team members and roles.
+    Members, roles and invites.
   </Card>
 </CardGroup>

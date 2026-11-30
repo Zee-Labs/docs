@@ -1,100 +1,96 @@
 ---
-title: API Keys
+title: API, MCP and Claude
+description: "Find your API key and MCP address, rotate the key, install the Postzee AI Skill, connect Postzee to Claude without a key, and add third-party integrations."
 icon: key
 ---
 
-Create and manage API keys to access Postzee's public REST API programmatically. Use API keys to automate content creation, integrate with external tools, or build custom workflows.
+Postzee connects to your other tools in **Settings**, group **Connections & API**: **Claude**, **API & MCP**, **Webhooks** and **Integrations**. You can also open them from the account menu with **Connect to Claude** and **API, webhooks and MCP**.
 
-## How to access
+## Connect to Claude
 
-Open the account drawer (click your avatar in the top-right) → **Settings** → **API** tab.
+Use Postzee inside Claude to create images, videos and carousels and to schedule posts by chatting. **No API key is needed**, and it works on Claude.ai, the desktop app and mobile.
+
+1. Go to **Settings** > **Claude** and click **Connect to Claude**.
+2. **Add Postzee to Claude**: Claude opens with the Postzee connector filled in. Click **Add**, then **Connect**.
+3. **Allow access**: Postzee asks which team Claude may use and what it can do. Review and click **Allow**.
+4. **Ask Claude**: in a new chat, try "Use Postzee to create an image for my next Instagram post".
+
+What Claude can do depends on what you allow:
+
+| Permission | Includes |
+|------------|----------|
+| **Create content with AI** (always included) | Read your team context, credits and models, generate images and videos, render carousels and manage avatars. Generations use the team's credits |
+| **Publish and schedule posts** | List your channels and create, schedule and read posts. Needs a plan with the social media suite |
+
+Any member of a team can connect it, and Claude only sees the team you choose. Connect to Claude works on every plan, including Free (creating content with your credits). The **Connected apps** list shows each connection with its team and last use; **Disconnect** ends its access right away.
+
+## API & MCP
+
+**API & MCP** shows everything you need to connect scripts, automations and AI agents to Postzee.
 
 <Note>
-API key management requires **Admin** or **Super Admin** role. Team members with the User role cannot view or create API keys.
+The public API is included in every paid plan (Standard and above). The API key and MCP address are shown only to the team's **Super Admin** and **Administrators**.
 </Note>
 
-## Creating an API key
+### API key
 
-1. Go to **Settings** → **API Keys**
-2. Click **Create API Key**
-3. Enter a name for your key (minimum 4 characters) — use a descriptive name like "n8n automation" or "custom script"
-4. Click **Create**
-5. **Copy the key immediately** — it will only be shown once
+Each team has one API key. Use **Reveal** to see it and **Copy** to copy it.
 
-<Warning>
-Store your API key securely. It provides full API access to your account. Never share it publicly or commit it to version control.
-</Warning>
-
-## Using your API key
-
-Include the API key in the `Authorization` header of your API requests:
+Send it in the `Authorization` header of your requests, without the `Bearer` prefix:
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/credits
+  https://api.postzee.app/public/v1/integrations
 ```
 
-<Note>
-Do not use the `Bearer` prefix — pass the API key directly as the Authorization header value.
-</Note>
+<Warning>
+The API key gives full access to your team's API. Keep it secret and never publish it or commit it to a code repository.
+</Warning>
 
-## What you can do with the API
+See the [API Reference](/api-reference/authentication) for every endpoint and the [Rate Limits](/api-reference/rate-limits).
 
-The public API gives you programmatic access to:
+### Rotating the key
 
-| Endpoint | Description |
-|----------|-------------|
-| **Create Post** | Schedule or publish posts to your channels |
-| **Generate Image** | Generate AI images with any available model |
-| **Generate Video** | Generate AI videos |
-| **List Channels** | Get all connected channels |
-| **Get Credits** | Check your current credit balance |
-| **Enhance Prompt** | Optimize prompts with the Prompt Optimizer |
-| **Check Job Status** | Monitor async generation tasks |
+If you suspect the key leaked, or you want to revoke someone's access, use **Revoke and generate new**:
 
-See the complete [API Reference](/api-reference/authentication) for all endpoints.
+- the current key stops working immediately and a new one is generated;
+- active MCP connections are closed;
+- you must update every tool that uses it (n8n, Claude Desktop, Claude Code, OpenClaw, Hermes and others).
 
-## Managing API keys
+To confirm, type the confirmation phrase shown in the dialog. You can add a reason, which is kept in the audit log. Only the Super Admin and Administrators can rotate the key.
 
-- **View** — see all active API keys and their names
-- **Delete** — revoke an API key permanently (any integrations using it will stop working)
-- **Regenerate** — delete the old key and create a new one
+### MCP (Model Context Protocol)
 
-## Plans with API access
+The **MCP** card shows your team's MCP addresses for AI agents:
 
-| Plan | API Access |
-|------|-----------|
-| **Free** | — |
-| **Standard** | Yes |
-| **Team** | Yes |
-| **Pro** | Yes |
-| **Ultimate** | Yes |
+| Address | Use |
+|---------|-----|
+| **HTTP Streamable** (recommended) | Most current MCP clients |
+| **SSE (legacy)** | Older clients that only support SSE |
 
-## Rate limits
+The addresses include your API key, so treat them as secrets too. See [AI Agents (MCP)](/integrations/mcp/overview).
 
-API requests are rate-limited to protect the platform:
+### Postzee AI Skill
 
-| Endpoint type | Limit |
-|--------------|-------|
-| **General requests** | 30 requests/hour |
-| **AI generation** | 10 requests/minute |
-| **Prompt enhancement** | 10 requests/minute |
+The skill is a guide that turns an MCP-compatible AI agent into a Postzee creative director, copywriter, video producer and social media manager. The card has the install command for **Claude Code (CLI)**, **OpenClaw** and **Hermes Agent**, and a ZIP to import in **Claude Desktop / Claude.ai** (Settings > Skills > Add). See [Skill Overview](/integrations/mcp/skill-overview).
 
-See [Rate Limits](/api-reference/rate-limits) for details.
+### n8n
 
-## Integrations that use API keys
+The **N8N Custom Node** card links to the Postzee node for n8n. See [n8n Integration](/integrations/n8n/overview).
 
-Postzee API keys are used by:
+## Integrations
 
-- **[n8n Integration](/integrations/n8n/overview)** — automate workflows with the custom Postzee node
-- **[AI Agents (MCP)](/integrations/mcp/overview)** — connect Claude Code, OpenClaw, and other AI agents
-- **Custom scripts** — build your own automations with the REST API
+**Integrations** connects third-party services to Postzee with your own API key, for example **HeyGen** for AI avatar videos. Choose the service under **Add a New Integration**, paste its API key and click **Add Integration**. The key is stored on the server and is not shown again. Remove an integration at any time.
+
+## Webhooks
+
+To receive a notification on your server every time a post is published, see [Webhooks](/settings/webhooks).
 
 <CardGroup cols={2}>
   <Card title="API Reference" icon="code" href="/api-reference/authentication">
-    Full API documentation and endpoints.
+    Endpoints and authentication.
   </Card>
-  <Card title="n8n Integration" icon="arrows-rotate" href="/integrations/n8n/overview">
-    Automate Postzee with n8n workflows.
+  <Card title="AI Agents (MCP)" icon="robot" href="/integrations/mcp/overview">
+    Connect agents to Postzee.
   </Card>
 </CardGroup>

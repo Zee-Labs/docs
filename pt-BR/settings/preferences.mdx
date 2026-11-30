@@ -1,100 +1,77 @@
 ---
-title: Preferencias
+title: Preferências
+description: "Defina o formato de hora, o fuso horário do seu time, o idioma e o tema da interface, e escolha quais notificações por e-mail e no app você recebe."
 icon: sliders
 ---
 
-Configure o fuso horario da sua equipe, nome da organizacao e outras preferencias globais que afetam como o Postzee funciona para todos na sua equipe.
+Abra o menu da conta, escolha **Configurações** e vá até **Preferências** (no grupo **Conta**).
 
-## Como acessar
+## Formato de hora
 
-Abra o painel da conta (clique no seu avatar no canto superior direito) → **Configuracoes** → aba **Preferencias**.
+Em **Formato de hora**, escolha como os horários aparecem no calendário e no editor: **AM / PM** ou **24 Horas**. Essa configuração fica salva no seu navegador, então pode ser diferente em cada dispositivo.
 
-## Fuso horario
+## Fuso horário
 
-A configuracao de fuso horario afeta todos os recursos relacionados a tempo da sua equipe:
+O **Fuso Horário** define o fuso em que o seu time agenda os posts. Ele vale para o **time inteiro**:
 
-- **Calendario** — posts sao exibidos no horario local correto
-- **Agendamento** — o seletor de data/hora usa este fuso horario
-- **Analytics** — dados sao agrupados por este fuso horario
-- **Ciclo de cobranca** — resets de creditos seguem este fuso horario
+- o Calendário e o editor de posts mostram os horários nesse fuso;
+- os posts agendados saem nesse horário local;
+- os melhores horários das Métricas o utilizam.
 
-### Alterando o fuso horario
-
-1. Va para **Configuracoes** → **Preferencias**
-2. Encontre o seletor de **Fuso Horario**
-3. Escolha seu fuso horario no dropdown
-4. Clique em **Salvar**
+Busque uma cidade ou região, selecione-a e salve. A página mostra a hora local atual no fuso selecionado.
 
 <Note>
-A configuracao de fuso horario se aplica a toda a equipe. Todos os membros veem os horarios no fuso horario configurado da equipe. Configuracoes individuais de fuso horario nao sao suportadas — coordene com sua equipe ao escolher um fuso horario.
+Apenas o **Super Admin** e os **Administradores** podem alterar o fuso horário. Os demais membros o veem somente para leitura.
 </Note>
-
-## Nome da equipe
-
-Atualize o nome de exibicao da sua equipe:
-
-1. Va para **Configuracoes** → **Preferencias**
-2. Edite o campo **Nome da Equipe**
-3. Clique em **Salvar**
-
-<Note>
-Alterar o nome da equipe requer a funcao **Super Admin**.
-</Note>
-
-O nome da equipe aparece em:
-- Na barra de navegacao
-- Convites para membros da equipe
-- Notificacoes por email
 
 ## Idioma
 
-O idioma da interface e configurado por usuario (nao por equipe) nas configuracoes de Minha Conta:
+Escolha entre **English**, **Português**, **Español**, **Français** e **Deutsch**. O idioma muda na hora e vale para a interface, os e-mails e as notificações. Você também pode alterá-lo pelo menu da conta (**Idioma**). Cada pessoa do time escolhe o próprio idioma.
 
-- Va para **Minha Conta** → seletor de **Idioma**
-- Escolha entre English, Portugues (BR), Spanish ou French
-- Veja [Configuracoes da Conta](/settings/account) para detalhes
+## Aparência
 
-## Aparencia (Modo escuro)
+No menu da conta, **Aparência** alterna entre o tema **Claro** e o **Escuro**. O Postzee lembra da sua escolha.
 
-O Postzee suporta temas claro e escuro:
+## Notificações
 
-- Abra o menu da conta (clique no seu avatar no canto superior direito)
-- Clique em **Aparencia**
-- Escolha:
-  - **Claro** — sempre usar o tema claro
-  - **Escuro** — sempre usar o tema escuro
-  - **Sistema** — seguir a preferencia do seu sistema operacional
+### O sino de notificações
 
-A configuracao de aparencia e por usuario e e salva entre sessoes.
+O sino na barra superior mostra suas notificações, agrupadas por dia. Você pode:
 
-## Notificacoes
+- alternar entre **Todas** e **Não lidas**,
+- filtrar por categoria: **Publicações**, **Canais**, **IA** e **Conta**,
+- usar **Marcar todas como lidas**, ou marcar uma única notificação como lida ou não lida,
+- remover uma notificação,
+- silenciar uma categoria direto pelo menu de uma notificação.
 
-O Postzee mostra notificacoes no aplicativo para eventos importantes: post publicado, post falhou, geracao de IA concluida, canal desconectado, membro da equipe adicionado e muito mais.
+Notificações que pedem uma ação (por exemplo "Reconectar", "Comprar créditos" ou "Atualizar cartão") trazem um botão que leva você até lá.
 
-### Painel de notificacoes
+### Configurações de notificação
 
-Clique no **icone de sino** no canto superior direito do cabecalho para abrir o painel de notificacoes:
+Acesse **Configurações** > **Notificações**:
 
-- **Aba Nao lidas** — apenas notificacoes que voce ainda nao viu
-- **Aba Todas** — historico completo de notificacoes
-- **Marcar como lida** — notificacoes pelas quais voce passa rolando sao marcadas como lidas automaticamente quando voce fecha o painel
-- **Marcar todas como lidas** — limpe todas as notificacoes nao lidas de uma vez
+| Configuração | O que faz |
+|---------|--------------|
+| **Email em caso de sucesso** | Envia um e-mail quando um post é publicado |
+| **Email em caso de falha** | Envia um e-mail quando um post não consegue ser publicado |
+| **Avisos no app** | Deixa cada categoria do sino ativada ou **Silenciado** |
 
-### Preferencias de notificacao
+As categorias no app são:
 
-Voce pode configurar quais notificacoes recebe:
+| Categoria | Inclui |
+|----------|----------|
+| **Publicações** | Post publicado, com falha ou que precisa de revisão |
+| **Canais** | Canal desconectado ou com acesso expirando |
+| **IA** | Imagens, vídeos e carrosséis prontos |
+| **Conta** | Créditos acabando, convites e cobrança |
 
-- Va para **Minha Conta** → aba **Notificacoes**
-- Ative/desative cada tipo de notificacao
-- Escolha entre no aplicativo, email ou ambos
-
-Notificacoes por email sao enviadas para o endereco de email da sua conta.
+Avisos que pedem uma ação aparecem sempre, mesmo em uma categoria silenciada. Os e-mails vão para o endereço da sua conta.
 
 <CardGroup cols={2}>
-  <Card title="Configuracoes da Conta" icon="user-gear" href="/settings/account">
-    Gerencie seu perfil pessoal e idioma.
+  <Card title="Configurações da conta" icon="user-gear" href="/pt-BR/settings/account">
+    Perfil, senha e o menu da conta.
   </Card>
-  <Card title="Configuracoes da Equipe" icon="users" href="/settings/team">
-    Gerencie membros da equipe e funcoes.
+  <Card title="Configurações do time" icon="users" href="/pt-BR/settings/team">
+    Membros, funções e convites.
   </Card>
 </CardGroup>

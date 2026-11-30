@@ -1,115 +1,97 @@
 ---
-title: Gerenciando Sua Assinatura
+title: Gerenciando sua assinatura
+description: "Assine, faça upgrade ou downgrade, alterne entre mensal e anual, atualize a forma de pagamento, baixe recibos e cancele ou retome seu plano."
 icon: arrows-rotate
 ---
 
-Faca upgrade, downgrade, altere periodos de cobranca ou cancele sua assinatura do Postzee a qualquer momento. Todas as mudancas de assinatura sao processadas com seguranca pelo Stripe.
-
-## Periodo de teste gratuito
-
-Novos usuarios em planos pagos comecam com um **periodo de teste gratuito de 7 dias**:
-
-- Sem cobranca durante o periodo de teste
-- Acesso completo aos recursos do plano
-- Cancele a qualquer momento durante o teste sem cobranca
-- Apos 7 dias, a cobranca comeca automaticamente
-- Se voce ja usou um teste antes, a cobranca comeca imediatamente
+Tudo sobre o seu plano fica em uma única página: abra o menu da conta e escolha **Assinatura e planos**, ou acesse [postzee.app/billing](https://postzee.app/billing). A página tem quatro seções: **Planos**, **Créditos**, **Pagamento e recibos** e **Perguntas**.
 
 <Note>
-Voce pode encerrar seu teste antecipadamente se quiser iniciar sua assinatura paga imediatamente.
+Apenas o dono do time (**Super Admin**) gerencia a assinatura e as formas de pagamento. Os membros do time usam o plano do time e veem "O plano desta equipe é gerenciado pelo dono".
 </Note>
 
-## Fazendo upgrade do plano
+## Assinando
 
-Para fazer upgrade para um plano superior:
+1. Em **Planos**, escolha **Mensal** ou **Anual**.
+2. Clique em **Assinar [plano]**.
+3. Pague no checkout seguro da Stripe.
+4. Seu plano fica ativo assim que o pagamento é confirmado, e os créditos dele são adicionados ao seu saldo.
 
-1. Abra o painel da conta (clique no seu avatar) → **Assinatura**, depois va para **Planos**
-2. Selecione o plano para o qual deseja fazer upgrade
-3. Revise o preco proporcional (voce paga apenas a diferenca pelo periodo de cobranca restante)
-4. Confirme o upgrade
-5. Novos recursos e limites ficam disponiveis imediatamente
+Não há período de teste gratuito: o primeiro pagamento é cobrado quando você assina. Você pode cancelar a qualquer momento.
 
-### O que acontece quando voce faz upgrade
+## Fazendo upgrade
 
-- **Canais** — voce pode conectar mais canais imediatamente
-- **Posts** — limites maiores de posts entram em vigor na hora
-- **Creditos** — sua alocacao mensal de creditos aumenta (proporcional ao ciclo atual)
-- **Armazenamento** — armazenamento adicional fica disponivel imediatamente
-- **Membros da equipe** — convide mais pessoas se o novo plano permitir
+1. Em **Planos**, clique em **Upgrade para [plano]** no plano que você quer.
+2. Revise o valor na janela de confirmação e confirme.
+3. O novo plano vale na hora: mais canais, mais créditos e os recursos do novo plano.
 
-## Fazendo downgrade do plano
+Pagando com cartão, você paga agora apenas a diferença proporcional pelo restante do ciclo atual; a próxima renovação é pelo preço cheio do novo plano. A data de cobrança não muda.
 
-Para fazer downgrade para um plano inferior:
+## Fazendo downgrade
 
-1. Va para a pagina de **Cobranca** → **Planos**
-2. Selecione o plano inferior
-3. Revise as mudancas
-4. Confirme o downgrade
+1. Em **Planos**, clique em **Mudar para [plano]** em um plano inferior.
+2. Revise a janela e confirme.
 
-### O que acontece quando voce faz downgrade
+A mudança vale na hora. A parte não usada do seu plano atual vira crédito na próxima fatura, então nada é cobrado agora. Você pode perder acesso a canais, membros do time e créditos do plano acima dos limites do novo plano. Se você tiver mais canais do que o novo plano permite, não poderá reativar nem conectar canais até ficar dentro do limite.
 
-- O downgrade entra em vigor **no final do seu periodo de cobranca atual**
-- Voce mantem acesso aos recursos do seu plano atual ate la
-- Se voce tiver mais canais conectados do que o novo plano permite, precisara desconectar alguns antes do downgrade entrar em vigor
+## Alternando entre mensal e anual
 
-## Alterando periodo de cobranca
+Escolha **Mudar para o anual** (ou selecione o outro período no card de um plano). Antes de você confirmar, a janela mostra o valor e o efeito sobre os créditos deste ciclo: seus créditos do plano passam a ser o valor do novo período menos o que você já usou no ciclo atual. A cobrança anual economiza até 22%.
 
-Alterne entre cobranca **mensal** e **anual**:
+## Como os créditos do plano mudam
 
-1. Va para a pagina de **Cobranca** → **Planos**
-2. Alterne entre Mensal e Anual
-3. Revise a mudanca de preco e impacto nos creditos
-4. Confirme a mudanca
+| Mudança | Créditos do plano |
+|--------|--------------|
+| Nova assinatura | Os créditos do plano para o período são adicionados |
+| Renovação mensal | Voltam ao valor mensal do plano |
+| Renovação anual | Voltam a doze meses de créditos do plano |
+| Upgrade, downgrade ou mudança de período | Valor do novo plano menos o que você já usou neste ciclo (nunca abaixo de zero) |
+| Cancelamento | Removidos quando o período pago termina |
 
-A cobranca anual economiza ate 21%. A mudanca e ajustada proporcionalmente de forma automatica.
+Os créditos comprados nunca são afetados por nenhuma dessas mudanças. Veja [Créditos de IA](/pt-BR/billing/credits).
 
-## Cancelando sua assinatura
+## Pagamento no Brasil
 
-Para cancelar:
+No Brasil você pode pagar em reais (R$) com cartão ou Pix, com preços definidos para o Brasil. A moeda (US$ ou R$) é definida pelo seu primeiro pagamento. Com Pix, mudar o plano ou o período de cobrança pode abrir um novo checkout pelo preço cheio do novo plano; a janela avisa antes de você confirmar.
 
-1. Va para a pagina de **Cobranca**
-2. Clique em **Cancelar Assinatura**
-3. Forneca feedback opcional (nos ajuda a melhorar)
-4. Confirme o cancelamento
+## Forma de pagamento e recibos
 
-### O que acontece quando voce cancela
+Em **Pagamento e recibos** você vê:
 
-- Voce **mantem acesso** aos recursos do seu plano ate o final do periodo pago
-- Apos o periodo encerrar, sua conta reverte para o **plano Free**
-- **Creditos comprados nunca sao perdidos** — eles permanecem na sua conta
-- **Creditos do plano sao removidos** — a alocacao mensal para
-- Seus dados (posts, midia, analytics) sao preservados
-- Canais conectados ficam inativos (voce nao pode publicar, mas os dados nao sao excluidos)
+- a **Forma de pagamento** cadastrada e a data de validade dela,
+- a data da **Próxima renovação**,
+- a **Moeda** de cobrança e as formas aceitas,
+- o seu uso de armazenamento,
+- **Recibos**: todos os pagamentos com data, descrição, número, status e valor. Baixe um recibo pelo ícone no fim da linha.
 
-### Reativando
+Para trocar o cartão, clique em **Alterar no portal Stripe**. O portal da Stripe abre em uma nova aba, onde você também pode ver as faturas detalhadas.
 
-Mudou de ideia? Voce pode **reativar** sua assinatura antes do cancelamento entrar em vigor:
+### Pagamentos recusados
 
-1. Va para a pagina de **Cobranca**
-2. Clique em **Reativar Assinatura**
-3. Seu plano continua como se voce nunca tivesse cancelado
+Se o pagamento de uma renovação for recusado, a página mostra **Pagamento recusado**. A Stripe tenta de novo automaticamente. Use **Atualizar pagamento** para trocar o cartão e manter o acesso. Seus créditos comprados são mantidos.
 
-## Gerenciando metodos de pagamento
+## Cancelando
 
-Para atualizar seu cartao de credito ou metodo de pagamento:
+1. Em **Pagamento e recibos**, clique em **Cancelar Assinatura**.
+2. Conte por que você está saindo (uma mensagem curta é obrigatória) e clique em **Ainda quero cancelar**.
 
-1. Va para a pagina de **Cobranca**
-2. Clique em **Gerenciar Cobranca** (abre o portal de cobranca do Stripe)
-3. Atualize seus dados de pagamento na interface segura do Stripe
+Depois de cancelar:
 
-## Visualizando faturas
+- seu plano **continua ativo até o fim do período pago**;
+- depois disso, seu time passa para o plano **Free**;
+- **os créditos do plano são removidos** no fim do período;
+- **os créditos comprados continuam na sua conta** e ainda podem ser usados para criar com IA;
+- seus canais param de publicar (a suíte de redes sociais não faz parte do plano Free); seus posts, mídias e histórico são mantidos.
 
-Acesse seu historico de faturas:
+### Retomando
 
-1. Va para a pagina de **Cobranca**
-2. Clique em **Faturas** ou abra o portal de cobranca do Stripe
-3. Baixe faturas em PDF para seus registros
+Enquanto o cancelamento estiver agendado, um aviso **Cancelamento agendado** mostra a data de término. Clique em **Retomar assinatura** para manter seu plano, seus canais e seus créditos do plano como se você nunca tivesse cancelado.
 
 <CardGroup cols={2}>
-  <Card title="Planos" icon="credit-card" href="/billing/plans">
-    Compare todos os planos disponiveis.
+  <Card title="Planos" icon="credit-card" href="/pt-BR/billing/plans">
+    Compare os planos.
   </Card>
-  <Card title="Comprando Creditos" icon="cart-shopping" href="/billing/purchasing-credits">
-    Compre pacotes adicionais de creditos de IA.
+  <Card title="Comprando créditos" icon="cart-shopping" href="/pt-BR/billing/purchasing-credits">
+    Compre créditos e configure a recarga automática.
   </Card>
 </CardGroup>

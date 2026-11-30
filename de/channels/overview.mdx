@@ -1,73 +1,82 @@
 ---
-title: Channels-Uebersicht
+title: Kanäle im Überblick
+description: "Verwalten Sie Ihre verbundenen Social-Media-Konten: Plätze im Plan, Verbindungsstatus, Veröffentlichungszeiten, Kunden sowie Aktivieren, Deaktivieren und Löschen von Kanälen."
 icon: share-nodes
 ---
 
-**Channels** sind Ihre verbundenen Social-Media-Konten. Jeder Channel repraesentiert ein Profil, eine Seite oder ein Konto, auf dem Postzee in Ihrem Namen Inhalte veroeffentlichen kann.
+Ein **Kanal** ist ein verbundenes Konto, auf dem Postzee für Sie veröffentlichen kann: ein Instagram-Profil, eine Facebook-Seite, eine LinkedIn-Unternehmensseite, ein TikTok-Profil, ein YouTube-Kanal, eine Telegram-Gruppe und so weiter.
 
-## Was ist ein Channel?
+## Zugriff
 
-Ein Channel ist ein verknuepftes Social-Media-Konto — zum Beispiel Ihr Instagram-Business-Profil, Ihre LinkedIn-Unternehmensseite oder Ihr TikTok-Creator-Konto. Sobald er verbunden ist, koennen Sie Beitraege direkt ueber Postzee auf diesem Channel planen und veroeffentlichen.
+Öffnen Sie in der oberen Navigation **Veröffentlichen** und wählen Sie **Kanäle**, oder rufen Sie [postzee.app/channels](https://postzee.app/channels) auf.
 
-## So greifen Sie darauf zu
+<Note>
+Kanäle gehören zur Social-Media-Suite, die in jedem kostenpflichtigen Plan enthalten ist. Im Free-Plan sehen Sie die Seite mit einem Upgrade-Hinweis, können aber keine Kanäle verbinden.
+</Note>
 
-Klicken Sie auf **Channels** in der oberen Navigationsleiste. Sie sehen alle Ihre verbundenen Channels mit Status, Plattform und Profilinformationen.
+## Die Seite Kanäle
 
-## Channel-Informationen
+- Anzeige **Kanäle im Tarif**: wie viele Kanalplätze Sie von Ihrem Plan-Limit belegen, davon wie viele aktiv sind, neu verbunden werden müssen oder deaktiviert sind.
+- **Netzwerk verbinden**: öffnet die Liste der Netzwerke zum Verbinden. Siehe [Kanäle verbinden](/de/channels/connecting).
+- **Neuer Kunde**: legt einen Kunden an, um Kanäle zu gruppieren. Siehe [Kunden](/de/channels/customers).
+- Werkzeugleiste: zwischen **Nach Kunde** und **Raster** wechseln, nach **Verbunden**, **Neu verbinden** oder **Deaktiviert** filtern und nach Kanal- oder Kundenname suchen.
 
-Jede Channel-Karte zeigt:
+Jede Kanalkarte zeigt Profilbild, Namen und Netzwerk, den Status, Zahlen zum Publikum, sofern das Netzwerk sie liefert (Follower, Abonnenten, Mitglieder), und den nächsten geplanten Post.
 
-| Feld | Beschreibung |
-|------|--------------|
-| **Profilbild** | Der Avatar des Kontos von der Plattform |
-| **Name** | Der Anzeigename des Kontos |
-| **Plattform** | Welches soziale Netzwerk (Instagram, LinkedIn usw.) |
-| **Status** | Aktiviert, Deaktiviert oder Neuverbindung erforderlich |
+## Kanalstatus
 
-## Channel-Limits nach Tarif
+| Status | Bedeutung |
+|--------|-----------|
+| **Verbunden** | Funktioniert normal |
+| **Neu verbinden** | Der Zugriff des Netzwerks ist abgelaufen oder wurde widerrufen. Geplante Posts darauf sind pausiert, bis Sie den Kanal neu verbinden |
+| **Deaktiviert** | Von Ihrem Team ausgeschaltet. Er veröffentlicht nicht und ist im Kalender ausgeblendet, belegt aber weiterhin einen Platz im Plan |
 
-Die Anzahl der Channels, die Sie verbinden koennen, haengt von Ihrem Tarif ab:
+Verliert ein Kanal seine Verbindung, zeigt ein Hinweis oben auf der Seite, wie viele geplante Posts gefährdet sind, zusammen mit der Schaltfläche **Jetzt verbinden**. Postzee benachrichtigt Sie außerdem, bevor der Zugriff eines Kanals abläuft. Siehe [Einen Kanal neu verbinden](/de/channels/connecting).
 
-| Tarif | Channels |
-|-------|----------|
-| **Free** | 0 (nur KI-Funktionen) |
+## Kanallimits nach Plan
+
+| Plan | Kanäle |
+|------|--------|
+| **Free** | 0 |
 | **Standard** | 5 |
 | **Team** | 10 |
 | **Pro** | 30 |
 | **Ultimate** | 100 |
 
-Jede Verbindung zaehlt als ein Channel. Zum Beispiel belegen 2 Instagram-Konten und 1 LinkedIn-Seite 3 Ihrer Channel-Plaetze.
+Jedes verbundene Konto zählt als ein Kanal, auch deaktivierte. Ein Kanal, der auf das Neuverbinden wartet, hindert Sie nicht daran, einen Ersatz zu verbinden. Wenn Sie das Limit erreichen, wechseln Sie zu einem höheren Plan oder löschen einen Kanal, um einen weiteren zu verbinden.
 
-## Channels verwalten
+## Kanalaktionen
 
-### Aktivieren / Deaktivieren
+Öffnen Sie das Menü auf einer Kanalkarte für:
 
-Schalten Sie einen Channel ein oder aus, ohne ihn zu entfernen. Deaktivierte Channels:
-- Erscheinen nicht im Channel-Selektor des Beitragseditors
-- Behalten ihre Verbindung und Einstellungen bei
-- Koennen jederzeit wieder aktiviert werden
+| Aktion | Funktion |
+|--------|----------|
+| **Post erstellen** | Öffnet den Post-Editor mit diesem Kanal ausgewählt |
+| **Veröffentlichungszeiten** | Legt die Tageszeiten fest, zu denen Sie auf diesem Kanal bevorzugt veröffentlichen |
+| **Statistiken ansehen** | Öffnet Statistiken, gefiltert auf diesen Kanal |
+| **Zu Kunde verschieben** | Ordnet den Kanal einer Kundengruppe zu oder entfernt ihn daraus |
+| **Kanal-ID kopieren** | Kopiert die ID, die von der [API](/de/api-reference/channels), MCP und n8n verwendet wird |
+| **Kanal deaktivieren** / **Kanal aktivieren** | Stoppt das Veröffentlichen oder nimmt es wieder auf, ohne die Verbindung zu trennen |
+| **Neu verbinden** | Erneuert den Zugriff des Netzwerks |
+| **Kanal löschen** | Entfernt den Kanal aus Postzee |
 
-### Neu verbinden
+### Veröffentlichungszeiten
 
-Wenn ein Channel **Neuverbindung erforderlich** anzeigt, ist das OAuth-Token abgelaufen oder wurde widerrufen. Klicken Sie auf **Neu verbinden**, um sich ueber den Anmeldefluss der Plattform erneut zu autorisieren.
+Veröffentlichungszeiten sind die bevorzugten Zeitfenster jedes Kanals. Fügen Sie sie unter **Veröffentlichungszeiten bearbeiten** nach Stunde und Minute hinzu. Sie werden von **Beste Zeit finden** im Editor und von Auto-Post-Feeds genutzt, die zum nächsten verfügbaren Zeitfenster veröffentlichen. Siehe [Posts planen](/de/calendar/scheduling).
 
-### Loeschen
+### Deaktivieren und wieder aktivieren
 
-Entfernen Sie einen Channel dauerhaft. Dies trennt das Konto und entfernt es aus Ihrer Channel-Liste. Bereits veroeffentlichte Beitraege sind davon nicht betroffen.
+Beim Deaktivieren bleiben Verbindung und Einstellungen eines Kanals erhalten, aber jede Veröffentlichung darauf wird gestoppt, und er wird im Kalender und in der Kanalauswahl ausgeblendet. Zum erneuten Aktivieren brauchen Sie einen freien Platz in Ihrem Plan.
 
-<Note>
-Das Loeschen eines Channels aus Postzee loescht nicht Ihr Social-Media-Konto oder bereits dort veroeffentlichte Beitraege.
-</Note>
+### Löschen
 
-## Unterstuetzte Plattformen
-
-Postzee unterstuetzt **ueber 30 Plattformen** in den Bereichen soziale Netzwerke, Messaging, Communities und Blogging. Sehen Sie die [vollstaendige Liste](/get-started/supported-platforms).
+Beim Löschen eines Kanals wird er aus Postzee entfernt, und **auch seine geplanten Posts werden gelöscht** (der Dialog zeigt an, wie viele). Bereits veröffentlichte Posts bleiben im Netzwerk, und das Konto selbst ist nicht betroffen.
 
 <CardGroup cols={2}>
-  <Card title="Channels verbinden" icon="plug" href="/channels/connecting">
-    Schritt-fuer-Schritt-Anleitung zum Verbinden Ihrer Konten.
+  <Card title="Kanäle verbinden" icon="plug" href="/de/channels/connecting">
+    Ihre Konten verbinden und neu verbinden.
   </Card>
-  <Card title="Plattform-Einstellungen" icon="gear" href="/channels/platform-settings">
-    Konfigurieren Sie plattformspezifische Optionen pro Channel.
+  <Card title="Kunden" icon="users-rectangle" href="/de/channels/customers">
+    Kanäle nach Kunde gruppieren.
   </Card>
 </CardGroup>

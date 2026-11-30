@@ -1,62 +1,68 @@
 ---
 title: Purchasing Credits
+description: "Buy credit packages that never expire, pay by card (or Pix in Brazil), and set up auto-recharge so you never run out."
 icon: cart-shopping
 ---
 
-Need more AI credits? Purchase additional credit packages anytime — they never expire and work on every plan, including Free.
+Credit packages add credits to your balance whenever you need them. Purchased credits **never expire**, work on every plan (Free included) and stay yours even if you change or cancel your plan.
 
-## Available credit packages
+## Packages
 
 | Package | Credits | Price |
 |---------|---------|-------|
-| **Starter** | 2,000 | $2 |
-| **Basic** | 10,000 | $10 |
-| **Standard** | 25,000 | $25 |
-| **Pro** | 50,000 | $50 |
-| **Enterprise** | 100,000 | $100 |
+| **Starter** | 2,000 | US$ 2 |
+| **Basic** | 10,000 | US$ 10 |
+| **Standard** | 25,000 | US$ 25 |
+| **Pro** | 50,000 | US$ 50 |
+| **Enterprise** | 100,000 | US$ 100 |
 
-All packages use the same rate: **$1 = 1,000 credits**. No minimums, no markups.
+Every package has the same price per credit: **US$ 1 = 1,000 credits**. There are no bonuses or hidden fees.
 
-## How to purchase
+## How to buy
 
-1. Open the account drawer (click your avatar in the top-right) and click the **credit balance**, or go to the **Credits** page directly
-2. Browse the available credit packages
-3. Click **Buy** on the package you want
-4. Complete payment through the secure Stripe checkout
-5. Credits are added to your account instantly
+1. Open the account menu and click **Buy**, or choose **Credits and history**, or go to [postzee.app/credits](https://postzee.app/credits).
+2. In **Choose your package**, pick a package. The page marks the package that covers your usage of the last 30 days.
+3. Pay in the secure Stripe checkout.
+4. The credits are added to your balance as soon as the payment is confirmed.
+
+<Note>
+Only the team owner (**Super Admin**) and **Administrators** can buy credits for a team. Other members see a message asking them to contact one of them.
+</Note>
 
 ## Payment methods
 
-Postzee uses **Stripe** for all payments. Accepted methods include:
+- **Card**: Visa, Mastercard, American Express and other cards accepted by Stripe. Outside Brazil, prices are in US dollars; at checkout Stripe may show the amount in your local currency.
+- **Pix (Brazil only)**: in Brazil you can pay in reais (R$) by card or Pix. With Pix, the credits arrive as soon as your bank confirms the payment. As an international purchase, Pix carries a 3.5% IOF tax charged by your bank.
 
-- Credit and debit cards (Visa, Mastercard, American Express)
-- Other methods supported by Stripe in your region
+The currency (US$ or R$) is fixed by your first payment.
 
-## Key rules
+## Auto-recharge
 
-- **Purchased credits never expire** — use them today, next month, or next year
-- **Credits survive plan changes** — upgrade, downgrade, or cancel your plan and your purchased credits remain
-- **Available on all plans** — Free plan users can buy credits and use all AI features
-- **No refunds on credits** — credit purchases are final
+Auto-recharge tops up your balance automatically so a generation or a post on X never stops for lack of credits.
 
-<Note>
-Purchased credits are completely separate from your plan's monthly credit allocation. Plan credits reset each billing cycle, but purchased credits are permanent.
-</Note>
+1. On the Credits page, open the **Auto-Recharge** section and click **Set up recharge**.
+2. Choose the **Recharge package**.
+3. Choose the **Minimum balance to trigger recharge** (from 1,000 to 25,000 credits; it must be lower than the package).
+4. Choose the **Credit card** to charge, or **Add card**.
+5. Accept the authorization and click **Save configuration**.
 
-## When to buy credits
+When your balance reaches the minimum, Postzee charges the package to the saved card without asking again, and you get a notification. You can turn it off at any time.
 
-Consider purchasing additional credits when:
+- Auto-recharge works with a saved card only (not Pix).
+- After 3 failed payment attempts in a row, auto-recharge is turned off. Update your card and turn it on again.
+- Only the team owner (**Super Admin**) can set up auto-recharge.
 
-- Your monthly plan credits are running low before the billing cycle resets
-- You're on the Free plan and want to use AI generation
-- You have a large batch of content to generate (campaign, launch)
-- You want a permanent credit reserve that won't be affected by plan changes
+## Good to know
+
+- Purchased credits are separate from your plan's credits, which reset at each renewal. Usage spends plan credits first.
+- Your purchases appear in **Receipts** on the Subscription page and as **Purchase** in the credit history.
+- If a purchase does not show up, see [Billing & Payment Issues](/troubleshooting/billing-issues).
 
 <CardGroup cols={2}>
   <Card title="AI Credits" icon="coins" href="/billing/credits">
-    Understand how credits work.
+    How credits are used and refunded.
   </Card>
   <Card title="Plans" icon="credit-card" href="/billing/plans">
-    Compare plans and monthly credit allocations.
+    Plans with monthly credits.
   </Card>
 </CardGroup>

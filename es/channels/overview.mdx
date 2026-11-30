@@ -1,73 +1,82 @@
 ---
-title: Resumen de Canales
+title: Visión general de Canales
+description: "Gestiona tus cuentas sociales conectadas: espacios del plan, estado de la conexión, horarios de publicación, clientes, y activar, desactivar y eliminar canales."
 icon: share-nodes
 ---
 
-Los **Canales** son tus cuentas de redes sociales conectadas. Cada canal representa un perfil, página o cuenta donde Postzee puede publicar contenido en tu nombre.
-
-## ¿Qué es un canal?
-
-Un canal es una cuenta de redes sociales vinculada — por ejemplo, tu perfil de Instagram Business, tu página de empresa en LinkedIn o tu cuenta de creador en TikTok. Una vez conectado, puedes programar y publicar posts en ese canal directamente desde Postzee.
+Un **Canal** es una cuenta conectada donde Postzee puede publicar por ti: un perfil de Instagram, una Página de Facebook, una página de empresa de LinkedIn, un perfil de TikTok, un canal de YouTube, un grupo de Telegram, etc.
 
 ## Cómo acceder
 
-Haz clic en **Canales** en la barra de navegación superior. Verás todos tus canales conectados con su estado, plataforma e información de perfil.
+En la navegación superior, abre **Publicar** y elige **Canales**, o ve a [postzee.app/channels](https://postzee.app/channels).
 
-## Información del canal
+<Note>
+Los canales forman parte de la suite de redes sociales, incluida en todos los planes de pago. En el plan Free puedes ver la página con una invitación a mejorar tu plan, pero no puedes conectar canales.
+</Note>
 
-Cada tarjeta de canal muestra:
+## La página de Canales
 
-| Campo | Descripción |
-|-------|-------------|
-| **Foto de perfil** | El avatar de la cuenta en la plataforma |
-| **Nombre** | El nombre para mostrar de la cuenta |
-| **Plataforma** | Qué red social (Instagram, LinkedIn, etc.) |
-| **Estado** | Habilitado, Deshabilitado o Necesita Reconexión |
+- Medidor **Canales del plan**: cuántos espacios de canal usas del límite de tu plan, con cuántos están activos, necesitan reconexión o están desactivados.
+- **Conectar red**: abre la lista de redes para conectar. Consulta [Conectar canales](/es/channels/connecting).
+- **Nuevo cliente**: crea un cliente para agrupar canales. Consulta [Clientes](/es/channels/customers).
+- Barra de herramientas: alterna entre **Por cliente** y **Cuadrícula**, filtra por **Conectados**, **Reconectar** o **Desactivados**, y busca por nombre de canal o de cliente.
 
-## Límites de canales por plan
+Cada tarjeta de canal muestra el avatar, el nombre y la red, su estado, los números de audiencia cuando la red los ofrece (seguidores, suscriptores, miembros) y la próxima publicación programada.
 
-La cantidad de canales que puedes conectar depende de tu plan:
+## Estado del canal
+
+| Estado | Significado |
+|--------|-------------|
+| **Conectado** | Funciona con normalidad |
+| **Reconectar** | El acceso de la red expiró o fue revocado. Las publicaciones programadas en él quedan en pausa hasta que lo reconectes |
+| **Desactivado** | Apagado por tu equipo. No publica y desaparece del calendario, pero sigue ocupando un espacio del plan |
+
+Cuando un canal pierde su conexión, un aviso en la parte superior de la página muestra cuántas publicaciones programadas están en riesgo, con un botón **Reconectar ahora**. Postzee también te avisa antes de que expire el acceso de un canal. Consulta [Reconectar un canal](/es/channels/connecting).
+
+## Límite de canales por plan
 
 | Plan | Canales |
-|------|----------|
-| **Free** | 0 (solo funciones de IA) |
+|------|---------|
+| **Free** | 0 |
 | **Standard** | 5 |
 | **Team** | 10 |
 | **Pro** | 30 |
 | **Ultimate** | 100 |
 
-Cada conexión cuenta como un canal. Por ejemplo, conectar 2 cuentas de Instagram y 1 página de LinkedIn usa 3 de tus espacios de canales.
+Cada cuenta conectada cuenta como un canal, incluidas las desactivadas. Un canal que espera reconexión no te impide conectar uno de reemplazo. Cuando alcanzas el límite, mejora tu plan o elimina un canal para conectar otro.
 
-## Gestionar canales
+## Acciones del canal
 
-### Habilitar / Deshabilitar
+Abre el menú de la tarjeta de un canal para:
 
-Activa o desactiva un canal sin eliminarlo. Los canales deshabilitados:
-- No aparecen en el selector de canales del editor de posts
-- Mantienen su conexión y configuración intactas
-- Pueden volver a habilitarse en cualquier momento
+| Acción | Qué hace |
+|--------|----------|
+| **Crear post** | Abre el editor de publicaciones con este canal seleccionado |
+| **Horarios de publicación** | Define las horas del día en que prefieres publicar en este canal |
+| **Ver métricas** | Abre las Métricas filtradas para este canal |
+| **Mover a cliente** | Pone el canal en un grupo de cliente, o lo saca de uno |
+| **Copiar ID del canal** | Copia el ID que usan la [API](/es/api-reference/channels), el MCP y n8n |
+| **Desactivar canal** / **Reactivar canal** | Detiene o reanuda la publicación sin desconectar |
+| **Reconectar** | Renueva el acceso de la red |
+| **Eliminar canal** | Quita el canal de Postzee |
 
-### Reconectar
+### Horarios de publicación
 
-Si un canal muestra **Necesita Reconexión**, el token OAuth ha expirado o fue revocado. Haz clic en **Reconectar** para volver a autorizar a través del flujo de inicio de sesión de la plataforma.
+Los horarios de publicación son los horarios preferidos de cada canal. Agrégalos por hora y minuto en **Editar Horarios de Publicación**. Los usan **Encontrar mejor horario** en el editor y los feeds de Auto Post configurados para publicar en el próximo horario disponible. Consulta [Programar publicaciones](/es/calendar/scheduling).
+
+### Desactivar y reactivar
+
+Desactivar un canal conserva su conexión y su configuración, pero detiene toda publicación en él y lo oculta del calendario y del selector de canales. Para reactivarlo necesitas un espacio libre en tu plan.
 
 ### Eliminar
 
-Elimina un canal permanentemente. Esto desconecta la cuenta y la elimina de tu lista de canales. Los posts ya publicados no se ven afectados.
-
-<Note>
-Eliminar un canal de Postzee no elimina tu cuenta de redes sociales ni los posts ya publicados en ella.
-</Note>
-
-## Plataformas compatibles
-
-Postzee es compatible con **más de 30 plataformas** de redes sociales, mensajería, comunidades y blogs. Consulta la [lista completa](/get-started/supported-platforms).
+Eliminar un canal lo quita de Postzee y **también elimina sus publicaciones programadas** (el cuadro de diálogo te indica cuántas). Las publicaciones ya publicadas siguen en la red, y la cuenta en sí no se ve afectada.
 
 <CardGroup cols={2}>
-  <Card title="Conectar Canales" icon="plug" href="/channels/connecting">
-    Guía paso a paso para conectar tus cuentas.
+  <Card title="Conectar canales" icon="plug" href="/es/channels/connecting">
+    Conecta y reconecta tus cuentas.
   </Card>
-  <Card title="Configuración de Plataforma" icon="gear" href="/channels/platform-settings">
-    Configura opciones específicas de plataforma por canal.
+  <Card title="Clientes" icon="users-rectangle" href="/es/channels/customers">
+    Agrupa canales por cliente.
   </Card>
 </CardGroup>

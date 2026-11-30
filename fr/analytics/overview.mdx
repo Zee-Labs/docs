@@ -1,87 +1,90 @@
 ---
-title: Vue d'ensemble des Analytics
+title: Vue d'ensemble des statistiques
+description: "Suivez les abonnés, la couverture, les vues, l'engagement, les meilleurs horaires et les meilleurs posts de vos canaux, avec des précisions sur ce que chaque réseau fournit."
 icon: chart-mixed
 ---
 
-Suivez les performances de votre contenu sur les réseaux sociaux avec les analytics intégrés de Postzee. Consultez les métriques d'engagement, les insights d'audience et les performances du contenu sur tous vos canaux connectés.
+Les **Statistiques** réunissent les chiffres de vos canaux dans un seul tableau de bord : abonnés, couverture, vues, engagement, meilleurs horaires de publication et posts les plus performants. Les données proviennent directement de l'API officielle de chaque réseau.
 
 ## Comment y accéder
 
-Cliquez sur **Métriques** dans la barre de navigation supérieure. Sélectionnez un canal pour voir ses métriques, ou consultez une vue agrégée sur tous les canaux.
-
-## Métriques disponibles
-
-Les données analytics proviennent directement de l'API de chaque plateforme. Les métriques disponibles dépendent de la plateforme :
-
-### Métriques communes
-
-| Métrique | Description |
-|----------|-------------|
-| **Impressions** | Combien de fois votre contenu a été affiché |
-| **Portée** | Combien de comptes uniques ont vu votre contenu |
-| **Engagement** | Total des interactions (likes, commentaires, partages, enregistrements) |
-| **Taux d'engagement** | Engagement divisé par la portée ou les impressions |
-| **Abonnés** | Nombre actuel d'abonnés et croissance dans le temps |
-| **Clics** | Clics sur les liens et visites de profil |
-
-### Métriques spécifiques à la plateforme
-
-| Plateforme | Métriques supplémentaires |
-|------------|--------------------------|
-| **Instagram** | Vues des Stories, lectures des Reels, Enregistrements, Visites de profil |
-| **Facebook** | Likes de la page, Portée des posts, Vues des vidéos |
-| **LinkedIn** | Impressions des posts, Taux de clics |
-| **YouTube** | Temps de visionnage, Abonnés, Vues des vidéos |
-| **X (Twitter)** | Impressions des tweets, Visites de profil, Mentions |
-| **TikTok** | Vues des vidéos, Partages, Temps de visionnage |
-
-## Filtrage des données
-
-Utilisez les contrôles en haut de la page Analytics pour filtrer :
-
-| Filtre | Options |
-|--------|---------|
-| **Canal** | Sélectionnez un canal spécifique ou consultez tous |
-| **Période** | Sélecteur de plage de dates personnalisé |
-| **Type de métrique** | Focus sur des métriques spécifiques |
-
-## Fraîcheur des données
-
-Les données analytics sont mises en cache pour la performance :
-
-- Les données se rafraîchissent **toutes les heures** en production
-- Les métriques sont récupérées depuis l'API de chaque plateforme à intervalles réguliers
-- Certaines plateformes peuvent avoir leurs propres délais de reporting (ex. : les métriques Instagram peuvent prendre jusqu'à 24 heures)
+Dans la navigation principale, ouvrez **Publier** puis choisissez **Statistiques**, ou rendez-vous sur [postzee.app/metrics](https://postzee.app/metrics). Depuis la page Canaux, **Voir les statistiques** sur un canal ouvre le tableau de bord filtré sur ce canal.
 
 <Note>
-La disponibilité des analytics dépend de l'API de la plateforme. Certaines plateformes fournissent des métriques plus détaillées que d'autres. Postzee affiche toutes les données disponibles de chaque canal connecté.
+Les Statistiques font partie de la suite réseaux sociaux, incluse dans toutes les offres payantes. Avant de connecter un canal, vous pouvez ouvrir **Voir un exemple de tableau de bord** pour le découvrir avec des données d'illustration.
 </Note>
 
-## Performance des posts
+## Choisir ce que vous voyez
 
-Au-delà des analytics au niveau du canal, vous pouvez suivre la performance de chaque post :
+| Contrôle | Options |
+|----------|---------|
+| **Choisir les canaux** | Tous les canaux, ou filtre par **Clients**, **Réseaux** et canaux individuels |
+| **Période** | 7, 30 ou 90 jours, toujours comparés à la période précédente de même durée. Une période devient disponible dès que vos canaux ont assez d'historique |
+| **Exporter** | **PDF**, **Image (PNG)**, **Tableau (CSV)** ou **Copier le résumé** |
 
-- **Suivi des clics** — les posts avec des liens courts incluent des statistiques de clics
-- **Statut de publication** — consultez quels posts ont réussi ou échoué sur les différents canaux
-- **Comparaison multi-canaux** — comparez les performances du même contenu sur différentes plateformes
+## Ce qu'affiche le tableau de bord
 
-## Plans avec analytics
+| Section | Ce qu'elle affiche |
+|---------|--------------------|
+| **Cartes récapitulatives** | **Abonnés**, **Couverture**, **Vues**, **Engagement** et **Publications**, comparés à la période précédente |
+| **Croissance des abonnés** | Le total d'abonnés dans le temps et la variation nette par jour (nouveaux abonnés moins désabonnements) |
+| **Par réseau** | Abonnés ou couverture par réseau sur la période |
+| **Statistique quotidienne** | **Couverture**, **Vues** ou **Interactions** par jour, avec les posts publiés chaque jour |
+| **Engagement** | Votre taux d'engagement (interactions divisées par la couverture) comparé à la médiane de vos posts des 90 derniers jours |
+| **Audience** | Abonnés ou spectateurs par genre, sur les réseaux qui le fournissent |
+| **Meilleurs horaires** | Une carte de chaleur des jours et heures où vos posts ont obtenu le plus d'engagement |
+| **Publications phares** | Vos meilleurs posts de la période par couverture, engagement ou commentaires |
+| **Par canal** | Un tableau avec les abonnés, la croissance, la couverture, l'engagement et les posts de chaque canal. Cliquez sur un canal pour ouvrir son détail |
 
-Les analytics sont disponibles sur tous les plans payants :
+Chaque graphique peut aussi être lu sous forme de tableau avec **Voir en tableau**.
 
-| Plan | Accès aux Analytics |
-|------|---------------------|
-| **Gratuit** | Non disponible |
-| **Standard** | Analytics complets |
-| **Team** | Analytics complets |
-| **Pro** | Analytics complets |
-| **Ultimate** | Analytics complets |
+### Comment les chiffres sont calculés
+
+- La **Couverture** est la somme de la couverture de chaque jour : un compte atteint sur deux jours compte deux fois.
+- L'**Engagement** correspond aux interactions divisées par la couverture, en utilisant uniquement les canaux qui fournissent les deux.
+- Lorsqu'un chiffre n'inclut pas tous les canaux, la carte l'indique (par exemple « Somme de 3 canaux sur 5 ») et liste les canaux exclus et la raison.
+
+## Meilleurs horaires
+
+La carte **Meilleurs horaires** montre quand vos posts ont obtenu le plus d'engagement, dans le fuseau horaire de votre équipe. Elle a besoin d'un nombre minimum de posts publiés avec des statistiques avant d'afficher des recommandations.
+
+Cliquez sur **Utiliser dans le calendrier** pour ajouter les meilleurs horaires comme horaires de publication quotidiens de vos canaux. Ils sont ensuite utilisés par **Trouver le meilleur moment** dans l'éditeur et par les suggestions du Calendrier. Voir [Programmer des posts](/fr/calendar/scheduling).
+
+## Ce que fournit chaque réseau
+
+Chaque réseau décide de ce que son API fournit : le tableau de bord n'affiche donc que ce qui est disponible.
+
+| Réseau | Abonnés | Couverture | Vues | Interactions | Posts | Audience |
+|--------|:---:|:---:|:---:|:---:|:---:|:---:|
+| Instagram | Oui | Oui | Oui | Oui | Oui | Oui |
+| Page Facebook | Oui | Oui | Oui | Oui | Oui | Non |
+| Page LinkedIn | Oui | Oui | Oui | Oui | Oui | Non |
+| YouTube | Oui | Non | Oui | Oui | Oui | Oui |
+| Pinterest | Oui | Non | Oui | Non | Non | Non |
+| X | Oui | Non | Non | Non | Limité | Non |
+| Bluesky | Oui | Non | Non | Non | Oui | Non |
+
+Remarques :
+
+- **TikTok** et les **profils personnels LinkedIn** ne fournissent pas encore de statistiques à Postzee. Ils apparaissent avec la mention que le réseau n'a pas accordé l'accès aux statistiques.
+- **Threads** et **Google Business Profile** sont bientôt disponibles, en même temps que la connexion de leurs canaux.
+- **YouTube** arrondit le nombre total d'abonnés (3 chiffres significatifs).
+- **LinkedIn** ne fournit que les nouveaux abonnés par jour, pas les désabonnements.
+- Certains réseaux publient leurs données avec un délai (jusqu'à 48 heures) : les jours les plus récents peuvent donc apparaître comme en attente.
+- Certaines statistiques nécessitent un compte professionnel ou une audience minimale (par exemple 100 abonnés pour les données d'audience).
+
+## Collecte des données et historique
+
+- Postzee collecte les statistiques **une fois par jour**. Juste après la connexion d'un canal, la première synchronisation s'exécute et les chiffres apparaissent généralement en quelques minutes.
+- Vous pouvez demander une nouvelle synchronisation avec **Synchroniser**, puis attendre quelques minutes avant la suivante.
+- L'historique des abonnés commence au premier relevé quotidien. Lorsque le réseau fournit les nouveaux abonnés et les désabonnements par jour, Postzee reconstitue les jours antérieurs au premier relevé, et le graphique l'indique.
+- Lorsqu'un canal doit être reconnecté, ses chiffres sont exclus du tableau de bord jusqu'à sa reconnexion, et un avis avec un bouton **Reconnecter** apparaît en haut.
 
 <CardGroup cols={2}>
-  <Card title="Vue d'ensemble du Calendrier" icon="calendar" href="/calendar/overview">
-    Consultez votre calendrier de contenu en parallèle des analytics.
-  </Card>
-  <Card title="Vue d'ensemble des Canaux" icon="share-nodes" href="/channels/overview">
+  <Card title="Vue d'ensemble des canaux" icon="share-nodes" href="/fr/channels/overview">
     Gérez les canaux que vous suivez.
+  </Card>
+  <Card title="Programmer des posts" icon="clock" href="/fr/calendar/scheduling">
+    Transformez vos meilleurs horaires en horaires de publication.
   </Card>
 </CardGroup>

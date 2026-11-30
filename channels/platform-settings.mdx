@@ -1,102 +1,108 @@
 ---
 title: Platform Settings
+description: "The extra options each network offers when you create a post: TikTok, YouTube, Instagram, Pinterest, LinkedIn, X and Facebook."
 icon: gear
 ---
 
-Each platform has unique features and requirements. Postzee lets you configure platform-specific settings per channel so your content is optimized for every platform you publish to.
+Some networks have options that only make sense for them, like TikTok's privacy or a YouTube title. You set them **per post**, in the **Platform Settings** panel of the [post editor](/calendar/post-editor). The panel appears as soon as you select a channel from one of these networks, with one tab per network.
 
-## How to access
+Each tab shows a status:
 
-1. Go to **Channels** in the top navigation bar
-2. Click on a channel to open its settings
-3. Configure the available options for that platform
+| Status | Meaning |
+|--------|---------|
+| **Required** | A field must be filled in before you can publish |
+| **Review** | Check the options before publishing |
+| **Configured** | You changed the options |
+| **Defaults** | The default options will be used |
 
-## Settings by platform
+## TikTok
 
-### TikTok
+TikTok requires every option below to be confirmed for each post published through its API. Postzee follows TikTok's rules exactly, so these steps cannot be skipped.
 
-TikTok requires content disclosure settings for every video posted through its API:
+| Setting | Options |
+|---------|---------|
+| **Who can see this video?** (required) | Public to everyone, Mutual follow friends, Follower of creator, Self only |
+| **Title (optional)** | Title of the post |
+| **Content posting method** | Post content directly to TikTok, or upload it to TikTok without posting (to finish it in the TikTok app) |
+| **Allow User To** | Comments, Duet, Stitch |
+| **Auto add music** | Photos only |
+| **Video made with AI** | Labels AI-generated content |
+| **Disclose video content** | Marks the post as promotional: **Your brand** (labelled "Promotional content") and/or **Branded content** (labelled "Paid partnership") |
 
-| Setting | Options | Description |
-|---------|---------|-------------|
-| **Privacy** | Public, Mutual Follow Friends, Followers Only, Private | Who can see your video |
-| **Allow Duets** | On / Off | Whether others can create duets with your video |
-| **Allow Stitches** | On / Off | Whether others can stitch your video |
-| **Allow Comments** | On / Off | Whether viewers can comment |
-| **Auto-add Music** | Yes / No | Let TikTok add background music |
-| **Brand Content** | On / Off | Disclose branded/sponsored content |
-| **Made with AI** | On / Off | Disclose AI-generated content |
+Branded content cannot be private: if you choose **Branded content**, privacy switches to public. By posting, you agree to TikTok's Branded Content Policy and Music Usage Confirmation.
 
-<Note>
-TikTok's API compliance requires these disclosure settings. They cannot be simplified or skipped. Postzee validates them before every publish.
-</Note>
+Postzee also checks the account before publishing: the maximum video length allowed for that account, and whether TikTok currently lets it post (daily limits or restrictions). After publishing, TikTok may take a few minutes to show the post on your profile.
 
-### YouTube
+## YouTube
 
-| Setting | Options | Description |
-|---------|---------|-------------|
-| **Title** | Text (2-100 characters) | Video title — required for all YouTube uploads |
-| **Visibility** | Public, Private, Unlisted | Who can see your video |
-| **Thumbnail** | Image upload | Custom video thumbnail |
-| **Tags** | Text tags | Searchable keywords for discovery |
+| Setting | Options |
+|---------|---------|
+| **Video Title** (required) | At least 2 characters |
+| **Visibility** | Public, Private, Unlisted |
+| **Altered or synthetic content** | Turn on if the video shows realistic people, places or events made or changed with AI |
+| **Includes paid promotion** | Discloses paid product placement |
+| **Made for kids** | Marks the video as made for children |
 
-### Instagram
+Tags and custom thumbnails are not available yet.
 
-| Setting | Options | Description |
-|---------|---------|-------------|
-| **Post Type** | Feed Post, Story | Where the content appears |
-| **Collaborators** | Account tags | Tag collaborator accounts on the post |
+## Instagram
 
-### LinkedIn
+| Setting | Options |
+|---------|---------|
+| **Post Type** | **Post / Reel** or **Story** |
+| **Trial Reel** | Publish a single video as a trial Reel (see below) |
 
-| Setting | Options | Description |
-|---------|---------|-------------|
-| **Image Carousel** | On / Off | Display multiple images as a swipeable carousel |
+Collaborators are not available yet.
 
-### Mastodon
+### Trial Reel
 
-For self-hosted Mastodon instances:
+Turn on **Publish as a trial Reel** to show the Reel mostly to people who don't follow you yet. Choose **How the trial ends**:
 
-| Setting | Description |
-|---------|-------------|
-| **Instance URL** | Your Mastodon server address (e.g., `mastodon.social`) |
+- **Automatic**: if it does well in the first 72 hours, Instagram shows it to your followers too.
+- **Manual**: you decide later and share it with your followers in the Instagram app.
 
-### WordPress
+Requirements:
 
-| Setting | Description |
-|---------|-------------|
-| **Site URL** | Your WordPress site address |
-| **Authentication** | Application password or OAuth credentials |
+- a professional Instagram account with at least 200 followers;
+- a single video (no photos or carousels);
+- **Post / Reel** type (not Story);
+- **Repeat post** turned off.
 
-## Per-post vs per-channel settings
+If something blocks the trial, the panel tells you what and offers a quick fix (for example **Keep only the video**). Results appear in the Calendar about 24 hours after publishing. See [Post Lifecycle](/calendar/post-lifecycle#instagram-trial-reels).
 
-- **Per-channel settings** are configured once in the Channels page and apply as defaults to all posts
-- **Per-post settings** can override channel defaults when creating individual posts in the Post Editor
+## Pinterest
 
-For example, you might set your TikTok channel's default privacy to "Public" but override it to "Followers Only" for a specific post.
+| Setting | Options |
+|---------|---------|
+| **Select Board** (required) | One of your Pinterest boards. Create the board on Pinterest first if the list is empty |
+| **Title (optional)** | Pin title |
+| **Link (optional)** | Where the Pin leads |
 
-## Channel profile
+## LinkedIn
 
-Some platforms allow you to update your profile directly from Postzee:
+| Setting | Options |
+|---------|---------|
+| **Post as Images Carousel** | Shows several images as a swipeable carousel |
 
-| Feature | Description |
-|---------|-------------|
-| **Profile picture** | Update your channel's avatar (supported platforms only) |
-| **Display name** | Change the channel's nickname in Postzee |
+## X
 
-## Posting times
+Each post on X uses Postzee credits: 40 credits per post, or 400 when the text has a link. The editor shows the exact cost before you publish. See [AI Credits](/billing/credits#publishing-on-x).
 
-Configure preferred posting times per channel:
+## Facebook
 
-- Set specific hours when content should be published
-- Used by the **Find Best Time** feature when scheduling posts
-- Helps spread your content across optimal time slots
+| Setting | Options |
+|---------|---------|
+| **URL (optional)** | A link to attach to the post |
+
+## Other networks
+
+The other networks use the caption and media from the editor with no extra options. Network-specific requirements (for example, a Pinterest board or a YouTube title) are checked before publishing so the post does not fail later.
 
 <CardGroup cols={2}>
-  <Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-    Connect new social media accounts.
-  </Card>
   <Card title="Post Editor" icon="pen-to-square" href="/calendar/post-editor">
-    Use platform settings when creating posts.
+    Create and publish posts.
+  </Card>
+  <Card title="Connecting Channels" icon="plug" href="/channels/connecting">
+    Connect the networks you publish to.
   </Card>
 </CardGroup>

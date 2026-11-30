@@ -1,102 +1,108 @@
 ---
-title: Plattform-Einstellungen
+title: Plattformeinstellungen
+description: "Die zusätzlichen Optionen, die jedes Netzwerk beim Erstellen eines Posts bietet: TikTok, YouTube, Instagram, Pinterest, LinkedIn, X und Facebook."
 icon: gear
 ---
 
-Jede Plattform hat einzigartige Funktionen und Anforderungen. Postzee ermoeglicht es Ihnen, plattformspezifische Einstellungen pro Channel zu konfigurieren, damit Ihre Inhalte fuer jede Plattform, auf der Sie veroeffentlichen, optimiert sind.
+Manche Netzwerke haben Optionen, die nur für sie sinnvoll sind, etwa die Privatsphäre bei TikTok oder ein YouTube-Titel. Sie legen sie **pro Post** im Bereich **Plattformeinstellungen** des [Post-Editors](/de/calendar/post-editor) fest. Der Bereich erscheint, sobald Sie einen Kanal eines dieser Netzwerke auswählen, mit einem Tab pro Netzwerk.
 
-## So greifen Sie darauf zu
+Jeder Tab zeigt einen Status:
 
-1. Gehen Sie zu **Channels** in der oberen Navigationsleiste
-2. Klicken Sie auf einen Channel, um seine Einstellungen zu oeffnen
-3. Konfigurieren Sie die verfuegbaren Optionen fuer diese Plattform
+| Status | Bedeutung |
+|--------|-----------|
+| **Erforderlich** | Ein Feld muss ausgefüllt werden, bevor Sie veröffentlichen können |
+| **Prüfen** | Kontrollieren Sie die Optionen vor dem Veröffentlichen |
+| **Konfiguriert** | Sie haben die Optionen geändert |
+| **Standardwerte** | Es werden die Standardoptionen verwendet |
 
-## Einstellungen nach Plattform
+## TikTok
 
-### TikTok
+TikTok verlangt, dass jede der folgenden Optionen für jeden über seine API veröffentlichten Post bestätigt wird. Postzee hält sich genau an die Regeln von TikTok, daher lassen sich diese Schritte nicht überspringen.
 
-TikTok erfordert Einstellungen zur Inhaltsoffenlegung fuer jedes Video, das ueber seine API gepostet wird:
+| Einstellung | Optionen |
+|-------------|----------|
+| **Wer kann dieses Video sehen?** (erforderlich) | Öffentlich für alle, Gegenseitige Follower-Freunde, Follower des Erstellers, Nur Sie selbst |
+| **Titel (optional)** | Titel des Posts |
+| **Methode der Inhaltsveröffentlichung** | Inhalte direkt auf TikTok veröffentlichen oder Inhalte auf TikTok hochladen, ohne sie zu veröffentlichen (um sie in der TikTok-App fertigzustellen) |
+| **Benutzern erlauben** | Kommentare, Duett, Stitch |
+| **Automatisch Musik hinzufügen** | Nur bei Fotos |
+| **Video mit KI erstellt** | Kennzeichnet KI-generierte Inhalte |
+| **Videoinhalte offenlegen** | Markiert den Post als Werbung: **Ihre Marke** (gekennzeichnet als „Werbeinhalt“) und/oder **Markeninhalt** (gekennzeichnet als „Bezahlte Partnerschaft“) |
 
-| Einstellung | Optionen | Beschreibung |
-|-------------|----------|--------------|
-| **Privatsphaere** | Oeffentlich, Gemeinsame Follower, Nur Follower, Privat | Wer Ihr Video sehen kann |
-| **Duette erlauben** | An / Aus | Ob andere Duette mit Ihrem Video erstellen koennen |
-| **Stitches erlauben** | An / Aus | Ob andere Ihr Video stitchen koennen |
-| **Kommentare erlauben** | An / Aus | Ob Zuschauer kommentieren koennen |
-| **Musik automatisch hinzufuegen** | Ja / Nein | TikTok Hintergrundmusik hinzufuegen lassen |
-| **Markeninhalt** | An / Aus | Marken-/Werbeinhalt offenlegen |
-| **Mit KI erstellt** | An / Aus | KI-generierten Inhalt offenlegen |
+Markeninhalte können nicht privat sein: Wenn Sie **Markeninhalt** wählen, wechselt die Privatsphäre auf öffentlich. Mit dem Veröffentlichen stimmen Sie der Branded-Content-Richtlinie und der Musiknutzungsbestätigung von TikTok zu.
 
-<Note>
-Die API-Compliance von TikTok erfordert diese Offenlegungseinstellungen. Sie koennen nicht vereinfacht oder uebersprungen werden. Postzee validiert sie vor jeder Veroeffentlichung.
-</Note>
+Postzee prüft vor dem Veröffentlichen außerdem das Konto: die maximal zulässige Videolänge für dieses Konto und ob TikTok dem Konto derzeit das Posten erlaubt (Tageslimits oder Einschränkungen). Nach dem Veröffentlichen kann es einige Minuten dauern, bis TikTok den Post in Ihrem Profil anzeigt.
 
-### YouTube
+## YouTube
 
-| Einstellung | Optionen | Beschreibung |
-|-------------|----------|--------------|
-| **Titel** | Text (2-100 Zeichen) | Videotitel — erforderlich fuer alle YouTube-Uploads |
-| **Sichtbarkeit** | Oeffentlich, Privat, Nicht gelistet | Wer Ihr Video sehen kann |
-| **Vorschaubild** | Bild-Upload | Benutzerdefiniertes Video-Vorschaubild |
-| **Tags** | Text-Tags | Durchsuchbare Schluesselwoerter fuer die Auffindbarkeit |
+| Einstellung | Optionen |
+|-------------|----------|
+| **Videotitel** (erforderlich) | Mindestens 2 Zeichen |
+| **Sichtbarkeit** | Öffentlich, Privat, Nicht gelistet |
+| **Veränderte oder synthetische Inhalte** | Aktivieren, wenn das Video realistische Personen, Orte oder Ereignisse zeigt, die mit KI erzeugt oder verändert wurden |
+| **Enthält bezahlte Werbung** | Legt bezahlte Produktplatzierungen offen |
+| **Speziell für Kinder** | Kennzeichnet das Video als für Kinder gemacht |
 
-### Instagram
+Tags und benutzerdefinierte Thumbnails sind noch nicht verfügbar.
 
-| Einstellung | Optionen | Beschreibung |
-|-------------|----------|--------------|
-| **Beitragstyp** | Feed-Beitrag, Story | Wo der Inhalt erscheint |
-| **Mitwirkende** | Konto-Tags | Mitwirkende-Konten im Beitrag markieren |
+## Instagram
 
-### LinkedIn
+| Einstellung | Optionen |
+|-------------|----------|
+| **Beitragstyp** | **Beitrag / Reel** oder **Story** |
+| **Test-Reel** | Ein einzelnes Video als Test-Reel veröffentlichen (siehe unten) |
 
-| Einstellung | Optionen | Beschreibung |
-|-------------|----------|--------------|
-| **Bilderkarussell** | An / Aus | Mehrere Bilder als wischbares Karussell anzeigen |
+Mitwirkende sind noch nicht verfügbar.
 
-### Mastodon
+### Test-Reel
 
-Fuer selbst gehostete Mastodon-Instanzen:
+Aktivieren Sie **Als Test-Reel veröffentlichen**, um das Reel vor allem Personen zu zeigen, die Ihnen noch nicht folgen. Wählen Sie unter **Wie der Test endet**:
 
-| Einstellung | Beschreibung |
-|-------------|--------------|
-| **Instanz-URL** | Ihre Mastodon-Serveradresse (z. B. `mastodon.social`) |
+- **Automatisch**: Läuft es in den ersten 72 Stunden gut, zeigt Instagram es auch Ihren Followern.
+- **Manuell**: Sie entscheiden später und teilen es in der Instagram-App mit Ihren Followern.
 
-### WordPress
+Voraussetzungen:
 
-| Einstellung | Beschreibung |
-|-------------|--------------|
-| **Website-URL** | Ihre WordPress-Webadresse |
-| **Authentifizierung** | Anwendungspasswort oder OAuth-Anmeldedaten |
+- ein professionelles Instagram-Konto mit mindestens 200 Followern;
+- ein einzelnes Video (keine Fotos oder Karussells);
+- Typ **Beitrag / Reel** (nicht Story);
+- **Beitrag wiederholen** ausgeschaltet.
 
-## Einstellungen pro Beitrag vs. pro Channel
+Wenn etwas den Test verhindert, zeigt der Bereich, was es ist, und bietet eine schnelle Lösung an (zum Beispiel **Nur das Video behalten**). Die Ergebnisse erscheinen etwa 24 Stunden nach der Veröffentlichung im Kalender. Siehe [Lebenszyklus eines Posts](/de/calendar/post-lifecycle).
 
-- **Pro-Channel-Einstellungen** werden einmalig auf der Channels-Seite konfiguriert und gelten als Standard fuer alle Beitraege
-- **Pro-Beitrag-Einstellungen** koennen die Channel-Standards beim Erstellen einzelner Beitraege im Beitragseditor ueberschreiben
+## Pinterest
 
-Zum Beispiel koennten Sie die Standard-Privatsphaere Ihres TikTok-Channels auf "Oeffentlich" setzen, diese aber fuer einen bestimmten Beitrag auf "Nur Follower" ueberschreiben.
+| Einstellung | Optionen |
+|-------------|----------|
+| **Board auswählen** (erforderlich) | Eines Ihrer Pinterest-Boards. Legen Sie das Board zuerst auf Pinterest an, wenn die Liste leer ist |
+| **Titel (optional)** | Titel des Pins |
+| **Link (optional)** | Wohin der Pin führt |
 
-## Channel-Profil
+## LinkedIn
 
-Einige Plattformen erlauben es Ihnen, Ihr Profil direkt ueber Postzee zu aktualisieren:
+| Einstellung | Optionen |
+|-------------|----------|
+| **Als Bilderkarussell veröffentlichen** | Zeigt mehrere Bilder als wischbares Karussell |
 
-| Funktion | Beschreibung |
-|----------|--------------|
-| **Profilbild** | Avatar Ihres Channels aktualisieren (nur unterstuetzte Plattformen) |
-| **Anzeigename** | Spitzname des Channels in Postzee aendern |
+## X
 
-## Veroeffentlichungszeiten
+Jeder Post auf X verbraucht Postzee-Credits: 40 Credits pro Post oder 400, wenn der Text einen Link enthält. Der Editor zeigt die genauen Kosten vor dem Veröffentlichen an. Siehe [KI-Credits](/de/billing/credits).
 
-Konfigurieren Sie bevorzugte Veroeffentlichungszeiten pro Channel:
+## Facebook
 
-- Legen Sie bestimmte Uhrzeiten fest, zu denen Inhalte veroeffentlicht werden sollen
-- Wird von der Funktion **Beste Zeit finden** bei der Beitragsplanung verwendet
-- Hilft, Ihre Inhalte auf optimale Zeitfenster zu verteilen
+| Einstellung | Optionen |
+|-------------|----------|
+| **URL (optional)** | Ein Link, der an den Post angehängt wird |
+
+## Andere Netzwerke
+
+Die übrigen Netzwerke verwenden Bildunterschrift und Medien aus dem Editor ohne zusätzliche Optionen. Netzwerkspezifische Anforderungen (zum Beispiel ein Pinterest-Board oder ein YouTube-Titel) werden vor dem Veröffentlichen geprüft, damit der Post später nicht fehlschlägt.
 
 <CardGroup cols={2}>
-  <Card title="Channels verbinden" icon="plug" href="/channels/connecting">
-    Neue Social-Media-Konten verbinden.
+  <Card title="Post-Editor" icon="pen-to-square" href="/de/calendar/post-editor">
+    Posts erstellen und veröffentlichen.
   </Card>
-  <Card title="Beitragseditor" icon="pen-to-square" href="/calendar/post-editor">
-    Plattform-Einstellungen beim Erstellen von Beitraegen verwenden.
+  <Card title="Kanäle verbinden" icon="plug" href="/de/channels/connecting">
+    Die Netzwerke verbinden, auf denen Sie veröffentlichen.
   </Card>
 </CardGroup>

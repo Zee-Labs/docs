@@ -1,133 +1,103 @@
 ---
-title: Channels verbinden
+title: Kanäle verbinden
+description: "Verbinden Sie Ihre Social-Media-Konten über das offizielle Login jedes Netzwerks, senden Sie einem Kunden einen Verbindungslink und verbinden Sie Kanäle neu, wenn der Zugriff abläuft."
 icon: plug
 ---
 
-Verbinden Sie Ihre Social-Media-Konten mit Postzee, damit Sie Inhalte von einem Dashboard aus veroeffentlichen koennen. Jede Plattform verwendet einen sicheren OAuth-Autorisierungsfluss — Postzee sieht oder speichert niemals Ihr Passwort.
+Postzee verbindet sich mit jedem Netzwerk über dessen **offizielles Login**. Sie melden sich auf der Seite des Netzwerks selbst an und legen fest, was Postzee tun darf. Postzee sieht Ihre Social-Media-Passwörter nie.
 
-## So verbinden Sie einen Channel
+## Einen Kanal verbinden
 
-1. Gehen Sie zu **Channels** in der oberen Navigationsleiste
-2. Klicken Sie auf **Channel hinzufuegen**
-3. Waehlen Sie die Plattform, die Sie verbinden moechten (z. B. Instagram, LinkedIn, TikTok)
-4. Sie werden zur Anmeldeseite der Plattform weitergeleitet
-5. Melden Sie sich an und **autorisieren** Sie Postzee fuer den Zugriff auf Ihr Konto
-6. Sie werden zurueck zu Postzee weitergeleitet — Ihr Channel ist jetzt verbunden
+1. Gehen Sie zu **Veröffentlichen** > **Kanäle**.
+2. Klicken Sie auf **Netzwerk verbinden**.
+3. Wählen Sie das Netzwerk. Die Liste ist in **Soziale Netzwerke**, **Communitys** und **Blogs und Newsletter** unterteilt und zeigt, wie viele Plätze Ihr Plan noch frei hat.
+4. Melden Sie sich beim Netzwerk an und bestätigen Sie den Zugriff.
+5. Wenn das Netzwerk Sie auffordert, eine Seite, ein Profil, ein Unternehmen oder einen Standort zu wählen, treffen Sie die Auswahl im sich öffnenden Fenster.
+6. Der Kanal erscheint auf der Seite Kanäle und ist einsatzbereit.
 
 <Note>
-Einige Plattformen (wie Instagram und Facebook) teilen denselben Autorisierungsfluss ueber Facebook Business. Das Verbinden einer Plattform kann Ihnen den Zugang zur Verbindung der anderen ermoeglichen.
+**Threads** und **Google Unternehmensprofil** sind als **Bald** markiert: Sie warten auf die Freigabe durch Meta und Google und können noch nicht verbunden werden.
 </Note>
 
-## Plattformspezifische Anleitungen
+## Wie die einzelnen Netzwerkarten verbunden werden
+
+| Art | Beispiele | So funktioniert es |
+|-----|-----------|--------------------|
+| Offizielles Login | Instagram, Facebook, TikTok, YouTube, X, LinkedIn, Pinterest, Reddit, VK | Sie melden sich beim Netzwerk an und bestätigen den Zugriff |
+| Seite oder Profil nach dem Login wählen | Facebook (Seite), Instagram (über Facebook), LinkedIn (Unternehmensseite) | Nach dem Login wählen Sie, welche Seite oder welches Profil verbunden wird |
+| Eigene Instanz | Mastodon | Sie geben vor der Anmeldung die Adresse Ihrer Instanz ein (zum Beispiel `https://mastodon.social`) |
+| Bot oder Befehl | Telegram | Fügen Sie den Postzee-Bot als Admin Ihrer Gruppe oder Ihres Kanals hinzu und senden Sie dann den in Postzee angezeigten Befehl |
+| Zugangsdaten | Bluesky, Lemmy, WordPress, Medium, Dev.to, Hashnode, ListMonk, Nostr | Sie geben die abgefragten Daten ein (zum Beispiel Handle und App-Passwort, Website-Adresse oder API-Schlüssel). Sie werden verschlüsselt gespeichert |
+| Server oder Workspace | Discord, Slack | Sie genehmigen die Postzee-App in Ihrem Server oder Workspace |
+| Farcaster | Warpcast | Sie melden sich in einem sicheren Neynar-Fenster mit Farcaster an |
+
+Details zu jedem Netzwerk finden Sie in den [Plattform-Anleitungen](/de/integrations/channels/instagram) und unter [Unterstützte Plattformen](/de/get-started/supported-platforms).
 
 ### Instagram
 
-1. Klicken Sie auf **Channel hinzufuegen** → **Instagram**
-2. Melden Sie sich mit Ihrem **Facebook**-Konto an (Instagram-Business-Profile werden ueber Facebook verwaltet)
-3. Waehlen Sie das Instagram Business- oder Creator-Profil, das Sie verbinden moechten
-4. Autorisieren Sie die erforderlichen Berechtigungen
-5. Ihr Instagram-Channel erscheint in der Liste
+Es gibt zwei Möglichkeiten, Instagram zu verbinden:
 
-<Note>
-Instagram erfordert ein **Business**- oder **Creator**-Profil, das mit einer Facebook-Seite verbunden ist. Persoenliche Instagram-Konten koennen nicht ueber die API verbunden werden.
-</Note>
+- **Instagram (Business über Facebook)**: für professionelle Konten, die mit einer Facebook-Seite verknüpft sind. Sie melden sich mit Facebook an und wählen das Instagram-Konto.
+- **Instagram Standalone (professionelles Konto)**: Anmeldung direkt mit Instagram, keine Facebook-Seite nötig.
 
-### Facebook
-
-1. Klicken Sie auf **Channel hinzufuegen** → **Facebook**
-2. Melden Sie sich mit Ihrem Facebook-Konto an
-3. Waehlen Sie die **Seite** oder **Gruppe**, die Sie verwalten moechten
-4. Autorisieren Sie die Berechtigungen
-5. Ihr Facebook-Channel ist bereit
-
-### TikTok
-
-1. Klicken Sie auf **Channel hinzufuegen** → **TikTok**
-2. Melden Sie sich mit Ihrem TikTok-Konto an
-3. Autorisieren Sie Postzee
-4. Konfigurieren Sie die Einstellungen zur Inhaltsoffenlegung (von der TikTok-API vorgeschrieben)
-5. Ihr TikTok-Channel ist verbunden
+Private Instagram-Konten können nicht verbunden werden. Wechseln Sie zuerst in der Instagram-App zu einem professionellen Konto (Business oder Creator).
 
 ### LinkedIn
 
-1. Klicken Sie auf **Channel hinzufuegen** → **LinkedIn**
-2. Melden Sie sich mit Ihrem LinkedIn-Konto an
-3. Waehlen Sie zwischen Ihrem **Persoenlichen Profil** oder einer **Unternehmensseite**
-4. Autorisieren Sie die Berechtigungen
-5. Ihr LinkedIn-Channel ist bereit
+Verbinden Sie Ihr **Persönliches Profil** über **LinkedIn** oder eine **Unternehmensseite** über **LinkedIn Page** (Sie müssen Admin der Seite sein).
 
-### YouTube
+## Mehrere Konten desselben Netzwerks
 
-1. Klicken Sie auf **Channel hinzufuegen** → **YouTube**
-2. Melden Sie sich mit Ihrem Google-Konto an
-3. Waehlen Sie den YouTube-Channel, den Sie verwalten moechten
-4. Autorisieren Sie die Berechtigungen
-5. Ihr YouTube-Channel ist verbunden
+Sie können so viele Konten eines Netzwerks verbinden, wie Ihr Plan erlaubt, zum Beispiel zwei Instagram-Profile und drei LinkedIn-Seiten. Jedes belegt einen Kanalplatz.
 
-### X (Twitter)
+## Verbindungslink für Kunden
 
-1. Klicken Sie auf **Channel hinzufuegen** → **X (Twitter)**
-2. Melden Sie sich mit Ihrem X-Konto an
-3. Autorisieren Sie Postzee
-4. Ihr X-Channel ist bereit
+Wenn Sie die sozialen Medien eines Kunden betreuen, brauchen Sie sein Passwort nicht. Senden Sie ihm einen **Verbindungslink**:
 
-### Andere Plattformen
+1. Klicken Sie auf der Seite Kanäle unter **Netzwerk verbinden** neben einem Netzwerk auf **Link** oder bei einer Kundengruppe auf **Verbindungslink**.
+2. Wählen Sie das **Netzwerk** und optional den **Kunden**, zu dem der Kanal gehören soll.
+3. Klicken Sie auf **Link erstellen** und **Link kopieren**.
+4. Senden Sie den Link an Ihren Kunden. Er öffnet ihn, meldet sich beim Netzwerk an und autorisiert sein Konto. Ein Postzee-Konto ist nicht nötig.
+5. Der Kanal erscheint auf Ihrer Seite Kanäle, bereits beim gewählten Kunden.
 
-Fuer Plattformen wie Pinterest, Bluesky, Discord, Telegram, Slack, Reddit, Mastodon und andere ist der Ablauf aehnlich:
+Jeder Link funktioniert **einmal** und läuft nach **24 Stunden** ab. Ist er abgelaufen, erstellen Sie einen neuen.
 
-1. Klicken Sie auf **Channel hinzufuegen** → waehlen Sie die Plattform
-2. Schliessen Sie die Autorisierung der Plattform ab oder geben Sie die erforderlichen Anmeldedaten ein
-3. Der Channel erscheint in Ihrer Liste
+## Einen Kanal neu verbinden
 
-Einige Plattformen (Discord, Telegram, Slack) verwenden **Webhook-basierte** Verbindungen anstelle von OAuth — Sie werden durch die Einrichtung gefuehrt.
+Netzwerke lassen den Zugriff von Zeit zu Zeit ablaufen oder widerrufen ihn (zum Beispiel nach einer Passwortänderung oder wenn ein Token sein Ablaufdatum erreicht). In diesem Fall:
 
-Fuer selbst gehostete Plattformen wie **Mastodon** oder **WordPress** muessen Sie waehrend der Einrichtung Ihre Instanz-URL angeben.
+- zeigt der Kanal auf der Seite Kanäle **Neu verbinden**,
+- zeigt ein Hinweis, wie viele geplante Posts pausiert sind,
+- markiert der Kalender die Posts, die fehlschlagen werden,
+- erhalten Sie eine Benachrichtigung.
 
-## Mehrere Konten
+So beheben Sie das:
 
-Sie koennen mehrere Konten derselben Plattform verbinden. Zum Beispiel:
-
-- 2 Instagram-Business-Profile
-- 3 LinkedIn-Unternehmensseiten
-- 1 TikTok-Konto
-
-Jede Verbindung zaehlt als ein Channel innerhalb des Limits Ihres Tarifs.
-
-## Einen Channel neu verbinden
-
-OAuth-Token koennen ablaufen oder widerrufen werden. In diesem Fall zeigt der Channel einen **Neuverbindung erforderlich**-Indikator an.
-
-So beheben Sie es:
-
-1. Gehen Sie zu **Channels** in der oberen Navigationsleiste
-2. Finden Sie den Channel mit der Neuverbindungswarnung
-3. Klicken Sie auf **Neu verbinden**
-4. Durchlaufen Sie den OAuth-Fluss erneut
-5. Der Channel wird mit allen Einstellungen wiederhergestellt
-
-<Note>
-Geplante Beitraege fuer einen getrennten Channel schlagen fehl, wenn ihr Veroeffentlichungszeitpunkt erreicht ist. Verbinden Sie den Channel vor der geplanten Zeit neu, um Fehler zu vermeiden.
-</Note>
+1. Klicken Sie beim Kanal auf **Neu verbinden** (oder im Hinweis auf **Jetzt verbinden**).
+2. Melden Sie sich beim Netzwerk **mit demselben Konto** an, zu dem der Kanal gehört, und bestätigen Sie den Zugriff erneut.
+3. Der Kanal ist wieder **Verbunden** und seine geplanten Posts werden wie gewohnt veröffentlicht. Alle Einstellungen, der Kunde und der Verlauf bleiben erhalten.
 
 <Warning>
-Wenn die Neuverbindung fehlschlaegt, kann die Plattform eine neue Verbindung erfordern. In diesem Fall **entfernen Sie den Channel** und **verbinden Sie ihn erneut** von Grund auf. Ihre geplanten Beitraege muessen dem neuen Channel zugewiesen werden.
+Wenn Sie sich mit einem anderen Konto dieses Netzwerks anmelden, ändert Postzee nichts und weist Sie darauf hin, dass es nicht das Konto dieses Kanals ist. Melden Sie sich zuerst auf der Website des Netzwerks vom anderen Konto ab. Um das andere Konto als neuen Kanal hinzuzufügen, verwenden Sie stattdessen **Netzwerk verbinden**.
 </Warning>
 
 ## Fehlerbehebung
 
-| Problem | Loesung |
-|---------|---------|
-| Autorisierung schlaegt fehl | Stellen Sie sicher, dass Sie sich auf der Plattform beim richtigen Konto anmelden |
-| Instagram wird nicht angezeigt | Stellen Sie sicher, dass Ihr Instagram ein Business- oder Creator-Profil ist, das mit einer Facebook-Seite verknuepft ist |
-| Channel zeigt "Neuverbindung erforderlich" | Das Token ist abgelaufen — klicken Sie auf Neu verbinden zur erneuten Autorisierung |
-| Neuverbindung schlaegt fehl | Die Plattform erfordert moeglicherweise eine neue Verbindung — entfernen Sie den Channel und verbinden Sie ihn erneut |
-| Plattform nicht in der Liste | Pruefen Sie die [Unterstuetzten Plattformen](/get-started/supported-platforms) fuer die vollstaendige Liste oder kontaktieren Sie den Support |
+| Problem | Was zu tun ist |
+|---------|----------------|
+| Das Netzwerk ist als **Bald** markiert | Es wartet auf die Freigabe durch die Plattform (Threads, Google Unternehmensprofil) |
+| „Plan-Limit erreicht“ | Wechseln Sie zu einem höheren Plan oder löschen Sie einen Kanal. Auch deaktivierte Kanäle belegen einen Platz |
+| Instagram-Konto erscheint nicht | Es muss ein professionelles Konto sein. Bei **Instagram (Business über Facebook)** muss es außerdem mit einer Facebook-Seite verknüpft sein, die Sie verwalten |
+| Nach dem Login werden keine Seiten gefunden | Stellen Sie sicher, dass Sie beim Login alle Seiten und Unternehmen freigegeben haben und Admin der Seite sind |
+| Beim Neuverbinden heißt es, es sei nicht das Konto dieses Kanals | Melden Sie sich mit dem Konto an, zu dem der Kanal gehört |
+
+Weitere Lösungen unter [Probleme mit Kanalverbindungen](/de/troubleshooting/channel-problems).
 
 <CardGroup cols={2}>
-  <Card title="Channels-Uebersicht" icon="share-nodes" href="/channels/overview">
-    Verwalten und organisieren Sie Ihre verbundenen Channels.
+  <Card title="Kanäle im Überblick" icon="share-nodes" href="/de/channels/overview">
+    Die verbundenen Kanäle verwalten.
   </Card>
-  <Card title="Plattform-Einstellungen" icon="gear" href="/channels/platform-settings">
-    Konfigurieren Sie plattformspezifische Optionen nach dem Verbinden.
+  <Card title="Kunden" icon="users-rectangle" href="/de/channels/customers">
+    Kanäle nach Kunde gruppieren.
   </Card>
 </CardGroup>

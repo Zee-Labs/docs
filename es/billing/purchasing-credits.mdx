@@ -1,62 +1,68 @@
 ---
-title: Comprar Créditos
+title: Comprar créditos
+description: "Compra paquetes de créditos que nunca expiran, paga con tarjeta (o Pix en Brasil) y configura la recarga automática para no quedarte nunca sin créditos."
 icon: cart-shopping
 ---
 
-¿Necesitas más créditos de IA? Compra paquetes adicionales de créditos en cualquier momento — nunca expiran y funcionan en todos los planes, incluyendo Free.
+Los paquetes de créditos agregan créditos a tu saldo cuando los necesites. Los créditos comprados **nunca expiran**, funcionan en todos los planes (incluido Free) y siguen siendo tuyos aunque cambies o canceles tu plan.
 
-## Paquetes de créditos disponibles
+## Paquetes
 
 | Paquete | Créditos | Precio |
-|---------|---------|-------|
-| **Starter** | 2,000 | $2 |
-| **Basic** | 10,000 | $10 |
-| **Standard** | 25,000 | $25 |
-| **Pro** | 50,000 | $50 |
-| **Enterprise** | 100,000 | $100 |
+|---------|----------|--------|
+| **Starter** | 2.000 | US$ 2 |
+| **Basic** | 10.000 | US$ 10 |
+| **Standard** | 25.000 | US$ 25 |
+| **Pro** | 50.000 | US$ 50 |
+| **Enterprise** | 100.000 | US$ 100 |
 
-Todos los paquetes usan la misma tarifa: **$1 = 1,000 créditos**. Sin mínimos, sin recargos.
+Todos los paquetes tienen el mismo precio por crédito: **US$ 1 = 1.000 créditos**. No hay bonificaciones ni cargos ocultos.
 
 ## Cómo comprar
 
-1. Abre el panel de cuenta (haz clic en tu avatar en la esquina superior derecha) y haz clic en el **saldo de créditos**, o ve directamente a la página de **Créditos**
-2. Explora los paquetes de créditos disponibles
-3. Haz clic en **Comprar** en el paquete que desees
-4. Completa el pago a través del checkout seguro de Stripe
-5. Los créditos se añaden a tu cuenta al instante
-
-## Métodos de pago
-
-Postzee usa **Stripe** para todos los pagos. Los métodos aceptados incluyen:
-
-- Tarjetas de crédito y débito (Visa, Mastercard, American Express)
-- Otros métodos soportados por Stripe en tu región
-
-## Reglas clave
-
-- **Los créditos comprados nunca expiran** — úsalos hoy, el próximo mes o el próximo año
-- **Los créditos sobreviven a cambios de plan** — actualiza, reduce o cancela tu plan y tus créditos comprados permanecen
-- **Disponibles en todos los planes** — los usuarios del plan Free pueden comprar créditos y usar todas las funciones de IA
-- **Sin reembolsos en créditos** — las compras de créditos son definitivas
+1. Abre el menú de la cuenta y haz clic en **Comprar**, o elige **Créditos e historial**, o ve a [postzee.app/credits](https://postzee.app/credits).
+2. En **Elige tu paquete**, selecciona un paquete. La página marca el paquete que cubre tu uso de los últimos 30 días.
+3. Paga en el checkout seguro de Stripe.
+4. Los créditos se agregan a tu saldo en cuanto se confirma el pago.
 
 <Note>
-Los créditos comprados son completamente independientes de la asignación mensual de créditos de tu plan. Los créditos del plan se reinician cada ciclo de facturación, pero los créditos comprados son permanentes.
+Solo el propietario del equipo (**Super Admin**) y los **Administradores** pueden comprar créditos para un equipo. Los demás miembros ven un mensaje que les pide contactar a uno de ellos.
 </Note>
 
-## Cuándo comprar créditos
+## Formas de pago
 
-Considera comprar créditos adicionales cuando:
+- **Tarjeta**: Visa, Mastercard, American Express y otras tarjetas aceptadas por Stripe. Fuera de Brasil, los precios están en dólares estadounidenses; en el checkout, Stripe puede mostrar el monto en tu moneda local.
+- **Pix (solo Brasil)**: en Brasil puedes pagar en reales (R$) con tarjeta o Pix. Con Pix, los créditos llegan en cuanto tu banco confirma el pago. Al ser una compra internacional, Pix lleva un impuesto IOF del 3,5% que cobra tu banco.
 
-- Tus créditos mensuales del plan se están agotando antes de que se reinicie el ciclo de facturación
-- Estás en el plan Free y quieres usar la generación con IA
-- Tienes un lote grande de contenido para generar (campaña, lanzamiento)
-- Quieres una reserva permanente de créditos que no se vea afectada por cambios de plan
+La moneda (US$ o R$) queda fijada por tu primer pago.
+
+## Recarga automática
+
+La recarga automática repone tu saldo automáticamente para que una generación o una publicación en X nunca se detenga por falta de créditos.
+
+1. En la página de Créditos, abre la sección **Recarga Automática** y haz clic en **Configurar recarga**.
+2. Elige el **Paquete de recarga**.
+3. Elige el **Saldo mínimo para recargar** (de 1.000 a 25.000 créditos; debe ser menor que el paquete).
+4. Elige la **Tarjeta de crédito** a la que se cobrará, o **Agregar tarjeta**.
+5. Acepta la autorización y haz clic en **Guardar configuración**.
+
+Cuando tu saldo llega al mínimo, Postzee cobra el paquete a la tarjeta guardada sin volver a preguntar, y recibes una notificación. Puedes desactivarla en cualquier momento.
+
+- La recarga automática solo funciona con una tarjeta guardada (no con Pix).
+- Después de 3 intentos de pago fallidos seguidos, la recarga automática se desactiva. Actualiza tu tarjeta y vuelve a activarla.
+- Solo el propietario del equipo (**Super Admin**) puede configurar la recarga automática.
+
+## Bueno saber
+
+- Los créditos comprados son independientes de los créditos de tu plan, que se reinician en cada renovación. El uso consume primero los créditos del plan.
+- Tus compras aparecen en **Recibos** en la página de Suscripción y como **Compra** en el historial de créditos.
+- Si una compra no aparece, consulta [Problemas de facturación y pago](/es/troubleshooting/billing-issues).
 
 <CardGroup cols={2}>
-  <Card title="Créditos de IA" icon="coins" href="/billing/credits">
-    Entiende cómo funcionan los créditos.
+  <Card title="Créditos de IA" icon="coins" href="/es/billing/credits">
+    Cómo se usan y se reembolsan los créditos.
   </Card>
-  <Card title="Planes" icon="credit-card" href="/billing/plans">
-    Compara planes y asignaciones mensuales de créditos.
+  <Card title="Planes" icon="credit-card" href="/es/billing/plans">
+    Planes con créditos mensuales.
   </Card>
 </CardGroup>

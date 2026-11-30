@@ -1,103 +1,113 @@
 ---
-title: Erreurs de publication de posts
-description: "Problemes courants lors de la publication de posts sur les reseaux sociaux — etats d'erreur, posts echoues et comment les corriger."
+title: Erreurs de publication
+description: "Pourquoi un post échoue à la publication, comment lire l'erreur, et comment la corriger et renvoyer le post."
 icon: triangle-exclamation
 ---
 
-Lorsqu'un post echoue a la publication, il affiche un statut **Erreur** dans le calendrier. Voici les causes les plus courantes et comment les corriger.
+Lorsqu'un réseau refuse un post, celui-ci affiche **Échec** dans le Calendrier et vous recevez une notification. Le message d'erreur explique la raison en langage clair, suivie du message du réseau lui-même.
 
-## Mon post affiche le statut "Erreur"
+## Trouver l'erreur
 
-1. Ouvrez le **Calendrier**
-2. Cliquez sur le post avec l'icone d'erreur
-3. Cliquez sur **Voir l'erreur** pour consulter le message d'erreur
-4. Suivez la correction specifique ci-dessous en fonction de l'erreur
+1. Ouvrez le **Calendrier**. Le bandeau récapitulatif en haut affiche les posts en échec avec un bouton **Résoudre**.
+2. Ouvrez le post en échec et cliquez sur **Voir l'erreur**.
+3. Suivez ci-dessous la solution correspondant à la raison, puis utilisez l'action proposée sur le post :
+   - **Renvoyer** : renvoie le post tel quel,
+   - **Reconnecter** : renouvelle l'accès du canal,
+   - **Modifier et renvoyer** : ouvre l'éditeur pour modifier le post avant de le renvoyer.
 
-## Jeton du canal expire
+Un post sur plusieurs canaux n'échoue que sur les canaux qui posent problème. Les autres sont déjà publiés, et vous ne corrigez et renvoyez que ceux en échec.
 
-**Symptomes :** Le post echoue avec une erreur d'autorisation ou de jeton.
+## Le canal doit être reconnecté
 
-**Cause :** Les jetons OAuth des plateformes sociales expirent periodiquement (generalement tous les 60 jours pour Facebook/Instagram). Lorsque le jeton expire, Postzee ne peut plus publier en votre nom.
+**Ce que vous voyez :** l'erreur indique que l'accès a expiré, a été révoqué ou qu'il manque une autorisation, et le post propose **Reconnecter**.
 
-**Correction :**
-1. Allez dans **Canaux**
-2. Trouvez le canal affichant "Reconnexion necessaire"
-3. Cliquez sur **Reconnecter**
-4. Completez le flux d'autorisation
-5. Replanifiez le post echoue
+**Pourquoi :** les réseaux font expirer l'accès de temps en temps (par exemple après un changement de mot de passe ou lorsqu'un jeton atteint sa date d'expiration), ou une autorisation n'a pas été accordée lors de la connexion.
+
+**Solution :**
+1. Cliquez sur **Reconnecter** (ou allez dans **Canaux** et reconnectez le canal).
+2. Connectez-vous avec le même compte que celui du canal et autorisez toutes les permissions.
+3. De retour dans le Calendrier, utilisez **Renvoyer** sur le post en échec.
 
 <Note>
-Postzee vous envoie une notification lorsqu'un canal necessite une reconnexion. Reconnectez-le avant votre prochain post programme pour eviter les erreurs.
+Postzee vous prévient lorsqu'un canal perd son accès : la page Canaux indique combien de posts programmés sont en pause et le Calendrier signale les posts qui vont échouer. Reconnectez avant leur heure de publication pour éviter les échecs.
 </Note>
 
-## Contenu rejete par la plateforme
+## Le canal est désactivé
 
-**Symptomes :** Le post echoue avec une erreur de politique de contenu ou de moderation.
+**Pourquoi :** un membre de votre équipe a désactivé le canal.
 
-**Cause :** La plateforme sociale (Instagram, TikTok, etc.) a detecte que le contenu enfreint ses regles communautaires.
+**Solution :** sur la page Canaux, ouvrez le menu du canal et choisissez **Réactiver le canal** (votre offre doit avoir un emplacement libre), puis renvoyez le post.
 
-**Correction :**
-1. Consultez le message d'erreur pour obtenir des details specifiques
-2. Modifiez le contenu du post — supprimez tout texte ou media signale
-3. Replanifiez le post
+## Le texte ou les médias enfreignent une règle du réseau
 
-Raisons courantes de rejet :
-- Contenu explicite ou sensible
-- Musique protegee par des droits d'auteur dans les videos
-- Texte de type spam ou hashtags excessifs
-- Superpositions de texte couvrant une trop grande partie de l'image (Instagram)
+**Ce que vous voyez :** la légende est trop longue, il y a trop de hashtags ou de fichiers médias, ou le média a un format, une taille, une durée ou des proportions non pris en charge.
 
-## Format de media non supporte
+**Solution :** utilisez **Modifier et renvoyer**, ajustez le post et renvoyez-le. L'éditeur vous avertit de la plupart de ces limites avant la publication :
 
-**Symptomes :** Le post echoue avec une erreur de format ou de fichier.
+| Réseau | Légende | Médias par post |
+|--------|---------|-----------------|
+| Instagram | 2 200 caractères, 30 hashtags | jusqu'à 20 |
+| TikTok | 2 200 caractères | jusqu'à 35 photos |
+| LinkedIn | 3 000 caractères | jusqu'à 20 |
+| Facebook | 63 206 caractères | jusqu'à 10 |
+| Bluesky | 300 caractères | jusqu'à 4 |
+| X | selon le compte | jusqu'à 4 |
 
-**Cause :** Le format du fichier media n'est pas supporte par la plateforme.
+Formats d'import : images en JPG, PNG, WebP ou GIF ; vidéos en MP4, MOV ou WebM. Chaque réseau a aussi ses propres règles de durée et de proportions vidéo (par exemple, les Stories et Reels Instagram sont des vidéos verticales).
 
-**Correction :**
-- **Videos :** Doivent etre au format **MP4**. Convertissez les autres formats (MOV, AVI, MKV) en MP4 avant de telecharger.
-- **Images :** Utilisez **JPG, PNG ou WebP**. La plupart des plateformes n'acceptent pas les formats BMP, TIFF ou SVG.
-- Verifiez les limites specifiques a la plateforme (par ex., TikTok exige des videos entre 3 et 60 secondes)
+## Contenu refusé par le réseau
 
-## Post publie mais affiche comme erreur
+**Pourquoi :** la modération du réseau a signalé le contenu (contenu sensible, musique protégée par le droit d'auteur, texte ressemblant à du spam) ou l'a jugé identique à un post récent.
 
-**Symptomes :** Le post est bien apparu sur le reseau social, mais Postzee l'affiche comme "Erreur".
+**Solution :** consultez le message du réseau, modifiez le texte ou les médias, et utilisez **Modifier et renvoyer**.
 
-**Cause :** La plateforme a accepte le post mais a renvoye un format de reponse inattendu. Cela est rare et generalement cause par des problemes temporaires d'API.
+## Trop de posts en peu de temps
 
-**Correction :**
-- Verifiez directement sur le reseau social que le post est en ligne
-- Le post restera en "Erreur" dans Postzee, mais aucune action n'est necessaire
-- Si cela se produit frequemment, contactez le support
+**Ce que vous voyez :** « rate limit », « too many requests » ou une limite quotidienne atteinte (par exemple, la limite quotidienne de posts d'un compte TikTok).
 
-## Limite de debit depassee
+**Solution :** patientez et renvoyez plus tard, et espacez vos posts programmés sur ce réseau.
 
-**Symptomes :** Plusieurs posts echouent en peu de temps, l'erreur mentionne "rate limit" ou "too many requests".
+## Pas assez de crédits pour publier sur X
 
-**Cause :** Vous publiez trop de posts en peu de temps. Chaque plateforme a des limites sur le nombre de posts pouvant etre effectues par heure/jour.
+**Pourquoi :** chaque post sur X consomme des crédits Postzee (40 par post, 400 lorsque le texte contient un lien), et le solde était insuffisant. Rien n'a été publié.
 
-**Correction :**
-- Espacez vos posts programmes (au moins 5 a 10 minutes d'intervalle)
-- Reduisez le nombre de posts par jour vers cette plateforme
-- Attendez 1 a 2 heures et replanifiez les posts echoues
+**Solution :** [achetez des crédits](/fr/billing/purchasing-credits) ou activez la recharge automatique, puis renvoyez le post.
 
-## Le post etait programme mais n'a jamais ete publie
+## Reel test Instagram non accepté
 
-**Symptomes :** Le post reste en statut "Programme" meme apres l'heure de publication prevue.
+**Pourquoi :** Instagram n'accepte les Reels test que des comptes professionnels ayant au moins 200 abonnés, avec une seule vidéo. Rien n'a été publié.
 
-**Cause :** Le canal etait deconnecte ou desactive au moment de la publication.
+**Solution :** dans le détail du post, choisissez **Publier en Reel classique**, ou modifiez le post et choisissez un autre canal Instagram.
 
-**Correction :**
-1. Verifiez que le canal est connecte et actif dans **Canaux**
-2. Reconnectez-le si necessaire
-3. Replanifiez le post a une heure future
+## TikTok demande une vérification
 
-<Warning>
-Les posts ne peuvent pas etre publies retroactivement. Si un post programme a manque son creneau, vous devez le replanifier a une nouvelle date/heure.
-</Warning>
+**Pourquoi :** TikTok exige que vous confirmiez ses options (confidentialité, interactions, divulgation) pour chaque post.
 
-## Vous avez toujours des problemes ?
+**Solution :** ouvrez le post, vérifiez les paramètres TikTok dans l'éditeur, puis programmez ou publiez à nouveau.
 
-Si aucune des solutions ci-dessus ne fonctionne :
-1. Lisez attentivement le message d'erreur — il contient souvent des indications specifiques
-2. Essayez de deconnecter et reconnecter le canal concerne
-3. Contactez le support via le widget de chat avec le message d'erreur
+## Le post est « En retard »
+
+**Ce que vous voyez :** l'heure de publication est passée et le post affiche toujours **En retard**.
+
+**Pourquoi :** en général, un canal était déconnecté ou désactivé au moment de la publication.
+
+**Solution :** vérifiez le canal sur la page Canaux (reconnectez-le ou réactivez-le), puis utilisez **Publier maintenant** ou reprogrammez le post.
+
+## Le réseau est temporairement indisponible
+
+**Pourquoi :** l'API du réseau a rencontré une erreur ou a mis trop de temps à traiter le média.
+
+**Solution :** patientez quelques minutes et utilisez **Renvoyer**.
+
+## L'échec persiste ?
+
+Si la même erreur revient sans cesse, contactez le support via le chat dans l'application ou à **support@postzee.app** en joignant le message d'erreur affiché dans **Voir l'erreur**.
+
+<CardGroup cols={2}>
+  <Card title="Cycle de vie d'un post" icon="arrows-rotate" href="/fr/calendar/post-lifecycle">
+    Statuts et gestion des échecs.
+  </Card>
+  <Card title="Problèmes de connexion des canaux" icon="plug-circle-exclamation" href="/fr/troubleshooting/channel-problems">
+    Résolvez les problèmes de connexion.
+  </Card>
+</CardGroup>

@@ -1,103 +1,113 @@
 ---
-title: Erros ao Publicar Posts
-description: "Problemas comuns ao publicar posts nas redes sociais — estados de erro, publicações que falharam e como resolver."
+title: Erros de publicação de posts
+description: "Por que um post não é publicado, como ler o erro e como corrigir e reenviar."
 icon: triangle-exclamation
 ---
 
-Quando um post falha ao publicar, ele mostra o status de **Erro** no calendário. Aqui estão as causas mais comuns e como resolver.
+Quando uma rede recusa um post, ele aparece como **Falhou** no Calendário e você recebe uma notificação. A mensagem de erro explica o motivo em linguagem simples, seguida da mensagem original da rede.
 
-## Meu post mostra o status "Erro"
+## Encontre o erro
 
-1. Abra o **Calendário**
-2. Clique no post com o ícone de erro
-3. Clique em **Ver Erro** para ver a mensagem de erro
-4. Siga a solução específica abaixo com base no erro
+1. Abra o **Calendário**. A faixa de resumo no topo mostra os posts com falha e um botão **Resolver**.
+2. Abra o post com falha e clique em **Ver erro**.
+3. Siga a solução para aquele motivo abaixo e depois use a ação oferecida no post:
+   - **Reenviar**: envia o post de novo como está,
+   - **Reconectar**: renova o acesso do canal,
+   - **Editar e reenviar**: abre o editor para você mudar o post antes de enviá-lo de novo.
 
-## Token do canal expirado
+Um post em vários canais falha apenas nos canais com problema. Os outros já foram publicados, e você corrige e reenvia apenas os que falharam.
 
-**Sintomas:** O post falha com um erro de autorização ou token.
+## O canal precisa ser reconectado
 
-**Causa:** Tokens OAuth de plataformas sociais expiram periodicamente (normalmente a cada 60 dias para Facebook/Instagram). Quando o token expira, o Postzee não consegue mais publicar em seu nome.
+**O que você vê:** o erro diz que o acesso expirou, foi revogado ou está sem uma permissão, e o post oferece **Reconectar**.
+
+**Por quê:** as redes expiram o acesso de tempos em tempos (por exemplo, depois de uma troca de senha ou quando um token chega à data de validade), ou uma permissão não foi concedida durante o login.
 
 **Solução:**
-1. Vá até **Canais**
-2. Encontre o canal mostrando "Precisa Reconectar"
-3. Clique em **Reconectar**
-4. Complete o fluxo de autorização
-5. Reagende o post que falhou
+1. Clique em **Reconectar** (ou acesse **Canais** e reconecte o canal).
+2. Entre com a mesma conta à qual o canal pertence e aprove todas as permissões.
+3. De volta ao Calendário, use **Reenviar** no post com falha.
 
 <Note>
-O Postzee envia uma notificação quando um canal precisa de reconexão. Reconecte antes do próximo post agendado para evitar erros.
+O Postzee avisa quando um canal perde o acesso: a página Canais mostra quantos posts agendados estão pausados e o Calendário marca os posts que vão falhar. Reconecte antes do horário de publicação para evitar falhas.
 </Note>
 
-## Conteúdo rejeitado pela plataforma
+## O canal está desativado
 
-**Sintomas:** O post falha com um erro de política de conteúdo ou moderação.
+**Por quê:** alguém do seu time desativou o canal.
 
-**Causa:** A plataforma social (Instagram, TikTok, etc.) detectou que o conteúdo viola suas diretrizes da comunidade.
+**Solução:** na página Canais, abra o menu do canal e escolha **Reativar canal** (seu plano precisa ter uma vaga livre), depois reenvie o post.
 
-**Solução:**
-1. Revise a mensagem de erro para detalhes específicos
-2. Edite o conteúdo do post — remova qualquer texto ou mídia sinalizado
-3. Reagende o post
+## O texto ou a mídia viola uma regra da rede
 
-Razões comuns para rejeição:
-- Conteúdo explícito ou sensível
-- Música protegida por direitos autorais em vídeos
-- Texto com aparência de spam ou hashtags em excesso
-- Sobreposição de texto cobrindo muito da imagem (Instagram)
+**O que você vê:** a legenda é longa demais, há hashtags ou arquivos de mídia demais, ou a mídia tem formato, tamanho, duração ou proporção não suportados.
 
-## Formato de mídia não suportado
+**Solução:** use **Editar e reenviar**, ajuste o post e envie de novo. O editor avisa sobre a maioria desses limites antes da publicação:
 
-**Sintomas:** O post falha com um erro de formato ou arquivo.
+| Rede | Legenda | Mídias por post |
+|---------|---------|----------------|
+| Instagram | 2.200 caracteres, 30 hashtags | até 20 |
+| TikTok | 2.200 caracteres | até 35 fotos |
+| LinkedIn | 3.000 caracteres | até 20 |
+| Facebook | 63.206 caracteres | até 10 |
+| Bluesky | 300 caracteres | até 4 |
+| X | depende da conta | até 4 |
 
-**Causa:** O formato do arquivo de mídia não é suportado pela plataforma.
+Formatos de upload: imagens em JPG, PNG, WebP ou GIF; vídeos em MP4, MOV ou WebM. Cada rede também tem suas próprias regras de duração e proporção de vídeo (por exemplo, Stories e Reels do Instagram são vídeos verticais).
 
-**Solução:**
-- **Vídeos:** Devem estar no formato **MP4**. Converta outros formatos (MOV, AVI, MKV) para MP4 antes de fazer upload.
-- **Imagens:** Use **JPG, PNG ou WebP**. A maioria das plataformas não aceita BMP, TIFF ou SVG.
-- Verifique os limites específicos da plataforma (ex.: TikTok exige vídeos entre 3-60 segundos)
+## Conteúdo rejeitado pela rede
 
-## Post publicado mas aparece como erro
+**Por quê:** a moderação da rede sinalizou o conteúdo (conteúdo sensível, música protegida por direitos autorais, texto com cara de spam) ou o considerou uma duplicata de um post recente.
 
-**Sintomas:** O post realmente apareceu na rede social, mas o Postzee mostra como "Erro".
+**Solução:** leia a mensagem da rede, mude o texto ou a mídia e use **Editar e reenviar**.
 
-**Causa:** A plataforma aceitou o post, mas retornou um formato de resposta inesperado. Isso é raro e geralmente causado por problemas temporários na API.
+## Posts demais em pouco tempo
 
-**Solução:**
-- Verifique a rede social diretamente para confirmar que o post está publicado
-- O post permanecerá como "Erro" no Postzee, mas nenhuma ação é necessária
-- Se isso acontecer com frequência, entre em contato com o suporte
+**O que você vê:** "rate limit", "too many requests" ou um limite diário atingido (por exemplo, o limite diário de posts de uma conta do TikTok).
 
-## Limite de requisições excedido
+**Solução:** aguarde e reenvie mais tarde, e espace mais os seus posts agendados nessa rede.
 
-**Sintomas:** Vários posts falham em um curto período, o erro menciona "rate limit" ou "too many requests".
+## Créditos insuficientes para postar no X
 
-**Causa:** Você está publicando muitos posts em um período curto. Cada plataforma tem limites de quantos posts podem ser feitos por hora/dia.
+**Por quê:** cada post no X usa créditos do Postzee (40 por post, 400 quando o texto tem link), e o saldo estava baixo demais. Nada foi publicado.
 
-**Solução:**
-- Espalhe seus posts agendados (pelo menos 5-10 minutos de intervalo)
-- Reduza o número de posts por dia para essa plataforma
-- Aguarde 1-2 horas e reagende os posts que falharam
+**Solução:** [compre créditos](/pt-BR/billing/purchasing-credits) ou ative a recarga automática e depois reenvie.
 
-## Post foi agendado mas nunca foi publicado
+## Reel de teste do Instagram não aceito
 
-**Sintomas:** O post permanece no status "Agendado" mesmo após o horário de publicação ter passado.
+**Por quê:** o Instagram só aceita Reels de teste de contas profissionais com pelo menos 200 seguidores, com um único vídeo. Nada foi publicado.
 
-**Causa:** O canal estava desconectado ou desativado quando o horário de publicação chegou.
+**Solução:** nos detalhes do post, escolha **Publicar como Reel normal**, ou edite o post e escolha outro canal do Instagram.
 
-**Solução:**
-1. Verifique se o canal está conectado e ativo em **Canais**
-2. Reconecte se necessário
-3. Reagende o post para um horário futuro
+## O TikTok pede uma revisão
 
-<Warning>
-Posts não podem ser publicados retroativamente. Se um post agendado perdeu sua janela de publicação, você deve reagendá-lo para uma nova data/hora.
-</Warning>
+**Por quê:** o TikTok exige que você confirme as opções dele (privacidade, interações, divulgação) em cada post.
 
-## Ainda com problemas?
+**Solução:** abra o post, revise as configurações do TikTok no editor e agende ou publique de novo.
 
-Se nenhuma das soluções acima funcionar:
-1. Verifique a mensagem de erro com atenção — ela geralmente inclui orientações específicas
-2. Tente desconectar e reconectar o canal afetado
-3. Entre em contato com o suporte pelo chat com a mensagem de erro
+## O post está "Atrasado"
+
+**O que você vê:** o horário de publicação passou e o post ainda mostra **Atrasado**.
+
+**Por quê:** geralmente um canal estava desconectado ou desativado no horário de publicação.
+
+**Solução:** confira o canal na página Canais (reconecte ou reative), depois use **Publicar agora** ou reagende o post.
+
+## A rede está temporariamente indisponível
+
+**Por quê:** a API da rede teve um erro ou demorou demais para processar a mídia.
+
+**Solução:** aguarde alguns minutos e use **Reenviar**.
+
+## Continua falhando?
+
+Se o mesmo erro continuar aparecendo, fale com o suporte pelo chat no app ou em **support@postzee.app**, informando a mensagem de erro mostrada em **Ver erro**.
+
+<CardGroup cols={2}>
+  <Card title="Ciclo de vida do post" icon="arrows-rotate" href="/pt-BR/calendar/post-lifecycle">
+    Status e como as falhas são tratadas.
+  </Card>
+  <Card title="Problemas de conexão de canais" icon="plug-circle-exclamation" href="/pt-BR/troubleshooting/channel-problems">
+    Resolva problemas de conexão.
+  </Card>
+</CardGroup>

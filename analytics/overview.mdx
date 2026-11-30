@@ -1,87 +1,90 @@
 ---
 title: Analytics Overview
+description: "Follow followers, reach, views, engagement, best times and top posts across your channels, with notes on what each network reports."
 icon: chart-mixed
 ---
 
-Track the performance of your social media content with Postzee's built-in analytics. See engagement metrics, audience insights, and content performance across all your connected channels.
+**Analytics** gathers the numbers of your channels in one dashboard: followers, reach, views, engagement, the best times to post and the posts that worked best. The data comes straight from each network's official API.
 
 ## How to access
 
-Click **Metrics** in the top navigation bar. Select a channel to view its metrics, or see an aggregate view across all channels.
-
-## Available metrics
-
-Analytics data comes directly from each platform's API. The metrics available depend on the platform:
-
-### Common metrics
-
-| Metric | Description |
-|--------|-------------|
-| **Impressions** | How many times your content was displayed |
-| **Reach** | How many unique accounts saw your content |
-| **Engagement** | Total interactions (likes, comments, shares, saves) |
-| **Engagement Rate** | Engagement divided by reach or impressions |
-| **Followers** | Current follower count and growth over time |
-| **Clicks** | Link clicks and profile visits |
-
-### Platform-specific metrics
-
-| Platform | Additional Metrics |
-|----------|-------------------|
-| **Instagram** | Story views, Reel plays, Saves, Profile visits |
-| **Facebook** | Page likes, Post reach, Video views |
-| **LinkedIn** | Post impressions, Click-through rate |
-| **YouTube** | Watch time, Subscribers, Video views |
-| **X (Twitter)** | Tweet impressions, Profile visits, Mentions |
-| **TikTok** | Video views, Shares, Watch time |
-
-## Filtering data
-
-Use the controls at the top of the Analytics page to filter:
-
-| Filter | Options |
-|--------|---------|
-| **Channel** | Select a specific channel or view all |
-| **Date range** | Custom date range picker |
-| **Metric type** | Focus on specific metrics |
-
-## Data freshness
-
-Analytics data is cached for performance:
-
-- Data refreshes **every hour** in production
-- Metrics are pulled from each platform's API at regular intervals
-- Some platforms may have their own delays in reporting (e.g., Instagram metrics can take up to 24 hours)
+In the top navigation, open **Publish** and choose **Analytics**, or go to [postzee.app/metrics](https://postzee.app/metrics). From the Channels page, **View metrics** on a channel opens the dashboard filtered to that channel.
 
 <Note>
-Analytics availability depends on the platform's API. Some platforms provide more detailed metrics than others. Postzee shows all available data from each connected channel.
+Analytics is part of the social media suite, included in every paid plan. Before connecting a channel you can open **See a sample dashboard** to explore it with illustrative data.
 </Note>
 
-## Post performance
+## Choosing what to see
 
-Beyond channel-level analytics, you can track individual post performance:
+| Control | Options |
+|---------|---------|
+| **Choose channels** | All channels, or filter by **Customers**, **Networks** and individual channels |
+| **Period** | 7, 30 or 90 days, always compared with the previous period of the same length. A period is available once your channels have enough history for it |
+| **Export** | **PDF**, **Image (PNG)**, **Table (CSV)** or **Copy summary** |
 
-- **Click tracking** — posts with short links include click statistics
-- **Publishing status** — see which posts succeeded or failed across channels
-- **Cross-channel comparison** — compare how the same content performs on different platforms
+## What the dashboard shows
 
-## Plans with analytics
+| Section | What it shows |
+|---------|---------------|
+| **Summary cards** | **Followers**, **Reach**, **Views**, **Engagement** and **Posts published**, compared with the previous period |
+| **Follower growth** | Total followers over time and the net change per day (new followers minus unfollows) |
+| **By network** | Followers or reach per network in the period |
+| **Daily metric** | Daily **Reach**, **Views** or **Interactions**, with the posts published on each day |
+| **Engagement** | Your engagement rate (interactions divided by reach) compared with the median of your posts from the last 90 days |
+| **Audience** | Followers or viewers by gender, on networks that report it |
+| **Best times** | A heat map of the days and hours when your posts got the most engagement |
+| **Top posts** | Your best posts of the period by reach, engagement or comments |
+| **By channel** | A table with each channel's followers, growth, reach, engagement and posts. Click a channel to open its detail |
 
-Analytics are available on all paid plans:
+Every chart can also be read as a table with **View as table**.
 
-| Plan | Analytics Access |
-|------|-----------------|
-| **Free** | Not available |
-| **Standard** | Full analytics |
-| **Team** | Full analytics |
-| **Pro** | Full analytics |
-| **Ultimate** | Full analytics |
+### How the numbers add up
+
+- **Reach** is the sum of each day's reach: an account reached on two days counts twice.
+- **Engagement** is interactions divided by reach, using only the channels that report both.
+- When a number does not include every channel, the card says so (for example, "Sum of 3 of 5 channels") and lists which channels were left out and why.
+
+## Best times
+
+The **Best times** map shows when your posts got the most engagement, in your team's time zone. It needs a minimum number of published posts with metrics before it shows recommendations.
+
+Click **Use in calendar** to add the best times as daily posting times of your channels. They are then used by **Find best time** in the editor and by the Calendar's suggestions. See [Scheduling Posts](/calendar/scheduling#posting-times).
+
+## What each network reports
+
+Each network decides what its API provides, so the dashboard shows only what is available:
+
+| Network | Followers | Reach | Views | Interactions | Posts | Audience |
+|---------|:---:|:---:|:---:|:---:|:---:|:---:|
+| Instagram | Yes | Yes | Yes | Yes | Yes | Yes |
+| Facebook Page | Yes | Yes | Yes | Yes | Yes | No |
+| LinkedIn Page | Yes | Yes | Yes | Yes | Yes | No |
+| YouTube | Yes | No | Yes | Yes | Yes | Yes |
+| Pinterest | Yes | No | Yes | No | No | No |
+| X | Yes | No | No | No | Limited | No |
+| Bluesky | Yes | No | No | No | Yes | No |
+
+Notes:
+
+- **TikTok** and **LinkedIn personal profiles** do not provide metrics to Postzee yet. They appear with the note that the network has not granted access to metrics.
+- **Threads** and **Google Business Profile** are coming soon, together with their channel connection.
+- **YouTube** rounds subscriber totals (3 significant digits).
+- **LinkedIn** reports only new followers per day, not unfollows.
+- Some networks publish data with a delay (up to 48 hours), so the most recent days may show as pending.
+- Some metrics need a business account or a minimum audience (for example, 100 followers for audience data).
+
+## Data collection and history
+
+- Postzee collects metrics **once a day**. Right after you connect a channel, the first sync runs and the numbers usually appear within minutes.
+- You can request a new sync with **Sync now**, then wait a few minutes before the next one.
+- Follower history starts from the first daily record. When the network reports daily new followers and unfollows, Postzee rebuilds the days before the first record, and the chart says so.
+- When a channel needs a reconnect, its numbers are left out of the dashboard until you reconnect it, and a notice with a **Reconnect** button appears at the top.
 
 <CardGroup cols={2}>
-  <Card title="Calendar Overview" icon="calendar" href="/calendar/overview">
-    View your content calendar alongside analytics.
-  </Card>
   <Card title="Channels Overview" icon="share-nodes" href="/channels/overview">
-    Manage the channels you're tracking.
+    Manage the channels you track.
+  </Card>
+  <Card title="Scheduling Posts" icon="clock" href="/calendar/scheduling">
+    Turn your best times into posting times.
   </Card>
 </CardGroup>

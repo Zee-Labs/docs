@@ -1,87 +1,90 @@
 ---
-title: Visão Geral de Métricas
+title: Visão geral das Métricas
+description: "Acompanhe seguidores, alcance, visualizações, engajamento, melhores horários e posts em destaque dos seus canais, com observações sobre o que cada rede informa."
 icon: chart-mixed
 ---
 
-Acompanhe o desempenho do seu conteúdo de redes sociais com as métricas integradas do Postzee. Veja dados de engajamento, insights de audiência e desempenho de conteúdo em todos os seus canais conectados.
+As **Métricas** reúnem os números dos seus canais em um só painel: seguidores, alcance, visualizações, engajamento, os melhores horários para postar e os posts que tiveram melhor desempenho. Os dados vêm direto da API oficial de cada rede.
 
 ## Como acessar
 
-Clique em **Métricas** na barra de navegação superior. Selecione um canal para ver suas métricas, ou veja uma visualização agregada de todos os canais.
-
-## Métricas disponíveis
-
-Os dados de métricas vêm diretamente da API de cada plataforma. As métricas disponíveis dependem da plataforma:
-
-### Métricas comuns
-
-| Métrica | Descrição |
-|---------|-----------|
-| **Impressões** | Quantas vezes seu conteúdo foi exibido |
-| **Alcance** | Quantas contas únicas viram seu conteúdo |
-| **Engajamento** | Total de interações (curtidas, comentários, compartilhamentos, salvamentos) |
-| **Taxa de Engajamento** | Engajamento dividido pelo alcance ou impressões |
-| **Seguidores** | Contagem atual de seguidores e crescimento ao longo do tempo |
-| **Cliques** | Cliques em links e visitas ao perfil |
-
-### Métricas específicas por plataforma
-
-| Plataforma | Métricas Adicionais |
-|------------|---------------------|
-| **Instagram** | Visualizações de Stories, Reproduções de Reels, Salvamentos, Visitas ao perfil |
-| **Facebook** | Curtidas da página, Alcance de posts, Visualizações de vídeo |
-| **LinkedIn** | Impressões de posts, Taxa de cliques |
-| **YouTube** | Tempo de exibição, Inscritos, Visualizações de vídeo |
-| **X (Twitter)** | Impressões de tweets, Visitas ao perfil, Menções |
-| **TikTok** | Visualizações de vídeo, Compartilhamentos, Tempo de exibição |
-
-## Filtrando dados
-
-Use os controles no topo da página de Métricas para filtrar:
-
-| Filtro | Opções |
-|--------|--------|
-| **Canal** | Selecionar um canal específico ou ver todos |
-| **Período** | Seletor de intervalo de datas personalizado |
-| **Tipo de métrica** | Focar em métricas específicas |
-
-## Atualização dos dados
-
-Os dados de métricas são cacheados para desempenho:
-
-- Os dados são atualizados **a cada hora** em produção
-- As métricas são obtidas da API de cada plataforma em intervalos regulares
-- Algumas plataformas podem ter seus próprios atrasos na entrega dos dados (ex.: métricas do Instagram podem levar até 24 horas)
+Na navegação superior, abra **Publicar** e escolha **Métricas**, ou acesse [postzee.app/metrics](https://postzee.app/metrics). Na página Canais, **Ver métricas** em um canal abre o painel filtrado para aquele canal.
 
 <Note>
-A disponibilidade de métricas depende da API da plataforma. Algumas plataformas fornecem métricas mais detalhadas que outras. O Postzee mostra todos os dados disponíveis de cada canal conectado.
+As Métricas fazem parte da suíte de redes sociais, incluída em todos os planos pagos. Antes de conectar um canal, você pode abrir **Ver exemplo de painel** para explorá-lo com dados ilustrativos.
 </Note>
 
-## Desempenho de posts
+## Escolhendo o que ver
 
-Além das métricas em nível de canal, você pode acompanhar o desempenho individual de posts:
+| Controle | Opções |
+|---------|---------|
+| **Escolher canais** | Todos os canais, ou filtre por **Clientes**, **Redes** e canais individuais |
+| **Período** | 7, 30 ou 90 dias, sempre comparados com o período anterior de mesma duração. Um período fica disponível quando seus canais têm histórico suficiente para ele |
+| **Exportar** | **PDF**, **Imagem (PNG)**, **Tabela (CSV)** ou **Copiar resumo** |
 
-- **Rastreamento de cliques** — posts com links curtos incluem estatísticas de cliques
-- **Status de publicação** — veja quais posts tiveram sucesso ou falharam em cada canal
-- **Comparação entre canais** — compare como o mesmo conteúdo performa em diferentes plataformas
+## O que o painel mostra
 
-## Planos com métricas
+| Seção | O que mostra |
+|---------|---------------|
+| **Cards de resumo** | **Seguidores**, **Alcance**, **Visualizações**, **Engajamento** e **Posts publicados**, comparados com o período anterior |
+| **Crescimento de seguidores** | Total de seguidores ao longo do tempo e a variação líquida por dia (novos seguidores menos os que deixaram de seguir) |
+| **Por rede** | Seguidores ou alcance por rede no período |
+| **Métrica diária** | **Alcance**, **Visualizações** ou **Interações** diários, com os posts publicados em cada dia |
+| **Engajamento** | Sua taxa de engajamento (interações divididas pelo alcance) comparada com a mediana dos seus posts dos últimos 90 dias |
+| **Público** | Seguidores ou espectadores por gênero, nas redes que informam esse dado |
+| **Melhores horários** | Um mapa de calor dos dias e horários em que seus posts tiveram mais engajamento |
+| **Posts em destaque** | Seus melhores posts do período por alcance, engajamento ou comentários |
+| **Por canal** | Uma tabela com seguidores, crescimento, alcance, engajamento e posts de cada canal. Clique em um canal para abrir os detalhes dele |
 
-As métricas estão disponíveis em todos os planos pagos:
+Todo gráfico também pode ser lido como tabela com **Ver como tabela**.
 
-| Plano | Acesso a Métricas |
-|-------|-------------------|
-| **Free** | Não disponível |
-| **Standard** | Métricas completas |
-| **Team** | Métricas completas |
-| **Pro** | Métricas completas |
-| **Ultimate** | Métricas completas |
+### Como os números são somados
+
+- **Alcance** é a soma do alcance de cada dia: uma conta alcançada em dois dias conta duas vezes.
+- **Engajamento** é o total de interações dividido pelo alcance, usando apenas os canais que informam os dois.
+- Quando um número não inclui todos os canais, o card avisa (por exemplo, "Soma de 3 de 5 canais") e lista quais canais ficaram de fora e por quê.
+
+## Melhores horários
+
+O mapa **Melhores horários** mostra quando seus posts tiveram mais engajamento, no fuso horário do seu time. Ele precisa de um número mínimo de posts publicados com métricas antes de mostrar recomendações.
+
+Clique em **Usar no calendário** para adicionar os melhores horários como horários de publicação diários dos seus canais. Eles passam a ser usados por **Encontrar horário** no editor e pelas sugestões do Calendário. Veja [Agendando posts](/pt-BR/calendar/scheduling).
+
+## O que cada rede informa
+
+Cada rede decide o que a sua API fornece, por isso o painel mostra apenas o que está disponível:
+
+| Rede | Seguidores | Alcance | Visualizações | Interações | Posts | Público |
+|---------|:---:|:---:|:---:|:---:|:---:|:---:|
+| Instagram | Sim | Sim | Sim | Sim | Sim | Sim |
+| Página do Facebook | Sim | Sim | Sim | Sim | Sim | Não |
+| Página LinkedIn | Sim | Sim | Sim | Sim | Sim | Não |
+| YouTube | Sim | Não | Sim | Sim | Sim | Sim |
+| Pinterest | Sim | Não | Sim | Não | Não | Não |
+| X | Sim | Não | Não | Não | Limitado | Não |
+| Bluesky | Sim | Não | Não | Não | Sim | Não |
+
+Observações:
+
+- **TikTok** e **perfis pessoais do LinkedIn** ainda não fornecem métricas ao Postzee. Eles aparecem com o aviso de que a rede ainda não liberou o acesso às métricas.
+- **Threads** e **Google Meu Negócio** chegam em breve, junto com a conexão dos canais.
+- O **YouTube** arredonda o total de inscritos (3 dígitos significativos).
+- O **LinkedIn** informa apenas os novos seguidores por dia, não os que deixaram de seguir.
+- Algumas redes publicam os dados com atraso (de até 48 horas), então os dias mais recentes podem aparecer como pendentes.
+- Algumas métricas exigem conta comercial ou um público mínimo (por exemplo, 100 seguidores para dados de público).
+
+## Coleta de dados e histórico
+
+- O Postzee coleta as métricas **uma vez por dia**. Logo depois que você conecta um canal, a primeira sincronização é executada e os números costumam aparecer em poucos minutos.
+- Você pode pedir uma nova sincronização com **Sincronizar agora** e depois aguardar alguns minutos antes da próxima.
+- O histórico de seguidores começa no primeiro registro diário. Quando a rede informa os novos seguidores e os que deixaram de seguir por dia, o Postzee reconstrói os dias anteriores ao primeiro registro, e o gráfico avisa isso.
+- Quando um canal precisa ser reconectado, os números dele ficam fora do painel até a reconexão, e um aviso com o botão **Reconectar** aparece no topo.
 
 <CardGroup cols={2}>
-  <Card title="Visão Geral do Calendário" icon="calendar" href="/calendar/overview">
-    Visualize seu calendário de conteúdo junto com as métricas.
+  <Card title="Visão geral dos Canais" icon="share-nodes" href="/pt-BR/channels/overview">
+    Gerencie os canais que você acompanha.
   </Card>
-  <Card title="Visão Geral dos Canais" icon="share-nodes" href="/channels/overview">
-    Gerencie os canais que você está acompanhando.
+  <Card title="Agendando posts" icon="clock" href="/pt-BR/calendar/scheduling">
+    Transforme seus melhores horários em horários de publicação.
   </Card>
 </CardGroup>

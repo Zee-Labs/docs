@@ -1,85 +1,62 @@
 ---
-title: Clients (Mode Agence)
+title: Clients
+description: "Regroupez les canaux par client sur la page Canaux, envoyez des liens de connexion et filtrez le Calendrier et les Statistiques par client."
 icon: users-rectangle
 ---
 
-Si vous gérez les réseaux sociaux pour plusieurs clients (mode agence), Postzee vous permet d'organiser vos canaux en **clients**. Chaque client est un groupe de canaux appartenant à un seul client, ce qui facilite le filtrage, la planification et le reporting par client.
+Si vous gérez les réseaux sociaux de plusieurs marques ou clients, les **clients** permettent de garder les canaux de chacun ensemble. Un client est un groupe de canaux au sein de votre équipe : vous le créez, lui donnez un nom, une photo et une couleur, puis vous y déplacez des canaux.
 
-## Qu'est-ce qu'un client ?
+Les clients se trouvent sur la page **Canaux**. Il n'existe pas de page séparée pour eux.
 
-Un client est un regroupement logique de canaux. Par exemple, si vous gérez :
+## Ce que vous pouvez faire avec les clients
 
-- 3 comptes Instagram pour **Coffee Brand X**
-- 2 pages LinkedIn pour **Tech Startup Y**
-- 1 TikTok et 1 YouTube pour **Restaurant Z**
+- Voir les canaux de chaque client ensemble, avec le nombre de canaux à reconnecter
+- Filtrer le **Calendrier** par client (le filtre **Client** du panneau latéral)
+- Filtrer les **Statistiques** par client
+- Filtrer le sélecteur de canaux de l'éditeur de post par client
+- Envoyer à un client un **lien de connexion** pour qu'il connecte lui-même ses comptes
 
-Vous pouvez créer trois clients (un par client) et leur attribuer leurs canaux respectifs.
+Les clients sont disponibles dans toutes les offres payantes. Ils ne modifient pas votre limite de canaux : les canaux de tous les clients comptent dans le total de votre offre.
 
-## Création d'un client
+## Créer un client
 
-1. Allez dans **Canaux** dans la barre de navigation supérieure
-2. Cliquez sur **Ajouter un Client**
-3. Saisissez le nom du client (ex. : "Coffee Brand X")
-4. Cliquez sur **Enregistrer**
+1. Allez dans **Publier** > **Canaux**.
+2. Cliquez sur **Nouveau client**.
+3. Saisissez le **Nom du client** (1 à 60 caractères, unique dans votre équipe).
+4. Si vous le souhaitez, ajoutez une **Photo** (PNG, JPG ou WebP, jusqu'à 5 Mo) et choisissez une **Couleur**.
+5. Cliquez sur **Créer le client**.
 
-Le client apparaît dans votre liste de clients, prêt à recevoir des canaux.
+## Ajouter des canaux à un client
 
-## Attribution de canaux à un client
+- **Faites glisser** la carte d'un canal sur le groupe d'un client (dans la vue **Par client**), ou
+- ouvrez le menu du canal, choisissez **Déplacer vers un client** et sélectionnez le client. Choisissez **Sans client** pour le retirer d'un groupe.
+- Lorsque vous connectez un nouveau réseau depuis le groupe d'un client (**Ajouter un canal**), le canal est directement rangé dans ce client.
 
-Lors de la connexion d'un nouveau canal :
+Les canaux sans client sont listés sous **Sans client**.
 
-1. Cliquez sur **Ajouter un Canal**
-2. Après l'autorisation, sélectionnez le client auquel ce canal appartient
-3. Le canal est désormais regroupé sous ce client
+## Laisser le client connecter ses comptes
 
-Pour les canaux existants :
+Vous n'avez pas besoin des mots de passe de votre client. Dans le groupe du client, cliquez sur **Lien de connexion**, choisissez le **Réseau** et cliquez sur **Créer le lien**. Le client ouvre le lien, se connecte sur le réseau et autorise le compte, sans identifiant Postzee. Le canal apparaît sur votre page Canaux, déjà rangé dans ce client.
 
-1. Ouvrez les paramètres du canal
-2. Cliquez sur **Client**
-3. Sélectionnez le client dans la liste déroulante (ou créez-en un nouveau)
-4. Enregistrez
+Chaque lien ne fonctionne qu'une seule fois et expire au bout de 24 heures. Voir [Connecter des canaux](/fr/channels/connecting).
 
-## Filtrage par client
+## Modifier un client
 
-Une fois vos canaux organisés :
+Ouvrez le menu du groupe du client et choisissez **Modifier le client** pour changer le nom, la photo ou la couleur. La modification s'applique partout immédiatement.
 
-- **Calendrier** — filtrez les publications par client pour voir uniquement le planning d'un seul client
-- **Canaux** — filtrez la liste des canaux par client
-- **Analytics** — consultez les métriques par client
-- **API** — passez `customer` comme paramètre de requête lors de la liste des publications
+## Supprimer un client
 
-Cela facilite grandement les opérations de type agence par rapport au défilement à travers le contenu mixte de tous les clients.
+1. Déplacez ou supprimez d'abord les canaux du client. Un client qui a encore des canaux ne peut pas être supprimé.
+2. Ouvrez le menu du groupe du client et choisissez **Supprimer le client**.
+3. Confirmez.
 
-## Renommer un client
-
-1. Ouvrez le client sur la page **Canaux**
-2. Cliquez sur **Modifier** à côté du nom du client
-3. Mettez à jour le nom et enregistrez
-
-Le nouveau nom s'applique partout immédiatement.
-
-## Suppression d'un client
-
-1. **Réattribuez ou supprimez tous les canaux** du client au préalable (un client ne peut pas être supprimé avec des canaux actifs)
-2. Ouvrez le client
-3. Cliquez sur **Supprimer**
-4. Confirmez
-
-Les publications publiées par le passé restent sur leurs plateformes respectives — seul le regroupement client est supprimé dans Postzee.
-
-## Disponibilité par plan
-
-Les clients (mode agence) sont disponibles sur les plans **Team**, **Pro** et **Ultimate**.
-
-<Note>
-Le nombre de canaux par client est illimité dans la limite totale de canaux de votre plan. Par exemple, sur le plan Pro (30 canaux au total), vous pourriez avoir 5 clients avec 6 canaux chacun, ou 10 clients avec 3 canaux chacun.
-</Note>
+La suppression d'un client n'affecte aucun canal ni aucun post.
 
 <CardGroup cols={2}>
-  <Card title="Vue d'ensemble des Canaux" icon="share-nodes" href="/channels/overview">
-    Gérez vos canaux de réseaux sociaux connectés.
+  <Card title="Vue d'ensemble des canaux" icon="share-nodes" href="/fr/channels/overview">
+    Gérez vos canaux connectés.
   </Card>
-  <Card title="Connexion des Canaux" icon="plug" href="/channels/connecting">
-    Ajoutez de nouveaux comptes à votre équipe.
+  <Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+    Connectez des comptes et envoyez des liens de connexion.
   </Card>
 </CardGroup>

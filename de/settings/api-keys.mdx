@@ -1,100 +1,96 @@
 ---
-title: API-Schluessel
+title: API, MCP und Claude
+description: "Finden Sie Ihren API-Schlüssel und Ihre MCP-Adresse, erneuern Sie den Schlüssel, installieren Sie den Postzee AI Skill, verbinden Sie Postzee ohne Schlüssel mit Claude und fügen Sie Integrationen von Drittanbietern hinzu."
 icon: key
 ---
 
-Erstellen und verwalten Sie API-Schluessel, um programmatisch auf die oeffentliche REST-API von Postzee zuzugreifen. Verwenden Sie API-Schluessel, um die Inhaltserstellung zu automatisieren, mit externen Tools zu integrieren oder benutzerdefinierte Workflows zu erstellen.
+Postzee verbindet sich mit Ihren anderen Tools unter **Einstellungen**, Gruppe **Verbindungen und API**: **Claude**, **API und MCP**, **Webhooks** und **Integrationen**. Sie können sie auch über das Kontomenü mit **Mit Claude verbinden** und **API, Webhooks und MCP** öffnen.
 
-## So greifen Sie darauf zu
+## Mit Claude verbinden
 
-Oeffnen Sie die Kontoschublade (klicken Sie auf Ihren Avatar oben rechts) → **Einstellungen** → Reiter **API**.
+Nutzen Sie Postzee in Claude, um per Chat Bilder, Videos und Karussells zu erstellen und Posts zu planen. **Es wird kein API-Schlüssel benötigt**, und es funktioniert auf Claude.ai, in der Desktop-App und auf dem Smartphone.
+
+1. Gehen Sie zu **Einstellungen** > **Claude** und klicken Sie auf **Mit Claude verbinden**.
+2. **Postzee zu Claude hinzufügen**: Claude öffnet sich mit bereits ausgefülltem Postzee-Connector. Klicken Sie auf **Hinzufügen** und dann auf **Verbinden**.
+3. **Zugriff erlauben**: Postzee fragt, welches Team Claude nutzen darf und was es tun kann. Prüfen Sie das und klicken Sie auf **Erlauben**.
+4. **Frag Claude**: Versuchen Sie in einem neuen Chat „Use Postzee to create an image for my next Instagram post“.
+
+Was Claude tun kann, hängt davon ab, was Sie erlauben:
+
+| Berechtigung | Umfasst |
+|--------------|---------|
+| **Inhalte mit KI erstellen** (immer enthalten) | Kontext, Credits und Modelle Ihres Teams lesen, Bilder und Videos generieren, Karussells rendern und Avatare verwalten. Generierungen verbrauchen die Credits des Teams |
+| **Beiträge veröffentlichen und planen** | Ihre Kanäle auflisten sowie Posts erstellen, planen und lesen. Erfordert einen Plan mit der Social-Media-Suite |
+
+Jedes Mitglied eines Teams kann die Verbindung herstellen, und Claude sieht nur das Team, das Sie wählen. Mit Claude verbinden funktioniert in jedem Plan, auch im Free-Plan (Inhalte mit Ihren Credits erstellen). Die Liste **Verbundene Apps** zeigt jede Verbindung mit ihrem Team und der letzten Nutzung; **Trennen** beendet ihren Zugriff sofort.
+
+## API und MCP
+
+**API und MCP** zeigt alles, was Sie brauchen, um Skripte, Automatisierungen und KI-Agenten mit Postzee zu verbinden.
 
 <Note>
-Die Verwaltung von API-Schluesseln erfordert die Rolle **Admin** oder **Super Admin**. Teammitglieder mit der User-Rolle koennen API-Schluessel nicht anzeigen oder erstellen.
+Die öffentliche API ist in jedem kostenpflichtigen Plan enthalten (ab Standard). API-Schlüssel und MCP-Adresse werden nur dem **Super-Admin** und den **Administratoren** des Teams angezeigt.
 </Note>
 
-## Einen API-Schluessel erstellen
+### API-Schlüssel
 
-1. Gehen Sie zu **Einstellungen** → **API-Schluessel**
-2. Klicken Sie auf **API-Schluessel erstellen**
-3. Geben Sie einen Namen fuer Ihren Schluessel ein (mindestens 4 Zeichen) — verwenden Sie einen beschreibenden Namen wie "n8n Automation" oder "Benutzerdefiniertes Skript"
-4. Klicken Sie auf **Erstellen**
-5. **Kopieren Sie den Schluessel sofort** — er wird nur einmal angezeigt
+Jedes Team hat einen API-Schlüssel. Mit **Anzeigen** sehen Sie ihn, mit **Kopieren** kopieren Sie ihn.
 
-<Warning>
-Bewahren Sie Ihren API-Schluessel sicher auf. Er bietet vollen API-Zugang zu Ihrem Konto. Teilen Sie ihn niemals oeffentlich und committen Sie ihn nicht in die Versionskontrolle.
-</Warning>
-
-## Ihren API-Schluessel verwenden
-
-Fuegen Sie den API-Schluessel in den `Authorization`-Header Ihrer API-Anfragen ein:
+Senden Sie ihn im Header `Authorization` Ihrer Anfragen, ohne das Präfix `Bearer`:
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/credits
+  https://api.postzee.app/public/v1/integrations
 ```
 
-<Note>
-Verwenden Sie nicht das Praefix `Bearer` — uebergeben Sie den API-Schluessel direkt als Wert des Authorization-Headers.
-</Note>
+<Warning>
+Der API-Schlüssel gewährt vollen Zugriff auf die API Ihres Teams. Halten Sie ihn geheim und veröffentlichen Sie ihn nie oder committen ihn in ein Code-Repository.
+</Warning>
 
-## Was Sie mit der API tun koennen
+Alle Endpunkte finden Sie in der [API-Referenz](/de/api-reference/authentication), außerdem die [Rate Limits](/de/api-reference/rate-limits).
 
-Die oeffentliche API bietet Ihnen programmatischen Zugang zu:
+### Den Schlüssel erneuern
 
-| Endpunkt | Beschreibung |
-|----------|--------------|
-| **Beitrag erstellen** | Beitraege auf Ihren Channels planen oder veroeffentlichen |
-| **Bild generieren** | KI-Bilder mit jedem verfuegbaren Modell generieren |
-| **Video generieren** | KI-Videos generieren |
-| **Channels auflisten** | Alle verbundenen Channels abrufen |
-| **Credits abrufen** | Aktuelles Credit-Guthaben pruefen |
-| **Prompt optimieren** | Prompts mit dem Prompt-Optimierer verbessern |
-| **Job-Status pruefen** | Asynchrone Generierungsaufgaben ueberwachen |
+Wenn Sie vermuten, dass der Schlüssel offengelegt wurde, oder jemandem den Zugriff entziehen möchten, verwenden Sie **Widerrufen und neuen Schlüssel erzeugen**:
 
-Siehe die vollstaendige [API-Referenz](/api-reference/authentication) fuer alle Endpunkte.
+- der aktuelle Schlüssel funktioniert sofort nicht mehr und ein neuer wird erzeugt;
+- aktive MCP-Verbindungen werden geschlossen;
+- Sie müssen jedes Tool aktualisieren, das ihn verwendet (n8n, Claude Desktop, Claude Code, OpenClaw, Hermes und andere).
 
-## API-Schluessel verwalten
+Zur Bestätigung geben Sie die im Dialog angezeigte Bestätigungsphrase ein. Sie können einen Grund angeben, der im Audit-Log gespeichert wird. Nur der Super-Admin und die Administratoren können den Schlüssel erneuern.
 
-- **Anzeigen** — alle aktiven API-Schluessel und deren Namen sehen
-- **Loeschen** — einen API-Schluessel dauerhaft widerrufen (alle Integrationen, die ihn verwenden, funktionieren dann nicht mehr)
-- **Neu generieren** — den alten Schluessel loeschen und einen neuen erstellen
+### MCP (Model Context Protocol)
 
-## Tarife mit API-Zugang
+Die Karte **MCP** zeigt die MCP-Adressen Ihres Teams für KI-Agenten:
 
-| Tarif | API-Zugang |
-|-------|-----------|
-| **Free** | — |
-| **Standard** | Ja |
-| **Team** | Ja |
-| **Pro** | Ja |
-| **Ultimate** | Ja |
+| Adresse | Verwendung |
+|---------|------------|
+| **HTTP Streamable** (empfohlen) | Die meisten aktuellen MCP-Clients |
+| **SSE (veraltet)** | Ältere Clients, die nur SSE unterstützen |
 
-## Rate-Limits
+Die Adressen enthalten Ihren API-Schlüssel, behandeln Sie sie daher ebenfalls als geheim. Siehe [KI-Agenten (MCP)](/de/integrations/mcp/overview).
 
-API-Anfragen sind zum Schutz der Plattform rate-limitiert:
+### Postzee AI Skill
 
-| Endpunkt-Typ | Limit |
-|-------------|-------|
-| **Allgemeine Anfragen** | 30 Anfragen/Stunde |
-| **KI-Generierung** | 10 Anfragen/Minute |
-| **Prompt-Optimierung** | 10 Anfragen/Minute |
+Der Skill ist ein Leitfaden, der einen MCP-kompatiblen KI-Agenten zu einem Creative Director, Texter, Videoproduzenten und Social-Media-Manager für Postzee macht. Die Karte enthält den Installationsbefehl für **Claude Code (CLI)**, **OpenClaw** und **Hermes Agent** sowie eine ZIP-Datei zum Import in **Claude Desktop / Claude.ai** (Settings > Skills > Add). Siehe [Skill im Überblick](/de/integrations/mcp/skill-overview).
 
-Siehe [Rate-Limits](/api-reference/rate-limits) fuer Details.
+### n8n
 
-## Integrationen, die API-Schluessel verwenden
+Die Karte **N8N Custom Node** verlinkt auf den Postzee-Node für n8n. Siehe [n8n-Integration](/de/integrations/n8n/overview).
 
-Postzee API-Schluessel werden verwendet von:
+## Integrationen
 
-- **[n8n-Integration](/integrations/n8n/overview)** — Workflows mit dem benutzerdefinierten Postzee-Node automatisieren
-- **[KI-Agenten (MCP)](/integrations/mcp/overview)** — Claude Code, OpenClaw und andere KI-Agenten verbinden
-- **Benutzerdefinierte Skripte** — eigene Automatisierungen mit der REST-API erstellen
+**Integrationen** verbindet Dienste von Drittanbietern mit Ihrem eigenen API-Schlüssel mit Postzee, zum Beispiel **HeyGen** für KI-Avatar-Videos. Wählen Sie den Dienst unter **Neue Integration hinzufügen**, fügen Sie seinen API-Schlüssel ein und klicken Sie auf **Integration hinzufügen**. Der Schlüssel wird auf dem Server gespeichert und nicht erneut angezeigt. Sie können eine Integration jederzeit entfernen.
+
+## Webhooks
+
+Um bei jeder Veröffentlichung eines Posts eine Benachrichtigung auf Ihrem Server zu erhalten, siehe [Webhooks](/de/settings/webhooks).
 
 <CardGroup cols={2}>
-  <Card title="API-Referenz" icon="code" href="/api-reference/authentication">
-    Vollstaendige API-Dokumentation und Endpunkte.
+  <Card title="API-Referenz" icon="code" href="/de/api-reference/authentication">
+    Endpunkte und Authentifizierung.
   </Card>
-  <Card title="n8n-Integration" icon="arrows-rotate" href="/integrations/n8n/overview">
-    Postzee mit n8n-Workflows automatisieren.
+  <Card title="KI-Agenten (MCP)" icon="robot" href="/de/integrations/mcp/overview">
+    Agenten mit Postzee verbinden.
   </Card>
 </CardGroup>

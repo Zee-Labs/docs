@@ -1,103 +1,113 @@
 ---
 title: Post Publishing Errors
-description: "Common issues when publishing posts to social networks — error states, failed posts, and how to fix them."
+description: "Why a post fails to publish, how to read the error, and how to fix and resend it."
 icon: triangle-exclamation
 ---
 
-When a post fails to publish, it shows an **Error** status in the calendar. Here are the most common causes and how to fix them.
+When a network refuses a post, the post shows **Failed** in the Calendar and you get a notification. The error message explains the reason in plain language, followed by the network's own message.
 
-## My post shows "Error" status
+## Find the error
 
-1. Open the **Calendar**
-2. Click on the post with the error icon
-3. Click **View Error** to see the error message
-4. Follow the specific fix below based on the error
+1. Open the **Calendar**. The summary band at the top shows failed posts with a **Resolve** button.
+2. Open the failed post and click **View error**.
+3. Follow the fix for that reason below, then use the action offered on the post:
+   - **Resend**: sends the post again as it is,
+   - **Reconnect**: renews the channel's access,
+   - **Edit and resend**: opens the editor so you can change the post before sending it again.
 
-## Channel token expired
+A post on several channels fails only on the channels with a problem. The others are already published, and you only fix and resend the failed ones.
 
-**Symptoms:** Post fails with an authorization or token error.
+## The channel needs a reconnect
 
-**Cause:** OAuth tokens from social platforms expire periodically (typically every 60 days for Facebook/Instagram). When the token expires, Postzee can no longer publish on your behalf.
+**What you see:** the error says the access expired, was revoked or is missing a permission, and the post offers **Reconnect**.
+
+**Why:** networks expire access from time to time (for example after a password change or when a token reaches its expiry date), or a permission was not granted during login.
 
 **Fix:**
-1. Go to **Channels**
-2. Find the channel showing "Needs Reconnection"
-3. Click **Reconnect**
-4. Complete the authorization flow
-5. Reschedule the failed post
+1. Click **Reconnect** (or go to **Channels** and reconnect the channel).
+2. Sign in with the same account the channel belongs to and approve all permissions.
+3. Back in the Calendar, use **Resend** on the failed post.
 
 <Note>
-Postzee sends you a notification when a channel needs reconnection. Reconnect it before your next scheduled post to avoid errors.
+Postzee warns you when a channel loses access: the Channels page shows how many scheduled posts are paused and the Calendar marks posts that will fail. Reconnect before their publish time to avoid failures.
 </Note>
 
-## Content rejected by platform
+## The channel is disabled
 
-**Symptoms:** Post fails with a content policy or moderation error.
+**Why:** someone on your team disabled the channel.
 
-**Cause:** The social platform (Instagram, TikTok, etc.) detected that the content violates their community guidelines.
+**Fix:** on the Channels page, open the channel menu and choose **Re-enable channel** (your plan needs a free slot), then resend the post.
 
-**Fix:**
-1. Review the error message for specific details
-2. Edit the post content — remove any flagged text or media
-3. Reschedule the post
+## Text or media breaks a network rule
 
-Common reasons for rejection:
-- Explicit or sensitive content
-- Copyrighted music in videos
-- Spam-like text or excessive hashtags
-- Text overlays that cover too much of the image (Instagram)
+**What you see:** the caption is too long, there are too many hashtags or media files, or the media has an unsupported format, size, duration or aspect ratio.
 
-## Unsupported media format
+**Fix:** use **Edit and resend**, adjust the post and send it again. The editor warns you about most of these limits before publishing:
 
-**Symptoms:** Post fails with a format or file error.
+| Network | Caption | Media per post |
+|---------|---------|----------------|
+| Instagram | 2,200 characters, 30 hashtags | up to 20 |
+| TikTok | 2,200 characters | up to 35 photos |
+| LinkedIn | 3,000 characters | up to 20 |
+| Facebook | 63,206 characters | up to 10 |
+| Bluesky | 300 characters | up to 4 |
+| X | depends on the account | up to 4 |
 
-**Cause:** The media file format is not supported by the platform.
+Upload formats: images in JPG, PNG, WebP or GIF; videos in MP4, MOV or WebM. Each network also has its own rules for video length and proportions (for example, Instagram Stories and Reels are vertical videos).
 
-**Fix:**
-- **Videos:** Must be in **MP4** format. Convert other formats (MOV, AVI, MKV) to MP4 before uploading.
-- **Images:** Use **JPG, PNG, or WebP**. Most platforms don't accept BMP, TIFF, or SVG.
-- Check platform-specific limits (e.g., TikTok requires videos between 3-60 seconds)
+## Content rejected by the network
 
-## Post published but shows as error
+**Why:** the network's moderation flagged the content (sensitive content, copyrighted music, spam-like text) or found it a duplicate of a recent post.
 
-**Symptoms:** The post actually appeared on the social network, but Postzee shows it as "Error."
+**Fix:** review the network's message, change the text or media, and use **Edit and resend**.
 
-**Cause:** The platform accepted the post but returned an unexpected response format. This is rare and usually caused by temporary API issues.
+## Too many posts in a short time
 
-**Fix:**
-- Check the social network directly to confirm the post is live
-- The post will remain as "Error" in Postzee, but no action is needed
-- If this happens frequently, contact support
+**What you see:** "rate limit", "too many requests" or a daily limit reached (for example, a TikTok account's daily post limit).
 
-## Rate limit exceeded
+**Fix:** wait and resend later, and space out your scheduled posts on that network.
 
-**Symptoms:** Multiple posts fail in a short time, error mentions "rate limit" or "too many requests."
+## Not enough credits to post on X
 
-**Cause:** You're publishing too many posts in a short period. Each platform has limits on how many posts can be made per hour/day.
+**Why:** each post on X uses Postzee credits (40 per post, 400 when the text has a link), and the balance was too low. Nothing was published.
 
-**Fix:**
-- Space out your scheduled posts (at least 5-10 minutes apart)
-- Reduce the number of posts per day to that platform
-- Wait 1-2 hours and reschedule the failed posts
+**Fix:** [buy credits](/billing/purchasing-credits) or turn on auto-recharge, then resend.
 
-## Post was scheduled but never published
+## Instagram Trial Reel not accepted
 
-**Symptoms:** The post stays in "Scheduled" status even after the publish time has passed.
+**Why:** Instagram only accepts trial Reels from professional accounts with at least 200 followers, with a single video. Nothing was published.
 
-**Cause:** The channel was disconnected or disabled when the publish time arrived.
+**Fix:** in the post detail, choose **Publish as a regular Reel**, or edit the post and pick another Instagram channel.
 
-**Fix:**
-1. Check if the channel is connected and active in **Channels**
-2. Reconnect if needed
-3. Reschedule the post to a future time
+## TikTok asks for a review
 
-<Warning>
-Posts cannot be published retroactively. If a scheduled post missed its window, you must reschedule it to a new date/time.
-</Warning>
+**Why:** TikTok requires you to confirm its options (privacy, interactions, disclosure) for every post.
 
-## Still having issues?
+**Fix:** open the post, review the TikTok settings in the editor and schedule or publish again.
 
-If none of the above solutions work:
-1. Check the error message carefully — it often includes specific guidance
-2. Try disconnecting and reconnecting the affected channel
-3. Contact support through the chat widget with the error message
+## The post is "Late"
+
+**What you see:** the publish time passed and the post still shows **Late**.
+
+**Why:** usually a channel was disconnected or disabled at publish time.
+
+**Fix:** check the channel on the Channels page (reconnect or re-enable it), then use **Publish now** or reschedule the post.
+
+## The network is temporarily unavailable
+
+**Why:** the network's API had an error or took too long to process the media.
+
+**Fix:** wait a few minutes and use **Resend**.
+
+## Still failing?
+
+If the same error keeps coming back, contact support in the in-app chat or at **support@postzee.app** with the error message shown in **View error**.
+
+<CardGroup cols={2}>
+  <Card title="Post Lifecycle" icon="arrows-rotate" href="/calendar/post-lifecycle">
+    Statuses and how failures are handled.
+  </Card>
+  <Card title="Channel Connection Problems" icon="plug-circle-exclamation" href="/troubleshooting/channel-problems">
+    Fix connection issues.
+  </Card>
+</CardGroup>

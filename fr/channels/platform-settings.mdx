@@ -1,102 +1,108 @@
 ---
-title: Paramètres de Plateforme
+title: Paramètres de plateforme
+description: "Les options supplémentaires proposées par chaque réseau lorsque vous créez un post : TikTok, YouTube, Instagram, Pinterest, LinkedIn, X et Facebook."
 icon: gear
 ---
 
-Chaque plateforme a des fonctionnalités et des exigences uniques. Postzee vous permet de configurer des paramètres spécifiques à la plateforme par canal afin que votre contenu soit optimisé pour chaque plateforme sur laquelle vous publiez.
+Certains réseaux ont des options qui n'ont de sens que pour eux, comme la confidentialité sur TikTok ou le titre d'une vidéo YouTube. Vous les définissez **pour chaque post**, dans le panneau **Paramètres de Plateforme** de l'[éditeur de post](/fr/calendar/post-editor). Le panneau apparaît dès que vous sélectionnez un canal de l'un de ces réseaux, avec un onglet par réseau.
 
-## Comment y accéder
+Chaque onglet affiche un statut :
 
-1. Allez dans **Canaux** dans la barre de navigation supérieure
-2. Cliquez sur un canal pour ouvrir ses paramètres
-3. Configurez les options disponibles pour cette plateforme
+| Statut | Signification |
+|--------|---------------|
+| **Obligatoire** | Un champ doit être rempli avant de pouvoir publier |
+| **À vérifier** | Contrôlez les options avant de publier |
+| **Configuré** | Vous avez modifié les options |
+| **Par défaut** | Les options par défaut seront utilisées |
 
-## Paramètres par plateforme
+## TikTok
 
-### TikTok
+TikTok exige que chacune des options ci-dessous soit confirmée pour chaque post publié via son API. Postzee suit exactement les règles de TikTok : ces étapes ne peuvent donc pas être ignorées.
 
-TikTok exige des paramètres de divulgation de contenu pour chaque vidéo publiée via son API :
+| Paramètre | Options |
+|-----------|---------|
+| **Qui peut voir cette vidéo ?** (obligatoire) | Public pour tous, Amis qui se suivent mutuellement, Abonnés du créateur, Soi-même seulement |
+| **Titre (optionnel)** | Titre du post |
+| **Méthode de publication de contenu** | Publier directement sur TikTok, ou télécharger sur TikTok sans publier (pour finaliser dans l'application TikTok) |
+| **Autoriser l'utilisateur à** | Commentaires, Duo, Stitch |
+| **Ajouter de la musique automatiquement** | Photos uniquement |
+| **Vidéo créée avec l'IA** | Signale le contenu généré par IA |
+| **Divulguer le contenu de la vidéo** | Indique que le post est promotionnel : **Votre marque** (libellé « Contenu promotionnel ») et/ou **Contenu de marque** (libellé « Partenariat rémunéré ») |
 
-| Paramètre | Options | Description |
-|-----------|---------|-------------|
-| **Confidentialité** | Public, Amis mutuels, Abonnés uniquement, Privé | Qui peut voir votre vidéo |
-| **Autoriser les Duos** | Activé / Désactivé | Si d'autres peuvent créer des duos avec votre vidéo |
-| **Autoriser les Stitches** | Activé / Désactivé | Si d'autres peuvent assembler votre vidéo |
-| **Autoriser les Commentaires** | Activé / Désactivé | Si les spectateurs peuvent commenter |
-| **Ajout automatique de musique** | Oui / Non | Laisser TikTok ajouter de la musique de fond |
-| **Contenu de marque** | Activé / Désactivé | Divulguer le contenu sponsorisé/de marque |
-| **Créé avec l'IA** | Activé / Désactivé | Divulguer le contenu généré par IA |
+Le contenu de marque ne peut pas être privé : si vous choisissez **Contenu de marque**, la confidentialité passe en public. En publiant, vous acceptez la Politique relative au contenu de marque et la Confirmation d'utilisation de la musique de TikTok.
 
-<Note>
-La conformité API de TikTok exige ces paramètres de divulgation. Ils ne peuvent pas être simplifiés ou ignorés. Postzee les valide avant chaque publication.
-</Note>
+Postzee vérifie aussi le compte avant la publication : la durée maximale de vidéo autorisée pour ce compte, et si TikTok lui permet actuellement de publier (limites quotidiennes ou restrictions). Après la publication, TikTok peut mettre quelques minutes à afficher le post sur votre profil.
 
-### YouTube
+## YouTube
 
-| Paramètre | Options | Description |
-|-----------|---------|-------------|
-| **Titre** | Texte (2-100 caractères) | Titre de la vidéo — obligatoire pour tous les uploads YouTube |
-| **Visibilité** | Public, Privé, Non répertorié | Qui peut voir votre vidéo |
-| **Miniature** | Upload d'image | Miniature de vidéo personnalisée |
-| **Tags** | Tags texte | Mots-clés recherchables pour la découverte |
+| Paramètre | Options |
+|-----------|---------|
+| **Titre de la Vidéo** (obligatoire) | Au moins 2 caractères |
+| **Visibilité** | Public, Privé, Non répertorié |
+| **Contenu modifié ou synthétique** | Activez-le si la vidéo montre des personnes, des lieux ou des événements réalistes créés ou modifiés avec l'IA |
+| **Inclut une promotion payée** | Déclare un placement de produit rémunéré |
+| **Conçu pour les enfants** | Indique que la vidéo est destinée aux enfants |
 
-### Instagram
+Les tags et les miniatures personnalisées ne sont pas encore disponibles.
 
-| Paramètre | Options | Description |
-|-----------|---------|-------------|
-| **Type de post** | Post dans le fil, Story | Où le contenu apparaît |
-| **Collaborateurs** | Tags de comptes | Taguer des comptes collaborateurs sur le post |
+## Instagram
 
-### LinkedIn
+| Paramètre | Options |
+|-----------|---------|
+| **Type de Publication** | **Post / Reel** ou **Story** |
+| **Reel test** | Publier une vidéo unique en Reel test (voir ci-dessous) |
 
-| Paramètre | Options | Description |
-|-----------|---------|-------------|
-| **Carrousel d'images** | Activé / Désactivé | Afficher plusieurs images en carrousel déroulant |
+Les collaborateurs ne sont pas encore disponibles.
 
-### Mastodon
+### Reel test
 
-Pour les instances Mastodon auto-hébergées :
+Activez **Publier en Reel test** pour montrer le Reel principalement à des personnes qui ne vous suivent pas encore. Choisissez **Comment le test se termine** :
 
-| Paramètre | Description |
-|-----------|-------------|
-| **URL de l'instance** | L'adresse de votre serveur Mastodon (ex. : `mastodon.social`) |
+- **Automatique** : s'il fonctionne bien pendant les 72 premières heures, Instagram le montre aussi à vos abonnés.
+- **Manuel** : vous décidez plus tard et le partagez avec vos abonnés dans l'application Instagram.
 
-### WordPress
+Conditions :
 
-| Paramètre | Description |
-|-----------|-------------|
-| **URL du site** | L'adresse de votre site WordPress |
-| **Authentification** | Mot de passe d'application ou identifiants OAuth |
+- un compte Instagram professionnel avec au moins 200 abonnés ;
+- une seule vidéo (pas de photos ni de carrousels) ;
+- le type **Post / Reel** (pas Story) ;
+- **Répéter la publication** désactivé.
 
-## Paramètres par post vs par canal
+Si quelque chose bloque le test, le panneau vous indique quoi et propose une correction rapide (par exemple **Garder uniquement la vidéo**). Les résultats apparaissent dans le Calendrier environ 24 heures après la publication. Voir [Cycle de vie d'un post](/fr/calendar/post-lifecycle).
 
-- Les **paramètres par canal** sont configurés une fois dans la page Canaux et s'appliquent comme valeurs par défaut à tous les posts
-- Les **paramètres par post** peuvent remplacer les valeurs par défaut du canal lors de la création de posts individuels dans l'Éditeur de Post
+## Pinterest
 
-Par exemple, vous pourriez définir la confidentialité par défaut de votre canal TikTok sur "Public" mais la remplacer par "Abonnés uniquement" pour un post spécifique.
+| Paramètre | Options |
+|-----------|---------|
+| **Sélectionner le Tableau** (obligatoire) | L'un de vos tableaux Pinterest. Créez d'abord le tableau sur Pinterest si la liste est vide |
+| **Titre (optionnel)** | Titre de l'épingle |
+| **Lien (optionnel)** | Destination de l'épingle |
 
-## Profil du canal
+## LinkedIn
 
-Certaines plateformes vous permettent de mettre à jour votre profil directement depuis Postzee :
+| Paramètre | Options |
+|-----------|---------|
+| **Publier en Carrousel d'Images** | Affiche plusieurs images sous forme de carrousel à faire défiler |
 
-| Fonctionnalité | Description |
-|----------------|-------------|
-| **Photo de profil** | Mettez à jour l'avatar de votre canal (plateformes supportées uniquement) |
-| **Nom d'affichage** | Changez le surnom du canal dans Postzee |
+## X
 
-## Horaires de publication
+Chaque post sur X consomme des crédits Postzee : 40 crédits par post, ou 400 lorsque le texte contient un lien. L'éditeur affiche le coût exact avant la publication. Voir [Crédits IA](/fr/billing/credits).
 
-Configurez des horaires de publication préférés par canal :
+## Facebook
 
-- Définissez des heures spécifiques où le contenu doit être publié
-- Utilisé par la fonctionnalité **Trouver le Meilleur Moment** lors de la programmation des posts
-- Aide à répartir votre contenu sur des créneaux horaires optimaux
+| Paramètre | Options |
+|-----------|---------|
+| **URL (optionnel)** | Un lien à joindre au post |
+
+## Autres réseaux
+
+Les autres réseaux utilisent la légende et les médias de l'éditeur, sans option supplémentaire. Les exigences propres à chaque réseau (par exemple un tableau Pinterest ou un titre YouTube) sont vérifiées avant la publication pour que le post n'échoue pas plus tard.
 
 <CardGroup cols={2}>
-  <Card title="Connexion des Canaux" icon="plug" href="/channels/connecting">
-    Connectez de nouveaux comptes de réseaux sociaux.
+  <Card title="Éditeur de post" icon="pen-to-square" href="/fr/calendar/post-editor">
+    Créez et publiez des posts.
   </Card>
-  <Card title="Éditeur de Post" icon="pen-to-square" href="/calendar/post-editor">
-    Utilisez les paramètres de plateforme lors de la création de posts.
+  <Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+    Connectez les réseaux sur lesquels vous publiez.
   </Card>
 </CardGroup>

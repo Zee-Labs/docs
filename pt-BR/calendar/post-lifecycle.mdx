@@ -1,125 +1,90 @@
 ---
-title: Ciclo de Vida do Post
+title: Ciclo de vida do post
+description: "O que acontece com um post do rascunho à publicação, como as falhas são informadas e corrigidas, e como os Reels de teste do Instagram são acompanhados."
 icon: arrows-rotate
 ---
 
-Todo post no Postzee segue um ciclo de vida desde a criação até a publicação. Entender esses status ajuda a gerenciar seu pipeline de conteúdo e solucionar problemas.
+Todo post passa por alguns status entre o momento em que você o salva e o momento em que ele vai ao ar. Conhecê-los ajuda você a identificar problemas cedo e corrigi-los rápido.
 
-## Status dos posts
-
-Um post progride por esses status:
+## Status
 
 ```
-Rascunho → Agendado → Fila → Publicado
-                          └→ Erro
+Draft → Scheduled → Publishing → Published
+                         ├→ Late (time passed, not sent yet)
+                         └→ Failed
 ```
 
-| Status | Cor | Descrição |
-|--------|-----|-----------|
-| **Rascunho** | Cinza | Post salvo mas não agendado. Não será publicado até que você o agende. |
-| **Agendado** | Azul | Post definido para publicar em uma data/hora específica. Aguardando o momento agendado. |
-| **Fila** | Azul | O horário agendado chegou. O post está sendo processado e enviado para a API da plataforma. |
-| **Publicado** | Roxo | Post entregue com sucesso à plataforma. Está no ar. |
-| **Erro** | Vermelho | Post falhou ao publicar. Verifique os detalhes do erro para saber o motivo. |
+| Status | O que significa | O que você pode fazer |
+|--------|---------------|-----------------|
+| **Rascunho** | Salvo sem data, ou com data mas sem agendamento | Editar, agendar, duplicar, excluir |
+| **Agendado** | Aguardando o horário | Editar, reagendar, arrastar, mover para rascunho, duplicar, excluir |
+| **Publicando** | O horário chegou e o Postzee está enviando o post | Aguarde um momento. Ele não pode ser editado nem excluído durante o envio |
+| **Atrasado** | O horário passou há mais de alguns minutos e o post não saiu | **Publicar agora**, editar, reagendar, excluir |
+| **Publicado** | No ar na rede | **Editar cópia**, duplicar, **Ver no [rede]**, excluir do calendário |
+| **Falhou** | A rede recusou o post ou ele não pôde ser enviado | **Ver erro**, **Reenviar**, **Editar e reenviar**, **Reconectar**, excluir |
 
-## Transições de status
+## Posts em vários canais
 
-### Rascunho para Agendado
+Um post enviado para vários canais é processado **canal por canal**:
 
-Quando você define uma data/hora e clica em **Agendar Post**, o post muda de Rascunho para Agendado. Ele aparece no seu Calendário com um indicador azul.
+- cada canal publica de forma independente, então uma falha em um não interrompe os outros;
+- o calendário mostra um único card com o status combinado, por exemplo "1 de 3 falhou";
+- você corrige e reenvia apenas os canais que falharam.
 
-Você ainda pode editar o conteúdo e reagendar enquanto estiver neste status.
+**Exemplo:** você agenda um post para Instagram, LinkedIn e X. Instagram e LinkedIn publicam; o X falha porque o canal precisa ser reconectado. Reconecte o X e depois use **Reenviar** nesse canal. Instagram e LinkedIn não são afetados.
 
-### Agendado para Fila
+## Quando um post falha
 
-No horário agendado, o post entra automaticamente na Fila. Os workers em segundo plano do Postzee o processam e iniciam o processo de publicação.
+1. Você recebe uma notificação no sino (e um e-mail, se ativou **Email em caso de falha**, veja [Preferências](/pt-BR/settings/preferences)).
+2. No Calendário, a faixa de resumo mostra os posts com falha e um botão **Resolver**.
+3. Abra o post e use **Ver erro** para ver o motivo em linguagem simples, seguido da mensagem original da rede.
+4. Corrija a causa e depois:
+   - **Reenviar** quando o post pode sair como está (por exemplo, depois de um erro temporário da rede),
+   - **Reconectar** quando o acesso do canal expirou ou falta uma permissão,
+   - **Editar e reenviar** quando o conteúdo precisa mudar (texto longo demais, mídia não suportada, política da rede).
 
-Essa transição é automática — nenhuma ação necessária da sua parte.
+Os motivos mais comuns e suas soluções estão em [Erros de publicação de posts](/pt-BR/troubleshooting/post-errors).
 
-### Fila para Publicado
-
-O worker envia seu conteúdo para a API da plataforma (Instagram, TikTok, LinkedIn, etc.). Em caso de sucesso, o post muda para Publicado e o indicador roxo aparece no seu Calendário.
-
-### Fila para Erro
-
-Se a API da plataforma rejeitar o post ou ocorrer um problema de conexão, o post muda para o status de Erro. O motivo específico do erro é salvo para que você possa diagnosticar o problema.
-
-## O que você pode fazer em cada status
-
-| Ação | Rascunho | Agendado | Publicado | Erro |
-|------|:---:|:---:|:---:|:---:|
-| Editar conteúdo | Sim | Sim | — | — |
-| Reagendar | Sim | Sim | — | — |
-| Arrastar no calendário | Sim | Sim | — | — |
-| Excluir | Sim | Sim | Sim | Sim |
-| Retentar | — | — | — | Sim |
-| Ver detalhes | Sim | Sim | Sim | Sim |
-
-## Tratamento de erros
-
-Quando um post falha, veja como corrigir:
-
-1. Encontre o post no seu Calendário (ele tem um indicador vermelho)
-2. Clique nele para ver os **detalhes do erro**
-3. Corrija o problema subjacente com base no motivo do erro
-4. Clique em **Retentar** para tentar publicar novamente
-
-### Motivos de erro comuns
-
-| Erro | Causa | Solução |
-|------|-------|---------|
-| **Canal desconectado** | Token OAuth expirou ou foi revogado | Vá para **Canais** → reconecte a conta |
-| **Canal desabilitado** | O canal foi desabilitado manualmente | Vá para **Canais** → habilite o canal |
-| **Conteúdo rejeitado** | A plataforma rejeitou o conteúdo (formato, tamanho, política) | Edite o post para atender aos requisitos da plataforma |
-| **Limite de taxa** | Muitos posts enviados para a plataforma em pouco tempo | Aguarde alguns minutos e tente novamente |
-| **Conta bloqueada** | Sua conta Postzee tem um problema de cobrança ou política | Verifique o status da sua conta em **Configurações** |
-
-## Comportamento de post multicanal
-
-Quando você publica em múltiplos canais simultaneamente:
-
-- Cada canal é processado independentemente
-- Se um canal falhar, os outros ainda publicam com sucesso
-- Canais com falha mostram status de Erro — você pode retentá-los individualmente
-- Todos os posts no mesmo grupo compartilham um **ID de grupo** que os vincula
-
-### Exemplo
-
-Você agenda um post para Instagram, LinkedIn e X (Twitter) às 10:00:
-
-| Canal | Resultado | Status |
-|-------|-----------|--------|
-| Instagram | Entregue com sucesso | Publicado |
-| LinkedIn | Entregue com sucesso | Publicado |
-| X (Twitter) | Token expirado | Erro |
-
-Neste caso, você só precisa reconectar sua conta do X (Twitter) e retentar aquele único post. Instagram e LinkedIn já estão no ar.
+<Note>
+Se um canal precisa ser reconectado, todos os posts ainda agendados nele ficam marcados no Calendário antes do horário, e a página Canais mostra quantos posts estão pausados. Reconecte antes do horário de publicação para evitar falhas.
+</Note>
 
 ## Exclusão
 
-Quando você exclui um post:
+- **Rascunho, agendado ou atrasado**: o post é removido e não será publicado. Você pode desfazer por alguns segundos.
+- **Publicado**: o post é removido apenas do Postzee. Ele **continua no ar na rede**. Exclua-o pelo app da rede se quiser removê-lo.
+- **Com falha**: o post é removido. Nada foi publicado nos canais que falharam.
 
-- **Rascunho / Agendado** — o post é removido do seu Calendário. Nada foi publicado.
-- **Publicado** — o post é removido do Calendário do Postzee, mas o conteúdo **permanece no ar na plataforma**. Para removê-lo da plataforma, você precisa excluí-lo diretamente no Instagram, LinkedIn, etc.
-- **Erro** — o post é removido. Como nunca foi publicado, não há nada para limpar.
+Excluir um post o remove de todos os canais em que ele estava agendado. Para mantê-lo em alguns canais, edite o post e remova apenas os canais que você não quer mais.
 
-<Note>
-Excluir um post no Postzee não o exclui da plataforma de redes sociais. Se um post já foi publicado, você deve removê-lo diretamente da plataforma.
-</Note>
+## Posts recorrentes
 
-## Comentários em posts
+Um post com **Repetir post** ativado é publicado novamente no intervalo escolhido. No Calendário, mudar a data ou excluir o post afeta a série inteira, por isso posts recorrentes não podem ser arrastados nem movidos para rascunho uma ocorrência de cada vez.
 
-Membros da equipe podem deixar comentários em qualquer post para colaboração:
+## Reels de teste do Instagram
 
-- Abra um post a partir do Calendário
-- Adicione um comentário na seção de comentários
-- Os comentários são visíveis para todos os membros da equipe
+Um Reel de teste é mostrado principalmente para pessoas que ainda não seguem você e fica fora do seu perfil enquanto estiver em teste. Você o ativa nas configurações do Instagram no editor (veja [Configurações da plataforma](/pt-BR/channels/platform-settings)).
+
+Depois da publicação, o post mostra um marcador **Teste** no Calendário e os detalhes dele mostram o **Resultado do teste**:
+
+- os primeiros números chegam cerca de 24 horas após a publicação: visualizações, alcance, curtidas, compartilhamentos, salvamentos e tempo de exibição;
+- o resultado é comparado com seus testes anteriores ou com seus Reels normais;
+- você pode **Atualizar** os números de tempos em tempos.
+
+O fim do teste depende do modo escolhido na publicação:
+
+| Modo | O que acontece |
+|------|--------------|
+| **Automático** | Se o Reel tiver bom desempenho nas primeiras 72 horas, o Instagram também o mostra para seus seguidores |
+| **Manual** | Você decide. Use **Compartilhar com seguidores** para obter um QR code que abre o Reel no app do Instagram, onde você o compartilha |
+
+Se o Instagram recusar o teste (por exemplo, a conta tem menos de 200 seguidores ou não é uma conta profissional), nada é publicado. Os detalhes do post então oferecem **Publicar como Reel normal**.
 
 <CardGroup cols={2}>
-  <Card title="Visão Geral do Calendário" icon="calendar" href="/calendar/overview">
-    Navegue e gerencie seu calendário de conteúdo.
+  <Card title="Visão geral do Calendário" icon="calendar" href="/pt-BR/calendar/overview">
+    Encontre e gerencie seus posts.
   </Card>
-  <Card title="Conectando Canais" icon="plug" href="/channels/connecting">
-    Corrija problemas de conexão de canais.
+  <Card title="Erros de publicação de posts" icon="triangle-exclamation" href="/pt-BR/troubleshooting/post-errors">
+    Motivos e soluções para posts com falha.
   </Card>
 </CardGroup>

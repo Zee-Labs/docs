@@ -1,107 +1,91 @@
 ---
-title: Problemas Comuns
-description: "Resolva problemas gerais com uploads, carregamento de página, problemas de exibição e outras perguntas comuns."
+title: Problemas comuns
+description: "Resolva problemas com uploads, armazenamento, carregamento, calendário, notificações, métricas e dúvidas sobre planos."
 icon: circle-question
 ---
 
-## Upload de arquivo falha
+## Meu upload falha
 
-**Verifique estes requisitos:**
+| Tipo | Formatos | Tamanho máximo |
+|------|---------|--------------|
+| Imagens | JPG, PNG, WebP, GIF | 25 MB |
+| Vídeos | MP4, MOV, WebM | 500 MB |
 
-| Tipo de arquivo | Tamanho máximo | Formatos suportados |
-|-----------------|---------------|---------------------|
-| Imagens | 10 MB | JPG, PNG, WebP, GIF |
-| Vídeos | 1 GB | Apenas MP4 |
+- **Formato não suportado**: converta o arquivo para um dos formatos acima.
+- **Arquivo grande demais**: comprima-o antes de enviar.
+- **Armazenamento cheio**: libere espaço ou faça upgrade (veja abaixo).
 
-**Soluções comuns:**
-- **Formato incorreto:** Converta seu vídeo para MP4 antes de fazer upload. MOV, AVI e MKV não são suportados.
-- **Arquivo muito grande:** Comprima sua imagem ou vídeo antes de fazer upload.
-- **Armazenamento cheio:** Verifique o uso de armazenamento no menu da conta. Exclua mídias antigas ou faça upgrade do plano para mais espaço.
+## Meu armazenamento está cheio
 
-## Armazenamento cheio
+Quando o armazenamento está cheio, novos uploads são bloqueados. Confira seu uso no menu da conta (**Armazenamento**) ou em **Pagamento e recibos** na página de assinatura.
 
-Quando seu armazenamento atinge o limite, você não pode fazer upload de novos arquivos nem gerar conteúdo com IA.
+**Libere espaço:**
+1. Abra sua **Biblioteca** (as abas **Uploads** e **Criações**).
+2. Selecione os arquivos de que você não precisa mais e exclua-os.
 
-**Como liberar espaço:**
-1. Vá em **Zee Studio** → aba **Arquivos**
-2. Exclua mídias que você não precisa mais
-3. O armazenamento é liberado imediatamente após a exclusão
-
-**Limites de armazenamento por plano:**
+**Armazenamento por plano:**
 
 | Plano | Armazenamento |
-|-------|---------------|
+|------|---------|
 | Free | 10 GB |
 | Standard | 15 GB |
 | Team | 30 GB |
 | Pro | 50 GB |
 | Ultimate | 100 GB |
 
-Para ter mais armazenamento, faça upgrade do seu plano — clique na sua **foto de perfil** → **Cobrança** → aba **Planos**.
+Os membros do time compartilham o armazenamento do plano.
 
-## A página está carregando infinitamente
+## A página fica carregando
 
-**Tente estes passos em ordem:**
+1. Recarregue a página com `Ctrl+Shift+R` (Windows) ou `Cmd+Shift+R` (Mac).
+2. Limpe o cache do navegador.
+3. Desative extensões que bloqueiam conteúdo (bloqueadores de anúncios, ferramentas de privacidade) para postzee.app.
+4. Experimente outro navegador atualizado (Chrome, Edge, Firefox ou Safari).
+5. Verifique sua conexão.
 
-1. **Atualização forçada:** Pressione `Ctrl+Shift+R` (Windows) ou `Cmd+Shift+R` (Mac)
-2. **Limpar cache do navegador:** Vá nas configurações do navegador → Limpar dados de navegação → Imagens e arquivos em cache
-3. **Tente outro navegador:** Se o problema persistir, tente Chrome, Firefox ou Edge
-4. **Verifique sua internet:** Certifique-se de que sua conexão está estável
-5. **Desative extensões do navegador:** Bloqueadores de anúncios ou extensões de privacidade podem interferir
+Se continuar acontecendo, aguarde alguns minutos e tente de novo, ou fale com o suporte.
 
-Se o problema persistir após todos esses passos, pode ser um problema temporário do servidor. Aguarde alguns minutos e tente novamente.
+## O Calendário não mostra meus posts
 
-## O calendário não mostra meus posts
+- **Período errado**: use as setas ou **Hoje** para ir até a data certa.
+- **Filtros**: confira os filtros **Canais**, **Cliente** e **Status** no painel lateral.
+- **Rascunhos sem data**: eles ficam na lista **Sem data** do painel lateral, não na grade do calendário.
+- **Outro time**: os posts pertencem a um time. Confira o time no menu da conta.
+- **Canal desativado**: os posts de canais desativados ficam ocultos. Reative o canal na página Canais.
 
-**Causas comuns:**
+## Não recebo notificações
 
-- **Mês/semana errados:** Navegue para a data correta usando os controles do calendário
-- **Filtros ativos:** Verifique se algum filtro está aplicado (plataforma, status) e limpe-os
-- **Canal não selecionado:** Certifique-se de que o canal relevante está selecionado no filtro da barra lateral
+- Abra o **sino** na barra superior. Se você filtrou uma categoria, limpe o filtro.
+- Uma categoria silenciada só mostra avisos que pedem uma ação. Reative-a em **Configurações** > **Notificações**.
+- Para e-mails, ative **Email em caso de sucesso** e **Email em caso de falha** em **Configurações** > **Notificações**, e confira sua pasta de spam.
 
-## Notificações não estão aparecendo
+## As Métricas não mostram dados
 
-- **Verifique o ícone do sino** na barra de navegação superior — o badge mostra a quantidade de não lidas
-- **Abra o painel de notificações** clicando no sino
-- Se o painel estiver vazio, feche e reabra — as notificações são atualizadas quando o painel é aberto
-- Certifique-se de que os emails de notificação estão habilitados clicando na sua **foto de perfil** (canto superior direito) → **Minha Conta** → **Preferências de email**
+- **Canal novo**: a primeira sincronização costuma levar alguns minutos. Use **Sincronizar agora** se necessário.
+- **Rede sem métricas**: TikTok e perfis pessoais do LinkedIn ainda não fornecem métricas. Algumas redes informam apenas alguns números.
+- **Atrasos**: algumas redes publicam os dados com até 48 horas de atraso.
+- **Canal precisa ser reconectado**: os números dele ficam de fora até você reconectar.
 
-## Analytics mostra dados zerados
+Veja [Visão geral das Métricas](/pt-BR/analytics/overview).
 
-**Causas comuns:**
+## Não encontro um recurso da documentação
 
-- **Canal novo:** Dados de analytics levam 24-48 horas para aparecer após conectar um canal
-- **Nenhum post publicado:** Analytics mostra apenas dados de posts publicados
-- **Atraso da plataforma:** Algumas plataformas (especialmente TikTok e LinkedIn) demoram mais para fornecer dados de analytics
+Alguns recursos dependem do plano ou da sua função:
 
-## Não consigo ver um recurso mencionado na documentação
+| Recurso | Plano |
+|---------|------|
+| Criação com IA | Todos os planos (o Free usa créditos comprados) |
+| Canais, Calendário, agendamento, Métricas | Standard e acima |
+| API pública, MCP e webhooks | Standard e acima |
+| Membros do time, Auto Post (RSS) | Team e acima |
+| Conectar ao Claude | Todos os planos (publicar exige Standard ou acima) |
 
-Alguns recursos estão disponíveis apenas em planos específicos:
+No plano Free, os recursos pagos aparecem com um botão de upgrade em vez de ficarem ocultos. Algumas configurações são visíveis apenas para o Super Admin ou os Administradores. Veja [Planos](/pt-BR/billing/plans) e [Configurações do time](/pt-BR/settings/team).
 
-| Recurso | Plano necessário |
-|---------|-----------------|
-| Suíte de redes sociais (canais, calendário, publicação) | Standard+ |
-| Geração de imagens/vídeos com IA | Todos os planos (Free requer compra de créditos) |
-| Membros da equipe | Team+ |
-| Acesso à API | Standard+ |
-| Recarga automática | Standard+ |
+## O tema parece errado
 
-Se você está no plano Free, pode acessar recursos de IA comprando pacotes de créditos, mas não pode conectar canais ou agendar posts.
+Abra o menu da conta e use **Aparência** para alternar entre claro e escuro. Se não aplicar, recarregue a página.
 
-## O tema claro/escuro não está correto
+## Tenho outro problema
 
-1. Clique no seu **avatar** no canto superior direito
-2. Clique no ícone de **configurações de aparência** (paleta de cores)
-3. Escolha entre modo **Claro**, **Escuro** ou **Sistema**
-
-Se o tema não for aplicado imediatamente, tente atualizar a página.
-
-## Tenho um problema não listado aqui
-
-Entre em contato com o suporte pelo chat (disponível no desktop). Ao entrar em contato, inclua:
-- O que você estava tentando fazer
-- O que aconteceu
-- Qualquer mensagem de erro que você veja
-- Seu navegador e dispositivo (ex.: Chrome no Mac)
-
-Nossa equipe de suporte normalmente responde em algumas horas durante o horário comercial.
+Fale com o suporte pelo chat no app ou em **support@postzee.app**. Conte o que você estava tentando fazer, o que aconteceu, qualquer mensagem na tela, e seu navegador e dispositivo (por exemplo, Chrome no Mac).

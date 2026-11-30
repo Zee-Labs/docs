@@ -1,125 +1,72 @@
 ---
-title: Probleme mit der KI-Generierung
-description: "Beheben Sie Probleme bei der KI-Bild- und Videogenerierung — fehlgeschlagene Aufgaben, Credits, Qualitaetsprobleme und modellspezifische Tipps."
+title: Probleme bei der KI-Generierung
+description: "Beheben Sie fehlgeschlagene Generierungen, Rückerstattungen, blockierte Inhalte, schwache Ergebnisse und fehlende Credits."
 icon: wand-magic-sparkles
 ---
 
-## Meine KI-Generierung ist fehlgeschlagen — wo sind meine Credits?
+## Meine Generierung ist fehlgeschlagen. Wo sind meine Credits?
 
-**Credits werden automatisch erstattet**, wenn eine Generierung fehlschlaegt. Sie muessen keine Rueckerstattung anfordern — es geschieht sofort.
+Wenn eine Generierung fehlschlägt, werden ihre Credits **automatisch zurückgegeben**. Sie müssen keine Rückerstattung beantragen.
 
-Ueberpruefen Sie Ihr Credit-Guthaben, indem Sie auf Ihr **Profilbild** (oben rechts) → **Credits** klicken. Der erstattete Betrag entspricht genau dem, was fuer diese Generierung abgezogen wurde.
+Sie erhalten eine Benachrichtigung mit dem Vermerk „Erstattet“ und dem Grund. Prüfen Sie Ihr Guthaben im Kontomenü (**Verfügbare Credits**) oder im **Verlauf** auf der Credits-Seite, wo die Erstattung als **Rückerstattung** erscheint.
 
-<Note>
-Sie erhalten eine Benachrichtigung, wenn eine Generierung fehlschlaegt. Die Benachrichtigung enthaelt den Grund fuer den Fehler (Inhalt blockiert, Zeitueberschreitung usw.).
-</Note>
-
-## Haeufige Fehlergruende
+## Häufige Gründe für einen Fehlschlag
 
 ### Inhalt blockiert
 
-**Ursache:** Der Sicherheitsfilter des KI-Modells hat potenziell unangemessene Inhalte in Ihrem Prompt erkannt.
+Der Sicherheitsfilter des Modells hat den Prompt oder das Referenzbild abgelehnt.
 
-**Loesung:**
-- Formulieren Sie Ihren Prompt um, um sensible Themen zu vermeiden
-- Vermeiden Sie Anfragen fuer realistische Darstellungen realer Personen
-- Entfernen Sie explizite oder gewalttaetige Beschreibungen
-- Probieren Sie ein anderes KI-Modell — jedes Modell hat unterschiedliche Inhaltsrichtlinien
+- Formulieren Sie den Prompt um und entfernen Sie explizite, gewalttätige oder heikle Beschreibungen.
+- Vermeiden Sie realistische Darstellungen echter Personen oder Prominenter.
+- Probieren Sie ein anderes Modell: Jedes hat seine eigenen Inhaltsrichtlinien.
 
-### Generierung hat das Zeitlimit ueberschritten
+### Die Generierung hat zu lange gedauert
 
-**Ursache:** Das KI-Modell hat zu lange fuer die Generierung gebraucht. Dies tritt haeufiger bei Videomodellen und hochaufloesenden Bildern auf.
+Video- und hochauflösende Generierungen können eine Weile dauern und manchmal in eine Zeitüberschreitung laufen.
 
-**Loesung:**
-- Versuchen Sie es erneut — Zeitueberschreitungen sind normalerweise voruebergehende Serverlastprobleme
-- Fuer Videos: Versuchen Sie eine kuerzere Dauer (z.B. 5 Sekunden statt 10)
-- Fuer Bilder: Versuchen Sie eine niedrigere Aufloesung oder ein anderes Seitenverhaeltnis
-- Versuchen Sie es ausserhalb der Spitzenzeiten
+- Versuchen Sie es erneut: Meist ist das Problem vorübergehend.
+- Bei Videos probieren Sie eine kürzere Dauer oder eine niedrigere Auflösung.
 
-### Probleme mit dem Referenzbild
+### Das Referenzbild konnte nicht verwendet werden
 
-**Ursache:** Das von Ihnen bereitgestellte Referenzbild konnte nicht verarbeitet werden — es ist moeglicherweise zu klein, zu gross oder in einem nicht unterstuetzten Format.
+- Verwenden Sie Bilder im Format JPG, PNG, WebP oder GIF (bis zu 25 MB).
+- Stellen Sie sicher, dass sich die Datei korrekt öffnen lässt.
+- Versuchen Sie es ohne Referenz, um zu prüfen, ob das Bild das Problem ist.
 
-**Loesung:**
-- Verwenden Sie Bilder zwischen 512x512 und 4096x4096 Pixeln
-- Verwenden Sie JPG-, PNG- oder WebP-Format
-- Stellen Sie sicher, dass die Bilddatei nicht beschaedigt ist
-- Versuchen Sie es ohne das Referenzbild, um das Problem einzugrenzen
+### Das Modell hat nichts zurückgegeben
 
-### Keine Ausgabe generiert
+Sehr abstrakte oder widersprüchliche Prompts können fehlschlagen. Beschreiben Sie die Szene konkreter oder lassen Sie den Prompt mit **Mit KI verbessern** umschreiben.
 
-**Ursache:** Das KI-Modell konnte aus Ihrem Prompt kein Ergebnis erzeugen. Dies kann bei sehr abstrakten oder widerspruechlichen Prompts vorkommen.
+## Das Ergebnis gefällt mir nicht
 
-**Loesung:**
-- Seien Sie spezifischer in Ihrer Beschreibung
-- Verwenden Sie den **Prompt-Optimierer** (Schaltflaeche ✨), um Ihren Prompt zu verbessern
-- Probieren Sie ein anderes Modell, das Ihren Prompt besser interpretieren koennte
+1. **Nutzen Sie Mit KI verbessern** vor dem Generieren. Es macht aus einer kurzen Idee einen detaillierten Prompt und verbessert das Ergebnis meist deutlich.
+2. **Seien Sie konkret**: Motiv, Umgebung, Licht, Stil und Bildausschnitt. „Ein Golden-Retriever-Welpe an einem Strand bei Sonnenuntergang, professionelles Foto, geringe Schärfentiefe“ funktioniert besser als „Hund am Strand“.
+3. **Wählen Sie das passende Modell**: Jede Modellkarte zeigt, worin es gut ist (Fotorealismus, Text in Bildern, Illustration, Geschwindigkeit). Siehe [Bildmodelle](/de/ai-models/image-models) und [Videomodelle](/de/ai-models/video-models).
+4. **Wählen Sie das passende Format**: 9:16 für Stories und Reels, 1:1 oder 4:5 für den Feed, 16:9 für YouTube.
 
-## Meine Bildqualitaet ist schlecht
+Erfolgreiche Generierungen werden nicht erstattet, auch wenn Ihnen das Ergebnis nicht gefällt.
 
-**Tipps fuer bessere Ergebnisse:**
+## Der Text in meinem Bild ist falsch
 
-1. **Verwenden Sie den Prompt-Optimierer** — Klicken Sie auf die Schaltflaeche ✨, um die KI Ihren Prompt verbessern zu lassen. Dies verbessert die Ergebnisse drastisch.
+Viele Modelle schreiben Text fehlerhaft. Wählen Sie ein Modell, das als gut für Text in Bildern beschrieben ist, halten Sie den Text kurz und setzen Sie ihn im Prompt in Anführungszeichen, oder generieren Sie das Bild ohne Text und fügen Sie ihn im Bildeditor hinzu.
 
-2. **Seien Sie spezifisch** — "Ein Golden-Retriever-Welpe am Strand bei Sonnenuntergang, professionelle Fotografie, geringe Schaerfentiefe" funktioniert besser als "Hund am Strand."
+## Mein Video hat Fehler
 
-3. **Waehlen Sie das richtige Modell:**
-   - **Fotorealismus:** Nano Banana Pro, FLUX.2 Pro, GPT Image 2 (HD-Qualitaet)
-   - **Illustrationen/Kunst:** Recraft V4, Ideogram V3
-   - **Schnelle Entwuerfe:** GPT Image Mini, Nano Banana
-   - **Text in Bildern:** Ideogram V3 (am besten fuer praezise Textdarstellung)
+Schnelle Bewegungen, volle Szenen und unmögliche Physik sind für Videomodelle schwierig. Beschreiben Sie langsamere, einfachere Bewegungen, reduzieren Sie die Anzahl der Elemente oder probieren Sie ein anderes Videomodell.
 
-4. **Das Seitenverhaeltnis ist wichtig** — Verwenden Sie das Seitenverhaeltnis, das zu Ihrer Zielplattform passt (9:16 fuer Stories/Reels, 1:1 fuer Feed-Beitraege, 16:9 fuer YouTube).
+## Meine Credits sind aufgebraucht
 
-## Mein Video hat visuelle Artefakte
+- **Kaufen Sie ein Paket** im Kontomenü (**Kaufen**) oder auf der [Credits-Seite](/de/billing/purchasing-credits). Gekaufte Credits verfallen nie.
+- **Schalten Sie das automatische Aufladen ein** auf der Credits-Seite, damit Ihr Guthaben automatisch aufgefüllt wird (nur Team-Inhaber).
+- **Warten Sie auf die Verlängerung Ihres Plans**: Plan-Credits werden bei jeder Verlängerung erneut gutgeschrieben.
+- **Führen Sie ein Upgrade** auf einen Plan mit mehr monatlichen Credits durch.
 
-**Haeufige Ursachen:**
-- Sehr schnelle Bewegung im Prompt — KI-Videomodelle haben Schwierigkeiten mit schnellen Bewegungen
-- Sehr detaillierte Szenen mit vielen kleinen Elementen
-- Unrealistische Physikanforderungen
+Nur der Team-Inhaber und die Administratoren können Credits für ein Team kaufen.
 
-**Loesung:**
-- Vereinfachen Sie die Szenenbeschreibung
-- Verwenden Sie Prompts, die langsame, fliessende Bewegungen beschreiben
-- Probieren Sie ein anderes Videomodell (jedes hat unterschiedliche Staerken)
-- Fuer beste Qualitaet verwenden Sie **Kling 2.0 Master** oder **Veo 3.1**
+## Eine Generierung fragt mich nach einer Bestätigung der Kosten
 
-## Die KI hat falschen Text im Bild generiert
+Sehr teure Generierungen zeigen eine Bestätigung mit den Kosten und Ihrem anschließenden Guthaben. Bestätigen Sie, um fortzufahren, oder gehen Sie zurück und wählen Sie ein günstigeres Modell oder eine günstigere Einstellung.
 
-**Ursache:** Die meisten KI-Modelle haben Schwierigkeiten mit der Textdarstellung. Sie koennen Woerter falsch schreiben oder unleserlichen Text erzeugen.
+## Weiterhin Probleme?
 
-**Beste Optionen fuer Text in Bildern:**
-1. Verwenden Sie **Ideogram V3** — es ist speziell fuer praezise Textdarstellung konzipiert
-2. Verwenden Sie **Recraft V4** — hervorragend fuer Logos und Design mit Text
-3. Generieren Sie das Bild ohne Text und fuegen Sie den Text dann mit dem **Foto-Editor** hinzu
-
-## Ich habe keine Credits mehr
-
-**Moeglichkeiten, mehr Credits zu erhalten:**
-1. **Credit-Pakete kaufen** — Klicken Sie auf Ihr **Profilbild** (oben rechts) → **Credits** → waehlen Sie ein Paket
-2. **Auf monatliche Zuruecksetzung warten** — Bezahlte Plaene erhalten bei jedem Abrechnungszyklus neue Credits
-3. **Automatisches Aufladen aktivieren** — Klicken Sie auf Ihr **Profilbild** → **Credits** → Tab **Automatisches Aufladen**, legen Sie einen Schwellenwert fest, um automatisch mehr Credits zu kaufen, wenn Ihr Guthaben niedrig wird
-
-<Note>
-Monatliche Plan-Credits werden bei jedem Abrechnungszyklus zurueckgesetzt. Gekaufte Credits verfallen nie, auch wenn Sie Ihr Abonnement kuendigen.
-</Note>
-
-## Welches Modell soll ich verwenden?
-
-| Ziel | Empfohlenes Modell |
-|------|-------------------|
-| Fotorealistische Bilder | Nano Banana Pro, FLUX.2 Pro |
-| Logos und Icons | Recraft V4 |
-| Text in Bildern | Ideogram V3 |
-| Schnell und guenstig | GPT Image Mini, Nano Banana |
-| Beste Gesamtqualitaet | GPT Image 2 (HD) |
-| Kurze Videos (5-10s) | Kling 2.0, Wan 2.5 |
-| Filmische Videos | Veo 3.1 |
-| KI-Avatar-Videos | HeyGen |
-
-## Immer noch Probleme?
-
-Kontaktieren Sie den Support ueber das Chat-Widget mit:
-- Dem verwendeten Modell
-- Ihrem Prompt (oder einer Beschreibung dessen, was Sie generieren wollten)
-- Der Fehlermeldung aus der Benachrichtigung
+Kontaktieren Sie den Support im In-App-Chat oder unter **support@postzee.app** und nennen Sie das verwendete Modell, Ihren Prompt und die Meldung aus der Benachrichtigung.

@@ -1,125 +1,72 @@
 ---
-title: Problemes de generation IA
-description: "Resolvez les problemes de generation d'images et de videos par IA — taches echouees, credits, problemes de qualite et conseils specifiques aux modeles."
+title: Problèmes de génération IA
+description: "Résolvez les générations échouées, les remboursements, les contenus bloqués, les résultats décevants et le manque de crédits."
 icon: wand-magic-sparkles
 ---
 
-## Ma generation IA a echoue — ou sont mes credits ?
+## Ma génération a échoué. Où sont mes crédits ?
 
-**Les credits sont automatiquement rembourses** lorsqu'une generation echoue. Vous n'avez pas besoin de demander un remboursement — cela se fait instantanement.
+Lorsqu'une génération échoue, ses crédits sont **restitués automatiquement**. Vous n'avez pas besoin de demander un remboursement.
 
-Verifiez votre solde de credits en cliquant sur votre **photo de profil** (en haut a droite) → **Credits**. Le montant rembourse correspond exactement a ce qui a ete debite pour cette generation.
+Vous recevez une notification marquée « Remboursé » avec la raison. Vérifiez votre solde dans le menu du compte (**Crédits Disponibles**) ou dans l'**Historique** de la page Crédits, où le remboursement apparaît sous **Remboursement**.
 
-<Note>
-Vous recevrez une notification lorsqu'une generation echoue. La notification inclut la raison de l'echec (contenu bloque, delai depasse, etc.).
-</Note>
+## Causes fréquentes d'échec
 
-## Raisons courantes d'echec
+### Contenu bloqué
 
-### Contenu bloque
+Le filtre de sécurité du modèle a refusé le prompt ou l'image de référence.
 
-**Cause :** Le filtre de securite du modele IA a detecte un contenu potentiellement inapproprie dans votre prompt.
+- Reformulez le prompt et retirez les descriptions explicites, violentes ou sensibles.
+- Évitez les représentations réalistes de personnes réelles ou de célébrités.
+- Essayez un autre modèle : chacun a sa propre politique de contenu.
 
-**Correction :**
-- Reformulez votre prompt pour eviter les sujets sensibles
-- Evitez les demandes de representations realistes de personnes reelles
-- Supprimez les descriptions explicites ou violentes
-- Essayez un modele IA different — chaque modele a des politiques de contenu differentes
+### La génération a pris trop de temps
 
-### Generation expiree
+Les générations de vidéos et en haute résolution peuvent être longues et dépassent parfois le délai.
 
-**Cause :** Le modele IA a mis trop de temps a generer. Cela est plus courant avec les modeles video et les images haute resolution.
+- Réessayez : le problème est généralement temporaire.
+- Pour les vidéos, essayez une durée plus courte ou une résolution plus basse.
 
-**Correction :**
-- Reessayez — les expirations sont generalement des problemes temporaires de charge serveur
-- Pour les videos : essayez une duree plus courte (par ex., 5 secondes au lieu de 10)
-- Pour les images : essayez une resolution inferieure ou un ratio d'aspect different
-- Essayez pendant les heures creuses
+### L'image de référence n'a pas pu être utilisée
 
-### Problemes d'image de reference
+- Utilisez des images JPG, PNG, WebP ou GIF (jusqu'à 25 Mo).
+- Vérifiez que le fichier s'ouvre correctement.
+- Essayez sans la référence pour voir si le problème vient de l'image.
 
-**Cause :** L'image de reference que vous avez fournie n'a pas pu etre traitee — elle peut etre trop petite, trop grande ou dans un format non supporte.
+### Le modèle n'a rien renvoyé
 
-**Correction :**
-- Utilisez des images entre 512x512 et 4096x4096 pixels
-- Utilisez le format JPG, PNG ou WebP
-- Assurez-vous que le fichier image n'est pas corrompu
-- Essayez sans l'image de reference pour isoler le probleme
+Les prompts très abstraits ou contradictoires peuvent échouer. Décrivez la scène de façon plus concrète, ou utilisez **Améliorer avec IA** pour réécrire le prompt.
 
-### Aucun resultat genere
+## Le résultat ne me plaît pas
 
-**Cause :** Le modele IA n'a pas pu produire de resultat a partir de votre prompt. Cela peut se produire avec des prompts tres abstraits ou contradictoires.
+1. **Utilisez Améliorer avec IA** avant de générer. Cette option transforme une idée courte en prompt détaillé et améliore généralement beaucoup le résultat.
+2. **Soyez précis** : sujet, décor, lumière, style et cadrage. « Un chiot golden retriever sur une plage au coucher du soleil, photo professionnelle, faible profondeur de champ » fonctionne mieux que « chien sur la plage ».
+3. **Choisissez le bon modèle** : la carte de chaque modèle indique ses points forts (photoréalisme, texte dans les images, illustration, rapidité). Voir [Modèles d'image](/fr/ai-models/image-models) et [Modèles vidéo](/fr/ai-models/video-models).
+4. **Choisissez le bon format** : 9:16 pour les Stories et les Reels, 1:1 ou 4:5 pour le fil, 16:9 pour YouTube.
 
-**Correction :**
-- Soyez plus precis dans votre description
-- Utilisez l'**Optimiseur de prompt** (bouton ✨) pour ameliorer votre prompt
-- Essayez un modele different qui pourrait mieux interpreter votre prompt
+Les générations réussies ne sont pas remboursées, même si le résultat ne vous plaît pas.
 
-## La qualite de mon image est mauvaise
+## Le texte de mon image est incorrect
 
-**Conseils pour de meilleurs resultats :**
+Beaucoup de modèles écrivent mal le texte. Choisissez un modèle décrit comme bon pour le texte dans les images, gardez un texte court et mettez-le entre guillemets dans le prompt, ou générez l'image sans texte et ajoutez-le dans l'Éditeur d'images.
 
-1. **Utilisez l'Optimiseur de prompt** — Cliquez sur le bouton ✨ pour laisser l'IA ameliorer votre prompt. Cela ameliore considerablement les resultats.
+## Ma vidéo présente des défauts
 
-2. **Soyez precis** — "Un chiot golden retriever sur une plage au coucher du soleil, photographie professionnelle, faible profondeur de champ" fonctionne mieux que "chien sur la plage".
+Les mouvements rapides, les scènes chargées et les physiques impossibles sont difficiles pour les modèles vidéo. Décrivez des mouvements plus lents et plus simples, réduisez le nombre d'éléments, ou essayez un autre modèle vidéo.
 
-3. **Choisissez le bon modele :**
-   - **Photorealisme :** Nano Banana Pro, FLUX.2 Pro, GPT Image 2 (qualite HD)
-   - **Illustrations/Art :** Recraft V4, Ideogram V3
-   - **Brouillons rapides :** GPT Image Mini, Nano Banana
-   - **Texte dans les images :** Ideogram V3 (le meilleur pour le rendu precis du texte)
+## Je n'ai plus de crédits
 
-4. **Le ratio d'aspect compte** — Utilisez le ratio d'aspect correspondant a votre plateforme cible (9:16 pour les Stories/Reels, 1:1 pour les posts de fil, 16:9 pour YouTube).
+- **Achetez un pack** dans le menu du compte (**Acheter**) ou sur la [page Crédits](/fr/billing/purchasing-credits). Les crédits achetés n'expirent jamais.
+- **Activez la recharge automatique** sur la page Crédits pour que votre solde se complète automatiquement (propriétaire de l'équipe uniquement).
+- **Attendez le renouvellement de votre offre** : les crédits du plan sont à nouveau attribués à chaque renouvellement.
+- **Passez à une offre supérieure** avec plus de crédits mensuels.
 
-## Ma video a des artefacts visuels
+Seuls le propriétaire de l'équipe et les Administrateurs peuvent acheter des crédits pour une équipe.
 
-**Causes courantes :**
-- Mouvement tres rapide dans le prompt — les modeles video IA ont du mal avec les mouvements rapides
-- Scenes tres detaillees avec de nombreux petits elements
-- Demandes de physique irrealiste
+## Une génération me demande de confirmer le coût
 
-**Correction :**
-- Simplifiez la description de la scene
-- Utilisez des prompts qui decrivent des mouvements lents et fluides
-- Essayez un modele video different (chacun a des points forts differents)
-- Pour la meilleure qualite, utilisez **Kling 2.0 Master** ou **Veo 3.1**
+Les générations très coûteuses affichent une confirmation avec le coût et votre solde après l'opération. Confirmez pour continuer, ou revenez en arrière et choisissez un modèle ou un réglage moins cher.
 
-## L'IA a genere un texte incorrect dans l'image
+## Le problème persiste ?
 
-**Cause :** La plupart des modeles IA ont du mal avec le rendu de texte. Ils peuvent mal orthographier des mots ou produire du texte illisible.
-
-**Meilleures options pour du texte dans les images :**
-1. Utilisez **Ideogram V3** — il est specifiquement concu pour un rendu precis du texte
-2. Utilisez **Recraft V4** — excellent pour les logos et le design avec du texte
-3. Generez l'image sans texte, puis ajoutez le texte avec l'**Editeur photo**
-
-## Je n'ai plus de credits
-
-**Options pour obtenir plus de credits :**
-1. **Achetez des packs de credits** — Cliquez sur votre **photo de profil** (en haut a droite) → **Credits** → choisissez un pack
-2. **Attendez la reinitialisation mensuelle** — Les plans payants recoivent de nouveaux credits a chaque cycle de facturation
-3. **Activez la Recharge automatique** — Cliquez sur votre **photo de profil** → **Credits** → onglet **Recharge automatique**, definissez un seuil pour acheter automatiquement plus de credits lorsque votre solde est bas
-
-<Note>
-Les credits mensuels du plan sont reinitialises a chaque cycle de facturation. Les credits achetes n'expirent jamais, meme si vous annulez votre abonnement.
-</Note>
-
-## Quel modele devrais-je utiliser ?
-
-| Objectif | Modele recommande |
-|----------|-------------------|
-| Images photorealistes | Nano Banana Pro, FLUX.2 Pro |
-| Logos et icones | Recraft V4 |
-| Texte dans les images | Ideogram V3 |
-| Rapide et economique | GPT Image Mini, Nano Banana |
-| Meilleure qualite globale | GPT Image 2 (HD) |
-| Videos courtes (5-10s) | Kling 2.0, Wan 2.5 |
-| Videos cinematographiques | Veo 3.1 |
-| Videos avec avatar IA | HeyGen |
-
-## Vous avez toujours des problemes ?
-
-Contactez le support via le widget de chat avec :
-- Le modele que vous avez utilise
-- Votre prompt (ou une description de ce que vous essayiez de generer)
-- Le message d'erreur de la notification
+Contactez le support via le chat dans l'application ou à **support@postzee.app** en indiquant le modèle utilisé, votre prompt et le message de la notification.

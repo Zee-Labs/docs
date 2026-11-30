@@ -1,99 +1,96 @@
 ---
-title: Problemes de connexion des canaux
-description: "Resolvez les problemes de connexion, reconnexion et gestion des canaux de reseaux sociaux."
+title: Problèmes de connexion des canaux
+description: "Résolvez les problèmes de connexion, de reconnexion et de gestion de vos canaux de réseaux sociaux."
 icon: plug-circle-exclamation
 ---
 
-## Mon canal affiche "Reconnexion necessaire"
+## Mon canal affiche « À reconnecter »
 
-**Cause :** Les jetons OAuth expirent periodiquement (generalement tous les 60 jours pour Facebook/Instagram). Lorsque cela se produit, Postzee ne peut plus publier en votre nom.
+**Pourquoi :** l'accès au réseau a expiré ou a été révoqué (par exemple après un changement de mot de passe, une vérification de sécurité sur le réseau, ou lorsque l'accès atteint sa date d'expiration). Les posts programmés sur ce canal sont en pause jusqu'à la reconnexion.
 
-**Correction :**
-1. Allez dans **Canaux**
-2. Trouvez le canal avec l'indicateur d'avertissement
-3. Cliquez sur le menu **⋮** → **Reconnecter**
-4. Completez le flux d'autorisation OAuth
-5. Votre canal est restaure avec tous ses parametres intacts
+**Solution :**
+1. Allez dans **Publier** > **Canaux**.
+2. Cliquez sur **Reconnecter** sur le canal, ou sur **Reconnecter** dans l'alerte en haut de la page.
+3. Connectez-vous sur le réseau avec **le même compte** que celui du canal et autorisez toutes les permissions.
+4. Le canal repasse à **Connecté**. Les posts programmés partent normalement, et ceux en échec peuvent être renvoyés depuis le Calendrier.
 
-<Note>
-Les posts programmes pour un canal deconnecte echoueront lorsque leur heure de publication arrivera. Reconnectez-le avant l'heure prevue pour eviter les erreurs.
-</Note>
+## La reconnexion indique qu'il ne s'agit « pas du compte de ce canal »
 
-## La reconnexion a echoue
+**Pourquoi :** vous vous êtes connecté avec un autre compte de ce réseau. Postzee n'a rien modifié.
 
-**Cause :** La plateforme peut exiger une connexion completement nouvelle au lieu d'une reconnexion. Cela peut se produire lorsque la plateforme revoque entierement votre autorisation precedente.
+**Solution :** déconnectez-vous de l'autre compte sur le site du réseau (ou utilisez une fenêtre de navigation privée), puis reconnectez le canal en vous identifiant avec le compte du canal. Pour ajouter l'autre compte comme nouveau canal, utilisez **Connecter un réseau**.
 
-**Correction :**
-1. Allez dans **Canaux**
-2. **Supprimez** le canal problematique (cliquez sur ⋮ → Supprimer)
-3. Cliquez sur **Ajouter un canal** et connectez-le a nouveau depuis le debut
-4. Reassignez tous les posts programmes au nouveau canal
+## La reconnexion échoue sans cesse
 
-## Je n'arrive pas a connecter mon Instagram
+**Pourquoi :** la page ou le profil n'est plus accessible au compte que vous avez utilisé (par exemple, vous avez perdu l'accès administrateur à la Page Facebook).
 
-**Causes courantes :**
+**Solution :**
+1. Vérifiez sur le réseau que votre compte gère toujours la page ou le profil.
+2. Reconnectez le canal et autorisez toutes les pages et entreprises lors de la connexion.
+3. Si l'échec persiste, supprimez le canal et connectez-le à nouveau. Attention : la suppression d'un canal supprime aussi ses posts programmés, reprogrammez-les ensuite.
 
-| Probleme | Solution |
+## Je n'arrive pas à connecter Instagram
+
+| Problème | Solution |
 |----------|----------|
-| Instagram n'apparait pas | Votre Instagram doit etre un profil **Business** ou **Createur**. Les profils personnels ne peuvent pas etre connectes via l'API. |
-| Aucune page n'apparait apres la connexion | Votre profil Instagram Business doit etre lie a une **Page Facebook**. Allez dans Parametres Instagram → Compte → Comptes lies → Facebook. |
-| Erreur d'autorisation | Assurez-vous de vous connecter avec le **compte Facebook** qui gere le profil Instagram, et non directement avec les identifiants Instagram. |
-| "Permissions insuffisantes" | Lors de l'autorisation, assurez-vous de cocher **toutes** les cases de permissions demandees par Postzee. |
+| Le compte n'apparaît pas | Il doit s'agir d'un compte **professionnel** (Entreprise ou Créateur). Faites le changement dans l'application Instagram |
+| Aucun compte trouvé avec **Instagram (Business via Facebook)** | Le compte Instagram doit être lié à une Page Facebook que vous gérez, et vous devez autoriser cette Page lors de la connexion |
+| Vous n'utilisez pas de Page Facebook | Connectez-vous plutôt avec **Instagram Standalone (compte professionnel)** |
+| Erreur d'autorisation | Autorisez toutes les permissions demandées par Postzee lors de la connexion |
 
-## Je n'arrive pas a connecter ma Page Facebook
+## Je n'arrive pas à connecter une Page Facebook
 
-**Causes courantes :**
-
-| Probleme | Solution |
+| Problème | Solution |
 |----------|----------|
-| Aucune page n'apparait | Vous devez etre **Administrateur** de la Page Facebook. Les roles Editeur ou Moderateur ne sont pas suffisants. |
-| Mauvaise page connectee | Vous pouvez connecter plusieurs pages. Si vous avez connecte la mauvaise, supprimez-la et ajoutez la bonne. |
-| "Page non accessible" | Assurez-vous que la page est publiee (pas non publiee/brouillon) et que vous avez un acces administrateur. |
+| Aucune page n'apparaît | Vous devez avoir le contrôle total de la Page dans Meta Business (accès administrateur) et la sélectionner lors de la connexion |
+| Mauvaise page connectée | Supprimez ce canal et connectez-vous à nouveau en choisissant la bonne page |
 
-## Je n'arrive pas a connecter TikTok
+## Je n'arrive pas à connecter TikTok
 
-**Causes courantes :**
-
-| Probleme | Solution |
+| Problème | Solution |
 |----------|----------|
-| L'autorisation echoue | Assurez-vous d'utiliser un compte **TikTok Business** ou **Createur**. Les comptes personnels ont un acces API limite. |
-| Divulgation de contenu requise | TikTok exige des parametres de divulgation de contenu. Postzee vous invitera a les configurer lors de la connexion. |
+| L'autorisation échoue | Connectez-vous avec le compte TikTok que vous voulez connecter et autorisez toutes les permissions |
+| Le compte ne peut pas publier | TikTok peut limiter la publication pour certains comptes (limite quotidienne ou restriction). Vérifiez le compte dans l'application TikTok |
 
-## J'ai connecte le mauvais compte
+## Je n'arrive pas à connecter Threads ou Google Business Profile
 
-1. Allez dans **Canaux**
-2. Trouvez le canal incorrect
-3. Cliquez sur ⋮ → **Supprimer**
-4. Cliquez sur **Ajouter un canal** et connectez le bon compte
+Ils sont marqués **Bientôt** : ils sont bientôt disponibles, Postzee attendant l'approbation de Meta et de Google. Ils ne peuvent pas encore être connectés.
 
-Supprimer un canal ne **supprime pas** les posts deja publies sur la plateforme. Cela deconnecte uniquement l'acces de Postzee.
+## « Limite de l'offre atteinte »
 
-## Mon canal apparait desactive
+Chaque offre a un nombre maximal de canaux :
 
-**Cause :** La limite de canaux de votre plan a ete depassee, ou un administrateur a desactive le canal.
-
-**Correction :**
-1. Verifiez la limite de canaux de votre plan dans votre **photo de profil** → **Facturation** → onglet **Plans**
-2. Si vous avez depasse votre limite, mettez a niveau votre plan ou supprimez les canaux inutilises
-3. Si un administrateur l'a desactive, demandez-lui de le reactiver dans **Canaux** → ⋮ → **Activer**
-
-## Limite de canaux atteinte
-
-Chaque plan a un nombre maximum de canaux :
-
-| Plan | Canaux max. |
-|------|-------------|
-| Gratuit | 0 |
+| Offre | Canaux |
+|-------|--------|
+| Free | 0 |
 | Standard | 5 |
 | Team | 10 |
 | Pro | 30 |
 | Ultimate | 100 |
 
-Pour connecter plus de canaux, mettez a niveau votre plan dans votre **photo de profil** → **Facturation** → onglet **Plans**.
+Les canaux désactivés occupent aussi un emplacement. Pour connecter un autre canal, supprimez-en un que vous n'utilisez plus ou passez à une offre supérieure dans **Abonnement et forfaits** (menu du compte).
 
-## Vous avez toujours des problemes ?
+## Mon canal est désactivé
 
-Contactez le support via le widget de chat avec :
-- La plateforme que vous essayez de connecter (Instagram, Facebook, etc.)
-- Le message d'erreur que vous voyez
-- Le nom du compte/de la page que vous essayez de connecter
+Un membre de votre équipe l'a désactivé. Ouvrez le menu du canal et choisissez **Réactiver le canal**. Si votre offre n'a plus d'emplacement libre, supprimez d'abord un autre canal ou passez à une offre supérieure.
+
+## J'ai connecté le mauvais compte
+
+Sur la page Canaux, ouvrez le menu du canal, choisissez **Supprimer le canal** et confirmez. Connectez ensuite le bon compte avec **Connecter un réseau**. La suppression d'un canal ne supprime rien de ce qui est déjà publié sur le réseau, mais elle supprime les posts programmés de ce canal dans Postzee.
+
+## Le lien de connexion d'un client ne fonctionne pas
+
+Les liens de connexion ne fonctionnent **qu'une seule fois** et expirent au bout de **24 heures**. Créez-en un nouveau sur la page Canaux et renvoyez-le.
+
+## Le problème persiste ?
+
+Contactez le support via le chat dans l'application ou à **support@postzee.app** en indiquant le réseau, le nom du compte ou de la page et le message affiché.
+
+<CardGroup cols={2}>
+  <Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+    Connexion et reconnexion pas à pas.
+  </Card>
+  <Card title="Vue d'ensemble des canaux" icon="share-nodes" href="/fr/channels/overview">
+    Gérez vos canaux.
+  </Card>
+</CardGroup>

@@ -1,115 +1,97 @@
 ---
 title: Managing Your Subscription
+description: "Subscribe, upgrade, downgrade, switch between monthly and yearly, update your payment method, download receipts and cancel or resume your plan."
 icon: arrows-rotate
 ---
 
-Upgrade, downgrade, change billing periods, or cancel your Postzee subscription at any time. All subscription changes are handled securely through Stripe.
-
-## Free trial
-
-New users on paid plans start with a **7-day free trial**:
-
-- No charge during the trial period
-- Full access to the plan's features
-- Cancel anytime during the trial with no charge
-- After 7 days, billing begins automatically
-- If you've used a trial before, billing starts immediately
+Everything about your plan lives on one page: open the account menu and choose **Subscription and plans**, or go to [postzee.app/billing](https://postzee.app/billing). The page has four sections: **Plans**, **Credits**, **Payment and receipts** and **Questions**.
 
 <Note>
-You can end your trial early if you want to start your paid subscription right away.
+Only the team owner (**Super Admin**) manages the subscription and payment methods. Team members use the team's plan and see "Your team's plan is managed by its owner".
 </Note>
 
-## Upgrading your plan
+## Subscribing
 
-To upgrade to a higher plan:
+1. In **Plans**, choose **Monthly** or **Yearly**.
+2. Click **Subscribe to [plan]**.
+3. Pay in the secure Stripe checkout.
+4. Your plan is active as soon as the payment is confirmed, and its credits are added to your balance.
 
-1. Open the account drawer (click your avatar) → **Subscription**, then go to **Plans**
-2. Select the plan you want to upgrade to
-3. Review the prorated price (you only pay the difference for the remaining billing period)
-4. Confirm the upgrade
-5. New features and limits are available immediately
+There is no free trial: the first payment is charged when you subscribe. You can cancel at any time.
 
-### What happens when you upgrade
+## Upgrading
 
-- **Channels** — you can connect more channels immediately
-- **Posts** — higher post limits take effect right away
-- **Credits** — your monthly credit allocation increases (prorated for the current cycle)
-- **Storage** — additional storage is available immediately
-- **Team members** — invite more people if the new plan supports it
+1. In **Plans**, click **Upgrade to [plan]** on the plan you want.
+2. Review the amount in the confirmation dialog and confirm.
+3. The new plan applies right away: more channels, more credits and the new plan's features.
 
-## Downgrading your plan
+Paying by card, you pay now only the prorated difference for the rest of the current cycle; the next renewal is at the full new price. Your billing date does not change.
 
-To downgrade to a lower plan:
+## Downgrading
 
-1. Go to the **Billing** page → **Plans**
-2. Select the lower plan
-3. Review the changes
-4. Confirm the downgrade
+1. In **Plans**, click **Switch to [plan]** on a lower plan.
+2. Review the dialog and confirm.
 
-### What happens when you downgrade
+The change applies right away. The unused part of your current plan becomes a credit on your next invoice, so nothing is charged now. You may lose access to channels, team members and plan credits above the new plan's limits. If you have more channels than the new plan allows, you will not be able to re-enable or connect channels until you are within the limit.
 
-- The downgrade takes effect **at the end of your current billing period**
-- You keep access to your current plan's features until then
-- If you have more channels connected than the new plan allows, you'll need to disconnect some before the downgrade takes effect
+## Switching between monthly and yearly
 
-## Changing billing period
+Choose **Switch to yearly** (or select the other period on a plan card). Before you confirm, the dialog shows the amount and the effect on this cycle's credits: your plan credits become the new period's amount minus what you already used in the current cycle. Yearly billing saves up to 22%.
 
-Switch between **monthly** and **yearly** billing:
+## How plan credits change
 
-1. Go to the **Billing** page → **Plans**
-2. Toggle between Monthly and Yearly
-3. Review the price change and credit impact
-4. Confirm the change
+| Change | Plan credits |
+|--------|--------------|
+| New subscription | The plan's credits for the period are added |
+| Monthly renewal | Reset to the plan's monthly amount |
+| Yearly renewal | Reset to twelve months of the plan's credits |
+| Upgrade, downgrade or period change | New plan's amount minus what you already used this cycle (never below zero) |
+| Cancellation | Removed when the paid period ends |
 
-Yearly billing saves up to 21%. The change is prorated automatically.
+Purchased credits are never touched by any of these changes. See [AI Credits](/billing/credits).
 
-## Canceling your subscription
+## Payment in Brazil
 
-To cancel:
+In Brazil you can pay in reais (R$) by card or Pix, with prices set for Brazil. The currency (US$ or R$) is fixed by your first payment. With Pix, changing the plan or the billing period may open a new checkout for the full price of the new plan; the dialog tells you before you confirm.
 
-1. Go to the **Billing** page
-2. Click **Cancel Subscription**
-3. Provide optional feedback (helps us improve)
-4. Confirm cancellation
+## Payment method and receipts
 
-### What happens when you cancel
+In **Payment and receipts** you see:
 
-- You **keep access** to your plan's features until the end of the paid period
-- After the period ends, your account reverts to the **Free plan**
-- **Purchased credits are never lost** — they remain in your account
-- **Plan credits are removed** — monthly allocation stops
-- Your data (posts, media, analytics) is preserved
-- Connected channels become inactive (you can't publish, but data isn't deleted)
+- the **Payment method** on file and its expiry date,
+- the **Next renewal** date,
+- the billing **Currency** and accepted methods,
+- your storage usage,
+- **Receipts**: every payment with date, description, number, status and amount. Download a receipt with the icon at the end of the row.
 
-### Reactivating
+To change your card, click **Change in the Stripe portal**. The Stripe portal opens in a new tab, where you can also see detailed invoices.
 
-Changed your mind? You can **reactivate** your subscription before the cancellation takes effect:
+### Failed payments
 
-1. Go to the **Billing** page
-2. Click **Reactivate Subscription**
-3. Your plan resumes as if you never canceled
+If a renewal payment is declined, the page shows **Payment declined**. Stripe tries again automatically. Use **Update payment** to change your card and keep access. Your purchased credits are kept.
 
-## Managing payment methods
+## Canceling
 
-To update your credit card or payment method:
+1. In **Payment and receipts**, click **Cancel Subscription**.
+2. Tell us why you are leaving (a short message is required) and click **I still want to cancel**.
 
-1. Go to the **Billing** page
-2. Click **Manage Billing** (opens Stripe billing portal)
-3. Update your payment details in the secure Stripe interface
+After canceling:
 
-## Viewing invoices
+- your plan **stays active until the end of the paid period**;
+- after that, your team moves to the **Free** plan;
+- **plan credits are removed** at the end of the period;
+- **purchased credits stay in your account** and can still be used for AI creation;
+- your channels stop publishing (the social media suite is not part of the Free plan); your posts, media and history are kept.
 
-Access your invoice history:
+### Resuming
 
-1. Go to the **Billing** page
-2. Click **Invoices** or open the Stripe billing portal
-3. Download invoices as PDF for your records
+While the cancellation is scheduled, a **Cancellation scheduled** notice shows the end date. Click **Resume subscription** to keep your plan, channels and plan credits as if you had never canceled.
 
 <CardGroup cols={2}>
   <Card title="Plans" icon="credit-card" href="/billing/plans">
-    Compare all available plans.
+    Compare the plans.
   </Card>
   <Card title="Purchasing Credits" icon="cart-shopping" href="/billing/purchasing-credits">
-    Buy additional AI credit packages.
+    Buy credits and set up auto-recharge.
   </Card>
 </CardGroup>

@@ -1,97 +1,120 @@
 ---
-title: Resumen del Calendario
+title: Visión general del Calendario
+description: "Consulta en un solo calendario todas tus publicaciones programadas, publicadas, en borrador y fallidas, filtra por canal, cliente y estado, y arrastra publicaciones para reprogramarlas."
 icon: calendar
 ---
 
-El **Calendario** es tu centro de comando para contenido en redes sociales. Ve todos tus posts de un vistazo, arrastra para reprogramar, filtra por canal o estado y gestiona todo tu flujo de contenido desde una sola vista.
+El **Calendario** reúne todas las publicaciones de tu equipo en un solo lugar: lo que está programado, lo que ya se publicó, los borradores y todo lo que falló. Puedes crear publicaciones desde cualquier día, arrastrarlas a otro horario y resolver problemas sin salir de la página.
 
 ## Cómo acceder
 
-Haz clic en **Calendario** en la barra de navegación superior. Tus posts se muestran en un calendario visual con estados codificados por colores.
-
-## Vistas del calendario
-
-El calendario soporta cuatro vistas, seleccionables desde la barra de herramientas:
-
-| Vista | Qué muestra |
-|------|--------------|
-| **Mes** | Cuadrícula de mes completo con hasta 3 posts por día (predeterminado en escritorio) |
-| **Semana** | Vista de 7 días con franjas horarias |
-| **Día** | Un solo día con desglose horario detallado |
-| **Agenda** | Lista cronológica de próximos posts (predeterminado en móvil) |
+En la navegación superior, abre **Publicar** y elige **Calendario**, o ve a [postzee.app/calendar](https://postzee.app/calendar).
 
 <Note>
-En dispositivos móviles, el calendario cambia automáticamente a la vista de **Agenda** para una lectura más fácil. En escritorio, se establece por defecto la vista de **Mes**.
+El Calendario forma parte de la suite de redes sociales, incluida en todos los planes de pago. En el plan Free ves un calendario de ejemplo con un botón **Mejorar**, para que explores cómo funciona antes de suscribirte.
 </Note>
 
-## Colores de estado de los posts
+## Vistas
 
-Cada post en el calendario está codificado por color según su estado actual:
+| Vista | Dónde | Qué muestra |
+|-------|-------|-------------|
+| **Mes** | Computadora, tablet y teléfono | El mes completo, con tus publicaciones en cada día |
+| **Semana** | Computadora | Siete días divididos por hora. Las horas de la noche sin publicaciones aparecen contraídas y se pueden expandir con **Mostrar** |
+| **Lista** | Computadora y tablet | Tus publicaciones en orden cronológico |
+| **Agenda** | Teléfono | La vista predeterminada en pantallas pequeñas: una lista día por día de la semana |
 
-| Color | Estado | Significado |
-|-------|--------|---------|
-| **Gris** | Borrador | Guardado pero no programado |
-| **Azul** | Programado | En cola para publicar en una fecha/hora específica |
-| **Morado** | Publicado | Publicado exitosamente en la plataforma |
-| **Rojo** | Error | Falló la publicación — se requiere acción |
+Las semanas siempre empiezan el lunes. Usa las flechas para moverte entre períodos y **Hoy** para volver a la fecha actual.
 
-## Interactuar con el calendario
+### Zona horaria
 
-### Ver un post
+Todos los horarios siguen la **zona horaria del equipo**, que aparece en el encabezado del calendario (por ejemplo, "Hora de São Paulo (UTC-03:00)"). Los administradores del equipo la cambian en **Configuración** > **Preferencias**. Consulta [Preferencias](/es/settings/preferences).
 
-Haz clic en cualquier post del calendario para abrir los detalles del post. Desde ahí puedes ver el contenido, editar, reprogramar o eliminar.
+## Estados de las publicaciones
+
+Cada publicación muestra un ícono y una etiqueta de estado:
+
+| Estado | Significado |
+|--------|-------------|
+| **Programado** | Esperando su hora de publicación |
+| **Publicando** | Llegó su hora y Postzee la está enviando a la red |
+| **Atrasado** | Su hora pasó hace más de unos minutos y todavía no salió. Puedes usar **Publicar ahora** |
+| **Publicado** | Publicada en la red |
+| **Borrador** | Guardada, sin programar |
+| **Falló** | La red la rechazó o no se pudo enviar. Ábrela para ver el motivo |
+
+Una publicación enviada a varios canales aparece como una sola tarjeta. Si solo fallan algunos canales, la tarjeta indica cuántos fallaron, por ejemplo "1 de 3 falló".
+
+## Banda de resumen y panel lateral
+
+Encima del calendario, una banda de resumen cuenta las publicaciones programadas, en borrador, publicadas y fallidas de la vista actual. Cuando algo falla, un botón **Resolver** te lleva directo a ello.
+
+El panel lateral (ábrelo o ciérralo con **Mostrar panel** / **Ocultar panel**) contiene los filtros:
+
+| Filtro | Qué hace |
+|--------|----------|
+| **Canales** | Marca o desmarca canales para mostrar u ocultar sus publicaciones |
+| **Cliente** | Muestra solo los canales de un cliente (consulta [Clientes](/es/channels/customers)) |
+| **Estado** | Programado, Publicado, Borrador o Falló. Las publicaciones atrasadas y en publicación cuentan como programadas |
+
+El panel también lista tus borradores **Sin fecha**. Arrastra uno a un día para programarlo.
+
+## Trabajar con publicaciones
+
+### Crear una publicación
+
+- Haz clic en **Nuevo post** en el encabezado, o
+- Haz clic en un día (o en un horario en la vista Semana) para empezar una publicación en esa fecha.
+
+El editor de publicaciones se abre con la fecha ya completada. Consulta [Editor de publicaciones](/es/calendar/post-editor).
+
+### Mejores horarios en días vacíos
+
+En los días futuros vacíos, el calendario sugiere un horario para publicar, con la etiqueta **Mejor horario** cuando proviene de los resultados de tus propias publicaciones, o **Horario sugerido** cuando es un pico típico de esa red. Haz clic en él para empezar una publicación a esa hora. Las sugerencias provienen de los datos de mejores horarios de [Métricas](/es/analytics/overview) y de los [horarios de publicación](/es/channels/overview) de cada canal.
+
+### Abrir una publicación
+
+Haz clic en una tarjeta para abrir su detalle: leyenda, medios, canales y el estado en cada red. Desde ahí puedes usar las acciones disponibles según su estado:
+
+| Acción | Cuándo |
+|--------|--------|
+| **Editar** | Publicaciones programadas, atrasadas o en borrador |
+| **Editar copia** | Publicaciones publicadas (abre un duplicado; la publicación en línea no se modifica) |
+| **Editar y reenviar** | Publicaciones fallidas |
+| **Duplicar** | Cualquier publicación |
+| **Reprogramar** | Publicaciones programadas, atrasadas o en borrador que no son recurrentes |
+| **Publicar ahora** | Publicaciones atrasadas |
+| **Mover a borrador** | Publicaciones programadas que no son recurrentes |
+| **Reenviar** | Canales fallidos que se pueden volver a enviar tal como están |
+| **Reconectar** | Canales fallidos cuya conexión necesita renovarse |
+| **Ver error** | Publicaciones fallidas |
+| **Ver en [red]** | Publicaciones publicadas con un enlace público |
+| **Eliminar** | Cualquier publicación que no se esté publicando en ese momento |
 
 ### Arrastrar para reprogramar
 
-Arrastra un post programado de una fecha/hora a otra para reprogramarlo instantáneamente. Esto funciona en las vistas de Mes, Semana y Día.
+Arrastra una tarjeta a otro día u horario para reprogramarla. Mientras arrastras, el calendario muestra la hora de destino y resalta los mejores horarios. No puedes soltar una publicación en el pasado, las publicaciones ya publicadas no se pueden mover y las publicaciones recurrentes se reprograman desde el editor (mover una ocurrencia movería toda la serie).
 
 <Note>
-Solo los posts en estado **Borrador** y **Programado** pueden reprogramarse arrastrando. Los posts Publicados y con Error están fijos en su lugar.
+Los borradores de TikTok deben tener sus opciones de TikTok revisadas antes de poder programarse. Si arrastras uno, Postzee abre el editor para que las confirmes.
 </Note>
 
-### Crear un nuevo post
+### Eliminar una publicación
 
-Haz clic en cualquier fecha del calendario para abrir el editor de posts con esa fecha preseleccionada. O usa el botón **Crear Post** en la barra de herramientas.
+Eliminar quita la publicación del calendario y cancela su publicación en todos los canales de esa publicación. Un mensaje te permite **Deshacer** durante unos segundos. Las publicaciones que ya se publicaron siguen en línea en las redes: elimínalas en la app de la propia red si es necesario.
 
-### Navegar fechas
+## Canales que requieren atención
 
-- Usa las **flechas izquierda/derecha** en la barra de herramientas para moverte entre meses, semanas o días
-- Haz clic en **Hoy** para volver a la fecha actual
+Si un canal pierde su conexión, un aviso en la parte superior del calendario te indica cuántas publicaciones programadas fallarán si no lo reconectas, con un botón **Reconectar**. Las publicaciones afectadas quedan marcadas para que las identifiques antes de su hora. Consulta [Conectar canales](/es/channels/connecting).
 
-## Filtros
+## Reels de prueba de Instagram
 
-Usa los controles de filtro encima del calendario para acotar tu vista:
-
-| Filtro | Opciones |
-|--------|---------|
-| **Canal** | Mostrar posts solo de canales específicos |
-| **Estado** | Filtrar por Borrador, Programado, Publicado o Error |
-| **Etiquetas** | Filtrar por etiquetas de contenido que hayas asignado |
-
-Los filtros activos se muestran como chips que puedes limpiar individualmente, o usa **Restablecer filtros** para eliminar todos.
-
-## Grupos de posts recurrentes
-
-Si tienes posts recurrentes (posts que se repiten en un intervalo establecido), aparecen con indicadores de color coincidentes en el calendario. Una leyenda debajo del calendario muestra:
-
-- Indicador de color para cada grupo recurrente
-- Título del grupo y cantidad de posts
-- Rango de fechas de la serie recurrente
-
-Pasa el cursor sobre un grupo en la leyenda para resaltar todos sus posts en el calendario. Haz clic para navegar a un grupo específico.
-
-## Características principales
-
-- **La semana comienza el lunes** — la cuadrícula del calendario siempre comienza en lunes
-- **Consciente de la zona horaria** — todos los horarios se muestran en la zona horaria configurada de tu equipo
-- **Responsivo** — adapta el diseño para escritorio, tablet y móvil
-- **Multilingüe** — las etiquetas y fechas del calendario respetan tu configuración de idioma (inglés, portugués, español, francés)
+Las publicaciones publicadas como Reel de prueba de Instagram muestran un marcador **Prueba**. Su detalle muestra los resultados de la prueba cuando Instagram los libera. Consulta [Ciclo de vida de las publicaciones](/es/calendar/post-lifecycle).
 
 <CardGroup cols={2}>
-  <Card title="Programar Posts" icon="clock" href="/calendar/scheduling">
-    Aprende a programar y temporizar tus posts.
+  <Card title="Programar publicaciones" icon="clock" href="/es/calendar/scheduling">
+    Elige fechas, mejores horarios y publicaciones recurrentes.
   </Card>
-  <Card title="Editor de Posts" icon="pen-to-square" href="/calendar/post-editor">
-    Crea y personaliza posts para cualquier plataforma.
+  <Card title="Editor de publicaciones" icon="pen-to-square" href="/es/calendar/post-editor">
+    Escribe una vez y publica en muchos canales.
   </Card>
 </CardGroup>

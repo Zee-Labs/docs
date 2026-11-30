@@ -1,49 +1,48 @@
 ---
 title: Webhooks
+description: "Recibe un HTTP POST en tu servidor cada vez que se publica una publicación, para todos los canales o solo para los que elijas."
 icon: webhook
 ---
 
-Los webhooks te permiten recibir notificaciones en tiempo real de Postzee cada vez que se publica una publicación. Crea integraciones y automatizaciones personalizadas conectando Postzee a tus propios sistemas.
+Un webhook es una URL de tu servidor a la que Postzee llama (HTTP `POST`) cada vez que se publica una publicación. Úsalo para avisar a tu equipo, actualizar un CRM, registrar eventos o sincronizar datos con tus propios sistemas.
 
 ## Cómo acceder
 
-Abre el panel de la cuenta (haz clic en tu avatar en la esquina superior derecha) → **Configuración** → pestaña **Webhooks**.
+Ve a **Configuración** > **Webhooks** (en el grupo **Conexiones y API**), o elige **API, webhooks y MCP** en el menú de la cuenta.
 
-## ¿Qué es un webhook?
+## Límites por plan
 
-Un webhook es una URL a la que Postzee llama (HTTP POST) cuando se publican publicaciones en tu cuenta. Postzee envía un payload JSON con los detalles de la publicación y tu servidor puede reaccionar como prefieras.
+| Plan | Webhooks |
+|------|----------|
+| Free | No disponible |
+| Standard | 2 |
+| Team | 10 |
+| Pro | 30 |
+| Ultimate | Ilimitados |
 
-Casos de uso comunes:
+La página muestra cuántos usas del límite de tu plan.
 
-- **Notificar a tu equipo en Slack/Discord** cuando se publica una publicación
-- **Actualizar un CRM** cuando el contenido de un cliente se publica
-- **Registrar eventos** en tu sistema de analítica o monitoreo
-- **Sincronizar datos** con una base de datos personalizada
+## Agregar un webhook
 
-## Cómo configurar
+1. Haz clic en **Agregar Webhook**.
+2. Completa:
+   - **Nombre**: una etiqueta para ti, por ejemplo "Alertas de Slack";
+   - **URL**: la dirección que recibe los eventos. Debe ser una dirección pública `http://` o `https://` (no se aceptan direcciones locales ni de redes privadas);
+   - **Canales**: **Todos los canales** o **Canales específicos**.
+3. Haz clic en **Guardar**.
 
-1. Ve a **Configuración** → **Webhooks**
-2. Haz clic en **Agregar Webhook**
-3. Ingresa:
-   - **URL** — el endpoint que tu servidor expone para recibir los eventos
-   - **Nombre** — una etiqueta amigable para este webhook
-   - **Canales** — elige **Todos los canales** o selecciona canales específicos para monitorear
-4. Haz clic en **Guardar**
+## Probar
 
-Postzee comenzará a enviar las publicaciones publicadas a tu URL.
+Usa **Enviar prueba** en un webhook para enviar un payload de ejemplo a tu URL y verificar que tu servidor lo recibe.
 
-## Filtrado por canal
+## Filtro de canales
 
-Puedes limitar cada webhook a canales específicos:
+- **Todos los canales**: el webhook se activa con las publicaciones publicadas en cualquier canal, incluidos los canales que conectes más adelante.
+- **Canales específicos**: se activa solo para los canales que selecciones. Útil para enviar las publicaciones de cada cliente a un sistema distinto.
 
-- **Todos los canales** — recibe eventos para cada canal conectado
-- **Canales específicos** — solo se dispara cuando las publicaciones se publican en los canales seleccionados
+## Payload
 
-Esto es útil cuando deseas webhooks distintos para diferentes plataformas o clientes.
-
-## Formato del payload
-
-Cada entrega de webhook es un HTTP POST con el header `Content-Type: application/json`. El cuerpo es un arreglo JSON de las publicaciones publicadas recientemente:
+Cada envío es un HTTP `POST` con `Content-Type: application/json`. El cuerpo es un array JSON de publicaciones publicadas:
 
 ```json
 [
@@ -63,27 +62,19 @@ Cada entrega de webhook es un HTTP POST con el header `Content-Type: application
 ]
 ```
 
-`releaseId` es el id nativo del post en la plataforma (ej., el id del medio en Instagram) y `releaseURL` es el enlace público permanente — úsalos para reconciliar un post de Postzee con el contenido en la red social.
+- `releaseId` es el ID de la publicación en la red (por ejemplo, el ID del medio de Instagram) y `releaseURL` es su enlace público. Úsalos para relacionar una publicación de Postzee con el contenido en la red.
+- `integration` es el canal en el que se publicó la publicación.
+- Las publicaciones publicadas casi al mismo tiempo pueden llegar juntas en una sola solicitud.
 
-Los webhooks se entregan en lote: si varias publicaciones se publican aproximadamente al mismo tiempo, pueden entregarse juntas en una sola solicitud.
+## Editar y eliminar
 
-## Disponibilidad por plan
-
-El soporte de webhooks varía según el plan:
-
-| Plan | Webhooks |
-|------|----------|
-| Free | No disponible |
-| Standard | 2 |
-| Team | 10 |
-| Pro | 30 |
-| Ultimate | 10,000 |
+Usa **Editar** para cambiar el nombre, la URL o los canales de un webhook, y **Eliminar** para quitarlo.
 
 <CardGroup cols={2}>
-  <Card title="API Keys" icon="key" href="/settings/api-keys">
-    Gestiona tus API keys para solicitudes autenticadas.
+  <Card title="API, MCP y Claude" icon="key" href="/es/settings/api-keys">
+    Tu API key y tu dirección MCP.
   </Card>
-  <Card title="Referencia de la API" icon="code" href="/api-reference/authentication">
-    Crea integraciones personalizadas con la API REST pública.
+  <Card title="Referencia de la API" icon="code" href="/es/api-reference/authentication">
+    Crea tus propias integraciones.
   </Card>
 </CardGroup>

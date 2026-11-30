@@ -1,117 +1,103 @@
 ---
 title: AI Credits
-description: "Understand how Postzee AI credits work. $1 = 1,000 credits. Pay only for what you use with transparent per-model pricing and automatic refunds on failures."
+description: "How Postzee credits work: $1 = 1,000 credits, plan credits vs. purchased credits that never expire, what uses credits, automatic refunds and your history."
 icon: coins
 ---
 
-AI credits are the currency used to generate images and videos in Postzee. Every AI generation costs a specific number of credits depending on the model, resolution, and settings.
+Credits are Postzee's single balance for AI creation: images, videos, avatars and carousels all use the same credits. Publishing on X also uses credits.
 
-## How credits work
+## The rate
 
-**1 dollar = 1,000 credits**
+**US$ 1 = 1,000 credits.** The same rate applies to every credit package. Every generation shows how many credits it will use before you confirm.
 
-When you generate an image or video, the credit cost is deducted from your balance. The exact cost is always shown on the **Generate** button before you confirm.
+## Two kinds of credits
 
-## Types of credits
+| | Plan credits | Purchased credits |
+|---|---|---|
+| **Where they come from** | Included in your paid plan | Bought separately in credit packages |
+| **Expiration** | Reset at each renewal. Unused plan credits do not carry over | **Never expire** |
+| **If you cancel your plan** | Removed when the paid period ends | **Stay in your account** |
+| **If you change plans** | Adjusted to the new plan | Not affected |
+| **Free plan** | Not included | Available |
 
-There are two types of credits in Postzee — they behave differently:
-
-| Type | Source | Expiration | On cancellation |
-|------|--------|------------|-----------------|
-| **Plan credits** | Included monthly with paid plans | Reset every billing cycle | Removed when you cancel |
-| **Purchased credits** | Bought separately as credit packages | **Never expire** | **Kept forever** |
+**Usage spends plan credits first**, then purchased credits.
 
 ### Plan credits
 
-Paid plans include a monthly credit allocation:
-
-| Plan | Monthly Credits |
-|------|----------------|
+| Plan | Credits per month |
+|------|-------------------|
 | Standard | 2,000 |
 | Team | 3,000 |
 | Pro | 5,000 |
 | Ultimate | 10,000 |
 
-Plan credits reset at the start of each billing cycle. Unused plan credits do not roll over.
+On monthly billing you receive the month's credits at each monthly renewal. On yearly billing you receive twelve months of credits at the start of each yearly period.
+
+When you change plans in the middle of a cycle, your plan credits become the new plan's amount minus what you already used in the current cycle (never below zero). The confirmation dialog shows this before you confirm.
 
 ### Purchased credits
 
-Credits bought through credit packages are permanent:
-
-- **Never expire** — use them whenever you want
-- **Survive cancellation** — if you cancel your plan, purchased credits remain in your account
-- **Available on all plans** — including the Free plan
+Credits from [credit packages](/billing/purchasing-credits) are permanent: use them today or next year. They stay yours if you upgrade, downgrade or cancel your plan, and they work on the Free plan too.
 
 ## Checking your balance
 
-Your current credit balance is visible in the **account drawer** (click your avatar in the top-right corner). It shows both your total available credits and a breakdown by type.
+- **Account menu**: open the account menu (your avatar, top right) to see **Available credits**, split into the amount from your plan (with its renewal date) and the amount purchased.
+- **Credits page**: choose **Credits and history** in the account menu, or go to [postzee.app/credits](https://postzee.app/credits).
+- **Subscription page**: the **Credits** section shows the same balance.
 
-You can also check your detailed balance by clicking the credit display in the account drawer, which takes you to the **Credits** page.
+## What uses credits
 
-## Credit usage
+| Action | Cost |
+|--------|------|
+| Image, video, avatar and carousel generation | Depends on the model, resolution, duration and options. The exact cost shows before you generate |
+| Publishing a post on X | 40 credits per post, or 400 when the text has a link |
 
-Each AI generation shows its credit cost before you confirm:
+Very expensive generations ask for an extra confirmation showing the cost and your balance afterwards.
 
-- The **Generate** button displays the estimated cost (e.g., "Generate · 160")
-- Credit costs vary by model — some models are more expensive than others
-- Higher resolutions, longer durations, and quality settings increase the cost
+For the cost of each model, see [AI Models Pricing](/ai-models/pricing). The **What you can create** section of the Credits page shows how many generations of each kind fit in each package, at current costs.
 
-### Example costs
+### Publishing on X
 
-| Generation | Approximate cost |
-|-----------|-----------------|
-| Image with Nano Banana (original) | ~78 credits |
-| Image with Nano Banana 2 | ~160 credits |
-| Image with Nano Banana Pro | ~300 credits |
-| Image with GPT Image Mini | ~22 credits |
-| Image with Recraft V4 (raster) | ~80 credits |
-| Image with FLUX 1.1 Ultra | ~120 credits |
-| Image with GPT Image 2 (High) | ~440 credits |
-| Video with Sora 2 (10s) | ~300 credits |
-| Video with Veo 3.1 Fast (8s, no audio) | ~800 credits |
-| Video with Veo 3.1 (8s, no audio) | ~1,600 credits |
-| Prompt Optimizer | **Free** (0 credits) |
+X charges Postzee for every post created through its API, so posts on X use credits:
 
-<Note>
-Exact costs depend on the specific model, resolution, quality settings, and duration. Check the Generate button for the precise cost before confirming.
-</Note>
+- **40 credits** per post, or **400 credits** when the text has a link;
+- each part of a thread counts as one post;
+- the editor shows the cost before you publish;
+- if there are not enough credits, the post fails with a clear message and nothing is published;
+- if a post or part of a thread is not published, its credits are returned.
 
-See [AI Models Pricing](/ai-models/pricing) for the complete cost reference.
+Publishing on every other network does not use credits.
 
-## When are credits deducted?
+## When credits are charged and refunded
 
-Credits are deducted **at the moment you click Generate**. Here's the full flow:
+1. Credits are reserved when you start a generation.
+2. If it succeeds, the result appears in your Library.
+3. If it **fails** (provider error, content blocked, timeout), the credits are **returned automatically** and you get a notification marked "Refunded". You don't need to contact support.
 
-1. **You click Generate** — credits are deducted from your balance immediately
-2. **Generation starts** — the AI processes your request
-3. **Generation succeeds** — your media appears in the gallery, no further changes to your balance
-4. **Generation fails** — credits are **automatically refunded** to your balance
+Generations that finish successfully are not refunded, even if you don't like the result. Using **Enhance with AI** on your prompt before generating usually gives better results.
 
-### Refunds for failed generations
+## History
 
-If a generation fails for any reason (provider error, content policy violation, timeout, etc.), the credits are returned to your balance automatically. You don't need to contact support.
+The **History** section of the Credits page shows:
 
-You'll see a notification when a refund happens, and your balance updates in real time.
+- your daily usage over the last 30 days,
+- **Usage by Model**,
+- every transaction: **Usage**, **Purchase**, **Refund** and **Reset** (plan credits renewed), with the balance after each one.
 
-<Note>
-Refunds only happen for technical failures. Generations you cancel manually mid-process or that complete successfully (even if you don't like the result) are not refunded — that's why we recommend using the **Prompt Optimizer** before generating to maximize quality.
-</Note>
+For payment receipts, use **Receipts** (on the Subscription page, under **Payment and receipts**).
 
-## What doesn't cost credits
+## What does not use credits
 
-These features are always free:
-
-- **Prompt Optimizer** — enhance your prompts at no cost
-- **Voice input** — dictate prompts by voice
-- **Browsing Explore** — view community gallery
-- **Uploading media** — upload your own files to Files
-- **Scheduling and publishing posts** — the social media suite uses your plan, not credits
+- Scheduling and publishing posts on networks other than X
+- Uploading your own media to the Library
+- Browsing Explore
+- Analytics
 
 <CardGroup cols={2}>
   <Card title="Purchasing Credits" icon="cart-shopping" href="/billing/purchasing-credits">
-    Buy additional credit packages.
+    Packages, payment and auto-recharge.
   </Card>
   <Card title="Plans" icon="credit-card" href="/billing/plans">
-    See monthly credit allocations per plan.
+    Monthly credits per plan.
   </Card>
 </CardGroup>

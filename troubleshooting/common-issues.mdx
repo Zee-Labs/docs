@@ -1,33 +1,29 @@
 ---
 title: Common Issues
-description: "Fix general issues with uploads, page loading, display problems, and other common questions."
+description: "Fix uploads, storage, loading problems, the calendar, notifications, analytics and plan-related questions."
 icon: circle-question
 ---
 
-## File upload fails
+## My upload fails
 
-**Check these requirements:**
+| Type | Formats | Maximum size |
+|------|---------|--------------|
+| Images | JPG, PNG, WebP, GIF | 25 MB |
+| Videos | MP4, MOV, WebM | 500 MB |
 
-| File type | Max size | Supported formats |
-|-----------|---------|-------------------|
-| Images | 10 MB | JPG, PNG, WebP, GIF |
-| Videos | 1 GB | MP4 only |
+- **Format not supported**: convert the file to one of the formats above.
+- **File too large**: compress it before uploading.
+- **Storage full**: free up space or upgrade (see below).
 
-**Common fixes:**
-- **Wrong format:** Convert your video to MP4 before uploading. MOV, AVI, and MKV are not supported.
-- **File too large:** Compress your image or video before uploading.
-- **Storage full:** Check your storage usage in the account menu. Delete old media or upgrade your plan for more space.
+## My storage is full
 
-## Storage is full
+When your storage is full, new uploads are blocked. Check your usage in the account menu (**Storage**) or in **Payment and receipts** on the Subscription page.
 
-When your storage reaches the limit, you cannot upload new files or generate AI content.
+**Free up space:**
+1. Open your **Library** (the **Uploads** and **Creations** tabs).
+2. Select the files you no longer need and delete them.
 
-**How to free space:**
-1. Go to **Zee Studio** → **Files** tab
-2. Delete media you no longer need
-3. Storage is freed immediately after deletion
-
-**Storage limits by plan:**
+**Storage by plan:**
 
 | Plan | Storage |
 |------|---------|
@@ -37,71 +33,59 @@ When your storage reaches the limit, you cannot upload new files or generate AI 
 | Pro | 50 GB |
 | Ultimate | 100 GB |
 
-To get more storage, upgrade your plan — click your **profile picture** → **Billing** → **Plans** tab.
+The team's members share the plan's storage.
 
-## The page is loading forever
+## The page keeps loading
 
-**Try these steps in order:**
+1. Reload the page with `Ctrl+Shift+R` (Windows) or `Cmd+Shift+R` (Mac).
+2. Clear your browser's cache.
+3. Turn off extensions that block content (ad blockers, privacy tools) for postzee.app.
+4. Try another up-to-date browser (Chrome, Edge, Firefox or Safari).
+5. Check your connection.
 
-1. **Hard refresh:** Press `Ctrl+Shift+R` (Windows) or `Cmd+Shift+R` (Mac)
-2. **Clear browser cache:** Go to browser settings → Clear browsing data → Cached images and files
-3. **Try a different browser:** If the issue persists, try Chrome, Firefox, or Edge
-4. **Check your internet:** Make sure your connection is stable
-5. **Disable browser extensions:** Ad blockers or privacy extensions can sometimes interfere
+If it still happens, wait a few minutes and try again, or contact support.
 
-If the problem persists after all these steps, it may be a temporary server issue. Wait a few minutes and try again.
+## The Calendar doesn't show my posts
 
-## The calendar doesn't show my posts
+- **Wrong period**: use the arrows or **Today** to go to the right date.
+- **Filters**: check the **Channels**, **Customer** and **Status** filters in the side panel.
+- **Drafts without a date**: they are in the **No date** list of the side panel, not on the calendar grid.
+- **Another team**: posts belong to a team. Check the team in the account menu.
+- **Disabled channel**: posts of disabled channels are hidden. Re-enable the channel on the Channels page.
 
-**Common causes:**
+## I don't get notifications
 
-- **Wrong month/week:** Navigate to the correct date using the calendar controls
-- **Filters active:** Check if any filters are applied (platform, status) and clear them
-- **Channel not selected:** Make sure the relevant channel is selected in the sidebar filter
+- Open the **bell** in the top bar. If you filtered a category, clear the filter.
+- A muted category only shows alerts that need an action. Unmute it in **Settings** > **Notifications**.
+- For emails, turn on **Email on success** and **Email on failure** in **Settings** > **Notifications**, and check your spam folder.
 
-## Notifications are not appearing
+## Analytics show no data
 
-- **Check the bell icon** in the top navigation bar — the badge shows unread count
-- **Open the notification drawer** by clicking the bell
-- If the drawer shows empty, close and reopen it — notifications refresh when the drawer opens
-- Make sure notification emails are enabled by clicking your **profile picture** (top right) → **My Account** → **Email preferences**
+- **New channel**: the first sync usually takes a few minutes. Use **Sync now** if needed.
+- **Network without metrics**: TikTok and LinkedIn personal profiles do not provide metrics yet. Some networks report only some numbers.
+- **Delays**: some networks publish data up to 48 hours late.
+- **Channel needs a reconnect**: its numbers are left out until you reconnect.
 
-## Analytics show zero data
+See [Analytics Overview](/analytics/overview#what-each-network-reports).
 
-**Common causes:**
+## I can't find a feature from the docs
 
-- **New channel:** Analytics data takes 24-48 hours to appear after connecting a channel
-- **No published posts:** Analytics only show data for published posts
-- **Platform delay:** Some platforms (especially TikTok and LinkedIn) take longer to provide analytics data
+Some features depend on the plan or on your role:
 
-## I can't see a feature mentioned in the docs
+| Feature | Plan |
+|---------|------|
+| AI creation | All plans (Free uses purchased credits) |
+| Channels, Calendar, scheduling, Analytics | Standard and above |
+| Public API, MCP and webhooks | Standard and above |
+| Team members, Auto Post (RSS) | Team and above |
+| Connect to Claude | All plans (publishing needs Standard or above) |
 
-Some features are available only on specific plans:
+On the Free plan, paid features are shown with an upgrade button instead of being hidden. Some settings are visible only to the Super Admin or Administrators. See [Plans](/billing/plans) and [Team Settings](/settings/team#roles).
 
-| Feature | Required plan |
-|---------|--------------|
-| Social media suite (channels, calendar, publishing) | Standard+ |
-| AI image/video generation | All plans (Free requires purchasing credits) |
-| Team members | Team+ |
-| API access | Standard+ |
-| Auto-recharge | Standard+ |
+## The theme looks wrong
 
-If you're on the Free plan, you can access AI features by purchasing credit packages, but you cannot connect channels or schedule posts.
+Open the account menu and use **Appearance** to switch between light and dark. If it doesn't apply, reload the page.
 
-## The dark/light theme doesn't look right
+## I have another problem
 
-1. Click your **avatar** in the top right
-2. Click the **appearance settings** icon (paint palette)
-3. Choose between **Light**, **Dark**, or **System** mode
-
-If the theme doesn't apply immediately, try refreshing the page.
-
-## I have an issue not listed here
-
-Contact support through the chat widget (available on desktop). When contacting support, include:
-- What you were trying to do
-- What happened instead
-- Any error messages you see
-- Your browser and device (e.g., Chrome on Mac)
-
-Our support team typically responds within a few hours during business hours.
+Contact support in the in-app chat or at **support@postzee.app**. Tell us what you were trying to do, what happened, any message on the screen, and your browser and device (for example, Chrome on Mac).

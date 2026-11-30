@@ -1,100 +1,96 @@
 ---
-title: Claves API
+title: API, MCP y Claude
+description: "Encuentra tu API key y la dirección MCP, rota la clave, instala la Skill de IA de Postzee, conecta Postzee a Claude sin clave y agrega integraciones de terceros."
 icon: key
 ---
 
-Crea y gestiona claves API para acceder a la API REST pública de Postzee de forma programática. Usa claves API para automatizar la creación de contenido, integrar con herramientas externas o construir flujos de trabajo personalizados.
+Postzee se conecta a tus otras herramientas en **Configuración**, grupo **Conexiones y API**: **Claude**, **API y MCP**, **Webhooks** e **Integraciones**. También puedes abrirlas desde el menú de la cuenta con **Conectar con Claude** y **API, webhooks y MCP**.
 
-## Cómo acceder
+## Conectar con Claude
 
-Abre el panel de cuenta (haz clic en tu avatar en la esquina superior derecha) → **Configuración** → pestaña **API**.
+Usa Postzee dentro de Claude para crear imágenes, videos y carruseles y programar publicaciones conversando. **No se necesita API key**, y funciona en Claude.ai, la app de escritorio y el móvil.
+
+1. Ve a **Configuración** > **Claude** y haz clic en **Conectar con Claude**.
+2. **Añade Postzee a Claude**: Claude se abre con el conector de Postzee ya completado. Haz clic en **Añadir** y luego en **Conectar**.
+3. **Autoriza el acceso**: Postzee pregunta qué equipo puede usar Claude y qué puede hacer. Revisa y haz clic en **Permitir**.
+4. **Pídele a Claude**: en un chat nuevo, prueba "Usa Postzee para crear una imagen para mi próxima publicación de Instagram".
+
+Lo que Claude puede hacer depende de lo que autorices:
+
+| Permiso | Incluye |
+|---------|---------|
+| **Crear contenido con IA** (siempre incluido) | Leer el contexto de tu equipo, los créditos y los modelos, generar imágenes y videos, renderizar carruseles y gestionar avatares. Las generaciones usan los créditos del equipo |
+| **Publicar y programar posts** | Listar tus canales y crear, programar y leer publicaciones. Requiere un plan con la suite de redes sociales |
+
+Cualquier miembro de un equipo puede conectarlo, y Claude solo ve el equipo que elijas. Conectar con Claude funciona en todos los planes, incluido Free (creando contenido con tus créditos). La lista **Apps conectadas** muestra cada conexión con su equipo y su último uso; **Desconectar** termina su acceso de inmediato.
+
+## API y MCP
+
+**API y MCP** muestra todo lo que necesitas para conectar scripts, automatizaciones y agentes de IA a Postzee.
 
 <Note>
-La gestión de claves API requiere el rol de **Admin** o **Super Admin**. Los miembros del equipo con el rol User no pueden ver ni crear claves API.
+La API pública está incluida en todos los planes de pago (Standard y superiores). La API key y la dirección MCP solo se muestran al **Super Admin** y a los **Administradores** del equipo.
 </Note>
 
-## Crear una clave API
+### API key
 
-1. Ve a **Configuración** → **Claves API**
-2. Haz clic en **Crear Clave API**
-3. Ingresa un nombre para tu clave (mínimo 4 caracteres) — usa un nombre descriptivo como "automatización n8n" o "script personalizado"
-4. Haz clic en **Crear**
-5. **Copia la clave inmediatamente** — solo se mostrará una vez
+Cada equipo tiene una API key. Usa **Revelar** para verla y **Copiar** para copiarla.
 
-<Warning>
-Almacena tu clave API de forma segura. Proporciona acceso completo a la API de tu cuenta. Nunca la compartas públicamente ni la incluyas en control de versiones.
-</Warning>
-
-## Usar tu clave API
-
-Incluye la clave API en el encabezado `Authorization` de tus solicitudes API:
+Envíala en el encabezado `Authorization` de tus solicitudes, sin el prefijo `Bearer`:
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/credits
+  https://api.postzee.app/public/v1/integrations
 ```
 
-<Note>
-No uses el prefijo `Bearer` — pasa la clave API directamente como valor del encabezado Authorization.
-</Note>
+<Warning>
+La API key da acceso completo a la API de tu equipo. Mantenla en secreto y nunca la publiques ni la subas a un repositorio de código.
+</Warning>
 
-## Qué puedes hacer con la API
+Consulta la [Referencia de la API](/es/api-reference/authentication) para ver todos los endpoints y los [Límites de uso](/es/api-reference/rate-limits).
 
-La API pública te da acceso programático a:
+### Rotar la clave
 
-| Endpoint | Descripción |
-|----------|-------------|
-| **Create Post** | Programa o publica posts en tus canales |
-| **Generate Image** | Genera imágenes con IA con cualquier modelo disponible |
-| **Generate Video** | Genera videos con IA |
-| **List Channels** | Obtiene todos los canales conectados |
-| **Get Credits** | Consulta tu saldo actual de créditos |
-| **Enhance Prompt** | Optimiza prompts con el Optimizador de Prompts |
-| **Check Job Status** | Monitorea tareas de generación asíncronas |
+Si sospechas que la clave se filtró, o quieres revocar el acceso de alguien, usa **Revocar y generar nueva**:
 
-Consulta la [Referencia de API](/api-reference/authentication) completa para todos los endpoints.
+- la clave actual deja de funcionar de inmediato y se genera una nueva;
+- las conexiones MCP activas se cierran;
+- debes actualizar todas las herramientas que la usan (n8n, Claude Desktop, Claude Code, OpenClaw, Hermes y otras).
 
-## Gestionar claves API
+Para confirmar, escribe la frase de confirmación que aparece en el cuadro de diálogo. Puedes agregar un motivo, que se guarda en el registro de auditoría. Solo el Super Admin y los Administradores pueden rotar la clave.
 
-- **Ver** — consulta todas las claves API activas y sus nombres
-- **Eliminar** — revoca una clave API permanentemente (cualquier integración que la use dejará de funcionar)
-- **Regenerar** — elimina la clave anterior y crea una nueva
+### MCP (Model Context Protocol)
 
-## Planes con acceso API
+La tarjeta **MCP** muestra las direcciones MCP de tu equipo para agentes de IA:
 
-| Plan | Acceso API |
-|------|-----------|
-| **Free** | — |
-| **Standard** | Sí |
-| **Team** | Sí |
-| **Pro** | Sí |
-| **Ultimate** | Sí |
+| Dirección | Uso |
+|-----------|-----|
+| **HTTP Streamable** (recomendada) | La mayoría de los clientes MCP actuales |
+| **SSE (antiguo)** | Clientes más antiguos que solo admiten SSE |
 
-## Límites de tasa
+Las direcciones incluyen tu API key, así que trátalas también como secretas. Consulta [Agentes de IA (MCP)](/es/integrations/mcp/overview).
 
-Las solicitudes API tienen límites de tasa para proteger la plataforma:
+### Skill de IA de Postzee
 
-| Tipo de endpoint | Límite |
-|-----------------|-------|
-| **Solicitudes generales** | 30 solicitudes/hora |
-| **Generación IA** | 10 solicitudes/minuto |
-| **Mejora de prompts** | 10 solicitudes/minuto |
+La skill es una guía que convierte a un agente de IA compatible con MCP en director creativo, redactor, productor de video y social media manager de Postzee. La tarjeta tiene el comando de instalación para **Claude Code (CLI)**, **OpenClaw** y **Hermes Agent**, y un ZIP para importar en **Claude Desktop / Claude.ai** (Settings > Skills > Add). Consulta [Visión general de la Skill](/es/integrations/mcp/skill-overview).
 
-Consulta [Límites de Tasa](/api-reference/rate-limits) para más detalles.
+### n8n
 
-## Integraciones que usan claves API
+La tarjeta **N8N Custom Node** enlaza al nodo de Postzee para n8n. Consulta [Integración con n8n](/es/integrations/n8n/overview).
 
-Las claves API de Postzee son utilizadas por:
+## Integraciones
 
-- **[Integración n8n](/integrations/n8n/overview)** — automatiza flujos de trabajo con el nodo personalizado de Postzee
-- **[Agentes de IA (MCP)](/integrations/mcp/overview)** — conecta Claude Code, OpenClaw y otros agentes de IA
-- **Scripts personalizados** — construye tus propias automatizaciones con la API REST
+**Integraciones** conecta servicios de terceros a Postzee con tu propia API key, por ejemplo **HeyGen** para videos con avatares de IA. Elige el servicio en **Agrega una Nueva Integración**, pega su API key y haz clic en **Agregar Integración**. La clave se guarda en el servidor y no se vuelve a mostrar. Quita una integración cuando quieras.
+
+## Webhooks
+
+Para recibir una notificación en tu servidor cada vez que se publica una publicación, consulta [Webhooks](/es/settings/webhooks).
 
 <CardGroup cols={2}>
-  <Card title="Referencia de API" icon="code" href="/api-reference/authentication">
-    Documentación completa de la API y endpoints.
+  <Card title="Referencia de la API" icon="code" href="/es/api-reference/authentication">
+    Endpoints y autenticación.
   </Card>
-  <Card title="Integración n8n" icon="arrows-rotate" href="/integrations/n8n/overview">
-    Automatiza Postzee con flujos de trabajo de n8n.
+  <Card title="Agentes de IA (MCP)" icon="robot" href="/es/integrations/mcp/overview">
+    Conecta agentes a Postzee.
   </Card>
 </CardGroup>

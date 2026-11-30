@@ -1,97 +1,120 @@
 ---
 title: Calendar Overview
+description: "See every scheduled, published, draft and failed post in one calendar, filter by channel, customer and status, and drag posts to reschedule them."
 icon: calendar
 ---
 
-The **Calendar** is your command center for social media content. See all your posts at a glance, drag to reschedule, filter by channel or status, and manage your entire content pipeline from one view.
+The **Calendar** shows every post of your team in one place: what is scheduled, what already went live, drafts and anything that failed. You can create posts from any day, drag them to a new time and fix problems without leaving the page.
 
 ## How to access
 
-Click **Calendar** in the top navigation bar. Your posts are displayed on a visual calendar with color-coded statuses.
-
-## Calendar views
-
-The calendar supports four views, selectable from the toolbar:
-
-| View | What it shows |
-|------|--------------|
-| **Month** | Full month grid with up to 3 posts per day (default on desktop) |
-| **Week** | 7-day view with hourly time slots |
-| **Day** | Single day with detailed hourly breakdown |
-| **Agenda** | Chronological list of upcoming posts (default on mobile) |
+In the top navigation, open **Publish** and choose **Calendar**, or go to [postzee.app/calendar](https://postzee.app/calendar).
 
 <Note>
-On mobile devices, the calendar automatically switches to **Agenda** view for easier reading. On desktop, it defaults to **Month** view.
+The Calendar is part of the social media suite, included in every paid plan. On the Free plan you see a sample calendar with an **Upgrade** button, so you can explore how it works before subscribing.
 </Note>
 
-## Post status colors
+## Views
 
-Each post on the calendar is color-coded by its current status:
+| View | Where | What it shows |
+|------|-------|---------------|
+| **Month** | Desktop, tablet and phone | The whole month, with your posts on each day |
+| **Week** | Desktop | Seven days split by hour. Night hours with no posts are collapsed and can be expanded with **Show** |
+| **List** | Desktop and tablet | Your posts in chronological order |
+| **Agenda** | Phone | The default view on small screens: a day-by-day list of the week |
 
-| Color | Status | Meaning |
-|-------|--------|---------|
-| **Gray** | Draft | Saved but not scheduled |
-| **Blue** | Scheduled | Queued to publish at a specific date/time |
-| **Purple** | Published | Successfully posted to the platform |
-| **Red** | Error | Failed to publish — action needed |
+Weeks always start on Monday. Use the arrows to move between periods and **Today** to jump back to the current date.
 
-## Interacting with the calendar
+### Time zone
 
-### View a post
+All times follow your **team's time zone**, shown in the calendar header (for example, "São Paulo time (UTC-03:00)"). Team admins change it in **Settings** > **Preferences**. See [Preferences](/settings/preferences).
 
-Click on any post in the calendar to open the post details. From there you can view the content, edit, reschedule, or delete.
+## Post statuses
+
+Each post shows an icon and a status label:
+
+| Status | Meaning |
+|--------|---------|
+| **Scheduled** | Waiting for its publish time |
+| **Publishing** | Its time has arrived and Postzee is sending it to the network |
+| **Late** | Its time passed more than a few minutes ago and it has not gone out yet. You can use **Publish now** |
+| **Published** | Live on the network |
+| **Draft** | Saved, not scheduled |
+| **Failed** | The network rejected it or it could not be sent. Open it to see the reason |
+
+A post sent to several channels appears as one card. If only some channels fail, the card shows how many failed, for example "1 of 3 failed".
+
+## Summary band and side panel
+
+Above the calendar, a summary band counts the scheduled, draft, published and failed posts in the current view. When something failed, a **Resolve** button takes you straight to it.
+
+The side panel (open or close it with **Show panel** / **Hide panel**) has the filters:
+
+| Filter | What it does |
+|--------|--------------|
+| **Channels** | Check or uncheck channels to show or hide their posts |
+| **Customer** | Show only the channels of one customer (see [Customers](/channels/customers)) |
+| **Status** | Scheduled, Published, Draft or Failed. Late and publishing posts count as scheduled |
+
+The panel also lists your **No date** drafts. Drag one onto a day to schedule it.
+
+## Working with posts
+
+### Create a post
+
+- Click **New post** in the header, or
+- Click a day (or a time slot in Week view) to start a post on that date.
+
+The post editor opens with the date already filled in. See [Post Editor](/calendar/post-editor).
+
+### Best times on empty days
+
+On empty future days the calendar suggests a time to post, labelled **Best time** when it comes from your own posts' results, or **Suggested time** when it is a typical peak for that network. Click it to start a post at that time. The suggestions come from the [Analytics](/analytics/overview) best-times data and from each channel's [posting times](/channels/overview#posting-times).
+
+### Open a post
+
+Click a card to open its detail: caption, media, channels and the status on each network. From there you can use the actions available for its status:
+
+| Action | When |
+|--------|------|
+| **Edit** | Scheduled, late or draft posts |
+| **Edit a copy** | Published posts (opens a duplicate, the live post is not changed) |
+| **Edit and resend** | Failed posts |
+| **Duplicate** | Any post |
+| **Reschedule** | Scheduled, late or draft posts that are not recurring |
+| **Publish now** | Late posts |
+| **Move to draft** | Scheduled posts that are not recurring |
+| **Resend** | Failed channels that can be sent again as they are |
+| **Reconnect** | Failed channels whose connection needs to be renewed |
+| **View error** | Failed posts |
+| **View on [network]** | Published posts with a public link |
+| **Delete** | Any post that is not being published right now |
 
 ### Drag to reschedule
 
-Drag a scheduled post from one date/time to another to instantly reschedule it. This works in Month, Week, and Day views.
+Drag a card to another day or time to reschedule it. While you drag, the calendar shows the drop time and highlights the best times. You cannot drop a post in the past, published posts cannot be moved, and recurring posts are rescheduled from the editor (moving one occurrence would move the whole series).
 
 <Note>
-Only **Draft** and **Scheduled** posts can be rescheduled by dragging. Published and Error posts are locked in place.
+TikTok drafts must have their TikTok options reviewed before they can be scheduled. If you drag one, Postzee opens the editor so you can confirm them.
 </Note>
 
-### Create a new post
+### Delete a post
 
-Click on any date in the calendar to open the post editor with that date pre-selected. Or use the **Create Post** button in the toolbar.
+Deleting removes the post from the calendar and cancels its publication on every channel of that post. A message lets you **Undo** for a few seconds. Posts that were already published stay live on the networks: delete them in the network's own app if needed.
 
-### Navigate dates
+## Channels that need attention
 
-- Use the **left/right arrows** in the toolbar to move between months, weeks, or days
-- Click **Today** to jump back to the current date
+If a channel loses its connection, a banner at the top of the calendar tells you how many scheduled posts will fail unless you reconnect, with a **Reconnect** button. Affected posts are marked so you can spot them before their time. See [Connecting Channels](/channels/connecting#reconnecting-a-channel).
 
-## Filtering
+## Instagram Trial Reels
 
-Use the filter controls above the calendar to narrow your view:
-
-| Filter | Options |
-|--------|---------|
-| **Channel** | Show posts for specific channels only |
-| **Status** | Filter by Draft, Scheduled, Published, or Error |
-| **Tags** | Filter by content tags you've assigned |
-
-Active filters show as chips that you can clear individually, or use **Reset filters** to remove all.
-
-## Recurring post groups
-
-If you have recurring posts (posts that repeat on a set interval), they appear with matching color indicators on the calendar. A legend below the calendar shows:
-
-- Color indicator for each recurring group
-- Group title and post count
-- Date range of the recurring series
-
-Hover over a group in the legend to highlight all its posts on the calendar. Click to navigate to a specific group.
-
-## Key features
-
-- **Week starts on Monday** — the calendar grid always starts on Monday
-- **Timezone-aware** — all times are displayed in your team's configured timezone
-- **Responsive** — adapts layout for desktop, tablet, and mobile
-- **Multilingual** — calendar labels and dates respect your language setting (English, Portuguese, Spanish, French)
+Posts published as an Instagram trial Reel show a **Trial** marker. Their detail shows the trial results once Instagram releases them. See [Post Lifecycle](/calendar/post-lifecycle#instagram-trial-reels).
 
 <CardGroup cols={2}>
   <Card title="Scheduling Posts" icon="clock" href="/calendar/scheduling">
-    Learn how to schedule and time your posts.
+    Pick dates, best times and recurring posts.
   </Card>
   <Card title="Post Editor" icon="pen-to-square" href="/calendar/post-editor">
-    Create and customize posts for any platform.
+    Write once and publish to many channels.
   </Card>
 </CardGroup>

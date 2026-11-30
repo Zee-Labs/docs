@@ -1,88 +1,67 @@
 ---
-title: Autopost (RSS)
+title: Auto Post y firmas
+description: "Convierte automáticamente cada nuevo elemento de un feed RSS en una publicación y guarda textos estándar como firmas de publicación."
 icon: rss
 ---
 
-Autopost te permite importar contenido automáticamente desde feeds RSS y publicarlo en tus canales sociales. Conecta un blog, un podcast o cualquier fuente compatible con RSS, y Postzee creará publicaciones cada vez que se detecten nuevos elementos.
+El grupo **Publicación** de Configuración tiene dos herramientas: **Auto Post (RSS)**, que publica automáticamente los nuevos elementos de un feed, y **Firmas de publicación**, que mantiene textos estándar listos para tus publicaciones.
 
-## Cómo acceder
+## Auto Post (RSS)
 
-Abre el panel de la cuenta (haz clic en tu avatar en la esquina superior derecha) → **Configuración** → pestaña **Autopost**.
+Auto Post observa un feed RSS (tu blog, newsletter, podcast o canal de YouTube) y convierte cada nuevo elemento en una publicación en los canales que elijas.
 
-## ¿Qué es Autopost?
-
-Autopost monitorea los feeds RSS que configures y crea automáticamente publicaciones en Postzee cada vez que se publica un nuevo elemento en el feed. Tú decides en qué canales se publica cada feed y cómo se formatean las publicaciones.
-
-Casos de uso comunes:
-
-- **Auto-compartir publicaciones de blog** en tus canales sociales cuando se publican
-- **Cross-postear episodios de podcast** en LinkedIn y X
-- **Distribuir noticias** desde feeds externos a tu comunidad
-- **Republicar tu propio contenido** de una plataforma a otra
-
-## Cómo configurar
-
-1. Ve a **Configuración** → **Autopost**
-2. Haz clic en **Agregar Autopost**
-3. Ingresa:
-   - **Título** — un nombre amigable para este autopost
-   - **RSS URL** — el feed a monitorear (Postzee valida la URL antes de guardar)
-   - **Canales** — elige **Todos los canales** o selecciona canales específicos
-4. Configura las opciones de publicación:
-   - **Publicar en horario programado** — publica en los horarios configurados de tu equipo (o de inmediato si está deshabilitado)
-   - **Sincronizar últimas entradas** — también importa elementos recientes que ya están en el feed (predeterminado: solo elementos nuevos a partir de ahora)
-   - **Generar contenido con IA** — deja que la IA escriba el caption para redes sociales a partir del elemento del feed
-   - **Agregar imagen** — adjunta una imagen extraída del elemento del feed
-5. *(Opcional)* **Contenido personalizado** — proporciona una plantilla si no quieres contenido generado por IA
-6. Haz clic en **Guardar**
-
-## Filtrado por canal
-
-Puedes limitar cada feed de autopost a canales específicos:
-
-- **Todos los canales** — publica cada nuevo elemento en cada canal conectado
-- **Canales específicos** — publica solo en los canales seleccionados (útil para adaptar el contenido a cada plataforma)
-
-## Contenido generado por IA vs contenido personalizado
-
-Por defecto, Autopost utiliza IA para generar el caption de redes sociales a partir de cada elemento del feed, optimizándolo según el estilo y los límites de caracteres de cada plataforma.
-
-Si prefieres control manual:
-
-- Desactiva **Generar contenido con IA**
-- Proporciona tu propia plantilla en el campo **Contenido personalizado**
-- Usa el título y el enlace del elemento del feed en tu plantilla
-
-## Validar el feed
-
-Antes de guardar, haz clic en **Probar** para verificar que Postzee puede leer tu feed RSS. La validación comprueba:
-
-- La URL es accesible
-- El feed tiene un formato RSS/Atom válido
-- Los elementos tienen los campos requeridos
-
-## Disponibilidad por plan
-
-Autopost está disponible en los planes **Team**, **Pro** y **Ultimate**.
+Ve a **Configuración** > **Auto Post (RSS)**.
 
 <Note>
-Autopost utiliza tu cuota mensual de publicaciones. Cada elemento publicado desde un feed cuenta como una publicación. El contenido generado por IA consume créditos — consulta [Créditos](/billing/credits) para más detalles.
+Auto Post está disponible en los planes **Team**, **Pro** y **Ultimate**.
 </Note>
 
-## Desactivar o eliminar un feed
+### Agregar un feed
 
-Para pausar el autopost:
+1. Haz clic en **Agregar Auto Post**.
+2. Completa:
+   - **Título**: un nombre para el feed;
+   - **URL del Feed RSS**: la dirección del feed.
+3. Haz clic en **Probar**. Postzee verifica que puede leer el feed. Solo puedes guardar después de una prueba exitosa.
+4. Elige las opciones:
 
-1. Abre el feed en **Configuración** → **Autopost**
-2. Haz clic en **Editar** → desactiva el toggle, o haz clic en **Eliminar** para quitarlo permanentemente
+| Opción | Alternativas |
+|--------|--------------|
+| **¿Sincronizar último post?** | **Sí - Buscar solo nuevos posts** (de ahora en adelante), o **No - Buscar todos los posts** (también los elementos que ya están en el feed) |
+| **¿Cuándo publicar?** | **En el próximo horario disponible** (usa los horarios de publicación de los canales) o **Inmediatamente** |
+| **¿Generar contenido automáticamente?** | **Sí**: la IA escribe la publicación a partir del elemento del feed. **No - Usar contenido personalizado**: tú escribes el **Contenido del Post** |
+| **¿Generar imagen?** | **Sí** crea una imagen para la publicación, **No** publica sin imagen |
+| **Canales** | **Todos los canales** o los canales específicos en los que publicar |
 
-Las publicaciones que ya están en la cola se siguen publicando, pero no se detectarán nuevos elementos después de desactivar.
+5. Haz clic en **Guardar**.
+
+### Gestionar feeds
+
+La lista **Feeds** muestra cada feed con su estado (**Activo** o **Inactivo**), el próximo horario libre y si usa texto de IA o texto fijo y si crea imágenes.
+
+- Desactiva un feed para pausarlo sin perder su configuración, y vuelve a activarlo para reanudarlo.
+- Usa **Editar** para cambiarlo, o **Eliminar** para quitarlo.
+
+Las publicaciones creadas por Auto Post aparecen en el Calendario como cualquier otra publicación y cuentan para las publicaciones por mes de tu plan.
+
+## Firmas de publicación
+
+Una firma es un texto estándar que reutilizas en las publicaciones, como tus hashtags, una llamada a la acción o una invitación al enlace de la bio.
+
+Ve a **Configuración** > **Firmas de publicación**. Las firmas están disponibles en todos los planes de pago.
+
+1. Haz clic en **Agregar Firma**.
+2. Escribe el **Contenido**.
+3. Activa **Agregar automáticamente a las publicaciones** si esta firma debe agregarse a las publicaciones nuevas. Solo una firma puede agregarse automáticamente; activarla en una la desactiva en las demás.
+4. Haz clic en **Guardar**.
+
+La lista muestra cada firma con **Añadir automático** o **Manual** y su longitud. Usa **Editar** o **Eliminar** para cambiarla.
 
 <CardGroup cols={2}>
-  <Card title="Resumen de Canales" icon="share-nodes" href="/channels/overview">
-    Conecta canales para autopost.
+  <Card title="Visión general de Canales" icon="share-nodes" href="/es/channels/overview">
+    Define los horarios de publicación de tus canales.
   </Card>
-  <Card title="Resumen del Calendario" icon="calendar" href="/calendar/overview">
-    Visualiza el contenido de autopost en tu calendario.
+  <Card title="Visión general del Calendario" icon="calendar" href="/es/calendar/overview">
+    Ve las publicaciones creadas desde tus feeds.
   </Card>
 </CardGroup>

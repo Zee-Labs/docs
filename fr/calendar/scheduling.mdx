@@ -1,107 +1,96 @@
 ---
-title: Programmer des Posts
+title: Programmer des posts
+description: "Publiez maintenant, programmez pour plus tard ou enregistrez en brouillon. Utilisez les meilleurs horaires, les horaires de publication et les posts récurrents pour garder un calendrier régulier."
 icon: clock
 ---
 
-Programmez vos posts pour qu'ils soient publiés automatiquement au moment idéal. Postzee gère la conversion des fuseaux horaires, la gestion de la file d'attente et la livraison à tous vos canaux connectés.
+Postzee publie vos posts à l'heure que vous choisissez, sur chaque canal sélectionné, dans le fuseau horaire de votre équipe.
 
 ## Options de publication
 
-Lors de la création ou de la modification d'un post, vous avez trois options de publication :
+Dans l'éditeur de post, vous disposez de trois boutons :
 
-| Option | Ce que cela fait |
-|--------|-----------------|
-| **Publier maintenant** | Envoie le post immédiatement à vos canaux sélectionnés |
-| **Programmer** | Met le post en file d'attente pour publication à une date et heure spécifiques |
-| **Enregistrer le Brouillon** | Enregistre le post sans le programmer — vous pouvez le programmer plus tard |
+| Bouton | Ce qu'il fait |
+|--------|---------------|
+| **Publier** | Envoie le post immédiatement |
+| **Programmer** | Le met en file d'attente pour la date et l'heure définies |
+| **Brouillon** | L'enregistre sans le programmer. Il apparaît dans la liste **Sans date** du Calendrier (ou à sa date, si vous en avez défini une) |
 
-## Comment programmer un post
+## Programmer un post
 
-1. Ouvrez l'**Éditeur de Post** (depuis le Calendrier, Zee Studio ou le bouton **Créer un Post**)
-2. Rédigez votre contenu et sélectionnez vos canaux
-3. Choisissez une date et une heure avec le **sélecteur de date/heure**
-4. Cliquez sur **Programmer le Post**
-5. Le post apparaît sur votre Calendrier avec un indicateur bleu **Programmé**
-6. À l'heure programmée, Postzee publie automatiquement sur tous les canaux sélectionnés
+1. Ouvrez l'éditeur (par exemple avec **Nouveau post** dans le Calendrier). Voir [Éditeur de post](/fr/calendar/post-editor).
+2. Rédigez la légende, ajoutez des médias et choisissez les canaux.
+3. Dans **Date et heure**, choisissez quand il doit partir. Les horaires passés ne peuvent pas être sélectionnés.
+4. Cliquez sur **Programmer**.
 
-<Note>
-L'heure de programmation minimale est le moment présent. Vous ne pouvez pas programmer de posts dans le passé.
-</Note>
+Le post apparaît dans le Calendrier avec le statut **Programmé** et part automatiquement à l'heure prévue.
 
-## Gestion des fuseaux horaires
+<Tip>
+Si vous partez d'un jour ou d'un créneau horaire du Calendrier, la date est renseignée automatiquement.
+</Tip>
 
-Tous les horaires programmés respectent le fuseau horaire configuré de votre équipe :
+## Fuseau horaire
 
-- Le sélecteur de date/heure affiche les heures dans **votre fuseau horaire**
-- Lors de la publication, Postzee convertit en UTC en interne et livre au moment exact que vous avez sélectionné
-- Les membres de l'équipe dans différents fuseaux horaires voient tous la même heure locale relative au paramètre de l'équipe
-
-Pour changer le fuseau horaire de votre équipe, ouvrez le panneau de compte → **Paramètres** → onglet **Préférences** → **Fuseau horaire**.
+La programmation utilise le **fuseau horaire de l'équipe**, le même que celui affiché dans l'en-tête du Calendrier. Tous les membres de l'équipe voient les mêmes horaires. Les administrateurs le modifient dans **Paramètres** > **Préférences** (voir [Préférences](/fr/settings/preferences)).
 
 ## Trouver le meilleur moment
 
-Vous ne savez pas quand publier ? Utilisez la fonctionnalité **Trouver le Meilleur Moment** :
+**Trouver le meilleur moment** renseigne le prochain créneau libre du premier canal sélectionné, en fonction des horaires de publication de ce canal. Si le canal n'a aucun créneau libre, Postzee vous le signale et vous choisissez vous-même un horaire.
 
-1. Dans l'éditeur de post, cliquez sur **Trouver le Meilleur Moment** (ou l'icône horloge)
-2. Postzee analyse votre calendrier et trouve les créneaux horaires les moins chargés
-3. Une date/heure suggérée est automatiquement renseignée
-4. Ajustez si nécessaire, puis cliquez sur **Programmer le Post**
+### Horaires de publication
 
-L'algorithme examine vos posts programmés existants sur tous les canaux et suggère des moments où votre calendrier est le moins chargé, répartissant votre contenu uniformément tout au long de la journée.
+Chaque canal a ses propres **horaires de publication**, les heures de la journée où vous préférez publier dessus. Définissez-les sur la page Canaux avec l'action **Horaires de publication** du canal. Ils sont utilisés par **Trouver le meilleur moment** et par les flux [Auto Post](/fr/settings/autopost) configurés pour publier au prochain créneau disponible.
 
-## Reprogrammation
+Vous pouvez aussi ajouter des horaires directement à partir de vos résultats : dans les [Statistiques](/fr/analytics/overview), **Utiliser dans le calendrier** ajoute vos meilleurs horaires comme horaires de publication quotidiens.
 
-Il existe deux façons de reprogrammer un post :
+### Suggestions de meilleurs horaires dans le Calendrier
 
-### Glisser-déposer (Calendrier)
+Les jours futurs vides du Calendrier affichent un horaire suggéré par canal : **Meilleur horaire** lorsqu'il provient des performances de vos propres posts, ou **Horaire suggéré** lorsqu'il s'agit d'un pic habituel pour ce réseau. Cliquez sur l'un d'eux pour commencer un post à cet horaire.
 
-1. Ouvrez la vue **Calendrier** (Mois, Semaine ou Jour)
-2. Cliquez et glissez le post vers une nouvelle date ou un nouveau créneau horaire
-3. Le post est instantanément reprogrammé à la nouvelle heure
+## Reprogrammer
 
-### Modifier le post
+- **Faites glisser** la carte vers un autre jour ou un autre horaire dans le Calendrier, ou
+- ouvrez le post et choisissez **Reprogrammer** (ou **Modifier** pour changer la date dans l'éditeur).
 
-1. Cliquez sur le post dans le Calendrier ou la liste des Posts
-2. Changez la date/heure dans l'éditeur
-3. Cliquez sur **Enregistrer** ou **Programmer le Post**
-
-<Note>
-Seuls les posts **Brouillon** et **Programmé** peuvent être reprogrammés. Une fois qu'un post est publié, sa date est verrouillée.
-</Note>
+Les posts publiés ne peuvent pas être reprogrammés, et vous ne pouvez pas déplacer un post dans le passé. Les posts récurrents se reprogramment depuis l'éditeur, car la modification s'applique à toute la série.
 
 ## Posts récurrents
 
-Configurez des posts qui se répètent automatiquement à intervalle régulier :
+Utilisez **Répéter la publication** dans l'éditeur pour republier le même post à intervalle fixe :
 
-1. Créez votre post et programmez la première occurrence
-2. Définissez l'**intervalle de répétition** (en jours) — par exemple, tous les 7 jours pour un post hebdomadaire
-3. Cliquez sur **Programmer le Post**
-4. Postzee crée automatiquement les occurrences futures à l'intervalle spécifié
+| Option | Intervalle |
+|--------|------------|
+| **Ne pas répéter** | Publie une seule fois |
+| **Tous les jours** | Quotidien |
+| **Tous les 2 jours** à **Tous les 6 jours** | Tous les quelques jours |
+| **Toutes les semaines** | Hebdomadaire |
+| **Toutes les 2 semaines** | Tous les 14 jours |
+| **Tous les mois** | Tous les 30 jours |
 
-Les posts récurrents sont regroupés sur le calendrier avec des indicateurs de couleur correspondants. Vous pouvez gérer la série entière ou modifier les occurrences individuelles.
+Les posts récurrents sont signalés dans le Calendrier. Modifier la date ou supprimer l'un d'eux affecte toute la série. Les Reels test Instagram ne peuvent pas être répétés.
 
-## Programmation multi-canaux
+## Plusieurs canaux à la fois
 
-Quand vous sélectionnez plusieurs canaux, le même post est programmé pour tous simultanément :
+Lorsque vous sélectionnez plusieurs canaux :
 
-- Tous les canaux reçoivent le post à la même heure programmée
-- Les paramètres spécifiques à la plateforme (confidentialité TikTok, visibilité YouTube, etc.) sont appliqués par canal
-- Si un canal échoue, les autres publient quand même avec succès — vous pouvez réessayer celui qui a échoué individuellement
+- le post part sur tous en même temps ;
+- les paramètres de chaque réseau (confidentialité TikTok, visibilité YouTube, etc.) ne s'appliquent qu'à ce réseau ;
+- si un canal échoue, les autres publient quand même, et vous ne renvoyez que celui en échec.
 
-## Traitement de la file d'attente
+## Ce qui se passe à l'heure de publication
 
-Voici ce qui se passe en coulisses quand l'heure programmée arrive :
+1. Lorsque l'heure arrive, le post affiche **Publication**.
+2. Postzee l'envoie à chaque réseau.
+3. En cas de succès, il passe à **Publié**, avec un lien vers le post en ligne lorsque le réseau en fournit un.
+4. Si un réseau le refuse, ce canal affiche **Échec** avec la raison. Voir [Cycle de vie d'un post](/fr/calendar/post-lifecycle).
 
-1. Le post passe du statut **Programmé** à **File d'attente**
-2. Le worker de Postzee traite la file d'attente et envoie le contenu à l'API de chaque plateforme
-3. En cas de succès, le post passe au statut **Publié**
-4. En cas d'échec, le post passe au statut **Erreur** avec un message d'erreur spécifique
+Si l'heure d'un post est passée et qu'il n'est pas parti (par exemple parce qu'un canal a été déconnecté), il affiche **En retard** et vous pouvez utiliser **Publier maintenant**.
 
 <CardGroup cols={2}>
-  <Card title="Éditeur de Post" icon="pen-to-square" href="/calendar/post-editor">
-    Apprenez à créer et personnaliser vos posts.
+  <Card title="Éditeur de post" icon="pen-to-square" href="/fr/calendar/post-editor">
+    Rédigez et configurez vos posts.
   </Card>
-  <Card title="Cycle de Vie d'un Post" icon="arrows-rotate" href="/calendar/post-lifecycle">
-    Comprenez les statuts des posts et la récupération d'erreurs.
+  <Card title="Cycle de vie d'un post" icon="arrows-rotate" href="/fr/calendar/post-lifecycle">
+    Statuts, échecs et solutions.
   </Card>
 </CardGroup>

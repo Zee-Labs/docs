@@ -1,88 +1,67 @@
 ---
-title: Autopost (RSS)
+title: Auto Post and Signatures
+description: "Turn every new item of an RSS feed into a post automatically, and save standard texts as post signatures."
 icon: rss
 ---
 
-Autopost lets you automatically import content from RSS feeds and publish it to your social channels. Connect a blog, podcast, or any RSS-compatible source, and Postzee will create posts whenever new items are detected.
+The **Publishing** group of Settings has two tools: **Auto Post (RSS)**, which publishes new items from a feed automatically, and **Post signatures**, which keeps standard texts ready for your posts.
 
-## How to access
+## Auto Post (RSS)
 
-Open the account drawer (click your avatar in the top-right) → **Settings** → **Autopost** tab.
+Auto Post watches an RSS feed (your blog, newsletter, podcast or YouTube channel) and turns every new item into a post on the channels you choose.
 
-## What is Autopost?
-
-Autopost monitors RSS feeds you configure and automatically creates posts in Postzee whenever a new item is published in the feed. You decide which channels each feed publishes to and how the posts are formatted.
-
-Common use cases:
-
-- **Auto-share blog posts** to your social channels when published
-- **Cross-post podcast episodes** to LinkedIn and X
-- **Distribute news** from external feeds to your community
-- **Republish your own content** from one platform to another
-
-## How to configure
-
-1. Go to **Settings** → **Autopost**
-2. Click **Add Autopost**
-3. Enter:
-   - **Title** — a friendly name for this autopost
-   - **RSS URL** — the feed to monitor (Postzee validates the URL before saving)
-   - **Channels** — choose **All channels** or select specific channels
-4. Configure publishing options:
-   - **Publish on slot** — publish at your team's configured posting times (or immediately if disabled)
-   - **Sync last entries** — also import recent items already in the feed (default: only new items going forward)
-   - **Generate content with AI** — let AI write the social media caption from the feed item
-   - **Add picture** — attach an image extracted from the feed item
-5. *(Optional)* **Custom content** — provide a template if you don't want AI-generated content
-6. Click **Save**
-
-## Channel filtering
-
-You can scope each autopost feed to specific channels:
-
-- **All channels** — publish every new item to every connected channel
-- **Specific channels** — only publish to selected channels (useful for matching content to platform)
-
-## AI-generated content vs custom content
-
-By default, Autopost uses AI to generate the social media caption from each feed item, optimizing it for each platform's style and character limits.
-
-If you prefer manual control:
-
-- Disable **Generate content with AI**
-- Provide your own template in the **Custom content** field
-- Use the feed item's title and link in your template
-
-## Validating the feed
-
-Before saving, click **Test** to verify Postzee can read your RSS feed. The validation checks:
-
-- The URL is reachable
-- The feed is valid RSS/Atom format
-- Items have the required fields
-
-## Plan availability
-
-Autopost is available on **Team**, **Pro**, and **Ultimate** plans.
+Go to **Settings** > **Auto Post (RSS)**.
 
 <Note>
-Autopost uses your monthly post quota. Each item published from a feed counts as one post. AI-generated content uses credits — see [Credits](/billing/credits) for details.
+Auto Post is available on the **Team**, **Pro** and **Ultimate** plans.
 </Note>
 
-## Disabling or deleting a feed
+### Add a feed
 
-To pause autoposting:
+1. Click **Add Auto Post**.
+2. Fill in:
+   - **Title**: a name for the feed;
+   - **RSS Feed URL**: the address of the feed.
+3. Click **Test**. Postzee checks that it can read the feed. You can only save after a successful test.
+4. Choose the options:
 
-1. Open the feed in **Settings** → **Autopost**
-2. Click **Edit** → toggle off, or click **Delete** to remove permanently
+| Option | Choices |
+|--------|---------|
+| **Sync last post?** | **Yes - Fetch only new posts** (from now on), or **No - Fetch all posts** (also the items already in the feed) |
+| **When to publish?** | **At the next available time slot** (uses the channels' posting times) or **Immediately** |
+| **Generate content automatically?** | **Yes**: AI writes the post from the feed item. **No - Use custom content**: you write the **Post Content** |
+| **Generate image?** | **Yes** creates an image for the post, **No** publishes without one |
+| **Channels** | **All channels** or the specific channels to publish to |
 
-Posts already in the queue are still published, but no new items will be detected after disabling.
+5. Click **Save**.
+
+### Manage feeds
+
+The **Feeds** list shows each feed with its status (**Active** or **Inactive**), the next free slot, and whether it uses AI text or fixed text and creates images.
+
+- Turn a feed off to pause it without losing its setup, and on again to resume.
+- Use **Edit** to change it, or **Delete** to remove it.
+
+Posts created by Auto Post appear in the Calendar like any other post and count toward your plan's posts per month.
+
+## Post signatures
+
+A signature is a standard text you reuse in posts, like your hashtags, a call to action or a link-in-bio invite.
+
+Go to **Settings** > **Post signatures**. Signatures are available on every paid plan.
+
+1. Click **Add Signature**.
+2. Write the **Content**.
+3. Turn on **Automatically add to posts** if this signature should be added to new posts. Only one signature can be added automatically; turning it on for one turns it off for the others.
+4. Click **Save**.
+
+The list shows each signature with **Auto add** or **Manual** and its length. Use **Edit** or **Delete** to change it.
 
 <CardGroup cols={2}>
   <Card title="Channels Overview" icon="share-nodes" href="/channels/overview">
-    Connect channels for autoposting.
+    Set posting times for your channels.
   </Card>
   <Card title="Calendar Overview" icon="calendar" href="/calendar/overview">
-    See autoposted content on your calendar.
+    See the posts created from your feeds.
   </Card>
 </CardGroup>

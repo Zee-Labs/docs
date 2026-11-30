@@ -1,119 +1,95 @@
 ---
-title: Configuración del Equipo
+title: Configuración del equipo
+description: "Invita miembros por email o enlace, entiende los roles Super Admin, Administrador y Usuario, cambia el nombre de tu equipo y alterna entre equipos."
 icon: users
 ---
 
-Invita miembros a tu equipo para colaborar en tu contenido de redes sociales. Asigna roles para controlar lo que cada persona puede acceder y gestionar.
+Un **Equipo** es donde viven tus canales, publicaciones, créditos, medios y plan. Puedes invitar a personas a trabajar en tu equipo y puedes pertenecer a varios equipos a la vez.
 
-## Cómo acceder
+Abre el menú de la cuenta y elige **Equipo y miembros**, o ve a **Configuración** > **Miembros del equipo**.
 
-Abre el panel de cuenta (haz clic en tu avatar en la esquina superior derecha) → **Configuración** → pestaña **Equipo**.
-
-## Planes con soporte para equipos
+## Planes con miembros de equipo
 
 | Plan | Miembros del equipo |
 |------|---------------------|
-| **Free** | — |
-| **Standard** | — |
+| **Free** | No |
+| **Standard** | No (solo el propietario de la cuenta) |
 | **Team** | Ilimitados |
 | **Pro** | Ilimitados |
 | **Ultimate** | Ilimitados |
 
-<Note>
-Los miembros del equipo están disponibles en los planes **Team**, **Pro** y **Ultimate**. Si estás en Standard o Free, actualiza a Team o superior para invitar colaboradores.
-</Note>
-
-## Invitar miembros del equipo
-
-1. Ve a **Configuración** → **Equipo**
-2. Haz clic en **Invitar Miembro**
-3. Ingresa la **dirección de correo electrónico** de la persona
-4. Selecciona un **rol** (User o Admin)
-5. Elige si deseas **enviar una invitación por correo electrónico**
-6. Haz clic en **Invitar**
-
-La persona invitada recibe un correo electrónico con un enlace para unirse a tu equipo. Alternativamente, puedes copiar el enlace de invitación y compartirlo directamente.
+En Standard puedes cambiar el nombre del equipo, pero para invitar personas necesitas el plan Team o superior.
 
 ## Roles
 
-Cada miembro del equipo tiene un rol que controla sus permisos:
+| Rol | Qué puede hacer |
+|-----|-----------------|
+| **Super Admin** | El propietario del equipo. Todo, incluidos el plan, la suscripción, las formas de pago, la recarga automática, los miembros del equipo, las invitaciones y el nombre del equipo |
+| **Administrador** | Gestiona publicaciones, canales y configuración, cambia la zona horaria del equipo, compra créditos, ve y rota la API key |
+| **Usuario** | Crea contenido y publicaciones, usa la IA con los créditos del equipo y ve los resultados |
 
-| Rol | Permisos |
-|-----|----------|
-| **User** | Crear posts, ver calendario, usar generación IA, ver analíticas |
-| **Admin** | Todo lo que puede hacer User, más: gestionar canales, gestionar miembros del equipo, acceder a facturación, gestionar configuración |
-| **Super Admin** | Todo lo que puede hacer Admin, más: eliminar el equipo, gestionar claves API, cambiar nombre del equipo |
+| Acción | Usuario | Administrador | Super Admin |
+|--------|:---:|:---:|:---:|
+| Crear, programar y publicar publicaciones | Sí | Sí | Sí |
+| Generar imágenes y videos con los créditos del equipo | Sí | Sí | Sí |
+| Conectar y gestionar canales | Sí | Sí | Sí |
+| Ver Métricas | Sí | Sí | Sí |
+| Cambiar la zona horaria del equipo | No | Sí | Sí |
+| Comprar créditos | No | Sí | Sí |
+| Ver la API key y la dirección MCP, rotar la clave | No | Sí | Sí |
+| Invitar y quitar miembros, cambiar el nombre del equipo | No | No | Sí |
+| Suscripción, formas de pago y recarga automática | No | No | Sí |
 
-<Note>
-El creador de la cuenta es automáticamente el **Super Admin**. Este rol no puede ser eliminado ni transferido.
-</Note>
+La persona que creó el equipo es su **Super Admin**. Este rol no se puede quitar.
 
-### Qué puede hacer cada rol
+## Invitar miembros
 
-| Acción | User | Admin | Super Admin |
-|--------|:----:|:-----:|:-----------:|
-| Crear y programar posts | Sí | Sí | Sí |
-| Generar imágenes/videos con IA | Sí | Sí | Sí |
-| Ver analíticas | Sí | Sí | Sí |
-| Conectar/gestionar canales | — | Sí | Sí |
-| Invitar/eliminar miembros del equipo | — | Sí | Sí |
-| Acceder a facturación | — | Sí | Sí |
-| Gestionar claves API | — | — | Sí |
-| Cambiar nombre del equipo | — | — | Sí |
+1. Ve a **Configuración** > **Miembros del equipo** y haz clic en **Invitar miembro**.
+2. Ingresa el **Email** de la persona.
+3. Elige el **Rol**: **Administrador** o **Usuario**.
+4. Deja **¿Enviar invitación por email?** activado para enviar la invitación por email, o desactívalo para crear un enlace de invitación que se copia para que lo compartas como quieras.
+5. Haz clic en **Enviar Invitación** (o **Copiar Link**).
 
-## Gestionar miembros del equipo
+La invitación es válida durante **7 días**. Las invitaciones pendientes aparecen en **Invitaciones** con su fecha de vencimiento, y puedes usar **Cancelar invitación** en cualquier momento.
 
-### Cambiar el rol de un miembro
+### Aceptar una invitación
 
-1. Busca al miembro en la lista del equipo
-2. Haz clic en el menú desplegable de rol junto a su nombre
-3. Selecciona el nuevo rol
-4. El cambio se aplica inmediatamente
+La persona abre el enlace e inicia sesión (o crea una cuenta) con el email invitado, y luego hace clic en **Unirme al equipo**. Si ya tiene su propio equipo en Postzee, este se mantiene tal como está: también se agrega a tu equipo y puede alternar entre equipos.
 
-### Eliminar un miembro
+## Quitar a un miembro
 
-1. Busca al miembro en la lista del equipo
-2. Haz clic en el botón **Eliminar**
-3. Confirma la eliminación
-4. El miembro pierde acceso al equipo inmediatamente
+En la lista de miembros, usa **Quitar miembro** junto a la persona y confirma. Pierde el acceso al equipo de inmediato. Para cambiar el rol de alguien, quítalo e invítalo de nuevo con el nuevo rol.
 
-<Note>
-Los miembros con roles superiores pueden gestionar a los miembros con roles inferiores. Un User no puede eliminar a un Admin, pero un Admin puede eliminar a un User.
-</Note>
+## Nombre del equipo
 
-## Cambiar entre equipos
+El Super Admin puede cambiar el nombre del equipo en **Miembros del equipo**. El nombre aparece en el selector de equipos y en las invitaciones.
 
-Si perteneces a varios equipos (ej., tu propio equipo y un equipo al que fuiste invitado), puedes cambiar entre ellos:
+## Alternar entre equipos
 
-1. Haz clic en tu **avatar** en la esquina superior derecha para abrir el panel de cuenta
-2. Haz clic en el **selector de equipo** en la parte superior del panel (muestra el nombre del equipo actual)
-3. Elige otro equipo de la lista
-4. El dashboard se recarga con los canales, posts y analíticas del equipo seleccionado
+Si perteneces a más de un equipo:
 
-Cada equipo tiene sus propios:
-- Canales conectados
-- Posts y calendario
-- Saldo de créditos de IA
-- Miembros y roles
-- Suscripción y facturación
+1. Abre el menú de la cuenta.
+2. Haz clic en el nombre del equipo en la parte superior y elige **Cambiar de equipo**.
+3. Elige el equipo. La app se recarga con los canales, publicaciones, créditos y plan de ese equipo.
 
-Tu cuenta (correo electrónico, nombre, idioma) permanece igual entre equipos.
+Tu propio perfil (nombre, email, idioma) es el mismo en todos los equipos.
 
-## Recursos compartidos
+## Qué comparte el equipo
 
-Todos los miembros del equipo comparten:
-
-- **Canales** — todos pueden publicar en los canales conectados del equipo (según su rol)
-- **Calendario** — todos los posts de todos los miembros aparecen en el mismo calendario
-- **Créditos de IA** — el saldo de créditos del equipo se comparte entre todos los miembros
-- **Biblioteca de medios** — los medios generados y subidos son accesibles para el equipo
-- **Almacenamiento** — el límite de almacenamiento del plan es compartido
+| Compartido | Notas |
+|------------|-------|
+| **Canales** | Todos los miembros pueden publicar en los canales del equipo |
+| **Calendario** | Todas las publicaciones de todos los miembros aparecen en el mismo calendario |
+| **Créditos** | Un solo saldo para todo el equipo |
+| **Biblioteca** | Las creaciones y los archivos subidos están disponibles para el equipo |
+| **Almacenamiento** | El límite de almacenamiento del plan es compartido |
+| **Plan** | Los miembros usan el plan del equipo mientras trabajan en él |
 
 <CardGroup cols={2}>
-  <Card title="Configuración de Cuenta" icon="user-gear" href="/settings/account">
-    Gestiona tu perfil personal.
+  <Card title="Configuración de la cuenta" icon="user-gear" href="/es/settings/account">
+    Tu perfil y tu contraseña.
   </Card>
-  <Card title="Planes" icon="credit-card" href="/billing/plans">
-    Compara planes con funciones de equipo.
+  <Card title="Planes" icon="credit-card" href="/es/billing/plans">
+    Planes con miembros de equipo.
   </Card>
 </CardGroup>

@@ -1,125 +1,72 @@
 ---
-title: Problemas con la Generación de IA
-description: "Soluciona problemas con la generación de imágenes y videos con IA — tareas fallidas, créditos, problemas de calidad y consejos por modelo."
+title: Problemas con la generación de IA
+description: "Resuelve generaciones fallidas, reembolsos, bloqueos de contenido, resultados pobres y la falta de créditos."
 icon: wand-magic-sparkles
 ---
 
-## Mi generación de IA falló — ¿dónde están mis créditos?
+## Mi generación falló. ¿Dónde están mis créditos?
 
-**Los créditos se reembolsan automáticamente** cuando una generación falla. No necesitas solicitar un reembolso — sucede instantáneamente.
+Cuando una generación falla, sus créditos se **devuelven automáticamente**. No necesitas pedir un reembolso.
 
-Verifica tu saldo de créditos haciendo clic en tu **foto de perfil** (esquina superior derecha) → **Créditos**. El monto reembolsado coincide exactamente con lo que se dedujo para esa generación.
+Recibes una notificación marcada como "Reembolsado" con el motivo. Consulta tu saldo en el menú de la cuenta (**Créditos Disponibles**) o en el **Historial** de la página de Créditos, donde el reembolso aparece como **Reembolso**.
 
-<Note>
-Recibirás una notificación cuando una generación falle. La notificación incluye la razón del fallo (contenido bloqueado, timeout, etc.).
-</Note>
-
-## Razones comunes de fallo
+## Motivos comunes de un fallo
 
 ### Contenido bloqueado
 
-**Causa:** El filtro de seguridad del modelo de IA detectó contenido potencialmente inapropiado en tu prompt.
+El filtro de seguridad del modelo rechazó el prompt o la imagen de referencia.
 
-**Solución:**
-- Reformula tu prompt para evitar temas sensibles
-- Evita solicitar representaciones realistas de personas reales
-- Elimina descripciones explícitas o violentas
-- Prueba un modelo de IA diferente — cada modelo tiene políticas de contenido distintas
+- Reformula el prompt y quita descripciones explícitas, violentas o sensibles.
+- Evita representaciones realistas de personas reales o celebridades.
+- Prueba otro modelo: cada uno tiene su propia política de contenido.
 
-### Generación agotada por tiempo
+### La generación tardó demasiado
 
-**Causa:** El modelo de IA tardó demasiado en generar. Esto es más común con modelos de video e imágenes de alta resolución.
+Las generaciones de video y de alta resolución pueden tardar y a veces se agota el tiempo de espera.
 
-**Solución:**
-- Intenta de nuevo — los timeouts generalmente son problemas temporales de carga del servidor
-- Para videos: prueba una duración más corta (ej.: 5 segundos en vez de 10)
-- Para imágenes: prueba una resolución menor o una relación de aspecto diferente
-- Intenta en horarios de menor demanda
+- Vuelve a intentarlo: suele ser temporal.
+- Para videos, prueba una duración más corta o una resolución más baja.
 
-### Problemas con imagen de referencia
+### No se pudo usar la imagen de referencia
 
-**Causa:** La imagen de referencia que proporcionaste no pudo procesarse — puede ser demasiado pequeña, demasiado grande o estar en un formato no soportado.
+- Usa imágenes JPG, PNG, WebP o GIF (hasta 25 MB).
+- Asegúrate de que el archivo se abre correctamente.
+- Prueba sin la referencia para ver si el problema es la imagen.
 
-**Solución:**
-- Usa imágenes de entre 512×512 y 4096×4096 píxeles
-- Usa formato JPG, PNG o WebP
-- Asegúrate de que el archivo de imagen no esté corrupto
-- Intenta sin la imagen de referencia para aislar el problema
+### El modelo no devolvió nada
 
-### No se generó resultado
+Los prompts muy abstractos o contradictorios pueden fallar. Describe la escena de forma más concreta, o usa **Mejorar con IA** para reescribir el prompt.
 
-**Causa:** El modelo de IA no pudo producir un resultado a partir de tu prompt. Esto puede suceder con prompts muy abstractos o contradictorios.
+## No me gusta el resultado
 
-**Solución:**
-- Sé más específico en tu descripción
-- Usa el **Optimizador de Prompts** (botón ✨) para mejorar tu prompt
-- Prueba un modelo diferente que pueda interpretar mejor tu prompt
+1. **Usa Mejorar con IA** antes de generar. Convierte una idea breve en un prompt detallado y suele mejorar mucho el resultado.
+2. **Sé específico**: sujeto, escenario, luz, estilo y encuadre. "Un cachorro de golden retriever en una playa al atardecer, foto profesional, poca profundidad de campo" funciona mejor que "perro en la playa".
+3. **Elige el modelo adecuado**: la tarjeta de cada modelo dice en qué es bueno (fotorrealismo, texto en imágenes, ilustración, velocidad). Consulta [Modelos de imagen](/es/ai-models/image-models) y [Modelos de video](/es/ai-models/video-models).
+4. **Elige el formato adecuado**: 9:16 para Stories y Reels, 1:1 o 4:5 para el feed, 16:9 para YouTube.
 
-## La calidad de mi imagen es baja
+Las generaciones exitosas no se reembolsan, aunque no te guste el resultado.
 
-**Consejos para mejores resultados:**
+## El texto de mi imagen está mal
 
-1. **Usa el Optimizador de Prompts** — Haz clic en el botón ✨ para que la IA mejore tu prompt. Esto mejora drásticamente los resultados.
+Muchos modelos escriben mal el texto. Elige un modelo descrito como bueno para texto en imágenes, mantén el texto corto y ponlo entre comillas en el prompt, o genera la imagen sin texto y agrégalo en el Editor de Imagenes.
 
-2. **Sé específico** — "Un cachorro golden retriever en una playa al atardecer, fotografía profesional, poca profundidad de campo" funciona mejor que "perro en playa".
+## Mi video tiene fallos visuales
 
-3. **Elige el modelo correcto:**
-   - **Fotorrealismo:** Nano Banana Pro, FLUX.2 Pro, GPT Image 2 (calidad HD)
-   - **Ilustraciones/Arte:** Recraft V4, Ideogram V3
-   - **Borradores rápidos:** GPT Image Mini, Nano Banana
-   - **Texto en imágenes:** Ideogram V3 (el mejor para renderizar texto con precisión)
-
-4. **La relación de aspecto importa** — Usa la relación de aspecto que coincida con tu plataforma objetivo (9:16 para Stories/Reels, 1:1 para posts del feed, 16:9 para YouTube).
-
-## Mi video tiene artefactos visuales
-
-**Causas comunes:**
-- Movimiento muy rápido en el prompt — los modelos de video con IA tienen dificultades con movimiento rápido
-- Escenas muy detalladas con muchos elementos pequeños
-- Solicitudes de física poco realista
-
-**Solución:**
-- Simplifica la descripción de la escena
-- Usa prompts que describan movimiento lento y suave
-- Prueba un modelo de video diferente (cada uno tiene diferentes fortalezas)
-- Para la mejor calidad, usa **Kling 2.0 Master** o **Veo 3.1**
-
-## La IA generó texto incorrecto en la imagen
-
-**Causa:** La mayoría de los modelos de IA tienen dificultades con la renderización de texto. Pueden escribir palabras mal o producir texto ilegible.
-
-**Mejores opciones para texto en imágenes:**
-1. Usa **Ideogram V3** — está diseñado específicamente para renderizar texto con precisión
-2. Usa **Recraft V4** — excelente para logos y diseño con texto
-3. Genera la imagen sin texto, luego agrega texto usando el **Editor de Fotos**
+El movimiento rápido, las escenas con mucha gente y la física imposible son difíciles para los modelos de video. Describe un movimiento más lento y simple, reduce la cantidad de elementos o prueba otro modelo de video.
 
 ## Me quedé sin créditos
 
-**Opciones para obtener más créditos:**
-1. **Compra paquetes de créditos** — Haz clic en tu **foto de perfil** (esquina superior derecha) → **Créditos** → elige un paquete
-2. **Espera el reinicio mensual** — Los planes pagos reciben créditos nuevos en cada ciclo de facturación
-3. **Activa la Recarga Automática** — Haz clic en tu **foto de perfil** → **Créditos** → pestaña **Recarga Automática**, establece un umbral para comprar créditos automáticamente cuando tu saldo sea bajo
+- **Compra un paquete** en el menú de la cuenta (**Comprar**) o en la [página de Créditos](/es/billing/purchasing-credits). Los créditos comprados nunca expiran.
+- **Activa la recarga automática** en la página de Créditos para que tu saldo se reponga automáticamente (solo el propietario del equipo).
+- **Espera la renovación de tu plan**: los créditos del plan se vuelven a otorgar en cada renovación.
+- **Mejora** a un plan con más créditos mensuales.
 
-<Note>
-Los créditos mensuales del plan se reinician en cada ciclo de facturación. Los créditos comprados nunca expiran, incluso si cancelas tu suscripción.
-</Note>
+Solo el propietario del equipo y los Administradores pueden comprar créditos para un equipo.
 
-## ¿Qué modelo debería usar?
+## Una generación me pide confirmar el costo
 
-| Objetivo | Modelo Recomendado |
-|----------|-------------------|
-| Imágenes fotorrealistas | Nano Banana Pro, FLUX.2 Pro |
-| Logos e íconos | Recraft V4 |
-| Texto en imágenes | Ideogram V3 |
-| Rápido y económico | GPT Image Mini, Nano Banana |
-| Mejor calidad general | GPT Image 2 (HD) |
-| Videos cortos (5-10s) | Kling 2.0, Wan 2.5 |
-| Videos cinematográficos | Veo 3.1 |
-| Videos con avatar de IA | HeyGen |
+Las generaciones muy costosas muestran una confirmación con el costo y tu saldo después. Confirma para continuar, o vuelve atrás y elige un modelo o una configuración más económicos.
 
 ## ¿Sigues teniendo problemas?
 
-Contacta a soporte a través del widget de chat con:
-- El modelo que usaste
-- Tu prompt (o una descripción de lo que intentabas generar)
-- El mensaje de error de la notificación
+Contacta al soporte en el chat de la app o en **support@postzee.app** con el modelo que usaste, tu prompt y el mensaje de la notificación.

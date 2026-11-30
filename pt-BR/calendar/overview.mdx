@@ -1,97 +1,120 @@
 ---
-title: Visão Geral do Calendário
+title: Visão geral do Calendário
+description: "Veja todos os posts agendados, publicados, rascunhos e com falha em um só calendário, filtre por canal, cliente e status, e arraste posts para reagendá-los."
 icon: calendar
 ---
 
-O **Calendário** é seu centro de comando para conteúdo de redes sociais. Veja todos os seus posts de relance, arraste para reagendar, filtre por canal ou status e gerencie todo o pipeline de conteúdo a partir de uma única visualização.
+O **Calendário** mostra todos os posts do seu time em um só lugar: o que está agendado, o que já foi ao ar, rascunhos e tudo o que falhou. Você pode criar posts a partir de qualquer dia, arrastá-los para um novo horário e corrigir problemas sem sair da página.
 
 ## Como acessar
 
-Clique em **Calendário** na barra de navegação superior. Seus posts são exibidos em um calendário visual com status codificados por cores.
-
-## Visualizações do calendário
-
-O calendário suporta quatro visualizações, selecionáveis na barra de ferramentas:
-
-| Visualização | O que mostra |
-|--------------|--------------|
-| **Mês** | Grade mensal completa com até 3 posts por dia (padrão no desktop) |
-| **Semana** | Visualização de 7 dias com slots de horário por hora |
-| **Dia** | Dia único com detalhamento horário |
-| **Agenda** | Lista cronológica de posts futuros (padrão em dispositivos móveis) |
+Na navegação superior, abra **Publicar** e escolha **Calendário**, ou acesse [postzee.app/calendar](https://postzee.app/calendar).
 
 <Note>
-Em dispositivos móveis, o calendário muda automaticamente para a visualização de **Agenda** para facilitar a leitura. No desktop, o padrão é a visualização de **Mês**.
+O Calendário faz parte da suíte de redes sociais, incluída em todos os planos pagos. No plano Free você vê um calendário de exemplo com um botão **Upgrade**, para explorar como ele funciona antes de assinar.
 </Note>
 
-## Cores de status dos posts
+## Visualizações
 
-Cada post no calendário é codificado por cor de acordo com seu status atual:
+| Visualização | Onde | O que mostra |
+|------|-------|---------------|
+| **Mês** | Computador, tablet e celular | O mês inteiro, com seus posts em cada dia |
+| **Semana** | Computador | Sete dias divididos por hora. Horários noturnos sem posts ficam recolhidos e podem ser expandidos com **Mostrar** |
+| **Lista** | Computador e tablet | Seus posts em ordem cronológica |
+| **Agenda** | Celular | A visualização padrão em telas pequenas: uma lista da semana, dia a dia |
 
-| Cor | Status | Significado |
-|-----|--------|-------------|
-| **Cinza** | Rascunho | Salvo mas não agendado |
-| **Azul** | Agendado | Na fila para publicar em uma data/hora específica |
-| **Roxo** | Publicado | Publicado com sucesso na plataforma |
-| **Vermelho** | Erro | Falha ao publicar — ação necessária |
+As semanas sempre começam na segunda-feira. Use as setas para navegar entre os períodos e **Hoje** para voltar à data atual.
 
-## Interagindo com o calendário
+### Fuso horário
 
-### Visualizar um post
+Todos os horários seguem o **fuso horário do seu time**, exibido no cabeçalho do calendário (por exemplo, "Horário de São Paulo (UTC-03:00)"). Os administradores do time alteram o fuso em **Configurações** > **Preferências**. Veja [Preferências](/pt-BR/settings/preferences).
 
-Clique em qualquer post no calendário para abrir os detalhes do post. A partir daí, você pode visualizar o conteúdo, editar, reagendar ou excluir.
+## Status dos posts
+
+Cada post mostra um ícone e um rótulo de status:
+
+| Status | Significado |
+|--------|---------|
+| **Agendado** | Aguardando o horário de publicação |
+| **Publicando** | O horário chegou e o Postzee está enviando o post para a rede |
+| **Atrasado** | O horário passou há mais de alguns minutos e o post ainda não saiu. Você pode usar **Publicar agora** |
+| **Publicado** | No ar na rede |
+| **Rascunho** | Salvo, sem agendamento |
+| **Falhou** | A rede recusou o post ou ele não pôde ser enviado. Abra o post para ver o motivo |
+
+Um post enviado para vários canais aparece como um único card. Se apenas alguns canais falharem, o card mostra quantos falharam, por exemplo "1 de 3 falhou".
+
+## Faixa de resumo e painel lateral
+
+Acima do calendário, uma faixa de resumo conta os posts agendados, rascunhos, publicados e com falha na visualização atual. Quando algo falha, um botão **Resolver** leva você direto até o problema.
+
+O painel lateral (abra ou feche com **Mostrar painel** / **Ocultar painel**) reúne os filtros:
+
+| Filtro | O que faz |
+|--------|--------------|
+| **Canais** | Marque ou desmarque canais para mostrar ou ocultar os posts deles |
+| **Cliente** | Mostra apenas os canais de um cliente (veja [Clientes](/pt-BR/channels/customers)) |
+| **Status** | Agendado, Publicado, Rascunho ou Falhou. Posts atrasados e em publicação contam como agendados |
+
+O painel também lista seus rascunhos **Sem data**. Arraste um deles para um dia para agendá-lo.
+
+## Trabalhando com posts
+
+### Criar um post
+
+- Clique em **Novo post** no cabeçalho, ou
+- Clique em um dia (ou em um horário na visualização Semana) para começar um post naquela data.
+
+O editor de posts abre com a data já preenchida. Veja [Editor de posts](/pt-BR/calendar/post-editor).
+
+### Melhores horários em dias vazios
+
+Nos dias futuros vazios, o calendário sugere um horário para postar, com o rótulo **Melhor horário** quando a sugestão vem dos resultados dos seus próprios posts, ou **Sugestão de horário** quando é um pico típico daquela rede. Clique na sugestão para começar um post nesse horário. As sugestões vêm dos dados de melhores horários das [Métricas](/pt-BR/analytics/overview) e dos [horários de publicação](/pt-BR/channels/overview) de cada canal.
+
+### Abrir um post
+
+Clique em um card para abrir os detalhes: legenda, mídia, canais e o status em cada rede. A partir dali, você pode usar as ações disponíveis para o status do post:
+
+| Ação | Quando |
+|--------|------|
+| **Editar** | Posts agendados, atrasados ou rascunhos |
+| **Editar cópia** | Posts publicados (abre uma duplicata; o post no ar não é alterado) |
+| **Editar e reenviar** | Posts com falha |
+| **Duplicar** | Qualquer post |
+| **Reagendar** | Posts agendados, atrasados ou rascunhos que não são recorrentes |
+| **Publicar agora** | Posts atrasados |
+| **Mover para rascunho** | Posts agendados que não são recorrentes |
+| **Reenviar** | Canais com falha que podem ser enviados de novo como estão |
+| **Reconectar** | Canais com falha cuja conexão precisa ser renovada |
+| **Ver erro** | Posts com falha |
+| **Ver no [rede]** | Posts publicados com link público |
+| **Excluir** | Qualquer post que não esteja sendo publicado neste momento |
 
 ### Arrastar para reagendar
 
-Arraste um post agendado de uma data/hora para outra para reagendá-lo instantaneamente. Isso funciona nas visualizações de Mês, Semana e Dia.
+Arraste um card para outro dia ou horário para reagendá-lo. Enquanto você arrasta, o calendário mostra o horário de destino e destaca os melhores horários. Não é possível soltar um post no passado, posts publicados não podem ser movidos, e posts recorrentes são reagendados pelo editor (mover uma ocorrência moveria a série inteira).
 
 <Note>
-Apenas posts com status **Rascunho** e **Agendado** podem ser reagendados por arraste. Posts Publicados e com Erro ficam fixos.
+Rascunhos do TikTok precisam ter as opções do TikTok revisadas antes de serem agendados. Se você arrastar um deles, o Postzee abre o editor para você confirmá-las.
 </Note>
 
-### Criar um novo post
+### Excluir um post
 
-Clique em qualquer data no calendário para abrir o editor de post com aquela data pré-selecionada. Ou use o botão **Criar Post** na barra de ferramentas.
+Excluir remove o post do calendário e cancela a publicação em todos os canais daquele post. Uma mensagem permite **Desfazer** por alguns segundos. Posts que já foram publicados continuam no ar nas redes: exclua-os pelo app da própria rede, se necessário.
 
-### Navegar por datas
+## Canais que precisam de atenção
 
-- Use as **setas esquerda/direita** na barra de ferramentas para mover entre meses, semanas ou dias
-- Clique em **Hoje** para voltar à data atual
+Se um canal perder a conexão, um aviso no topo do calendário informa quantos posts agendados vão falhar se você não reconectar, com um botão **Reconectar**. Os posts afetados ficam marcados para você identificá-los antes do horário. Veja [Conectando canais](/pt-BR/channels/connecting).
 
-## Filtragem
+## Reels de teste do Instagram
 
-Use os controles de filtro acima do calendário para refinar sua visualização:
-
-| Filtro | Opções |
-|--------|--------|
-| **Canal** | Mostrar posts apenas de canais específicos |
-| **Status** | Filtrar por Rascunho, Agendado, Publicado ou Erro |
-| **Tags** | Filtrar por tags de conteúdo que você atribuiu |
-
-Filtros ativos aparecem como chips que você pode remover individualmente, ou use **Limpar filtros** para remover todos.
-
-## Grupos de posts recorrentes
-
-Se você tem posts recorrentes (posts que se repetem em um intervalo definido), eles aparecem com indicadores de cor correspondentes no calendário. Uma legenda abaixo do calendário mostra:
-
-- Indicador de cor para cada grupo recorrente
-- Título do grupo e contagem de posts
-- Período de datas da série recorrente
-
-Passe o mouse sobre um grupo na legenda para destacar todos os seus posts no calendário. Clique para navegar até um grupo específico.
-
-## Principais recursos
-
-- **Semana começa na segunda-feira** — a grade do calendário sempre começa na segunda-feira
-- **Fuso horário** — todos os horários são exibidos no fuso horário configurado da sua equipe
-- **Responsivo** — adapta o layout para desktop, tablet e dispositivos móveis
-- **Multilíngue** — rótulos e datas do calendário respeitam sua configuração de idioma (Inglês, Português, Espanhol, Francês)
+Posts publicados como Reel de teste do Instagram mostram um marcador **Teste**. Os detalhes do post mostram os resultados do teste assim que o Instagram os libera. Veja [Ciclo de vida do post](/pt-BR/calendar/post-lifecycle).
 
 <CardGroup cols={2}>
-  <Card title="Agendamento de Posts" icon="clock" href="/calendar/scheduling">
-    Saiba como agendar e programar seus posts.
+  <Card title="Agendando posts" icon="clock" href="/pt-BR/calendar/scheduling">
+    Escolha datas, melhores horários e posts recorrentes.
   </Card>
-  <Card title="Editor de Post" icon="pen-to-square" href="/calendar/post-editor">
-    Crie e personalize posts para qualquer plataforma.
+  <Card title="Editor de posts" icon="pen-to-square" href="/pt-BR/calendar/post-editor">
+    Escreva uma vez e publique em vários canais.
   </Card>
 </CardGroup>

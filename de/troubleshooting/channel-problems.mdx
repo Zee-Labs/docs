@@ -1,99 +1,96 @@
 ---
-title: Probleme mit der Kanalverbindung
-description: "Beheben Sie Probleme beim Verbinden, erneuten Verbinden und Verwalten von Social-Media-Kanaelen."
+title: Probleme mit Kanalverbindungen
+description: "Beheben Sie Probleme beim Verbinden, Neuverbinden und Verwalten von Social-Media-Kanälen."
 icon: plug-circle-exclamation
 ---
 
-## Mein Kanal zeigt "Erneute Verbindung erforderlich"
+## Mein Kanal zeigt „Neu verbinden“
 
-**Ursache:** OAuth-Tokens laufen regelmaessig ab (normalerweise alle 60 Tage bei Facebook/Instagram). Wenn dies geschieht, kann Postzee nicht mehr in Ihrem Namen veroeffentlichen.
+**Warum:** Der Zugriff des Netzwerks ist abgelaufen oder wurde widerrufen (zum Beispiel nach einer Passwortänderung, einer Sicherheitsprüfung im Netzwerk oder wenn der Zugriff sein Ablaufdatum erreicht). Geplante Posts auf dem Kanal sind pausiert, bis Sie ihn neu verbinden.
 
-**Loesung:**
-1. Gehen Sie zu **Kanaele**
-2. Finden Sie den Kanal mit dem Warnsymbol
-3. Klicken Sie auf das **⋮**-Menue → **Erneut verbinden**
-4. Schliessen Sie den OAuth-Autorisierungsvorgang ab
-5. Ihr Kanal wird mit allen Einstellungen wiederhergestellt
+**Lösung:**
+1. Gehen Sie zu **Veröffentlichen** > **Kanäle**.
+2. Klicken Sie beim Kanal auf **Neu verbinden** oder im Hinweis oben auf **Jetzt verbinden**.
+3. Melden Sie sich beim Netzwerk mit **demselben Konto** an, zu dem der Kanal gehört, und bestätigen Sie alle Berechtigungen.
+4. Der Kanal ist wieder **Verbunden**. Geplante Posts werden wie gewohnt veröffentlicht, und fehlgeschlagene können im Kalender erneut gesendet werden.
 
-<Note>
-Geplante Beitraege fuer einen getrennten Kanal schlagen fehl, wenn ihre Veroeffentlichungszeit eintritt. Verbinden Sie den Kanal erneut, bevor die geplante Zeit eintritt, um Fehler zu vermeiden.
-</Note>
+## Beim Neuverbinden heißt es „Das ist nicht das Konto dieses Kanals“
 
-## Erneute Verbindung fehlgeschlagen
+**Warum:** Sie haben sich mit einem anderen Konto dieses Netzwerks angemeldet. Postzee hat nichts geändert.
 
-**Ursache:** Die Plattform erfordert moeglicherweise eine komplett neue Verbindung anstelle einer erneuten Verbindung. Dies kann passieren, wenn die Plattform Ihre vorherige Autorisierung vollstaendig widerruft.
+**Lösung:** Melden Sie sich auf der Website des Netzwerks vom anderen Konto ab (oder nutzen Sie ein privates Fenster), verbinden Sie dann neu und melden Sie sich mit dem Konto des Kanals an. Um das andere Konto als neuen Kanal hinzuzufügen, verwenden Sie **Netzwerk verbinden**.
 
-**Loesung:**
-1. Gehen Sie zu **Kanaele**
-2. **Entfernen** Sie den problematischen Kanal (klicken Sie auf ⋮ → Entfernen)
-3. Klicken Sie auf **Kanal hinzufuegen** und verbinden Sie ihn komplett neu
-4. Weisen Sie alle geplanten Beitraege dem neuen Kanal zu
+## Das Neuverbinden schlägt immer wieder fehl
 
-## Ich kann mein Instagram nicht verbinden
+**Warum:** Die Seite oder das Profil steht dem verwendeten Konto nicht mehr zur Verfügung (zum Beispiel, weil Sie den Admin-Zugriff auf die Facebook-Seite verloren haben).
 
-**Haeufige Ursachen:**
+**Lösung:**
+1. Prüfen Sie im Netzwerk, ob Ihr Konto die Seite oder das Profil noch verwaltet.
+2. Verbinden Sie neu und geben Sie beim Login alle Seiten und Unternehmen frei.
+3. Schlägt es weiterhin fehl, löschen Sie den Kanal und verbinden Sie ihn erneut. Beachten Sie, dass beim Löschen eines Kanals auch seine geplanten Posts gelöscht werden. Planen Sie sie danach neu.
 
-| Problem | Loesung |
-|---------|---------|
-| Instagram wird nicht angezeigt | Ihr Instagram muss ein **Business**- oder **Creator**-Profil sein. Persoenliche Profile koennen nicht ueber die API verbunden werden. |
-| Nach dem Login erscheinen keine Seiten | Ihr Instagram-Business-Profil muss mit einer **Facebook-Seite** verknuepft sein. Gehen Sie zu Instagram-Einstellungen → Konto → Verknuepfte Konten → Facebook. |
-| Autorisierungsfehler | Stellen Sie sicher, dass Sie sich mit dem **Facebook-Konto** anmelden, das das Instagram-Profil verwaltet, nicht direkt mit den Instagram-Anmeldedaten. |
-| "Ungenuegend Berechtigungen" | Stellen Sie waehrend der Autorisierung sicher, dass Sie **alle** von Postzee angeforderten Berechtigungsfelder aktivieren. |
+## Ich kann Instagram nicht verbinden
 
-## Ich kann meine Facebook-Seite nicht verbinden
+| Problem | Lösung |
+|---------|--------|
+| Das Konto erscheint nicht | Es muss ein **professionelles** Konto sein (Business oder Creator). Wechseln Sie in der Instagram-App |
+| Kein Konto gefunden mit **Instagram (Business über Facebook)** | Das Instagram-Konto muss mit einer Facebook-Seite verknüpft sein, die Sie verwalten, und Sie müssen diese Seite beim Login freigeben |
+| Sie nutzen keine Facebook-Seite | Verbinden Sie stattdessen über **Instagram Standalone (professionelles Konto)** |
+| Berechtigungsfehler | Bestätigen Sie beim Login jede Berechtigung, die Postzee anfordert |
 
-**Haeufige Ursachen:**
+## Ich kann keine Facebook-Seite verbinden
 
-| Problem | Loesung |
-|---------|---------|
-| Keine Seiten erscheinen | Sie muessen ein **Admin** der Facebook-Seite sein. Redakteur- oder Moderator-Rollen reichen nicht aus. |
-| Falsche Seite verbunden | Sie koennen mehrere Seiten verbinden. Wenn Sie die falsche verbunden haben, entfernen Sie sie und fuegen Sie die richtige hinzu. |
-| "Seite nicht zugaenglich" | Stellen Sie sicher, dass die Seite veroeffentlicht ist (nicht unveroeffentlicht/Entwurf) und Sie Administratorzugang haben. |
+| Problem | Lösung |
+|---------|--------|
+| Es erscheinen keine Seiten | Sie brauchen die volle Kontrolle über die Seite in Meta Business (Admin-Zugriff) und müssen sie beim Login auswählen |
+| Falsche Seite verbunden | Löschen Sie diesen Kanal und verbinden Sie erneut, diesmal mit der richtigen Seite |
 
 ## Ich kann TikTok nicht verbinden
 
-**Haeufige Ursachen:**
+| Problem | Lösung |
+|---------|--------|
+| Die Autorisierung schlägt fehl | Melden Sie sich mit dem TikTok-Konto an, das Sie verbinden möchten, und bestätigen Sie alle Berechtigungen |
+| Das Konto kann nicht posten | TikTok kann das Posten für manche Konten einschränken (Tageslimit oder Einschränkung). Prüfen Sie das Konto in der TikTok-App |
 
-| Problem | Loesung |
-|---------|---------|
-| Autorisierung schlaegt fehl | Stellen Sie sicher, dass Sie ein **TikTok Business**- oder **Creator**-Konto verwenden. Persoenliche Konten haben eingeschraenkten API-Zugang. |
-| Inhaltsoffenlegung erforderlich | TikTok erfordert Inhaltsoffenlegungseinstellungen. Postzee fordert Sie auf, diese waehrend der Verbindung zu konfigurieren. |
+## Ich kann Threads oder Google Unternehmensprofil nicht verbinden
 
-## Ich habe das falsche Konto verbunden
+Sie sind als **Bald** markiert: Postzee wartet auf die Freigabe durch Meta und Google. Sie können noch nicht verbunden werden.
 
-1. Gehen Sie zu **Kanaele**
-2. Finden Sie den falschen Kanal
-3. Klicken Sie auf ⋮ → **Entfernen**
-4. Klicken Sie auf **Kanal hinzufuegen** und verbinden Sie das richtige Konto
+## „Plan-Limit erreicht“
 
-Das Entfernen eines Kanals loescht **keine** bereits auf der Plattform veroeffentlichten Beitraege. Es trennt nur den Zugang von Postzee.
+Jeder Plan hat eine maximale Anzahl an Kanälen:
 
-## Mein Kanal erscheint als deaktiviert
-
-**Ursache:** Das Kanallimit Ihres Plans wurde ueberschritten, oder ein Administrator hat den Kanal deaktiviert.
-
-**Loesung:**
-1. Ueberpruefen Sie das Kanallimit Ihres Plans unter Ihr **Profilbild** → **Abrechnung** → Tab **Plaene**
-2. Wenn Sie Ihr Limit ueberschritten haben, upgraden Sie Ihren Plan oder entfernen Sie ungenutzte Kanaele
-3. Wenn ein Administrator ihn deaktiviert hat, bitten Sie ihn, ihn unter **Kanaele** → ⋮ → **Aktivieren** wieder zu aktivieren
-
-## Kanallimit erreicht
-
-Jeder Plan hat eine maximale Anzahl von Kanaelen:
-
-| Plan | Max. Kanaele |
-|------|-------------|
+| Plan | Kanäle |
+|------|--------|
 | Free | 0 |
 | Standard | 5 |
 | Team | 10 |
 | Pro | 30 |
 | Ultimate | 100 |
 
-Um mehr Kanaele zu verbinden, upgraden Sie Ihren Plan unter Ihr **Profilbild** → **Abrechnung** → Tab **Plaene**.
+Auch deaktivierte Kanäle belegen einen Platz. Um einen weiteren Kanal zu verbinden, löschen Sie einen nicht mehr genutzten oder führen Sie unter **Abo und Pläne** (Kontomenü) ein Upgrade durch.
 
-## Immer noch Probleme?
+## Mein Kanal ist deaktiviert
 
-Kontaktieren Sie den Support ueber das Chat-Widget mit:
-- Der Plattform, die Sie verbinden moechten (Instagram, Facebook usw.)
-- Der Fehlermeldung, die Sie sehen
-- Dem Konto-/Seitennamen, den Sie verbinden moechten
+Jemand in Ihrem Team hat ihn deaktiviert. Öffnen Sie das Kanalmenü und wählen Sie **Kanal aktivieren**. Hat Ihr Plan keinen freien Platz, löschen Sie zuerst einen anderen Kanal oder führen Sie ein Upgrade durch.
+
+## Ich habe das falsche Konto verbunden
+
+Öffnen Sie auf der Seite Kanäle das Kanalmenü, wählen Sie **Kanal löschen** und bestätigen Sie. Verbinden Sie dann das richtige Konto über **Netzwerk verbinden**. Das Löschen eines Kanals entfernt nichts, was bereits im Netzwerk veröffentlicht wurde, löscht aber die geplanten Posts des Kanals in Postzee.
+
+## Der Verbindungslink eines Kunden funktioniert nicht
+
+Verbindungslinks funktionieren **einmal** und laufen nach **24 Stunden** ab. Erstellen Sie auf der Seite Kanäle einen neuen und senden Sie ihn erneut.
+
+## Weiterhin Probleme?
+
+Kontaktieren Sie den Support im In-App-Chat oder unter **support@postzee.app** und nennen Sie das Netzwerk, den Konto- oder Seitennamen und die angezeigte Meldung.
+
+<CardGroup cols={2}>
+  <Card title="Kanäle verbinden" icon="plug" href="/de/channels/connecting">
+    Verbinden und Neuverbinden Schritt für Schritt.
+  </Card>
+  <Card title="Kanäle im Überblick" icon="share-nodes" href="/de/channels/overview">
+    Ihre Kanäle verwalten.
+  </Card>
+</CardGroup>

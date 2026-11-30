@@ -1,62 +1,68 @@
 ---
 title: Credits kaufen
+description: "Kaufen Sie Credit-Pakete, die nie verfallen, bezahlen Sie per Karte (oder Pix in Brasilien) und richten Sie automatisches Aufladen ein, damit Ihnen die Credits nie ausgehen."
 icon: cart-shopping
 ---
 
-Brauchen Sie mehr KI-Credits? Kaufen Sie jederzeit zusaetzliche Credit-Pakete — sie laufen nie ab und funktionieren in jedem Tarif, einschliesslich Free.
+Credit-Pakete fügen Ihrem Guthaben Credits hinzu, wann immer Sie sie brauchen. Gekaufte Credits **verfallen nie**, funktionieren in jedem Plan (auch im Free-Plan) und bleiben Ihnen erhalten, selbst wenn Sie Ihren Plan wechseln oder kündigen.
 
-## Verfuegbare Credit-Pakete
+## Pakete
 
 | Paket | Credits | Preis |
 |-------|---------|-------|
-| **Starter** | 2.000 | $2 |
-| **Basic** | 10.000 | $10 |
-| **Standard** | 25.000 | $25 |
-| **Pro** | 50.000 | $50 |
-| **Enterprise** | 100.000 | $100 |
+| **Starter** | 2.000 | 2 US$ |
+| **Basic** | 10.000 | 10 US$ |
+| **Standard** | 25.000 | 25 US$ |
+| **Pro** | 50.000 | 50 US$ |
+| **Enterprise** | 100.000 | 100 US$ |
 
-Alle Pakete verwenden denselben Kurs: **$1 = 1.000 Credits**. Keine Mindestbetraege, keine Aufschlaege.
+Jedes Paket hat denselben Preis pro Credit: **1 US$ = 1.000 Credits**. Es gibt keine Boni und keine versteckten Gebühren.
 
 ## So kaufen Sie
 
-1. Oeffnen Sie die Kontoschublade (klicken Sie auf Ihren Avatar oben rechts) und klicken Sie auf das **Credit-Guthaben**, oder gehen Sie direkt zur **Credits**-Seite
-2. Durchstoebern Sie die verfuegbaren Credit-Pakete
-3. Klicken Sie auf **Kaufen** beim gewuenschten Paket
-4. Schliessen Sie die Zahlung ueber den sicheren Stripe-Checkout ab
-5. Credits werden Ihrem Konto sofort gutgeschrieben
+1. Öffnen Sie das Kontomenü und klicken Sie auf **Kaufen**, oder wählen Sie **Credits und Verlauf**, oder rufen Sie [postzee.app/credits](https://postzee.app/credits) auf.
+2. Wählen Sie unter **Wähle dein Paket** ein Paket. Die Seite markiert das Paket, das Ihren Verbrauch der letzten 30 Tage abdeckt.
+3. Bezahlen Sie im sicheren Stripe-Checkout.
+4. Die Credits werden Ihrem Guthaben hinzugefügt, sobald die Zahlung bestätigt ist.
+
+<Note>
+Nur der Inhaber des Teams (**Super-Admin**) und die **Administratoren** können Credits für ein Team kaufen. Andere Mitglieder sehen eine Meldung mit der Bitte, sich an eine dieser Personen zu wenden.
+</Note>
 
 ## Zahlungsmethoden
 
-Postzee verwendet **Stripe** fuer alle Zahlungen. Akzeptierte Methoden umfassen:
+- **Karte**: Visa, Mastercard, American Express und weitere von Stripe akzeptierte Karten. Außerhalb Brasiliens sind die Preise in US-Dollar angegeben; im Checkout kann Stripe den Betrag in Ihrer Landeswährung anzeigen.
+- **Pix (nur Brasilien)**: In Brasilien können Sie in Reais (R$) per Karte oder Pix bezahlen. Bei Pix kommen die Credits an, sobald Ihre Bank die Zahlung bestätigt. Als internationaler Kauf fällt bei Pix eine IOF-Steuer von 3,5 % an, die Ihre Bank erhebt.
 
-- Kredit- und Debitkarten (Visa, Mastercard, American Express)
-- Weitere von Stripe in Ihrer Region unterstuetzte Methoden
+Die Währung (US$ oder R$) wird durch Ihre erste Zahlung festgelegt.
 
-## Wichtige Regeln
+## Automatisches Aufladen
 
-- **Gekaufte Credits laufen nie ab** — verwenden Sie sie heute, naechsten Monat oder naechstes Jahr
-- **Credits ueberstehen Tarifwechsel** — upgraden, downgraden oder kuendigen Sie Ihren Tarif, und Ihre gekauften Credits bleiben erhalten
-- **In allen Tarifen verfuegbar** — Nutzer des Free-Tarifs koennen Credits kaufen und alle KI-Funktionen nutzen
-- **Keine Erstattung bei Credits** — Credit-Kaeufe sind endgueltig
+Das automatische Aufladen füllt Ihr Guthaben automatisch auf, damit eine Generierung oder ein Post auf X nie an fehlenden Credits scheitert.
 
-<Note>
-Gekaufte Credits sind vollstaendig getrennt von der monatlichen Credit-Zuweisung Ihres Tarifs. Tarif-Credits werden jeden Abrechnungszyklus zurueckgesetzt, aber gekaufte Credits sind dauerhaft.
-</Note>
+1. Öffnen Sie auf der Credits-Seite den Bereich **Automatisches Aufladen** und klicken Sie auf **Aufladen einrichten**.
+2. Wählen Sie das **Aufladepaket**.
+3. Wählen Sie das **Mindestguthaben zum Auslösen der Aufladung** (von 1.000 bis 25.000 Credits; es muss niedriger als das Paket sein).
+4. Wählen Sie die **Kreditkarte**, die belastet werden soll, oder **Karte hinzufügen**.
+5. Akzeptieren Sie die Autorisierung und klicken Sie auf **Konfiguration speichern**.
 
-## Wann Sie Credits kaufen sollten
+Erreicht Ihr Guthaben das Minimum, belastet Postzee die gespeicherte Karte ohne erneute Nachfrage mit dem Paket, und Sie erhalten eine Benachrichtigung. Sie können die Funktion jederzeit ausschalten.
 
-Erwaegen Sie den Kauf zusaetzlicher Credits, wenn:
+- Automatisches Aufladen funktioniert nur mit einer gespeicherten Karte (nicht mit Pix).
+- Nach 3 fehlgeschlagenen Zahlungsversuchen in Folge wird das automatische Aufladen ausgeschaltet. Aktualisieren Sie Ihre Karte und schalten Sie es wieder ein.
+- Nur der Inhaber des Teams (**Super-Admin**) kann das automatische Aufladen einrichten.
 
-- Ihre monatlichen Tarif-Credits vor dem Zuruecksetzen des Abrechnungszyklus zur Neige gehen
-- Sie im Free-Tarif sind und KI-Generierung nutzen moechten
-- Sie eine grosse Menge an Inhalten zu generieren haben (Kampagne, Launch)
-- Sie eine dauerhafte Credit-Reserve wuenschen, die von Tarifaenderungen nicht betroffen ist
+## Gut zu wissen
+
+- Gekaufte Credits sind von den Credits Ihres Plans getrennt, die bei jeder Verlängerung zurückgesetzt werden. Beim Verbrauch werden zuerst Plan-Credits genutzt.
+- Ihre Käufe erscheinen unter **Belege** auf der Abo-Seite und als **Kauf** im Credit-Verlauf.
+- Wenn ein Kauf nicht angezeigt wird, siehe [Abrechnungs- und Zahlungsprobleme](/de/troubleshooting/billing-issues).
 
 <CardGroup cols={2}>
-  <Card title="KI-Credits" icon="coins" href="/billing/credits">
-    Verstehen Sie, wie Credits funktionieren.
+  <Card title="KI-Credits" icon="coins" href="/de/billing/credits">
+    Wie Credits verbraucht und erstattet werden.
   </Card>
-  <Card title="Tarife" icon="credit-card" href="/billing/plans">
-    Vergleichen Sie Tarife und monatliche Credit-Zuweisungen.
+  <Card title="Pläne" icon="credit-card" href="/de/billing/plans">
+    Pläne mit monatlichen Credits.
   </Card>
 </CardGroup>

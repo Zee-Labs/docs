@@ -1,73 +1,82 @@
 ---
-title: Visão Geral dos Canais
+title: Visão geral dos Canais
+description: "Gerencie suas contas sociais conectadas: vagas do plano, saúde da conexão, horários de publicação, clientes, ativação, desativação e exclusão de canais."
 icon: share-nodes
 ---
 
-**Canais** são suas contas de redes sociais conectadas. Cada canal representa um perfil, página ou conta onde o Postzee pode publicar conteúdo em seu nome.
-
-## O que é um canal?
-
-Um canal é uma conta de rede social vinculada — por exemplo, seu perfil business no Instagram, sua página de empresa no LinkedIn ou sua conta de criador no TikTok. Uma vez conectado, você pode agendar e publicar posts nesse canal diretamente do Postzee.
+Um **canal** é uma conta conectada onde o Postzee pode publicar por você: um perfil do Instagram, uma Página do Facebook, uma página de empresa no LinkedIn, um perfil do TikTok, um canal do YouTube, um grupo do Telegram e assim por diante.
 
 ## Como acessar
 
-Clique em **Canais** na barra de navegação superior. Você verá todos os seus canais conectados com seus status, plataforma e informações de perfil.
+Na navegação superior, abra **Publicar** e escolha **Canais**, ou acesse [postzee.app/channels](https://postzee.app/channels).
 
-## Informações do canal
+<Note>
+Os canais fazem parte da suíte de redes sociais, incluída em todos os planos pagos. No plano Free você pode ver a página com um convite para fazer upgrade, mas não pode conectar canais.
+</Note>
 
-Cada card de canal exibe:
+## A página Canais
 
-| Campo | Descrição |
-|-------|-----------|
-| **Foto de perfil** | O avatar da conta na plataforma |
-| **Nome** | O nome de exibição da conta |
-| **Plataforma** | Qual rede social (Instagram, LinkedIn, etc.) |
-| **Status** | Habilitado, Desabilitado ou Precisa Reconexão |
+- Medidor **Canais do plano**: quantas vagas de canal você usa do limite do seu plano, com quantos canais estão ativos, precisam ser reconectados ou estão desativados.
+- **Conectar nova rede**: abre a lista de redes para conectar. Veja [Conectando canais](/pt-BR/channels/connecting).
+- **Novo cliente**: cria um cliente para agrupar canais. Veja [Clientes](/pt-BR/channels/customers).
+- Barra de ferramentas: alterne entre **Por cliente** e **Grade**, filtre por **Conectados**, **Reconectar** ou **Desativados**, e busque pelo nome do canal ou do cliente.
+
+Cada card de canal mostra o avatar, o nome e a rede, o status, os números de público quando a rede os fornece (seguidores, inscritos, membros) e o próximo post agendado.
+
+## Status do canal
+
+| Status | Significado |
+|--------|---------|
+| **Conectado** | Funcionando normalmente |
+| **Reconectar** | O acesso da rede expirou ou foi revogado. Os posts agendados nele ficam pausados até você reconectar |
+| **Desativado** | Desligado pelo seu time. Não publica e some do calendário, mas continua ocupando uma vaga do plano |
+
+Quando um canal perde a conexão, um aviso no topo da página mostra quantos posts agendados estão em risco, com um botão **Reconectar agora**. O Postzee também avisa você antes que o acesso de um canal expire. Veja [Reconectando um canal](/pt-BR/channels/connecting).
 
 ## Limites de canais por plano
 
-O número de canais que você pode conectar depende do seu plano:
-
 | Plano | Canais |
-|-------|--------|
-| **Free** | 0 (apenas recursos de IA) |
+|------|----------|
+| **Free** | 0 |
 | **Standard** | 5 |
 | **Team** | 10 |
 | **Pro** | 30 |
 | **Ultimate** | 100 |
 
-Cada conexão conta como um canal. Por exemplo, conectar 2 contas do Instagram e 1 página do LinkedIn usa 3 dos seus slots de canal.
+Cada conta conectada conta como um canal, inclusive as desativadas. Um canal aguardando reconexão não impede você de conectar um substituto. Ao atingir o limite, faça upgrade do plano ou exclua um canal para conectar outro.
 
-## Gerenciando canais
+## Ações do canal
 
-### Habilitar / Desabilitar
+Abra o menu no card de um canal para:
 
-Ative ou desative um canal sem removê-lo. Canais desabilitados:
-- Não aparecem no seletor de canais do editor de post
-- Mantêm sua conexão e configurações intactas
-- Podem ser reabilitados a qualquer momento
+| Ação | O que faz |
+|--------|--------------|
+| **Criar post** | Abre o editor de posts com este canal selecionado |
+| **Horários de publicação** | Define os horários do dia em que você prefere publicar neste canal |
+| **Ver métricas** | Abre as Métricas filtradas para este canal |
+| **Mover para cliente** | Coloca o canal no grupo de um cliente, ou o retira de um |
+| **Copiar ID do canal** | Copia o ID usado pela [API](/pt-BR/api-reference/channels), pelo MCP e pelo n8n |
+| **Desativar canal** / **Reativar canal** | Interrompe ou retoma as publicações sem desconectar |
+| **Reconectar** | Renova o acesso da rede |
+| **Excluir canal** | Remove o canal do Postzee |
 
-### Reconectar
+### Horários de publicação
 
-Se um canal mostra **Precisa Reconexão**, o token OAuth expirou ou foi revogado. Clique em **Reconectar** para reautorizar pelo fluxo de login da plataforma.
+Os horários de publicação são os horários preferidos de cada canal. Adicione-os por hora e minuto em **Editar Horários de Postagem**. Eles são usados por **Encontrar horário** no editor e pelos feeds do Auto Post configurados para publicar no próximo horário disponível. Veja [Agendando posts](/pt-BR/calendar/scheduling).
+
+### Desativar e reativar
+
+Desativar um canal mantém a conexão e as configurações, mas interrompe todas as publicações nele e o oculta do calendário e do seletor de canais. Para reativar, é preciso ter uma vaga livre no plano.
 
 ### Excluir
 
-Remova um canal permanentemente. Isso desconecta a conta e a remove da sua lista de canais. Posts já publicados não são afetados.
-
-<Note>
-Excluir um canal do Postzee não exclui sua conta de rede social nem nenhum post já publicado nela.
-</Note>
-
-## Plataformas suportadas
-
-O Postzee suporta **mais de 30 plataformas** entre redes sociais, mensagens, comunidades e blogs. Veja a [lista completa](/get-started/supported-platforms).
+Excluir um canal o remove do Postzee e **também exclui os posts agendados dele** (a janela de confirmação informa quantos). Posts já publicados continuam na rede, e a conta em si não é afetada.
 
 <CardGroup cols={2}>
-  <Card title="Conectando Canais" icon="plug" href="/channels/connecting">
-    Guia passo a passo para conectar suas contas.
+  <Card title="Conectando canais" icon="plug" href="/pt-BR/channels/connecting">
+    Conecte e reconecte suas contas.
   </Card>
-  <Card title="Configurações de Plataforma" icon="gear" href="/channels/platform-settings">
-    Configure opções específicas de plataforma por canal.
+  <Card title="Clientes" icon="users-rectangle" href="/pt-BR/channels/customers">
+    Agrupe canais por cliente.
   </Card>
 </CardGroup>

@@ -1,88 +1,67 @@
 ---
-title: Autopost (RSS)
+title: Auto Post et signatures
+description: "Transformez automatiquement chaque nouvel élément d'un flux RSS en post, et enregistrez des textes types comme signatures de publication."
 icon: rss
 ---
 
-Autopost vous permet d'importer automatiquement du contenu depuis des flux RSS et de le publier sur vos canaux sociaux. Connectez un blog, un podcast ou toute source compatible RSS, et Postzee créera des publications dès que de nouveaux éléments seront détectés.
+Le groupe **Publication** des Paramètres propose deux outils : **Auto Post (RSS)**, qui publie automatiquement les nouveaux éléments d'un flux, et **Signatures de publication**, qui garde des textes types à portée de main pour vos posts.
 
-## Comment y accéder
+## Auto Post (RSS)
 
-Ouvrez le tiroir du compte (cliquez sur votre avatar en haut à droite) → **Paramètres** → onglet **Autopost**.
+Auto Post surveille un flux RSS (votre blog, newsletter, podcast ou chaîne YouTube) et transforme chaque nouvel élément en post sur les canaux de votre choix.
 
-## Qu'est-ce qu'Autopost ?
-
-Autopost surveille les flux RSS que vous configurez et crée automatiquement des publications dans Postzee dès qu'un nouvel élément est diffusé dans le flux. Vous décidez sur quels canaux chaque flux est publié et comment les publications sont mises en forme.
-
-Cas d'usage courants :
-
-- **Partager automatiquement les articles de blog** sur vos canaux sociaux dès leur publication
-- **Diffuser en cross-posting des épisodes de podcast** sur LinkedIn et X
-- **Distribuer des actualités** issues de flux externes vers votre communauté
-- **Republier votre propre contenu** d'une plateforme à une autre
-
-## Comment configurer
-
-1. Accédez à **Paramètres** → **Autopost**
-2. Cliquez sur **Ajouter un Autopost**
-3. Saisissez :
-   - **Titre** — un nom convivial pour cet autopost
-   - **URL RSS** — le flux à surveiller (Postzee valide l'URL avant l'enregistrement)
-   - **Canaux** — choisissez **Tous les canaux** ou sélectionnez des canaux spécifiques
-4. Configurez les options de publication :
-   - **Publier au créneau programmé** — publiez aux horaires de publication configurés par votre équipe (ou immédiatement si désactivé)
-   - **Synchroniser les dernières entrées** — importez également les éléments récents déjà présents dans le flux (par défaut : uniquement les nouveaux éléments à venir)
-   - **Générer le contenu avec l'IA** — laissez l'IA rédiger la légende des réseaux sociaux à partir de l'élément du flux
-   - **Ajouter une image** — joignez une image extraite de l'élément du flux
-5. *(Facultatif)* **Contenu personnalisé** — fournissez un modèle si vous ne souhaitez pas de contenu généré par l'IA
-6. Cliquez sur **Enregistrer**
-
-## Filtrage par canal
-
-Vous pouvez limiter chaque flux Autopost à des canaux spécifiques :
-
-- **Tous les canaux** — publiez chaque nouvel élément sur chaque canal connecté
-- **Canaux spécifiques** — publiez uniquement sur les canaux sélectionnés (utile pour adapter le contenu à la plateforme)
-
-## Contenu généré par l'IA vs contenu personnalisé
-
-Par défaut, Autopost utilise l'IA pour générer la légende des réseaux sociaux à partir de chaque élément du flux, en l'optimisant selon le style et les limites de caractères de chaque plateforme.
-
-Si vous préférez un contrôle manuel :
-
-- Désactivez **Générer le contenu avec l'IA**
-- Fournissez votre propre modèle dans le champ **Contenu personnalisé**
-- Utilisez le titre et le lien de l'élément du flux dans votre modèle
-
-## Validation du flux
-
-Avant l'enregistrement, cliquez sur **Tester** pour vérifier que Postzee peut lire votre flux RSS. La validation contrôle :
-
-- Que l'URL est accessible
-- Que le flux est au format RSS/Atom valide
-- Que les éléments contiennent les champs requis
-
-## Disponibilité selon le plan
-
-Autopost est disponible avec les plans **Team**, **Pro** et **Ultimate**.
+Allez dans **Paramètres** > **Auto Post (RSS)**.
 
 <Note>
-Autopost utilise votre quota mensuel de publications. Chaque élément publié à partir d'un flux compte comme une publication. Le contenu généré par l'IA consomme des crédits — voir [Crédits](/billing/credits) pour plus de détails.
+Auto Post est disponible avec les offres **Team**, **Pro** et **Ultimate**.
 </Note>
 
-## Désactiver ou supprimer un flux
+### Ajouter un flux
 
-Pour mettre en pause l'autoposting :
+1. Cliquez sur **Ajouter un Auto Post**.
+2. Renseignez :
+   - **Titre** : un nom pour le flux ;
+   - **URL du Flux RSS** : l'adresse du flux.
+3. Cliquez sur **Tester**. Postzee vérifie qu'il peut lire le flux. Vous ne pouvez enregistrer qu'après un test réussi.
+4. Choisissez les options :
 
-1. Ouvrez le flux dans **Paramètres** → **Autopost**
-2. Cliquez sur **Modifier** → désactivez l'option, ou cliquez sur **Supprimer** pour le retirer définitivement
+| Option | Choix |
+|--------|-------|
+| **Synchroniser le dernier post ?** | **Oui - Récupérer uniquement les nouveaux posts** (à partir de maintenant), ou **Non - Récupérer tous les posts** (y compris les éléments déjà présents dans le flux) |
+| **Quand publier ?** | **Au prochain créneau disponible** (utilise les horaires de publication des canaux) ou **Immédiatement** |
+| **Générer le contenu automatiquement ?** | **Oui** : l'IA rédige le post à partir de l'élément du flux. **Non - Utiliser un contenu personnalisé** : vous rédigez le **Contenu du Post** |
+| **Générer une image ?** | **Oui** crée une image pour le post, **Non** publie sans image |
+| **Canaux** | **Tous les canaux** ou les canaux spécifiques sur lesquels publier |
 
-Les publications déjà dans la file d'attente sont tout de même diffusées, mais aucun nouvel élément ne sera détecté après la désactivation.
+5. Cliquez sur **Enregistrer**.
+
+### Gérer les flux
+
+La liste **Flux** affiche chaque flux avec son statut (**Actif** ou **Inactif**), le prochain créneau libre, et indique s'il utilise un texte IA ou un texte fixe et s'il crée des images.
+
+- Désactivez un flux pour le mettre en pause sans perdre sa configuration, et réactivez-le pour reprendre.
+- Utilisez **Modifier** pour le changer, ou **Supprimer** pour le retirer.
+
+Les posts créés par Auto Post apparaissent dans le Calendrier comme n'importe quel autre post et comptent dans les posts par mois de votre offre.
+
+## Signatures de publication
+
+Une signature est un texte type que vous réutilisez dans vos posts, comme vos hashtags, un appel à l'action ou une invitation vers votre lien en bio.
+
+Allez dans **Paramètres** > **Signatures de publication**. Les signatures sont disponibles dans toutes les offres payantes.
+
+1. Cliquez sur **Ajouter une Signature**.
+2. Rédigez le **Contenu**.
+3. Activez **Ajouter automatiquement aux publications** si cette signature doit être ajoutée aux nouveaux posts. Une seule signature peut être ajoutée automatiquement : l'activer pour l'une la désactive pour les autres.
+4. Cliquez sur **Enregistrer**.
+
+La liste affiche chaque signature avec **Ajout auto** ou **Manuelle** et sa longueur. Utilisez **Modifier** ou **Supprimer** pour la changer.
 
 <CardGroup cols={2}>
-  <Card title="Vue d'ensemble des canaux" icon="share-nodes" href="/channels/overview">
-    Connectez des canaux pour l'autoposting.
+  <Card title="Vue d'ensemble des canaux" icon="share-nodes" href="/fr/channels/overview">
+    Définissez les horaires de publication de vos canaux.
   </Card>
-  <Card title="Vue d'ensemble du calendrier" icon="calendar" href="/calendar/overview">
-    Visualisez le contenu autoposté sur votre calendrier.
+  <Card title="Vue d'ensemble du calendrier" icon="calendar" href="/fr/calendar/overview">
+    Retrouvez les posts créés à partir de vos flux.
   </Card>
 </CardGroup>
