@@ -1,118 +1,109 @@
 ---
-title: Modelos de Imagem
-description: "Lista completa de 15+ modelos de IA para imagens no Postzee: GPT Image 2, Recraft V4 Pro, Nano Banana, Ideogram V3, FLUX Pro e mais. Compare qualidade, velocidade e preço."
+title: Modelos de imagem
+description: "Os modelos de imagem com IA disponíveis no Postzee: GPT Image 2 e 2.5, Nano Banana, Seedream 5.5, FLUX, Recraft e Ideogram V3. Compare no que cada um se destaca."
 icon: image
 ---
 
-O Postzee oferece **16 modelos de imagem com IA** em multiplas familias, cada um otimizado para diferentes casos de uso — fotorrealismo, design, renderizacao de texto, arte vetorial e mais.
-
-## Familia Nano Banana
-
-Construido sobre a base Gemini do Google. Excelente para imagens fotorrealistas rapidas e de alta qualidade.
-
-| Modelo | Descricao | Imagens de referencia | Custo em creditos |
-|--------|-----------|:---:|-------------------|
-| **Nano Banana** | Geracao de imagens rapida e de uso geral. Bom equilibrio entre velocidade e qualidade. | Sim | ~78 creditos |
-| **Nano Banana 2** | Powered by Gemini 3.1 Flash. Melhor custo-beneficio — rapido e versatil. | Sim | ~160 creditos |
-| **Nano Banana Pro** | Powered by Gemini 3 Pro. Qualidade fotorrealista premium com aderencia precisa ao prompt. | Sim | ~300 creditos |
-
-**Ideal para:** Retratos fotorrealistas, fotos de produtos, fotografia lifestyle, consistencia de personagens.
-
-## Familia GPT Image
-
-Modelos de geracao de imagem da OpenAI. Multiplos niveis de qualidade, do economico ao estado da arte.
-
-| Modelo | Descricao | Imagens de referencia | Custo em creditos |
-|--------|-----------|:---:|-------------------|
-| **GPT Image 2** | Ultima geracao. Imagens criativas e narrativas. 3 niveis de qualidade (Low, Medium, High). | Sim | ~20-440 creditos |
-| **GPT Image 1.5** | Qualidade estado da arte. Otimo equilibrio entre criatividade e precisao. | Sim | ~68-100 creditos |
-| **GPT Image 1** | Geracao de alta qualidade para uso geral. | Sim | ~84-126 creditos |
-| **GPT Image Mini** | Rapido e acessivel. Melhor para iteracoes rapidas e rascunhos. | Sim | ~22-32 creditos |
-
-**Ideal para:** Ilustracoes criativas, cenas narrativas, arte conceitual, rascunhos rapidos (Mini).
-
-### Niveis de qualidade do GPT Image 2
-
-O GPT Image 2 permite escolher entre tres niveis de qualidade que afetam tanto a qualidade da saida quanto o custo em creditos:
-
-| Qualidade | Quadrado (1:1) | Retrato/Paisagem |
-|-----------|---------------|-----------------|
-| **Low** | ~20 creditos | ~20 creditos |
-| **Medium** | ~120 creditos | ~100 creditos |
-| **High** | ~440 creditos | ~340 creditos |
-
-## Familia FLUX
-
-Modelos fotorrealistas de alta qualidade com diferentes capacidades de velocidade e resolucao.
-
-| Modelo | Descricao | Imagens de referencia | Custo em creditos |
-|--------|-----------|:---:|-------------------|
-| **FLUX.2 Pro** | Ultima geracao. Fotorrealismo com suporte a imagem de referencia (via prompt). | Sim | ~60-90 creditos |
-| **FLUX 1.1 Pro** | Geracao de imagem rapida e consistente. Otimo para producao em lote. | Nao | ~80-160 creditos |
-| **FLUX 1.1 Ultra** | Saida em alta resolucao ate 2K (4 megapixels). Suporte a condicionamento de imagem. | Sim | ~120 creditos |
-
-**Ideal para:** Cenas fotorrealistas, fotografia de produtos, impressoes em alta resolucao (Ultra).
+O Postzee oferece **13 modelos de imagem com IA** de diversas famílias. Cada um tem seus pontos fortes: fotorrealismo, texto dentro das imagens, design e arte vetorial ou alta resolução. Todos funcionam a partir de um prompt de texto; a maioria também aceita imagens de referência para editar uma foto ou manter um produto ou personagem consistente.
 
 <Note>
-Os custos dos modelos FLUX variam por proporcao de aspecto. Imagens quadradas (1:1) sao mais baratas que formatos retrato ou paisagem porque usam menos megapixels.
+O custo exato em créditos de cada geração aparece no botão **Gerar** antes de você confirmar. Os custos dependem do modelo, da opção de qualidade, da proporção e do número de imagens de referência. Veja [Preços](/pt-BR/ai-models/pricing).
 </Note>
 
-## Familia Recraft
+## Visão geral
 
-Modelos focados em design, otimizados para logos, icones, arte vetorial e trabalho de design profissional. Suportam saida tanto em raster (PNG) quanto em vetor (SVG).
+| Modelo | ID | Ideal para | Imagens de referência | Custo relativo |
+|--------|----|------------|:---:|----------------|
+| **Nano Banana** | `nano-banana` | Fotorrealismo rápido e econômico, além de prévias | Sim | Baixo |
+| **Nano Banana 2** | `nano-banana-2` | Fotos realistas, lifestyle e fotos de produto | Sim | Médio |
+| **Nano Banana 2.1** | `nano-banana-2.1` | Edição de fotos com referências, personagens consistentes | Sim (até 8) | Baixo |
+| **Nano Banana Pro** | `nano-banana-pro` | Fotorrealismo premium e fotografia editorial | Sim | Médio |
+| **GPT Image 2** | `gpt-image-2` | Texto e elementos visuais combinados, composição confiável | Sim | Muito baixo a alto, conforme a qualidade |
+| **GPT Image 2.5** | `gpt-image-2.5` | Texto dentro das imagens, versão final para publicação | Sim (até 8) | Muito baixo a médio, conforme a qualidade |
+| **Seedream 5.5** | `seedream-5.5` | Fotos e pôsteres em alta resolução (2K) | Sim (até 8) | Baixo |
+| **FLUX.2 [pro]** | `flux-2-pro` | Fotorrealismo rápido | Sim | Baixo |
+| **FLUX 1.1 Ultra** | `flux-1.1-ultra` | Alta resolução, imagens prontas para impressão | Sim | Baixo |
+| **Ideogram V3** | `ideogram-v3` | Texto legível: pôsteres, carrosséis e infográficos | Sim | Baixo a médio, conforme a velocidade |
+| **Recraft V3** | `recraft-v3` | Ilustrações com mais de 70 estilos predefinidos | Uma imagem | Baixo |
+| **Recraft V4** | `recraft-v4` | Ilustração e design modernos, saída em SVG | Não | Baixo |
+| **Recraft V4 Pro** | `recraft-v4-pro` | Design de nível de agência e ativos de marca, saída em SVG | Não | Alto |
 
-| Modelo | Descricao | Imagens de referencia | Custo em creditos |
-|--------|-----------|:---:|-------------------|
-| **Recraft V4** | Logos, icones, ilustracoes vetoriais e assets de design. | Nao | ~80 creditos (raster) / ~160 creditos (vetor) |
-| **Recraft V4 Pro** | Qualidade de design premium. Melhores resultados para assets de marca profissionais. | Nao | ~500 creditos (raster) / ~600 creditos (vetor) |
-| **Recraft V3** | Design com mais de 70 presets de estilo. #1 em benchmarks no lancamento. | Nao | ~80 creditos (raster) / ~160 creditos (vetor) |
+## Família Nano Banana
 
-**Ideal para:** Logos, icones de marca, icones de aplicativos, infograficos, ilustracoes vetoriais, design flat.
+Modelos de imagem do Google. Excelentes para pessoas, produtos e cenas de lifestyle fotorrealistas e para editar uma foto existente com referências. Não são a melhor escolha para textos longos dentro da imagem.
 
-<Note>
-Os modelos Recraft suportam saida tanto em **raster** (PNG) quanto em **vetor** (SVG). A saida vetorial custa aproximadamente 2x mais, mas produz graficos escalaveis perfeitos para logos e assets de marca.
-</Note>
+- **Nano Banana**: a opção mais barata, boa para rascunhos e prévias.
+- **Nano Banana 2**: a escolha do dia a dia para fotos realistas.
+- **Nano Banana 2.1**: forte na edição com até 8 imagens de referência; cada referência adiciona um pequeno custo.
+- **Nano Banana Pro**: a maior qualidade da família.
 
-## Familia Ideogram
+## Família GPT Image
 
-Especializado em renderizar texto legivel dentro de imagens — ideal para graficos de redes sociais, posters e banners.
+Modelos de imagem da OpenAI, bons em seguir instruções detalhadas e em posicionar texto e objetos com precisão. Os dois modelos têm três níveis de qualidade: **Low**, **Medium** e **High**. A qualidade muda bastante o preço, então use Low ou Medium para testes e High para a imagem final.
 
-| Modelo | Descricao | Imagens de referencia | Custo em creditos |
-|--------|-----------|:---:|-------------------|
-| **Ideogram V3** | Renderizacao de texto, suporte a prompt negativo, mais de 50 presets de estilo. 3 niveis de qualidade (Turbo, Balanced, Quality). | Sim | ~60-180 creditos |
-| **Ideogram V2** | Uso geral com boa renderizacao de texto. | Nao | ~160 creditos |
+- **GPT Image 2**: versátil, de rascunhos baratíssimos (Low) a composições detalhadas (High).
+- **GPT Image 2.5**: a versão mais recente, com renderização de texto melhor e até 8 referências.
 
-**Ideal para:** Graficos de redes sociais com texto, posters, banners, materiais promocionais, designs tipograficos.
+## Seedream 5.5
 
-### Niveis de qualidade do Ideogram V3
+Modelo da ByteDance. Gera imagens grandes em 2K, boas para pôsteres e fotos detalhadas, e aceita até 8 imagens de referência.
 
-| Nivel | Velocidade | Qualidade | Custo em creditos |
-|-------|-----------|-----------|-------------------|
-| **Turbo** | Mais rapido | Bom | ~60 creditos |
-| **Balanced** | Medio | Melhor | ~120 creditos |
-| **Quality** | Mais lento | Melhor de todos | ~180 creditos |
+## Família FLUX
 
-## Comparativo de recursos
+- **FLUX.2 [pro]**: geração rápida e fotorrealista. Você pode se referir às imagens de referência dentro do prompt.
+- **FLUX 1.1 Ultra**: saída em alta resolução (até cerca de 4 megapixels) com condicionamento por imagem, ótima para impressão.
 
-| Recurso | Nano Banana | GPT Image | FLUX | Recraft | Ideogram |
-|---------|:---:|:---:|:---:|:---:|:---:|
-| **Fotorrealismo** | Excelente | Bom | Excelente | — | Bom |
-| **Texto em imagens** | — | Razoavel | — | — | Excelente |
-| **Saida vetorial** | — | — | — | Sim | — |
-| **Imagens de referencia** | Sim | Sim | Parcial | — | Apenas V3 |
-| **Prompt negativo** | — | — | — | — | Apenas V3 |
-| **Presets de estilo** | — | — | — | 70+ | 50+ |
-| **Opcao economica** | Nano Banana | Mini (~22) | — | — | Turbo (~60) |
+## Ideogram V3
 
-<Note>
-Todos os modelos suportam geracao de Texto para Imagem. Modelos marcados com "Imagens de referencia: Sim" tambem suportam o modo Imagem para Imagem, onde voce fornece uma imagem de origem e descreve as mudancas desejadas.
-</Note>
+O especialista em **texto dentro de imagens**: artes para redes sociais, pôsteres, banners e slides de carrossel. Três níveis de velocidade mudam a qualidade e o preço: **Turbo** (o mais barato), **Balanced** e **Quality**. Suporta prompts negativos e estilos predefinidos.
+
+## Família Recraft
+
+Modelos focados em design, para ilustrações, ícones, logotipos e ativos de marca.
+
+- **Recraft V3**: mais de 70 estilos predefinidos e uma paleta de cores; aceita uma imagem de referência.
+- **Recraft V4**: ilustração e design modernos, em formato raster ou **vetorial (SVG)**.
+- **Recraft V4 Pro**: qualidade premium para sistemas de marca, em formato raster ou vetorial.
+
+<Tip>
+A saída vetorial (SVG) custa mais que a raster, mas escala para qualquer tamanho: ideal para logotipos e ícones.
+</Tip>
+
+## Proporções
+
+Todos os modelos suportam pelo menos `1:1`, `4:5`, `5:4`, `4:3`, `3:4`, `16:9` e `9:16`. Alguns também suportam `3:2`, `2:3` e `21:9` (Nano Banana 2.1, FLUX 1.1 Ultra, GPT Image 2.5). O FLUX 1.1 Ultra não oferece `4:5` nem `5:4`.
+
+| Proporção | Uso típico |
+|-----------|------------|
+| `4:5` | Feed do Instagram e do LinkedIn, carrosséis |
+| `1:1` | Posts quadrados no Facebook, LinkedIn, Threads e Bluesky |
+| `9:16` | Stories, Reels, TikTok, Shorts |
+| `16:9` | Miniaturas do YouTube, X, posts em formato paisagem |
+| `2:3` | Pinterest |
+
+## Personagens consistentes
+
+Para manter a mesma pessoa em várias imagens, crie um [Avatar Digital](/pt-BR/zee-studio/avatars) e use-o com um modelo que aceite imagens de referência.
+
+## Modelos desativados
+
+Estes modelos foram removidos do Postzee. As requisições que os usam são recusadas com um erro de "não está mais disponível". Escolha a alternativa sugerida:
+
+| Modelo desativado | Use no lugar |
+|-------------------|--------------|
+| GPT Image 1, GPT Image 1.5, GPT Image Mini | GPT Image 2 ou GPT Image 2.5 |
+| FLUX 1.1 [pro] | FLUX.2 [pro] |
+| Ideogram V2 | Ideogram V3 |
+
+## Usando os modelos pela API
+
+Use o ID da tabela como `model` em [Gerar imagem](/pt-BR/api-reference/media). `GET /public/v1/image-models` sempre retorna a lista atual.
 
 <CardGroup cols={2}>
-  <Card title="Modelos de Video" icon="video" href="/ai-models/video-models">
-    Navegue por todos os modelos de geracao de video disponiveis.
+  <Card title="Modelos de vídeo" icon="video" href="/pt-BR/ai-models/video-models">
+    Veja os modelos de geração de vídeo.
   </Card>
-  <Card title="Precos" icon="tag" href="/ai-models/pricing">
-    Referencia completa de custo em creditos para todos os modelos.
+  <Card title="Preços" icon="tag" href="/pt-BR/ai-models/pricing">
+    Como os custos em créditos são calculados.
   </Card>
 </CardGroup>

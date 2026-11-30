@@ -1,85 +1,156 @@
 ---
 title: Autenticação
+description: "Autentique-se na API REST pública do Postzee com uma chave de API, teste sua conexão e entenda as respostas de erro."
 icon: lock
 ---
 
-A API pública do Postzee usa **autenticação por chave de API**. Todos os endpoints requerem uma chave de API válida enviada no header `Authorization`.
+A API pública do Postzee usa **autenticação por chave de API**. Todo endpoint exige uma chave de API válida no cabeçalho `Authorization`.
 
-## URL Base
+## URL base
 
 ```
 https://api.postzee.app/public/v1
 ```
 
-## Autenticação
+Todos os caminhos desta referência são relativos a essa URL base. Requisições e respostas usam JSON, exceto os uploads de arquivos (`multipart/form-data`).
 
-Inclua sua chave de API no header `Authorization` de cada requisição:
+## Enviando sua chave de API
 
-```bash
-curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/credits
-```
-
-<Warning>
-**Não** use o prefixo `Bearer`. Envie a chave de API diretamente como valor do header.
-</Warning>
-
-## Criando uma chave de API
-
-1. Faça login no [Postzee](https://postzee.app)
-2. Abra o painel da conta (clique no seu avatar no canto superior direito)
-3. Vá em **Configurações** → aba **API**
-4. Clique em **Criar Chave de API**
-5. Copie a chave imediatamente — ela será exibida apenas uma vez
-
-## Requisitos
-
-- Um **plano pago** (Standard ou superior) — o plano Free não inclui acesso à API
-- Uma **assinatura ativa** — assinaturas expiradas não podem usar a API
-- A conta **não deve estar bloqueada**
-
-## Respostas de erro
-
-| Status | Significado |
-|--------|------------|
-| `401` | Chave de API ausente ou inválida |
-| `401` | Sem assinatura ativa |
-| `403` | Conta bloqueada |
-| `429` | Limite de taxa excedido |
-
-Todas as respostas de erro seguem este formato:
-
-```json
-{
-  "statusCode": 401,
-  "message": "Unauthorized"
-}
-```
-
-## Testando sua conexão
-
-Use o endpoint de health check para verificar se sua chave de API funciona:
+Coloque a chave de API diretamente no cabeçalho `Authorization` de cada requisição:
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/is-connected
 ```
 
-**Resposta de sucesso:**
+<Warning>
+**Não** adicione o prefixo `Bearer`. Envie a chave de API como o valor completo do cabeçalho. Os tokens criados por "Conectar ao Claude" funcionam apenas com o servidor MCP, não com esta API.
+</Warning>
+
+## Obtendo uma chave de API
+
+1. Faça login no [Postzee](https://postzee.app)
+2. Abra o painel da conta (clique no seu avatar, no canto superior direito)
+3. Acesse **Configurações** → **API**
+4. Crie uma chave e copie-a na hora: ela é exibida apenas uma vez
+
+Veja [Chaves de API](/pt-BR/settings/api-keys) para conhecer permissões, rotação e boas práticas.
+
+## Requisitos
+
+- Um **plano pago** (Standard ou superior). O plano Free não inclui acesso à API.
+- Uma **assinatura ativa**.
+- Uma conta que **não esteja bloqueada**.
+
+A chave pertence ao seu Time: tudo o que você cria pela API (posts, mídias, avatares) pertence ao Time, e as gerações de IA usam o saldo de créditos do Time.
+
+## Testando sua conexão
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/is-connected
+```
+
 ```json
 {
   "connected": true
 }
 ```
 
+## Exemplos de código
+
+<CodeGroup>
+
+```bash curl
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/channels
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/channels', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+if (!response.ok) {
+  throw new Error(`Postzee API error ${response.status}: ${await response.text()}`);
+}
+const channels = await response.json();
+console.log(channels);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/channels",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</CodeGroup>
+
+## Erros
+
+A API usa códigos de status HTTP padrão. Verifique sempre o código de status primeiro; o corpo da resposta traz os detalhes.
+
+| Status | Quando acontece |
+|--------|-----------------|
+| `400` | Requisição inválida: um campo falhou na validação, um modelo não está disponível, os parâmetros não são compatíveis com o modelo ou o Time não tem créditos suficientes (`code: "INSUFFICIENT_CREDITS"`) |
+| `401` | Chave de API ausente (`No API Key found`), chave inválida (`Invalid API key`) ou sem assinatura (`No subscription found`) |
+| `402` | Seu plano não permite a ação (por exemplo, o limite mensal de posts do plano foi atingido) |
+| `403` | A conta está bloqueada ou o recurso não está habilitado para sua conta |
+| `404` | O recurso não existe ou não pertence ao seu Time |
+| `413` | Seu limite de armazenamento está cheio (uploads) |
+| `429` | Limite de requisições excedido. Veja [Limites de requisições](/pt-BR/api-reference/rate-limits) |
+| `5xx` | Erro temporário do servidor. Tente novamente com backoff exponencial |
+
+O corpo do erro pode ter alguns formatos, dependendo de onde a requisição foi rejeitada:
+
+```json
+{
+  "statusCode": 400,
+  "message": ["prompt must be longer than or equal to 5 characters"],
+  "error": "Bad Request"
+}
+```
+
+```json
+{
+  "code": "INSUFFICIENT_CREDITS",
+  "message": "Insufficient credits for this operation",
+  "detail": "..."
+}
+```
+
+```json
+{
+  "statusCode": 400,
+  "code": "GEN_DURATION_INVALID",
+  "params": { "value": "5", "model": "Veo 3.1", "allowed": "4, 6, 8" },
+  "message": "Invalid Veo duration: 5. Use 4, 6 or 8 seconds."
+}
+```
+
+```json
+{
+  "msg": "Invalid API key"
+}
+```
+
+<Tip>
+Quando o corpo da resposta tiver um campo `code`, use-o no seu código para decidir o que fazer, em vez do texto de `message`, que pode mudar.
+</Tip>
+
 ## Endpoints disponíveis
 
-| Grupo | Endpoints |
-|-------|-----------|
-| [Posts](/api-reference/posts) | Criar, listar, excluir posts |
-| [Canais](/api-reference/channels) | Listar canais conectados |
-| [Mídia](/api-reference/media) | Gerar imagens, vídeos, fazer upload de arquivos |
-| [Créditos](/api-reference/credits) | Verificar saldo, aprimorar prompts |
-| [Jobs](/api-reference/jobs) | Consultar tarefas de geração assíncronas |
-
-Consulte [Limites de Taxa](/api-reference/rate-limits) para os limites de requisição por endpoint.
+| Grupo | O que cobre |
+|-------|-------------|
+| [Posts](/pt-BR/api-reference/posts) | Criar, agendar, publicar, listar, acompanhar e excluir posts |
+| [Canais](/pt-BR/api-reference/channels) | Listar os canais sociais conectados e os clientes |
+| [Mídia](/pt-BR/api-reference/media) | Enviar arquivos, gerar imagens e vídeos com IA, listar modelos e vídeos HeyGen |
+| [Avatares](/pt-BR/api-reference/avatars) | Criar e gerenciar Avatares Digitais para personagens consistentes |
+| [Créditos](/pt-BR/api-reference/credits) | Consultar o saldo de créditos e otimizar prompts |
+| [Jobs](/pt-BR/api-reference/jobs) | Consultar jobs de geração assíncronos |

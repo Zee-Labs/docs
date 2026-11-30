@@ -1,160 +1,85 @@
 ---
 title: AI Models Pricing
-description: "Transparent AI pricing for all Postzee models. $1 = 1,000 credits. Images from 20 credits, videos from 200 credits. Pay only for what you generate."
+description: "How Postzee charges AI generations in credits: 1 USD = 1,000 credits, what changes the price of images and videos, and where to see the exact cost before you generate."
 icon: tag
 ---
 
-Complete credit cost reference for all AI models in Postzee. All prices are shown in **credits** (1,000 credits = $1 USD).
+Every AI generation in Postzee is paid in **credits**. You see the exact cost before you generate, and you are only charged for what you generate.
 
-<Note>
-The exact credit cost for each generation is always shown on the **Generate** button before you confirm. Costs shown here are base values — actual costs may vary slightly by aspect ratio and quality settings.
-</Note>
+## The basics
 
-## How pricing works
+- **1 USD = 1,000 credits.**
+- The exact cost of a generation is shown on the **Generate** button before you confirm.
+- Credits are charged when the generation starts. If your balance is too low, the generation does not start and nothing is charged.
+- Prices follow the cost of each AI provider, so they can change when a provider changes its prices. That is why this page explains how prices work instead of listing fixed numbers.
 
-- **$1 USD = 1,000 credits**
-- Credits are deducted when you click **Generate**
-- The **Prompt Optimizer** is always free (0 credits)
-- Costs vary by model, resolution, quality, and duration (for videos)
+## What changes the price
 
-## Image model pricing
+### Images
 
-### Nano Banana family
+| Factor | How it affects the cost |
+|--------|-------------------------|
+| **Model** | Each model has its own price. See the relative cost in [Image Models](/ai-models/image-models) |
+| **Quality or speed** | GPT Image 2 and 2.5 (Low, Medium, High) and Ideogram V3 (Turbo, Balanced, Quality): higher settings cost more |
+| **Aspect ratio** | On some models (GPT Image, FLUX.2 [pro]), portrait and landscape images cost more than square ones |
+| **Output format** | Recraft vector (SVG) output costs more than raster |
+| **Reference images** | On GPT Image 2, GPT Image 2.5, Seedream 5.5 and Nano Banana 2.1, extra reference images add a small cost each |
+| **Number of images** | Each image of a batch is charged |
 
-| Model | Square (1:1) | Portrait/Landscape |
-|-------|-------------|-------------------|
-| **Nano Banana** | ~78 credits | ~78 credits |
-| **Nano Banana 2** | ~160 credits | ~160 credits |
-| **Nano Banana Pro** | ~300 credits | ~300 credits |
+### Videos
 
-### GPT Image family
+| Factor | How it affects the cost |
+|--------|-------------------------|
+| **Model** | Each model has its own price per second. See the relative cost in [Video Models](/ai-models/video-models) |
+| **Duration** | Video is charged per second: a 10-second video costs about twice a 5-second one |
+| **Resolution** | Higher resolutions cost more per second (for example 1080p or 4K compared with 720p) |
+| **Audio** | On Veo 3.1, Kling 3.0 Pro, Kling O3 Standard and PixVerse V6, turning on audio raises the price. On other models audio is included or not available |
 
-**GPT Image 2** (3 quality tiers):
+### Other AI features
 
-| Quality | Square (1:1) | Portrait/Landscape |
-|---------|-------------|-------------------|
-| Low | ~20 credits | ~20 credits |
-| Medium | ~120 credits | ~100 credits |
-| High | ~440 credits | ~340 credits |
+| Feature | Cost |
+|---------|------|
+| **Digital Avatars** | Charged per generated angle (6 images, plus 1 with a tattoo). The total is shown before you create it. Creating an avatar from your own photos as they are is free |
+| **HeyGen avatar videos** | Billed by HeyGen on your HeyGen account, not in Postzee credits |
 
-**GPT Image 1.5 / 1 / Mini:**
+## Where to see the exact cost
 
-| Model | Square (1:1) | Portrait/Landscape |
-|-------|-------------|-------------------|
-| GPT Image 1.5 | ~68 credits | ~100 credits |
-| GPT Image 1 | ~84 credits | ~126 credits |
-| GPT Image Mini | ~22 credits | ~32 credits |
-
-### FLUX family
-
-| Model | Square (1:1) | Portrait/Landscape |
-|-------|-------------|-------------------|
-| **FLUX.2 Pro** | ~60 credits | ~90 credits |
-| **FLUX 1.1 Pro** | ~80 credits | ~160 credits |
-| **FLUX 1.1 Ultra** | ~120 credits | ~120 credits (fixed) |
-
-### Recraft family
-
-| Model | Raster (PNG) | Vector (SVG) |
-|-------|-------------|-------------|
-| **Recraft V4** | ~80 credits | ~160 credits |
-| **Recraft V4 Pro** | ~500 credits | ~600 credits |
-| **Recraft V3** | ~80 credits | ~160 credits |
-
-### Ideogram family
-
-**Ideogram V3** (3 rendering speed tiers):
-
-| Tier | Credit cost |
-|------|-------------|
-| Turbo (fastest) | ~60 credits |
-| Balanced | ~120 credits |
-| Quality (best) | ~180 credits |
-
-**Ideogram V2:** ~160 credits (fixed)
-
----
-
-## Video model pricing
-
-### Sora 2 — flat per-video pricing
-
-| Model | 10 seconds | 15 seconds |
-|-------|-----------|-----------|
-| **Sora 2** | ~300 credits | ~350 credits |
-| **Sora 2 Pro (720p)** | ~1,500 credits | ~2,700 credits |
-| **Sora 2 Pro (1080p)** | ~3,300 credits | ~6,300 credits |
-
-Sora 2 Image-to-Video uses the same pricing as Text-to-Video.
-
-**Additional features:**
-| Feature | Credit cost |
-|---------|-------------|
-| Watermark removal | ~100 credits |
-| Storyboard (720p, 10s) | ~1,500 credits |
-| Storyboard (720p, 15-25s) | ~2,700 credits |
-
-### Veo 3.1 — per-second pricing
-
-#### Veo 3.1 Fast (credits per second)
-
-| Resolution | Without audio | With audio |
-|------------|--------------|------------|
-| 720p / 1080p | 200 credits/s | 300 credits/s |
-| 4K | 600 credits/s | 700 credits/s |
-
-#### Veo 3.1 Standard (credits per second)
-
-| Resolution | Without audio | With audio |
-|------------|--------------|------------|
-| 720p / 1080p | 400 credits/s | 800 credits/s |
-| 4K | 800 credits/s | 1,200 credits/s |
-
-#### Quick reference (Veo 3.1 Fast, 720p, no audio)
-
-| Duration | Credits |
-|----------|---------|
-| 4 seconds | ~800 |
-| 6 seconds | ~1,200 |
-| 8 seconds | ~1,600 |
-
-### Other video models
-
-Kling, Luma Ray, Seedance, Wan, PixVerse, Vidu, MiniMax, and Hunyuan models use dynamic pricing based on duration and settings. The exact cost is always displayed on the **Generate** button before you confirm.
-
----
+- **In the app**: the **Generate** button always shows the cost of the current settings.
+- **Digital Avatars**: the creation screen shows the total, and the API offers [an estimate endpoint](/api-reference/avatars#estimate-the-cost).
+- **MCP and AI assistants**: the [MCP server](/integrations/mcp/overview) has a cost estimate tool to check prices before generating.
+- **Your balance**: see it in the app or with [Get credit balance](/api-reference/credits#get-credit-balance).
 
 ## Free features
 
-These features are always free and never consume credits:
+These never use credits:
 
 | Feature | Cost |
 |---------|------|
 | **Prompt Optimizer** | Free |
 | **Voice input** | Free |
-| **Browsing Explore gallery** | Free |
+| **Browsing the Explore gallery** | Free |
 | **Uploading media** | Free |
-| **Scheduling and publishing posts** | Free (uses plan, not credits) |
+| **Scheduling and publishing posts** | Free (included in your plan) |
 
 ## Monthly plan credits
 
-Paid plans include a monthly credit allocation that resets each billing cycle:
+Paid plans include credits that reset every billing cycle:
 
 | Plan | Monthly credits |
 |------|----------------|
 | Free | 0 |
-| Standard ($27/mo) | 2,000 |
-| Team ($37/mo) | 3,000 |
-| Pro ($47/mo) | 5,000 |
-| Ultimate ($97/mo) | 10,000 |
+| Standard | 2,000 |
+| Team | 3,000 |
+| Pro | 5,000 |
+| Ultimate | 10,000 |
 
-Need more? [Purchase additional credits](/billing/purchasing-credits) — they never expire.
+Plan credits reset each month. Credits you buy never expire, even if you cancel your plan. [Purchase additional credits](/billing/purchasing-credits) or compare [plans](/billing/plans).
 
 <CardGroup cols={2}>
   <Card title="Image Models" icon="image" href="/ai-models/image-models">
-    Detailed guide to all image models and their capabilities.
+    All image models and their strengths.
   </Card>
   <Card title="Video Models" icon="video" href="/ai-models/video-models">
-    Detailed guide to all video models and their capabilities.
+    All video models, durations and resolutions.
   </Card>
 </CardGroup>

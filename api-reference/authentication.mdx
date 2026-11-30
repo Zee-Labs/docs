@@ -1,9 +1,10 @@
 ---
 title: Authentication
+description: "Authenticate to the Postzee public REST API with an API key, check your connection and understand error responses."
 icon: lock
 ---
 
-The Postzee public API uses **API key authentication**. All endpoints require a valid API key sent in the `Authorization` header.
+The Postzee public API uses **API key authentication**. Every endpoint requires a valid API key in the `Authorization` header.
 
 ## Base URL
 
@@ -11,75 +12,145 @@ The Postzee public API uses **API key authentication**. All endpoints require a 
 https://api.postzee.app/public/v1
 ```
 
-## Authentication
+All paths in this reference are relative to this base URL. Requests and responses use JSON, except file uploads (`multipart/form-data`).
 
-Include your API key in the `Authorization` header of every request:
+## Sending your API key
 
-```bash
-curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/credits
-```
-
-<Warning>
-Do **not** use the `Bearer` prefix. Send the API key directly as the header value.
-</Warning>
-
-## Creating an API key
-
-1. Log in to [Postzee](https://postzee.app)
-2. Open the account drawer (click your avatar in the top-right)
-3. Go to **Settings** → **API** tab
-4. Click **Create API Key**
-5. Copy the key immediately — it will only be shown once
-
-## Requirements
-
-- A **paid plan** (Standard or higher) — the Free plan does not include API access
-- An **active subscription** — expired subscriptions cannot use the API
-- Account must **not be blocked**
-
-## Error responses
-
-| Status | Meaning |
-|--------|---------|
-| `401` | Missing or invalid API key |
-| `401` | No active subscription |
-| `403` | Account blocked |
-| `429` | Rate limit exceeded |
-
-All error responses follow this format:
-
-```json
-{
-  "statusCode": 401,
-  "message": "Unauthorized"
-}
-```
-
-## Testing your connection
-
-Use the health check endpoint to verify your API key works:
+Put the API key directly in the `Authorization` header of every request:
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/is-connected
 ```
 
-**Success response:**
+<Warning>
+Do **not** add a `Bearer` prefix. Send the API key as the whole header value. Tokens created by "Connect to Claude" only work with the MCP server, not with this API.
+</Warning>
+
+## Getting an API key
+
+1. Log in to [Postzee](https://postzee.app)
+2. Open the account drawer (click your avatar in the top-right)
+3. Go to **Settings** → **API**
+4. Create a key and copy it right away: it is only shown once
+
+See [API Keys](/settings/api-keys) for roles, rotation and best practices.
+
+## Requirements
+
+- A **paid plan** (Standard or higher). The Free plan does not include API access.
+- An **active subscription**.
+- An account that is **not blocked**.
+
+The key belongs to your team: everything you create through the API (posts, media, avatars) is owned by the team, and AI generations use the team's credit balance.
+
+## Testing your connection
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/is-connected
+```
+
 ```json
 {
   "connected": true
 }
 ```
 
+## Code examples
+
+<CodeGroup>
+
+```bash curl
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/channels
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/channels', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+if (!response.ok) {
+  throw new Error(`Postzee API error ${response.status}: ${await response.text()}`);
+}
+const channels = await response.json();
+console.log(channels);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/channels",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</CodeGroup>
+
+## Errors
+
+The API uses standard HTTP status codes. Always check the status code first; the body gives details.
+
+| Status | When it happens |
+|--------|-----------------|
+| `400` | Invalid request: a field failed validation, a model is not available, the parameters are not supported by the model, or the team does not have enough credits (`code: "INSUFFICIENT_CREDITS"`) |
+| `401` | Missing API key (`No API Key found`), invalid key (`Invalid API key`) or no subscription (`No subscription found`) |
+| `402` | Your plan does not allow the action (for example, the monthly post limit of your plan was reached) |
+| `403` | The account is blocked, or the feature is not enabled for your account |
+| `404` | The resource does not exist or does not belong to your team |
+| `413` | Your storage limit is full (uploads) |
+| `429` | Rate limit exceeded. See [Rate Limits](/api-reference/rate-limits) |
+| `5xx` | Temporary server error. Retry with exponential backoff |
+
+Error bodies come in a few shapes depending on where the request was rejected:
+
+```json
+{
+  "statusCode": 400,
+  "message": ["prompt must be longer than or equal to 5 characters"],
+  "error": "Bad Request"
+}
+```
+
+```json
+{
+  "code": "INSUFFICIENT_CREDITS",
+  "message": "Insufficient credits for this operation",
+  "detail": "..."
+}
+```
+
+```json
+{
+  "statusCode": 400,
+  "code": "GEN_DURATION_INVALID",
+  "params": { "value": "5", "model": "Veo 3.1", "allowed": "4, 6, 8" },
+  "message": "Invalid Veo duration: 5. Use 4, 6 or 8 seconds."
+}
+```
+
+```json
+{
+  "msg": "Invalid API key"
+}
+```
+
+<Tip>
+When a body has a `code` field, switch on it in your code rather than on the `message` text, which can change.
+</Tip>
+
 ## Available endpoints
 
-| Group | Endpoints |
-|-------|-----------|
-| [Posts](/api-reference/posts) | Create, list, delete posts |
-| [Channels](/api-reference/channels) | List connected channels |
-| [Media](/api-reference/media) | Generate images, videos, upload files |
-| [Credits](/api-reference/credits) | Check balance, enhance prompts |
-| [Jobs](/api-reference/jobs) | Poll async generation tasks |
-
-See [Rate Limits](/api-reference/rate-limits) for request limits per endpoint.
+| Group | What it covers |
+|-------|----------------|
+| [Posts](/api-reference/posts) | Create, schedule, publish, list, track and delete posts |
+| [Channels](/api-reference/channels) | List connected social channels and customers |
+| [Media](/api-reference/media) | Upload files, generate AI images and videos, list models, HeyGen videos |
+| [Avatars](/api-reference/avatars) | Create and manage Digital Avatars for consistent characters |
+| [Credits](/api-reference/credits) | Check the credit balance and enhance prompts |
+| [Jobs](/api-reference/jobs) | Poll asynchronous generation jobs |

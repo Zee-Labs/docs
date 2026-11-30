@@ -1,9 +1,107 @@
 ---
 title: Mídia
+description: "Envie arquivos e gere imagens e vídeos com IA pela API do Postzee: limites de upload, geração de imagem e vídeo, listas de modelos e vídeos com avatares HeyGen."
 icon: image
 ---
 
-Gere imagens e vídeos com IA, e faça upload de arquivos para sua biblioteca de mídia.
+Envie seus próprios arquivos ou gere imagens e vídeos com IA. Tudo vai para a biblioteca de mídia do seu Time e pode ser anexado a posts.
+
+## Enviar arquivo
+
+```
+POST /public/v1/upload
+```
+
+Envia uma imagem ou um vídeo (`multipart/form-data`, campo `file`). O upload é gratuito e não consome créditos.
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/upload \
+  -H "Authorization: YOUR_API_KEY" \
+  -F "file=@/path/to/photo.jpg"
+```
+
+```javascript JavaScript
+import { readFile } from 'node:fs/promises';
+
+const form = new FormData();
+form.append('file', new Blob([await readFile('photo.jpg')], { type: 'image/jpeg' }), 'photo.jpg');
+
+const response = await fetch('https://api.postzee.app/public/v1/upload', {
+  method: 'POST',
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+  body: form,
+});
+console.log(await response.json());
+```
+
+```python Python
+import os
+import requests
+
+with open("photo.jpg", "rb") as file:
+    response = requests.post(
+        "https://api.postzee.app/public/v1/upload",
+        headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+        files={"file": ("photo.jpg", file, "image/jpeg")},
+        timeout=300,
+    )
+print(response.json())
+```
+
+</CodeGroup>
+
+### Arquivos aceitos
+
+| Tipo | Formatos | Tamanho máximo |
+|------|----------|----------------|
+| Imagem | JPG, PNG, WEBP, GIF | 25 MB |
+| Vídeo | MP4, MOV, WEBM | 500 MB |
+
+O formato é verificado pelo conteúdo do arquivo, não pelo nome. Um arquivo que não seja realmente de um desses formatos é recusado.
+
+### Resposta
+
+```json
+{
+  "id": "media-id",
+  "name": "photo.jpg",
+  "path": "https://cdn.postzee.app/uploads/photo.jpg",
+  "thumbnail": null,
+  "alt": null,
+  "type": "image",
+  "source": "upload",
+  "aiMetadata": null,
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "fileSize": 245120,
+  "width": 1080,
+  "height": 1350
+}
+```
+
+`source` indica a origem do arquivo: `upload` para os seus arquivos e `ai` para mídias geradas. Use `id` e `path` para [anexar o arquivo a um post](/pt-BR/api-reference/posts).
+
+### Erros
+
+| Status | Causa |
+|--------|-------|
+| `400` | Nenhum arquivo, formato não suportado (`error: "unsupported_type"`) ou arquivo grande demais (`error: "file_too_large"`, com `maxBytes`) |
+| `413` | O armazenamento do seu Time está cheio. Exclua arquivos ou faça upgrade do plano |
+
+---
+
+## Como funciona a geração com IA
+
+A geração de imagens e vídeos é **assíncrona**:
+
+1. Você envia uma requisição de geração. O Postzee valida os parâmetros, cobra os créditos e devolve um `jobId` imediatamente.
+2. Você consulta [Consultar status do job](/pt-BR/api-reference/jobs) até o status ser `success` (ou `complete`, no caso de lotes).
+3. O job concluído devolve a mídia (`id` e `path`), já salva na sua biblioteca de mídia.
+
+Os créditos são cobrados quando a requisição é aceita. Se não houver créditos suficientes, a requisição falha com `400` e `code: "INSUFFICIENT_CREDITS"`, e nada é cobrado. Veja [Preços](/pt-BR/ai-models/pricing) para entender como os custos são calculados e [Créditos](/pt-BR/api-reference/credits) para consultar o saldo.
+
+---
 
 ## Gerar imagem
 
@@ -11,46 +109,135 @@ Gere imagens e vídeos com IA, e faça upload de arquivos para sua biblioteca de
 POST /public/v1/generate-image
 ```
 
-Gere uma imagem com IA a partir de um prompt de texto. Esta é uma **operação assíncrona** — retorna um ID de job. Use o [endpoint de Jobs](/api-reference/jobs) para consultar a conclusão.
+<CodeGroup>
 
-**Limite de taxa:** 10 requisições por minuto.
-
-### Requisição
-
-```bash
-curl -X POST \
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/generate-image \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "nano-banana-pro",
-    "prompt": "A professional headshot of a confident woman in a modern office"
-  }' \
-  https://api.postzee.app/public/v1/generate-image
+    "model": "nano-banana-2",
+    "prompt": "A professional headshot of a confident woman in a modern office",
+    "aspectRatio": "4:5"
+  }'
 ```
 
-### Parâmetros
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/generate-image', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'gpt-image-2',
+    prompt: 'A flat-lay of a coffee cup and a notebook on a wooden desk',
+    aspectRatio: '1:1',
+    modelParams: { quality: 'medium' },
+  }),
+});
+const { jobId } = await response.json();
+console.log(jobId);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.postzee.app/public/v1/generate-image",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    json={
+        "model": "ideogram-v3",
+        "prompt": "A bold poster that says SUMMER SALE in large letters",
+        "aspectRatio": "4:5",
+        "modelParams": {"rendering_speed": "BALANCED"},
+    },
+    timeout=60,
+)
+print(response.json()["jobId"])
+```
+
+</CodeGroup>
+
+### Parâmetros do corpo
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |-----------|------|:---:|-----------|
-| `model` | string | Sim | ID do modelo (veja [Modelos de Imagem](/ai-models/image-models)) |
-| `prompt` | string | Sim | Descrição da imagem (5+ caracteres) |
-| `aspectRatio` | string | Não | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4` |
-| `imageUrls` | string[] | Não | URLs de imagens de referência para imagem-para-imagem (máx. 16) |
-| `modelParams` | object | Não | Parâmetros específicos do modelo (ex.: `quality`, `rendering_speed`) |
+| `model` | string | Sim | ID do modelo de imagem. Veja [Modelos de imagem](/pt-BR/ai-models/image-models) ou `GET /image-models` |
+| `prompt` | string | Sim | O que gerar (pelo menos 5 caracteres) |
+| `aspectRatio` | string | Não | Um entre `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4`, `21:9`, `3:2`, `2:3`, `9:21`. Cada modelo suporta um subconjunto; uma proporção não suportada retorna `400` com `code: "GEN_ASPECT_UNAVAILABLE"` |
+| `imageUrls` | string[] | Não | URLs públicas de imagens de referência, para os modelos que aceitam referências (até 8, menos em alguns modelos). Referências extras podem aumentar o custo |
+| `modelParams` | object | Não | Opções do modelo (veja abaixo) |
+| `avatarId` | string | Não | ID de um [Avatar Digital](/pt-BR/api-reference/avatars). As imagens de referência dele são adicionadas para que a imagem mantenha o mesmo personagem. Use um modelo que aceite imagens de referência |
+| `avatarReferenceKinds` | string[] | Não | Quais ângulos do avatar usar, como `["front", "profile-left", "body-full"]`. Quando omitido, os melhores ângulos para o prompt são escolhidos automaticamente |
 
-### IDs de modelos válidos
+### Opções do modelo (`modelParams`)
 
-`nano-banana`, `nano-banana-2`, `nano-banana-pro`, `gpt-image-2`, `gpt-image-1.5`, `gpt-image-1`, `gpt-image-1-mini`, `flux-2-pro`, `flux-1.1-pro`, `flux-1.1-ultra`, `recraft-v3`, `recraft-v4`, `recraft-v4-pro`, `ideogram-v2`, `ideogram-v3`
+| Modelo | Opção | Valores |
+|--------|-------|---------|
+| `gpt-image-2`, `gpt-image-2.5` | `quality` | `"low"`, `"medium"` ou `"high"` (padrão `"high"`). O custo depende da qualidade |
+| `ideogram-v3` | `rendering_speed` | `"TURBO"` (padrão), `"BALANCED"` ou `"QUALITY"`. O custo depende da velocidade |
+| `ideogram-v3` | `negative_prompt`, `style` | O que evitar; um estilo predefinido |
+| `recraft-v4`, `recraft-v4-pro` | `outputFormat` | `"vector"` para um SVG em vez de uma imagem raster (custa mais) |
+| `recraft-v4`, `recraft-v4-pro` | `colors`, `background_color` | Cores em hexadecimal, como `["#5B21B6"]` e `"#FFFFFF"` |
+| `recraft-v3` | `style`, `colors` | Um estilo predefinido do Recraft (padrão `"realistic_image"`); cores em hexadecimal |
 
 ### Resposta
 
 ```json
 {
-  "jobId": "task-uuid-here",
+  "jobId": "task-id",
   "jobType": "task",
   "status": "processing"
 }
 ```
+
+Consulte o job com [Consultar status do job](/pt-BR/api-reference/jobs).
+
+---
+
+## Gerar um lote de imagens
+
+```
+POST /public/v1/generate-media
+```
+
+Gera de 1 a 4 imagens a partir do mesmo prompt em uma única requisição (um job para o lote inteiro).
+
+```bash
+curl -X POST https://api.postzee.app/public/v1/generate-media \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nano-banana-2",
+    "prompt": "Minimalist product photo of a white sneaker on a pastel background",
+    "quantity": 4,
+    "aspectRatio": "1:1"
+  }'
+```
+
+| Parâmetro | Tipo | Obrigatório | Descrição |
+|-----------|------|:---:|-----------|
+| `model` | string | Sim | ID do modelo de imagem |
+| `prompt` | string | Sim | O que gerar |
+| `quantity` | number | Não | Número de imagens, de 1 a 4 (padrão 1). Cada imagem é cobrada |
+| `aspectRatio` | string | Não | Mesmos valores de **Gerar imagem** (padrão `1:1`) |
+| `imageUrls` | string[] | Não | URLs de imagens de referência (até 5) |
+| `modelParams` | object | Não | Mesmas opções de **Gerar imagem** |
+
+Com `quantity` igual a 2 ou mais, a resposta é um job de grupo:
+
+```json
+{
+  "jobId": "group-id",
+  "jobType": "group",
+  "totalImages": 4,
+  "status": "processing"
+}
+```
+
+Com `quantity` igual a 1, é um job comum (`"jobType": "task"`, `"totalImages": 1`).
 
 ---
 
@@ -60,126 +247,94 @@ curl -X POST \
 POST /public/v1/generate-video-ai
 ```
 
-Gere um vídeo com IA a partir de um prompt de texto. Esta é uma **operação assíncrona**.
+<CodeGroup>
 
-**Limite de taxa:** 10 requisições por minuto.
-
-### Requisição
-
-```bash
-curl -X POST \
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/generate-video-ai \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "sora-2-t2v",
-    "prompt": "A golden sunset over a calm ocean with gentle waves",
-    "duration": 10,
-    "aspectRatio": "16:9"
-  }' \
-  https://api.postzee.app/public/v1/generate-video-ai
+    "model": "veo3.1/fast",
+    "prompt": "A golden sunset over a calm ocean with gentle waves, slow drone shot",
+    "duration": 8,
+    "aspectRatio": "9:16",
+    "resolution": "720p",
+    "generateAudio": true
+  }'
 ```
 
-### Parâmetros
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/generate-video-ai', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'kling-4.0',
+    prompt: 'The camera slowly orbits the product while light sweeps across it',
+    imageUrl: 'https://example.com/product.jpg',
+    duration: 5,
+    resolution: '1080p',
+  }),
+});
+const { jobId } = await response.json();
+console.log(jobId);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.postzee.app/public/v1/generate-video-ai",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    json={
+        "model": "seedance-2.5-flash",
+        "prompt": "A barista pours latte art in a cozy cafe, close-up",
+        "duration": 6,
+        "aspectRatio": "9:16",
+        "resolution": "720p",
+    },
+    timeout=60,
+)
+print(response.json()["jobId"])
+```
+
+</CodeGroup>
+
+### Parâmetros do corpo
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |-----------|------|:---:|-----------|
-| `model` | string | Sim | ID do modelo de vídeo (veja abaixo) |
-| `prompt` | string | Sim | Descrição do vídeo (5-10.000 caracteres) |
-| `duration` | number | Não | Duração em segundos (2-25) |
-| `aspectRatio` | string | Não | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4` |
-| `resolution` | string | Não | `360p`, `480p`, `540p`, `720p`, `1080p`, `4k` |
-| `generateAudio` | boolean | Não | Gerar áudio sincronizado (modelos Veo 3.1) |
-| `negativePrompt` | string | Não | O que evitar (máx. 2.000 caracteres) |
-| `imageUrl` | string | Não | URL da imagem de origem para modelos imagem-para-vídeo |
-
-### IDs de modelos de vídeo válidos
-
-**Sora 2:** `sora-2-t2v`, `sora-2-i2v`, `sora-2-t2v-pro`, `sora-2-i2v-pro`
-
-**Veo 3.1:** `veo3.1`, `veo3.1/fast`, `veo3.1/image-to-video`, `veo3.1/fast/image-to-video`
-
-**Kling:** `kling-3.0-pro`, `kling-2.6-pro`, `kling-2.5-turbo-pro`, `kling-o3-standard`, `kling-2.1-master`
-
-**Luma Ray:** `luma-ray-2`, `luma-ray-2-flash`
-
-**Seedance:** `seedance-2.0`, `seedance-1.0-pro`, `seedance-1.0-lite`
-
-**Wan:** `wan-2.5`, `wan-2.1-pro`, `wan-2.1`, `wan-flf2v`
-
-**Outros:** `vidu-q1`, `pixverse-v4.5`, `minimax-video-01`, `minimax-video-01-live`, `hunyuan-video`
+| `model` | string | Sim | ID do modelo de vídeo. Veja [Modelos de vídeo](/pt-BR/ai-models/video-models) ou `GET /video-models` |
+| `prompt` | string | Sim | O que gerar (de 5 a 10.000 caracteres; alguns modelos aceitam menos) |
+| `duration` | number | Não | Duração em segundos. Os valores permitidos dependem do modelo; um valor inválido retorna `400` com `code: "GEN_DURATION_INVALID"` |
+| `aspectRatio` | string | Não | Mesmos valores das imagens (padrão `16:9`). Cada modelo suporta um subconjunto |
+| `resolution` | string | Não | `360p`, `480p`, `540p`, `720p`, `768p`, `1080p` ou `4k`, conforme o suporte do modelo |
+| `generateAudio` | boolean | Não | Gera uma trilha sonora, nos modelos com áudio opcional. Em alguns modelos o áudio altera o preço |
+| `negativePrompt` | string | Não | O que evitar (até 2.000 caracteres), nos modelos que o suportam |
+| `imageUrl` | string | Não | Imagem inicial para imagem para vídeo. Obrigatória nos modelos Veo `.../image-to-video`; opcional nos demais |
+| `endImageUrl` | string | Não | Quadro final, nos modelos com controle de quadro inicial e final. Exige `imageUrl` |
+| `seed` | integer | Não | Seed para resultados reproduzíveis, nos modelos que a suportam |
 
 ### Resposta
 
 ```json
 {
-  "jobId": "task-uuid-here",
+  "jobId": "task-id",
   "jobType": "task",
   "status": "processing"
 }
 ```
 
----
+Os vídeos costumam levar de 1 a 5 minutos.
 
-## Gerar em lote (1-4 imagens)
+### Erros
 
-```
-POST /public/v1/generate-media
-```
-
-Gere múltiplas imagens IA em uma única requisição. Use isto para geração em lote ao invés de várias chamadas a `generate-image`.
-
-**Rate limit:** 10 requisições por minuto.
-
-### Requisição
-
-```bash
-curl -X POST \
-  -H "Authorization: YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "nano-banana-pro",
-    "prompt": "Foto profissional de uma mulher confiante",
-    "quantity": 4,
-    "aspectRatio": "1:1"
-  }' \
-  https://api.postzee.app/public/v1/generate-media
-```
-
-### Parâmetros
-
-| Parâmetro | Tipo | Obrigatório | Descrição |
-|-----------|------|:---:|-------------|
-| `model` | string | Sim | ID do modelo de imagem (ver [Modelos de Imagem](/ai-models/image-models)) |
-| `prompt` | string | Sim | Descrição da imagem |
-| `quantity` | number | Não | Número de imagens (1-4, padrão: 1) |
-| `aspectRatio` | string | Não | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4` |
-| `imageUrls` | string[] | Não | URLs de imagens de referência (máx 5) |
-| `modelParams` | object | Não | Parâmetros específicos do modelo |
-
-### Resposta
-
-Para `quantity > 1`, retorna um group job ID:
-
-```json
-{
-  "jobId": "group-uuid-here",
-  "jobType": "group",
-  "totalImages": 4,
-  "status": "processing"
-}
-```
-
-Para `quantity === 1`, retorna uma task regular:
-
-```json
-{
-  "jobId": "task-uuid-here",
-  "jobType": "task",
-  "status": "processing"
-}
-```
-
-Use o [endpoint Jobs](/api-reference/jobs) para verificar a conclusão. Para group jobs, a resposta inclui um array `medias` com todas as imagens geradas e seu campo `order`.
+| Status | Causa |
+|--------|-------|
+| `400` | Parâmetro inválido para o modelo (`GEN_DURATION_INVALID`, `GEN_RESOLUTION_UNAVAILABLE`, `GEN_ASPECT_UNAVAILABLE`, `GEN_END_FRAME_UNSUPPORTED`, `GEN_END_FRAME_NEEDS_START`, `GEN_END_FRAME_MAX_DURATION`), modelo desativado (`GEN_MODEL_UNAVAILABLE`) ou créditos insuficientes (`INSUFFICIENT_CREDITS`) |
 
 ---
 
@@ -189,9 +344,18 @@ Use o [endpoint Jobs](/api-reference/jobs) para verificar a conclusão. Para gro
 GET /public/v1/image-models
 ```
 
-Retorna todos os modelos de geração de imagem disponíveis com suas capacidades.
+Retorna os modelos de imagem que você pode usar agora. Os modelos desativados não aparecem.
 
----
+```json
+[
+  {
+    "model": "nano-banana-2",
+    "displayName": "Nano Banana 2",
+    "supportsTypes": false,
+    "supportsReferenceImages": true
+  }
+]
+```
 
 ## Listar modelos de vídeo
 
@@ -199,31 +363,99 @@ Retorna todos os modelos de geração de imagem disponíveis com suas capacidade
 GET /public/v1/video-models
 ```
 
-Retorna todos os modelos de geração de vídeo disponíveis com suas capacidades.
+Retorna os modelos de vídeo que você pode usar agora.
 
-**Limite de taxa:** 30 requisições por minuto.
+```json
+[
+  {
+    "identifier": "veo3.1/fast",
+    "title": "Veo 3.1 Fast Text-to-Video",
+    "description": "Fast video from text using Google Veo 3.1 (4s, 6s or 8s). Cheaper, supports audio.",
+    "placement": "text-to-image",
+    "trial": false
+  }
+]
+```
+
+Use `model` (imagens) ou `identifier` (vídeos) como o `model` de uma requisição de geração.
 
 ---
 
-## Fazer upload de arquivo
+## Vídeos com avatares HeyGen
+
+Vídeos de apresentador falando (talking head) feitos com a sua própria conta HeyGen. Esses vídeos são cobrados pela HeyGen na sua conta HeyGen, não em créditos do Postzee. Conecte a HeyGen primeiro: veja [Avatares HeyGen](/pt-BR/zee-studio/heygen-avatars). Enquanto ela não estiver conectada, estes endpoints retornam `400` (`HeyGen not configured for this team`).
+
+### Listar avatares HeyGen
 
 ```
-POST /public/v1/upload
+GET /public/v1/heygen-avatars
 ```
 
-Faça upload de um arquivo de imagem ou vídeo para sua biblioteca de mídia.
+```json
+[
+  {
+    "avatar_id": "avatar-id",
+    "name": "Anna",
+    "preview_image_url": "https://...",
+    "preview_video_url": "https://...",
+    "gender": "female",
+    "avatar_type": "studio_avatar",
+    "type": "avatar",
+    "group_id": null,
+    "supported_api_engines": []
+  }
+]
+```
 
-### Requisição
+### Listar vozes HeyGen
+
+```
+GET /public/v1/heygen-voices
+```
+
+```json
+[
+  {
+    "voice_id": "voice-id",
+    "name": "Sara",
+    "language": "English",
+    "gender": "female",
+    "preview_audio_url": "https://...",
+    "source": "public"
+  }
+]
+```
+
+### Gerar vídeo HeyGen
+
+```
+POST /public/v1/generate-heygen-video
+```
 
 ```bash
-curl -X POST \
+curl -X POST https://api.postzee.app/public/v1/generate-heygen-video \
   -H "Authorization: YOUR_API_KEY" \
-  -F "file=@/path/to/image.jpg" \
-  https://api.postzee.app/public/v1/upload
+  -H "Content-Type: application/json" \
+  -d '{
+    "script": "Hi! Today I will show you three ways to plan a month of content in one afternoon.",
+    "avatarId": "AVATAR_ID",
+    "avatarType": "avatar",
+    "voiceId": "VOICE_ID",
+    "aspectRatio": "9:16",
+    "captions": true
+  }'
 ```
 
-### Resposta
+| Parâmetro | Tipo | Obrigatório | Descrição |
+|-----------|------|:---:|-----------|
+| `script` | string | Sim | O que o avatar diz (de 20 a 1.500 caracteres) |
+| `avatarId` | string | Sim | `avatar_id` obtido em **Listar avatares HeyGen** |
+| `avatarType` | string | Sim | `type` obtido em **Listar avatares HeyGen**: `"avatar"` ou `"talking_photo"` |
+| `voiceId` | string | Sim | `voice_id` obtido em **Listar vozes HeyGen** |
+| `aspectRatio` | string | Não | `"16:9"` ou `"9:16"` |
+| `captions` | boolean | Não | Grava legendas no próprio vídeo |
+| `voiceSpeed` | number | Não | De 0,5 a 1,5 |
+| `voicePitch` | number | Não | De -50 a 50 |
+| `background` | string | Não | Cor hexadecimal como `"#FFFFFF"`; omita para manter o fundo original do visual |
 
-Retorna um objeto de mídia com `id`, `path` (URL), `type` (image/video) e `size`.
-
-Use o `id` no endpoint Create Post para anexar mídia enviada por upload a um post.
+Retorna um job (`jobId`, `"jobType": "task"`) para consultar com [Consultar status do job](/pt-BR/api-reference/jobs).

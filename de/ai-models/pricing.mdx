@@ -1,160 +1,85 @@
 ---
-title: KI-Modelle Preise
-description: "Transparente KI-Preise fuer alle Postzee-Modelle. 1 $ = 1.000 Credits. Bilder ab 20 Credits, Videos ab 200 Credits. Zahlen Sie nur fuer das, was Sie generieren."
+title: Preise der KI-Modelle
+description: "Wie Postzee KI-Generierungen in Credits abrechnet: 1 USD = 1.000 Credits, was den Preis von Bildern und Videos beeinflusst und wo Sie die genauen Kosten vor der Generierung sehen."
 icon: tag
 ---
 
-Vollstaendige Credit-Kostenreferenz fuer alle KI-Modelle in Postzee. Alle Preise werden in **Credits** angegeben (1.000 Credits = 1 $ USD).
+Jede KI-Generierung in Postzee wird in **Credits** bezahlt. Sie sehen die genauen Kosten, bevor Sie generieren, und es wird nur das berechnet, was Sie tatsächlich generieren.
 
-<Note>
-Die genauen Credit-Kosten fuer jede Generierung werden immer auf der **Generieren**-Schaltflaeche angezeigt, bevor Sie bestaetigen. Die hier gezeigten Kosten sind Basiswerte -- die tatsaechlichen Kosten koennen je nach Seitenverhaeltnis und Qualitaetseinstellungen leicht abweichen.
-</Note>
+## Die Grundlagen
 
-## So funktioniert die Preisgestaltung
+- **1 USD = 1.000 Credits.**
+- Die genauen Kosten einer Generierung werden vor der Bestätigung auf der Schaltfläche **Generieren** angezeigt.
+- Die Credits werden berechnet, sobald die Generierung startet. Ist Ihr Guthaben zu niedrig, startet die Generierung nicht und es wird nichts berechnet.
+- Die Preise folgen den Kosten des jeweiligen KI-Anbieters und können sich daher ändern, wenn ein Anbieter seine Preise anpasst. Deshalb erklärt diese Seite, wie die Preise zustande kommen, statt feste Zahlen aufzulisten.
 
-- **1 $ USD = 1.000 Credits**
-- Credits werden abgezogen, wenn Sie auf **Generieren** klicken
-- Der **Prompt Optimizer** ist immer kostenlos (0 Credits)
-- Die Kosten variieren je nach Modell, Aufloesung, Qualitaet und Dauer (bei Videos)
+## Was den Preis beeinflusst
 
-## Bildmodell-Preise
+### Bilder
 
-### Nano Banana Familie
+| Faktor | Wie er die Kosten beeinflusst |
+|--------|-------------------------------|
+| **Modell** | Jedes Modell hat seinen eigenen Preis. Die relativen Kosten finden Sie unter [Bildmodelle](/de/ai-models/image-models) |
+| **Qualität oder Geschwindigkeit** | GPT Image 2 und 2.5 (Low, Medium, High) sowie Ideogram V3 (Turbo, Balanced, Quality): höhere Einstellungen kosten mehr |
+| **Seitenverhältnis** | Bei einigen Modellen (GPT Image, FLUX.2 [pro]) kosten Hoch- und Querformat mehr als quadratische Bilder |
+| **Ausgabeformat** | Die Vektorausgabe (SVG) von Recraft kostet mehr als Raster |
+| **Referenzbilder** | Bei GPT Image 2, GPT Image 2.5, Seedream 5.5 und Nano Banana 2.1 verursachen zusätzliche Referenzbilder jeweils geringe Zusatzkosten |
+| **Anzahl der Bilder** | Jedes Bild eines Batches wird berechnet |
 
-| Modell | Quadratisch (1:1) | Hochformat/Querformat |
-|--------|------------------|----------------------|
-| **Nano Banana** | ~78 Credits | ~78 Credits |
-| **Nano Banana 2** | ~160 Credits | ~160 Credits |
-| **Nano Banana Pro** | ~300 Credits | ~300 Credits |
+### Videos
 
-### GPT Image Familie
+| Faktor | Wie er die Kosten beeinflusst |
+|--------|-------------------------------|
+| **Modell** | Jedes Modell hat seinen eigenen Preis pro Sekunde. Die relativen Kosten finden Sie unter [Videomodelle](/de/ai-models/video-models) |
+| **Dauer** | Videos werden pro Sekunde berechnet: Ein 10-Sekunden-Video kostet etwa doppelt so viel wie eines mit 5 Sekunden |
+| **Auflösung** | Höhere Auflösungen kosten pro Sekunde mehr (zum Beispiel 1080p oder 4K im Vergleich zu 720p) |
+| **Audio** | Bei Veo 3.1, Kling 3.0 Pro, Kling O3 Standard und PixVerse V6 erhöht aktiviertes Audio den Preis. Bei anderen Modellen ist Audio enthalten oder nicht verfügbar |
 
-**GPT Image 2** (3 Qualitaetsstufen):
+### Weitere KI-Funktionen
 
-| Qualitaet | Quadratisch (1:1) | Hochformat/Querformat |
-|-----------|------------------|----------------------|
-| Low | ~20 Credits | ~20 Credits |
-| Medium | ~120 Credits | ~100 Credits |
-| High | ~440 Credits | ~340 Credits |
+| Funktion | Kosten |
+|----------|--------|
+| **Digitale Avatare** | Wird pro generierter Perspektive berechnet (6 Bilder, plus 1 bei einem Tattoo). Die Gesamtsumme wird vor dem Erstellen angezeigt. Einen Avatar unverändert aus Ihren eigenen Fotos zu erstellen ist kostenlos |
+| **HeyGen-Avatar-Videos** | Werden von HeyGen über Ihr HeyGen-Konto abgerechnet, nicht in Postzee-Credits |
 
-**GPT Image 1.5 / 1 / Mini:**
+## Wo Sie die genauen Kosten sehen
 
-| Modell | Quadratisch (1:1) | Hochformat/Querformat |
-|--------|------------------|----------------------|
-| GPT Image 1.5 | ~68 Credits | ~100 Credits |
-| GPT Image 1 | ~84 Credits | ~126 Credits |
-| GPT Image Mini | ~22 Credits | ~32 Credits |
-
-### FLUX Familie
-
-| Modell | Quadratisch (1:1) | Hochformat/Querformat |
-|--------|------------------|----------------------|
-| **FLUX.2 Pro** | ~60 Credits | ~90 Credits |
-| **FLUX 1.1 Pro** | ~80 Credits | ~160 Credits |
-| **FLUX 1.1 Ultra** | ~120 Credits | ~120 Credits (fest) |
-
-### Recraft Familie
-
-| Modell | Raster (PNG) | Vektor (SVG) |
-|--------|-------------|-------------|
-| **Recraft V4** | ~80 Credits | ~160 Credits |
-| **Recraft V4 Pro** | ~500 Credits | ~600 Credits |
-| **Recraft V3** | ~80 Credits | ~160 Credits |
-
-### Ideogram Familie
-
-**Ideogram V3** (3 Rendering-Geschwindigkeitsstufen):
-
-| Stufe | Credit-Kosten |
-|-------|---------------|
-| Turbo (schnellste) | ~60 Credits |
-| Balanced | ~120 Credits |
-| Quality (beste) | ~180 Credits |
-
-**Ideogram V2:** ~160 Credits (fest)
-
----
-
-## Videomodell-Preise
-
-### Sora 2 -- Pauschalpreis pro Video
-
-| Modell | 10 Sekunden | 15 Sekunden |
-|--------|------------|------------|
-| **Sora 2** | ~300 Credits | ~350 Credits |
-| **Sora 2 Pro (720p)** | ~1.500 Credits | ~2.700 Credits |
-| **Sora 2 Pro (1080p)** | ~3.300 Credits | ~6.300 Credits |
-
-Sora 2 Bild-zu-Video verwendet dieselben Preise wie Text-zu-Video.
-
-**Zusaetzliche Funktionen:**
-| Funktion | Credit-Kosten |
-|----------|---------------|
-| Wasserzeichen-Entfernung | ~100 Credits |
-| Storyboard (720p, 10s) | ~1.500 Credits |
-| Storyboard (720p, 15-25s) | ~2.700 Credits |
-
-### Veo 3.1 -- sekundenbasierte Preise
-
-#### Veo 3.1 Fast (Credits pro Sekunde)
-
-| Aufloesung | Ohne Audio | Mit Audio |
-|------------|-----------|----------|
-| 720p / 1080p | 200 Credits/s | 300 Credits/s |
-| 4K | 600 Credits/s | 700 Credits/s |
-
-#### Veo 3.1 Standard (Credits pro Sekunde)
-
-| Aufloesung | Ohne Audio | Mit Audio |
-|------------|-----------|----------|
-| 720p / 1080p | 400 Credits/s | 800 Credits/s |
-| 4K | 800 Credits/s | 1.200 Credits/s |
-
-#### Kurzreferenz (Veo 3.1 Fast, 720p, ohne Audio)
-
-| Dauer | Credits |
-|-------|---------|
-| 4 Sekunden | ~800 |
-| 6 Sekunden | ~1.200 |
-| 8 Sekunden | ~1.600 |
-
-### Weitere Videomodelle
-
-Kling, Luma Ray, Seedance, Wan, PixVerse, Vidu, MiniMax und Hunyuan Modelle verwenden dynamische Preise basierend auf Dauer und Einstellungen. Die genauen Kosten werden immer auf der **Generieren**-Schaltflaeche angezeigt, bevor Sie bestaetigen.
-
----
+- **In der App**: Die Schaltfläche **Generieren** zeigt immer die Kosten der aktuellen Einstellungen an.
+- **Digitale Avatare**: Der Erstellungsbildschirm zeigt die Gesamtsumme, und die API bietet einen [Endpunkt zur Kostenschätzung](/de/api-reference/avatars).
+- **MCP und KI-Assistenten**: Der [MCP-Server](/de/integrations/mcp/overview) hat ein Tool zur Kostenschätzung, mit dem Sie Preise vor der Generierung prüfen können.
+- **Ihr Guthaben**: Sehen Sie es in der App oder mit [Credit-Guthaben abrufen](/de/api-reference/credits).
 
 ## Kostenlose Funktionen
 
-Diese Funktionen sind immer kostenlos und verbrauchen keine Credits:
+Diese verbrauchen nie Credits:
 
 | Funktion | Kosten |
 |----------|--------|
 | **Prompt Optimizer** | Kostenlos |
 | **Spracheingabe** | Kostenlos |
-| **Explore-Galerie durchsuchen** | Kostenlos |
+| **Die Explore-Galerie durchsuchen** | Kostenlos |
 | **Medien hochladen** | Kostenlos |
-| **Beitraege planen und veroeffentlichen** | Kostenlos (nutzt Plan, keine Credits) |
+| **Beiträge planen und veröffentlichen** | Kostenlos (in Ihrem Plan enthalten) |
 
 ## Monatliche Plan-Credits
 
-Bezahlte Plaene enthalten eine monatliche Credit-Zuteilung, die sich mit jedem Abrechnungszyklus erneuert:
+Kostenpflichtige Pläne enthalten Credits, die in jedem Abrechnungszyklus zurückgesetzt werden:
 
 | Plan | Monatliche Credits |
-|------|-------------------|
+|------|--------------------|
 | Free | 0 |
-| Standard (27 $/Monat) | 2.000 |
-| Team (37 $/Monat) | 3.000 |
-| Pro (47 $/Monat) | 5.000 |
-| Ultimate (97 $/Monat) | 10.000 |
+| Standard | 2.000 |
+| Team | 3.000 |
+| Pro | 5.000 |
+| Ultimate | 10.000 |
 
-Benoetigten Sie mehr? [Zusaetzliche Credits kaufen](/billing/purchasing-credits) -- sie verfallen nie.
+Plan-Credits werden jeden Monat zurückgesetzt. Gekaufte Credits verfallen nie, auch wenn Sie Ihren Plan kündigen. [Kaufen Sie zusätzliche Credits](/de/billing/purchasing-credits) oder vergleichen Sie die [Pläne](/de/billing/plans).
 
 <CardGroup cols={2}>
-  <Card title="Bildmodelle" icon="image" href="/ai-models/image-models">
-    Detaillierter Leitfaden zu allen Bildmodellen und ihren Faehigkeiten.
+  <Card title="Bildmodelle" icon="image" href="/de/ai-models/image-models">
+    Alle Bildmodelle und ihre Stärken.
   </Card>
-  <Card title="Videomodelle" icon="video" href="/ai-models/video-models">
-    Detaillierter Leitfaden zu allen Videomodellen und ihren Faehigkeiten.
+  <Card title="Videomodelle" icon="video" href="/de/ai-models/video-models">
+    Alle Videomodelle, Dauer und Auflösungen.
   </Card>
 </CardGroup>

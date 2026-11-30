@@ -1,0 +1,248 @@
+---
+title: Avatars
+description: "Create, list and manage Digital Avatars with the Postzee API, and use them to keep the same character across generated images."
+icon: address-card
+---
+
+A [Digital Avatar](/zee-studio/avatars) is a reusable AI character. Postzee generates it from several angles, and you can then pass its ID to [Generate image](/api-reference/media#generate-image) (`avatarId`) so the same person appears in every image.
+
+Avatars created through the API are private to your team. Publishing to the public catalog is done in the app.
+
+## Estimate the cost
+
+```
+POST /public/v1/avatars/estimate
+```
+
+Returns the credit cost of creating an avatar with these settings, and whether your balance covers it. Nothing is charged.
+
+```bash
+curl -X POST https://api.postzee.app/public/v1/avatars/estimate \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "renderStyle": "realistic", "aspectRatio": "4:5" }'
+```
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `renderStyle` | string | Yes | `"realistic"` or `"illustration"` |
+| `illustrationDimension` | string | No | `"d2"` or `"d3"`, for illustrations |
+| `aspectRatio` | string | No | `1:1`, `4:5` (default), `3:4` or `9:16` |
+| `model` | string | No | Generation model (see [Models](#models)) |
+| `tattooStyle`, `tattooPlacement` | string, string[] | No | A tattoo adds one close-up image to the set |
+
+```json
+{
+  "model": "nano-banana",
+  "imageCount": 6,
+  "totalCredits": 0,
+  "breakdown": [
+    { "kind": "front", "aspectRatio": "4:5", "credits": 0 }
+  ],
+  "availableCredits": 0,
+  "sufficient": true,
+  "warningCriticalCredits": false
+}
+```
+
+The values above are placeholders: the real numbers come from the current prices and your balance.
+
+## Create an avatar
+
+```
+POST /public/v1/avatars
+```
+
+Creation is asynchronous: the response comes back right away with `status: "generating"`, and the images are generated in the background.
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/avatars \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Marina",
+    "renderStyle": "realistic",
+    "gender": "female",
+    "ageRange": "25-34",
+    "hairColor": "brown",
+    "hairLength": "long",
+    "outfitStyle": "business",
+    "defaultExpression": "friendly",
+    "aspectRatio": "4:5"
+  }'
+```
+
+```python Python
+import os
+import time
+import requests
+
+headers = {"Authorization": os.environ["POSTZEE_API_KEY"]}
+avatar = requests.post(
+    "https://api.postzee.app/public/v1/avatars",
+    headers=headers,
+    json={"name": "Marina", "renderStyle": "realistic", "gender": "female", "ageRange": "25-34"},
+    timeout=60,
+).json()
+
+while avatar["status"] == "generating":
+    time.sleep(20)
+    avatar = requests.get(
+        f"https://api.postzee.app/public/v1/avatars/{avatar['id']}",
+        headers=headers,
+        timeout=30,
+    ).json()
+
+print(avatar["status"], [image["url"] for image in avatar["images"]])
+```
+
+</CodeGroup>
+
+### Body parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `name` | string | Yes | Avatar name (up to 80 characters) |
+| `renderStyle` | string | Yes | `"realistic"` or `"illustration"` |
+| `illustrationDimension` | string | No | `"d2"` or `"d3"` (illustrations only) |
+| `model` | string | No | Generation model. When omitted or not allowed for the style, the default of the style is used |
+| `aspectRatio` | string | No | `1:1`, `4:5` (default), `3:4` or `9:16` |
+| `userPrompt` | string | No | Extra free-text description (up to 500 characters) |
+| `referenceUrls` | string[] | No | Up to 8 public image URLs to guide the character |
+| `referenceMode` | string | No | `"person"` (keep the face of the person in the photos) or `"style"` (a new character inspired by the photos) |
+| `referenceMediaIds` | string[] | No | IDs of photos already in your media library |
+| `usePhotosAsIs` | boolean | No | With `referenceMode: "person"` and photos, builds the avatar from your photos as they are, without AI and without cost |
+
+### Attributes
+
+All optional. Values outside these lists are rejected.
+
+| Attribute | Values |
+|-----------|--------|
+| `gender` | `male`, `female`, `non-binary` |
+| `ageRange` | `child`, `teen`, `18-24`, `25-34`, `35-44`, `45-54`, `55-64`, `65+` |
+| `ethnicity` | `asian`, `african`, `european`, `latino`, `middle-eastern`, `mixed` |
+| `skinTone` | `very-light`, `light`, `medium`, `tan`, `brown`, `dark`, `very-dark` |
+| `bodyType` | `slim`, `petite`, `average`, `curvy`, `athletic`, `muscular`, `plus-size` |
+| `hairColor` | `black`, `brown`, `blonde`, `red`, `gray`, `white`, `colored` |
+| `hairStyle` | `straight`, `wavy`, `curly`, `coily`, `braided`, `tied` |
+| `hairLength` | `bald`, `very-short`, `short`, `medium`, `long`, `very-long` |
+| `eyeColor` | `brown`, `blue`, `green`, `hazel`, `gray`, `black` |
+| `facialHair` | `none`, `beard`, `mustache`, `goatee` |
+| `accessories` (list) | `eyeglasses`, `sunglasses`, `cap`, `beanie`, `fedora`, `sunhat`, `earrings`, `necklace`, `bracelet`, `watch`, `nose-piercing`, `eyebrow-piercing` |
+| `outfitStyle` | `casual`, `formal`, `business`, `elegant`, `sporty`, `fitness`, `streetwear`, `swimwear`, `beachwear`, `traditional`, `creative` |
+| `defaultExpression` | `smile`, `big-smile`, `neutral`, `confident`, `serious`, `friendly`, `playful`, `thoughtful`, `fierce`, `calm` |
+| `tattooStyle` | `fine-line`, `blackwork`, `traditional`, `realistic`, `tribal`, `japanese`, `geometric`, `lettering`, `watercolor` |
+| `tattooPlacement` (list) | `forearm`, `arm-sleeve`, `hand`, `neck`, `chest`, `back`, `shoulder`, `ribs`, `thigh`, `calf` |
+
+### Models
+
+| Style | Allowed models | Default |
+|-------|----------------|---------|
+| `realistic` | `nano-banana`, `nano-banana-2`, `nano-banana-pro`, `gpt-image-2` | `nano-banana` |
+| `illustration` + `d2` | `gpt-image-2`, `nano-banana-pro` | `gpt-image-2` |
+| `illustration` + `d3` | `nano-banana`, `nano-banana-pro`, `gpt-image-2` | `nano-banana-pro` |
+
+### Generated images
+
+An avatar has six angles: `front` (the cover), `face-close`, `profile-right`, `profile-left`, `back` and `body-full`, plus `tattoo-detail` when it has a tattoo.
+
+## Get an avatar
+
+```
+GET /public/v1/avatars/:id
+```
+
+Poll this endpoint after creating an avatar. `status` is `generating`, then `ready` (all images done), `partial` (some images failed) or `failed`. Each image also has its own `status` (`pending`, `processing`, `ready`, `failed`).
+
+```json
+{
+  "id": "avatar-id",
+  "name": "Marina",
+  "renderStyle": "realistic",
+  "illustrationDimension": null,
+  "gender": "female",
+  "ageRange": "25-34",
+  "aspectRatio": "4:5",
+  "status": "ready",
+  "isPublic": false,
+  "coverUrl": "https://cdn.postzee.app/...",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "updatedAt": "2026-12-01T12:03:00.000Z",
+  "images": [
+    {
+      "id": "image-id",
+      "kind": "front",
+      "status": "ready",
+      "isPrimary": true,
+      "orderIdx": 0,
+      "url": "https://cdn.postzee.app/..."
+    }
+  ]
+}
+```
+
+The response also includes the other attributes, `accessories`, `tattooPlacement`, `usageCount`, `likesCount`, `viewsCount` and `publishedAt`. Avatars from the public catalog can be read too. Returns `404` when the avatar does not exist.
+
+## List avatars
+
+```
+GET /public/v1/avatars
+```
+
+| Query parameter | Description |
+|-----------------|-------------|
+| `scope` | `mine` (default, your team's avatars) or `public` (the public catalog) |
+| `cursor` | `nextCursor` of the previous page |
+| `gender`, `ethnicity`, `hairColor`, `hairLength`, `ageRange`, `renderStyle` | Filters, with the attribute values above |
+| `q` | Search by name |
+
+```json
+{
+  "items": [ { "id": "avatar-id", "name": "Marina", "status": "ready" } ],
+  "nextCursor": "..."
+}
+```
+
+Keep calling with `cursor` until `nextCursor` is `null`.
+
+## Rename an avatar
+
+```
+PATCH /public/v1/avatars/:id
+```
+
+```bash
+curl -X PATCH https://api.postzee.app/public/v1/avatars/AVATAR_ID \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Marina Silva" }'
+```
+
+Returns `{ "success": true }`.
+
+## Delete an avatar
+
+```
+DELETE /public/v1/avatars/:id
+```
+
+Removes the avatar from your team. Returns `{ "success": true }`.
+
+## Using an avatar in an image
+
+```bash
+curl -X POST https://api.postzee.app/public/v1/generate-image \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nano-banana-2",
+    "prompt": "Wearing a red raincoat, walking in a rainy city street at night",
+    "avatarId": "AVATAR_ID",
+    "aspectRatio": "4:5"
+  }'
+```
+
+Use a model that accepts reference images (see [Image models](/ai-models/image-models)).

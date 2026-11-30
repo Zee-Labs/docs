@@ -1,95 +1,108 @@
 ---
 title: Créditos
+description: "Consulte o saldo de créditos de IA do seu Time e otimize prompts gratuitamente com a API do Postzee."
 icon: coins
 ---
 
-Verifique seu saldo de créditos de IA e aprimore prompts via API.
+A geração com IA consome créditos. **1.000 créditos = 1 USD.** Use estes endpoints para consultar o saldo antes de gerar e para melhorar prompts sem custo.
 
-## Obter saldo de créditos
+## Consultar saldo de créditos
 
 ```
 GET /public/v1/credits
 ```
 
-Retorna seu saldo atual de créditos.
+<CodeGroup>
 
-### Requisição
-
-```bash
+```bash curl
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/credits
 ```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/credits', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+const { availableCredits } = await response.json();
+console.log(`${availableCredits} credits available`);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/credits",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+print(response.json()["availableCredits"], "credits available")
+```
+
+</CodeGroup>
 
 ### Resposta
 
 ```json
 {
-  "monthlyCredits": 5.0,
-  "purchasedCredits": 2.0,
-  "usedCredits": 0.5,
-  "availableCredits": 6.5,
-  "lastReset": "2026-04-01T00:00:00.000Z"
+  "monthlyCredits": 5000,
+  "purchasedCredits": 2000,
+  "usedCredits": 500,
+  "availableCredits": 6500,
+  "lastReset": "2026-12-01T00:00:00.000Z"
 }
 ```
 
-| Campo | Tipo | Descrição |
-|-------|------|-----------|
-| `monthlyCredits` | number | Créditos mensais do seu plano (em USD) |
-| `purchasedCredits` | number | Créditos comprados que nunca expiram (em USD) |
-| `usedCredits` | number | Créditos usados no ciclo de cobrança atual (em USD) |
-| `availableCredits` | number | Total de créditos disponíveis — mensais + comprados - usados (em USD) |
-| `lastReset` | string | Timestamp ISO do último reset mensal de créditos |
+Todos os valores são em **créditos** (números inteiros).
 
-<Note>
-Todos os valores de créditos estão em USD. Para converter em contagem de créditos: `valor × 1.000`. Por exemplo, `availableCredits: 6.5` = `6.500` créditos disponíveis.
-</Note>
+| Campo | Descrição |
+|-------|-----------|
+| `monthlyCredits` | Créditos incluídos no seu plano no ciclo atual. São renovados todo mês |
+| `purchasedCredits` | Créditos que você comprou. Nunca expiram |
+| `usedCredits` | Créditos usados no ciclo atual |
+| `availableCredits` | Créditos que você pode gastar agora: mensais + comprados - usados (nunca abaixo de 0) |
+| `lastReset` | Quando os créditos mensais foram renovados pela última vez |
+
+Para comprar mais créditos, veja [Comprando créditos](/pt-BR/billing/purchasing-credits).
 
 ---
 
-## Aprimorar prompt
+## Otimizar prompt
 
 ```
 POST /public/v1/enhance-prompt
 ```
 
-Otimize um prompt para melhores resultados de geração com IA. Este endpoint é **gratuito** — nenhum crédito é consumido.
-
-**Limite de taxa:** 10 requisições por minuto.
-
-### Requisição
+Transforma uma ideia curta em um prompt detalhado para geração de imagem ou vídeo. **Gratuito**: não consome créditos. O prompt é escrito no idioma da conta do dono do Time.
 
 ```bash
-curl -X POST \
+curl -X POST https://api.postzee.app/public/v1/enhance-prompt \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "prompt": "a cat on a windowsill",
-    "mediaType": "image"
-  }' \
-  https://api.postzee.app/public/v1/enhance-prompt
+    "mediaType": "image",
+    "model": "nano-banana-2"
+  }'
 ```
 
-### Parâmetros
+### Parâmetros do corpo
 
 | Parâmetro | Tipo | Obrigatório | Descrição |
 |-----------|------|:---:|-----------|
-| `prompt` | string | Sim | O prompt para aprimorar (máx. 2.000 caracteres) |
+| `prompt` | string | Sim | Sua ideia (até 2.000 caracteres) |
 | `mediaType` | string | Sim | `"image"` ou `"video"` |
-| `model` | string | Não | ID do modelo de IA alvo para otimização específica do modelo |
-| `stylePreferences` | string | Não | Dicas de estilo (máx. 500 caracteres) |
-| `sourceImageUrls` | string[] | Não | URLs de imagens de referência (máx. 5) |
+| `model` | string | Não | ID do modelo de destino, para adaptar o prompt a ele |
+| `stylePreferences` | string | Não | Dicas de estilo, como `"cinematic, warm light"` (até 500 caracteres) |
+| `sourceImageUrls` | string[] | Não | URLs de imagens de referência (até 5) |
 
 ### Resposta
 
 ```json
 {
-  "enhancedPrompt": "A fluffy ginger cat perched on a sunlit windowsill, warm afternoon light casting soft shadows through lace curtains...",
+  "enhancedPrompt": "A fluffy ginger cat perched on a sunlit windowsill, warm afternoon light casting soft shadows...",
   "success": true
 }
 ```
 
-| Campo | Tipo | Descrição |
-|-------|------|-----------|
-| `enhancedPrompt` | string | O prompt otimizado |
-| `success` | boolean | Se o aprimoramento foi bem-sucedido |
-| `error` | string | Mensagem de erro (apenas se `success` for `false`) |
+Se a otimização falhar, a resposta continua com status `200`, com `"success": false`, o seu prompt original em `enhancedPrompt` e uma mensagem em `error`.

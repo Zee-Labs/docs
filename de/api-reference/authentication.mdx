@@ -1,9 +1,10 @@
 ---
 title: Authentifizierung
+description: "Authentifizieren Sie sich bei der öffentlichen Postzee-REST-API mit einem API-Schlüssel, prüfen Sie Ihre Verbindung und verstehen Sie Fehlerantworten."
 icon: lock
 ---
 
-Die oeffentliche Postzee API verwendet **API-Key-Authentifizierung**. Alle Endpunkte erfordern einen gueltigen API-Key im `Authorization`-Header.
+Die öffentliche Postzee-API verwendet **API-Schlüssel zur Authentifizierung**. Jeder Endpunkt erfordert einen gültigen API-Schlüssel im Header `Authorization`.
 
 ## Basis-URL
 
@@ -11,75 +12,145 @@ Die oeffentliche Postzee API verwendet **API-Key-Authentifizierung**. Alle Endpu
 https://api.postzee.app/public/v1
 ```
 
-## Authentifizierung
+Alle Pfade in dieser Referenz sind relativ zu dieser Basis-URL. Anfragen und Antworten verwenden JSON, mit Ausnahme von Datei-Uploads (`multipart/form-data`).
 
-Fuegen Sie Ihren API-Key in den `Authorization`-Header jeder Anfrage ein:
+## API-Schlüssel senden
 
-```bash
-curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/credits
-```
-
-<Warning>
-Verwenden Sie **nicht** das `Bearer`-Praefix. Senden Sie den API-Key direkt als Header-Wert.
-</Warning>
-
-## Einen API-Key erstellen
-
-1. Melden Sie sich bei [Postzee](https://postzee.app) an
-2. Oeffnen Sie das Konto-Menue (klicken Sie auf Ihren Avatar oben rechts)
-3. Gehen Sie zu **Settings** → **API**-Tab
-4. Klicken Sie auf **Create API Key**
-5. Kopieren Sie den Key sofort — er wird nur einmal angezeigt
-
-## Voraussetzungen
-
-- Ein **kostenpflichtiger Plan** (Standard oder hoeher) — der Free-Plan beinhaltet keinen API-Zugang
-- Ein **aktives Abonnement** — abgelaufene Abonnements koennen die API nicht nutzen
-- Das Konto darf **nicht gesperrt** sein
-
-## Fehlerantworten
-
-| Status | Bedeutung |
-|--------|-----------|
-| `401` | Fehlender oder ungueltiger API-Key |
-| `401` | Kein aktives Abonnement |
-| `403` | Konto gesperrt |
-| `429` | Rate-Limit ueberschritten |
-
-Alle Fehlerantworten folgen diesem Format:
-
-```json
-{
-  "statusCode": 401,
-  "message": "Unauthorized"
-}
-```
-
-## Verbindung testen
-
-Verwenden Sie den Health-Check-Endpunkt, um zu pruefen, ob Ihr API-Key funktioniert:
+Übergeben Sie den API-Schlüssel bei jeder Anfrage direkt im Header `Authorization`:
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/is-connected
 ```
 
-**Erfolgreiche Antwort:**
+<Warning>
+Fügen Sie **kein** Präfix `Bearer` hinzu. Senden Sie den API-Schlüssel als gesamten Header-Wert. Tokens, die über „Mit Claude verbinden“ erstellt wurden, funktionieren nur mit dem MCP-Server, nicht mit dieser API.
+</Warning>
+
+## API-Schlüssel erhalten
+
+1. Melden Sie sich bei [Postzee](https://postzee.app) an
+2. Öffnen Sie das Konto-Menü (klicken Sie oben rechts auf Ihren Avatar)
+3. Gehen Sie zu **Einstellungen** → **API**
+4. Erstellen Sie einen Schlüssel und kopieren Sie ihn sofort: Er wird nur einmal angezeigt
+
+Unter [API-Schlüssel](/de/settings/api-keys) finden Sie Informationen zu Rollen, Rotation und Best Practices.
+
+## Voraussetzungen
+
+- Ein **kostenpflichtiger Plan** (Standard oder höher). Der Free-Plan enthält keinen API-Zugriff.
+- Ein **aktives Abonnement**.
+- Ein Konto, das **nicht gesperrt** ist.
+
+Der Schlüssel gehört zu Ihrem Team: Alles, was Sie über die API erstellen (Beiträge, Medien, Avatare), gehört dem Team, und KI-Generierungen verbrauchen das Credit-Guthaben des Teams.
+
+## Verbindung testen
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/is-connected
+```
+
 ```json
 {
   "connected": true
 }
 ```
 
-## Verfuegbare Endpunkte
+## Codebeispiele
 
-| Gruppe | Endpunkte |
-|--------|-----------|
-| [Posts](/api-reference/posts) | Posts erstellen, auflisten, loeschen |
-| [Channels](/api-reference/channels) | Verbundene Kanaele auflisten |
-| [Media](/api-reference/media) | Bilder, Videos generieren, Dateien hochladen |
-| [Credits](/api-reference/credits) | Guthaben pruefen, Prompts verbessern |
-| [Jobs](/api-reference/jobs) | Asynchrone Generierungsaufgaben abfragen |
+<CodeGroup>
 
-Siehe [Rate-Limits](/api-reference/rate-limits) fuer Anfragelimits pro Endpunkt.
+```bash curl
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/channels
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/channels', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+if (!response.ok) {
+  throw new Error(`Postzee API error ${response.status}: ${await response.text()}`);
+}
+const channels = await response.json();
+console.log(channels);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/channels",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</CodeGroup>
+
+## Fehler
+
+Die API verwendet Standard-HTTP-Statuscodes. Prüfen Sie immer zuerst den Statuscode; der Body liefert Details.
+
+| Status | Wann er auftritt |
+|--------|------------------|
+| `400` | Ungültige Anfrage: Ein Feld hat die Validierung nicht bestanden, ein Modell ist nicht verfügbar, die Parameter werden vom Modell nicht unterstützt oder das Team hat nicht genügend Credits (`code: "INSUFFICIENT_CREDITS"`) |
+| `401` | API-Schlüssel fehlt (`No API Key found`), ungültiger Schlüssel (`Invalid API key`) oder kein Abonnement (`No subscription found`) |
+| `402` | Ihr Plan erlaubt die Aktion nicht (zum Beispiel wurde das monatliche Beitragslimit Ihres Plans erreicht) |
+| `403` | Das Konto ist gesperrt oder die Funktion ist für Ihr Konto nicht aktiviert |
+| `404` | Die Ressource existiert nicht oder gehört nicht zu Ihrem Team |
+| `413` | Ihr Speicherlimit ist erreicht (Uploads) |
+| `429` | Rate Limit überschritten. Siehe [Rate Limits](/de/api-reference/rate-limits) |
+| `5xx` | Vorübergehender Serverfehler. Wiederholen Sie die Anfrage mit exponentiellem Backoff |
+
+Die Fehler-Bodys haben je nachdem, wo die Anfrage abgelehnt wurde, unterschiedliche Formen:
+
+```json
+{
+  "statusCode": 400,
+  "message": ["prompt must be longer than or equal to 5 characters"],
+  "error": "Bad Request"
+}
+```
+
+```json
+{
+  "code": "INSUFFICIENT_CREDITS",
+  "message": "Insufficient credits for this operation",
+  "detail": "..."
+}
+```
+
+```json
+{
+  "statusCode": 400,
+  "code": "GEN_DURATION_INVALID",
+  "params": { "value": "5", "model": "Veo 3.1", "allowed": "4, 6, 8" },
+  "message": "Invalid Veo duration: 5. Use 4, 6 or 8 seconds."
+}
+```
+
+```json
+{
+  "msg": "Invalid API key"
+}
+```
+
+<Tip>
+Wenn ein Body ein Feld `code` enthält, verzweigen Sie in Ihrem Code anhand dieses Feldes und nicht anhand des Textes in `message`, da sich dieser ändern kann.
+</Tip>
+
+## Verfügbare Endpunkte
+
+| Gruppe | Was sie abdeckt |
+|--------|-----------------|
+| [Beiträge](/de/api-reference/posts) | Beiträge erstellen, planen, veröffentlichen, auflisten, verfolgen und löschen |
+| [Kanäle](/de/api-reference/channels) | Verbundene Social-Media-Kanäle und Kunden auflisten |
+| [Medien](/de/api-reference/media) | Dateien hochladen, KI-Bilder und -Videos generieren, Modelle auflisten, HeyGen-Videos |
+| [Avatare](/de/api-reference/avatars) | Digitale Avatare für konsistente Charaktere erstellen und verwalten |
+| [Credits](/de/api-reference/credits) | Credit-Guthaben prüfen und Prompts verbessern |
+| [Jobs](/de/api-reference/jobs) | Asynchrone Generierungs-Jobs abfragen |

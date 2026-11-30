@@ -1,49 +1,73 @@
 ---
-title: Kanaele
+title: Kanäle
+description: "Listen Sie die mit Ihrem Postzee-Team verbundenen Social-Media-Kanäle und die Kunden auf, nach denen sie gruppiert sind."
 icon: share-nodes
 ---
 
-Rufen Sie Ihre verbundenen Social-Media-Kanaele ab.
+Ein Kanal ist ein mit Ihrem Team verbundenes Social-Media-Konto (ein Instagram-Profil, eine LinkedIn-Seite, ein YouTube-Kanal usw.). Kanäle werden in der App verbunden; die API liest sie nur aus.
 
-## Kanaele auflisten
+## Kanäle auflisten
 
 ```
 GET /public/v1/channels
 ```
 
-Gibt alle verbundenen Social-Media-Kanaele Ihres Kontos zurueck.
+<CodeGroup>
 
-### Anfrage
-
-```bash
+```bash curl
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/channels
 ```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/channels', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+const channels = await response.json();
+const active = channels.filter((channel) => !channel.disabled);
+console.log(active.map((channel) => `${channel.platform}: ${channel.name} (${channel.id})`));
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/channels",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+response.raise_for_status()
+for channel in response.json():
+    if not channel["disabled"]:
+        print(channel["platform"], channel["name"], channel["id"])
+```
+
+</CodeGroup>
 
 ### Antwort
 
 ```json
 [
   {
-    "id": "abc123-def456",
+    "id": "channel-id-1",
     "name": "My Instagram",
     "platform": "instagram",
     "picture": "https://...",
     "disabled": false,
     "profile": "username",
     "customer": {
-      "id": "cust-123",
-      "name": "Kunde A"
+      "id": "customer-id",
+      "name": "Customer A"
     }
   },
   {
-    "id": "ghi789-jkl012",
+    "id": "channel-id-2",
     "name": "Company LinkedIn",
     "platform": "linkedin-page",
     "picture": "https://...",
     "disabled": false,
-    "profile": "Company Name",
-    "customer": null
+    "profile": "company-name"
   }
 ]
 ```
@@ -52,29 +76,50 @@ curl -H "Authorization: YOUR_API_KEY" \
 
 | Feld | Typ | Beschreibung |
 |------|-----|--------------|
-| `id` | string | Eindeutige Kanal-ID — verwenden Sie diese bei Post erstellen |
-| `name` | string | Anzeigename des Kanals |
-| `platform` | string | Plattform-Kennung (z.B. `instagram`, `linkedin-page`, `tiktok`, `x`) |
-| `picture` | string | Profilbild-URL |
-| `disabled` | boolean | Ob der Kanal deaktiviert ist |
-| `profile` | string | Plattform-Benutzername oder Seitenname |
-| `customer` | object/null | Kundengruppierung (falls zugewiesen) |
+| `id` | string | Kanal-ID: Verwenden Sie sie als `posts[].channel.id` in [Beitrag erstellen](/de/api-reference/posts) |
+| `name` | string | Anzeigename |
+| `platform` | string | Netzwerk-Kennung, etwa `instagram`, `instagram-standalone`, `facebook`, `linkedin`, `linkedin-page`, `x`, `tiktok`, `youtube`, `threads`, `pinterest`, `bluesky` |
+| `picture` | string | URL des Profilbilds |
+| `disabled` | boolean | `true`, wenn der Kanal deaktiviert ist und nicht veröffentlichen kann |
+| `profile` | string | Benutzername oder Seiten-Handle |
+| `customer` | object | Kunde, dem der Kanal zugeordnet ist. Entfällt, wenn der Kanal keinem Kunden zugeordnet ist |
 
-<Note>
-Das Feld `id` ist der Wert, den Sie als `channel.id` beim Erstellen von Posts uebergeben. Das Feld `platform` gibt an, zu welchem Netzwerk dieser Kanal gehoert.
-</Note>
+<Tip>
+Der Wert `platform` zeigt Ihnen, welche `settings`-Felder ein Beitrag auf diesem Kanal benötigt. Siehe [Plattformeinstellungen](/de/api-reference/posts).
+</Tip>
 
-## Einzelnen Kanal abrufen
+## Einen Kanal abrufen
 
 ```
 GET /public/v1/channels/:id
 ```
 
-Ruft die Metadaten eines bestimmten Kanals ab. Gibt `404` zurueck, wenn der Kanal nicht zu Ihrer Organisation gehoert.
+Gibt einen Kanal mit denselben Feldern wie in der Liste zurück. Gibt `404` zurück, wenn der Kanal nicht zu Ihrem Team gehört.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/channels/abc123-def456
+  https://api.postzee.app/public/v1/channels/YOUR_CHANNEL_ID
 ```
 
-Das Antwortformat ist identisch mit einem einzelnen Eintrag im List-Endpoint.
+## Kunden auflisten
+
+```
+GET /public/v1/customers
+```
+
+Gibt die Kunden zurück, die mindestens einen Kanal haben, nach Namen sortiert. Verwenden Sie die `id` eines Kunden, um [Beiträge auflisten](/de/api-reference/posts) zu filtern. Kunden werden in der App verwaltet: siehe [Kunden](/de/channels/customers).
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/customers
+```
+
+```json
+[
+  { "id": "customer-id", "name": "Customer A" }
+]
+```
+
+## Veraltet: /integrations
+
+`GET /public/v1/integrations` ist der alte Name von **Kanäle auflisten** (der Endpunkt gibt `identifier` statt `platform` zurück). Er funktioniert weiterhin, antwortet aber mit den Headern `Deprecation` und `Sunset` und wird entfernt. Verwenden Sie `/channels`.

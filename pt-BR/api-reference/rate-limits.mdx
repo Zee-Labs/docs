@@ -1,51 +1,58 @@
 ---
-title: Limites de Taxa
+title: Limites de requisições
+description: "Limites de requisições da API pública do Postzee por endpoint, cabeçalhos de rate limit e como tratar respostas 429."
 icon: gauge-high
 ---
 
-A API do Postzee aplica limites de taxa para garantir uso justo e estabilidade da plataforma. Os limites variam por tipo de endpoint.
+A API do Postzee limita quantas requisições o seu Time pode fazer, para manter a plataforma rápida e justa para todos.
 
-## Limites de taxa por endpoint
+## Como os limites são contados
 
-| Endpoint | Limite | Janela |
-|----------|--------|--------|
-| **Padrão global** | 30 requisições | por hora |
-| `POST /generate-image` | 10 requisições | por minuto |
-| `POST /generate-video-ai` | 10 requisições | por minuto |
-| `POST /generate-heygen-video` | 10 requisições | por minuto |
-| `POST /enhance-prompt` | 10 requisições | por minuto |
-| `GET /video-models` | 30 requisições | por minuto |
-| `GET /image-models` | 30 requisições | por minuto |
-| `GET /heygen-avatars` | 30 requisições | por minuto |
-| `GET /heygen-voices` | 30 requisições | por minuto |
+- Os limites são contados **por Time** (o dono da chave de API), não por endereço IP.
+- Cada endpoint tem **seu próprio contador**. Chamar `/credits` não consome o limite de `/posts`.
+- Endpoints sem limite específico usam o **limite padrão de 30 requisições por hora** cada um.
 
-<Note>
-Endpoints com limites explícitos por minuto sobrepõem o padrão global. A maioria dos endpoints de leitura (canais, créditos, posts, jobs) seguem o limite global de 30/hora. Endpoints de geração com IA possuem seus próprios limites de maior frequência.
-</Note>
+## Limites por endpoint
 
-## Limites de taxa do servidor MCP
+| Endpoint | Limite |
+|----------|--------|
+| `POST /upload` | 30 por minuto |
+| `POST /generate-image` | 10 por minuto |
+| `POST /generate-media` | 10 por minuto |
+| `POST /generate-video-ai` | 10 por minuto |
+| `POST /generate-heygen-video` | 10 por minuto |
+| `POST /enhance-prompt` | 10 por minuto |
+| `GET /video-models` | 30 por minuto |
+| `GET /heygen-avatars` | 30 por minuto |
+| `GET /heygen-voices` | 30 por minuto |
+| `GET /posts/:id/trial-results` | 60 por minuto |
+| `POST /avatars/estimate` | 20 por minuto |
+| `POST /avatars` | 5 por minuto |
+| `GET /avatars` | 30 por minuto |
+| `GET /avatars/:id` | 60 por minuto |
+| **Todos os outros endpoints** (posts, canais, créditos, jobs, modelos de imagem, find-slot e assim por diante) | 30 por hora |
 
-| Transporte | Limite | Janela |
-|------------|--------|--------|
-| **SSE** (Server-Sent Events) | 30 requisições | por minuto |
-| **HTTP POST** | 60 requisições | por minuto |
+<Warning>
+`GET /jobs/:jobId/status` e `GET /posts/:id` entram no limite padrão de **30 requisições por hora**. Consulte-os com moderação (veja as dicas de polling abaixo) ou use [webhooks](/pt-BR/settings/webhooks) para saber quando os posts forem publicados.
+</Warning>
 
-## Headers de limite de taxa
+## Cabeçalhos de rate limit
 
-Quando você se aproxima ou excede um limite de taxa, a API retorna headers padrão de limite de taxa:
+Toda resposta de um endpoint com limite de requisições inclui:
 
-| Header | Descrição |
-|--------|-----------|
-| `X-RateLimit-Limit` | Máximo de requisições permitidas na janela |
+| Cabeçalho | Descrição |
+|-----------|-----------|
+| `X-RateLimit-Limit` | Máximo de requisições permitidas na janela atual |
 | `X-RateLimit-Remaining` | Requisições restantes na janela atual |
-| `X-RateLimit-Reset` | Timestamp Unix de quando a janela é resetada |
+| `X-RateLimit-Reset` | Segundos até a janela ser reiniciada |
 
-## Excedendo o limite
+Quando o limite é excedido, a resposta também inclui `Retry-After` (em segundos).
 
-Quando você excede o limite de taxa, a API retorna:
+## Ao exceder o limite
 
 ```
-HTTP 429 Too Many Requests
+HTTP/1.1 429 Too Many Requests
+Retry-After: 42
 ```
 
 ```json
@@ -55,24 +62,28 @@ HTTP 429 Too Many Requests
 }
 ```
 
-**O que fazer:** Aguarde a janela de limite de taxa ser resetada (verifique o header `X-RateLimit-Reset`), então tente sua requisição novamente.
+Aguarde o número de segundos indicado em `Retry-After` e tente novamente.
 
 ## Boas práticas
 
-- **Espace requisições de geração com IA** — limite a 10 por minuto para geração de imagem/vídeo
-- **Faça cache das listas de modelos** — os modelos disponíveis não mudam frequentemente, então faça cache das respostas de `/image-models` e `/video-models`
-- **Consulte status de jobs razoavelmente** — verifique a cada 5-10 segundos, não a cada segundo
-- **Use operações em lote** — ao gerar múltiplas imagens, use `generate-media` com `quantity: 2-4` em vez de múltiplas chamadas `generate-image`
-- **Trate 429 graciosamente** — implemente backoff exponencial quando estiver com taxa limitada
+- **Leia os cabeçalhos**: reduza o ritmo quando `X-RateLimit-Remaining` chegar perto de zero.
+- **Consulte os jobs com calma**: imagens costumam ficar prontas em 10 a 60 segundos e vídeos em 1 a 5 minutos. Espere cerca de 15 segundos antes da primeira verificação e depois espace as consultas (por exemplo 15 s, 30 s, 60 s).
+- **Guarde as listas de modelos em cache**: `/image-models` e `/video-models` raramente mudam.
+- **Gere imagens em lote**: para obter várias variações do mesmo prompt, chame `generate-media` com `quantity` de 2 a 4 em vez de várias chamadas a `generate-image`.
+- **Recue ao receber 429**: tente novamente com backoff exponencial e respeite o `Retry-After`.
+
+## Limites do servidor MCP
+
+O [servidor MCP](/pt-BR/integrations/mcp/overview) tem limites próprios, mais generosos, contados por chave de API ou por conexão com o Claude. Você não precisa gerenciá-los no uso normal de um agente.
 
 ## Limites por plano
 
-Os limites de taxa são os mesmos para todos os planos pagos. A API não está disponível no plano Free.
+Os limites de requisições são os mesmos em todos os planos pagos. A API não está disponível no plano Free.
 
-| Plano | Acesso à API | Limites de taxa |
-|-------|-------------|-----------------|
-| Free | Não | — |
-| Standard | Sim | Limites padrão |
-| Team | Sim | Limites padrão |
-| Pro | Sim | Limites padrão |
-| Ultimate | Sim | Limites padrão |
+| Plano | Acesso à API |
+|-------|--------------|
+| Free | Não |
+| Standard | Sim |
+| Team | Sim |
+| Pro | Sim |
+| Ultimate | Sim |

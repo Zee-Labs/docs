@@ -1,9 +1,10 @@
 ---
 title: Jobs
+description: "Poll the status of asynchronous AI image and video generation jobs in the Postzee API."
 icon: spinner
 ---
 
-Poll the status of async AI generation tasks. Image and video generation are asynchronous — they return a `jobId` immediately, and you poll this endpoint to check when the result is ready.
+Image, video and HeyGen generations return a `jobId` right away. Poll this endpoint until the job is finished to get the media.
 
 ## Get job status
 
@@ -11,71 +12,79 @@ Poll the status of async AI generation tasks. Image and video generation are asy
 GET /public/v1/jobs/:jobId/status
 ```
 
-Check the progress of an image or video generation job.
-
-### Request
-
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/jobs/task-uuid-here/status
+  https://api.postzee.app/public/v1/jobs/JOB_ID/status
 ```
 
-### Parameters
+### Single job (`jobType: "task"`)
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `jobId` | string (path) | Yes | Job ID from Generate Image or Generate Video |
+Returned for `generate-image`, `generate-video-ai`, `generate-heygen-video` and `generate-media` with `quantity` 1.
 
-### Response — Processing
+**Processing:**
 
 ```json
 {
-  "jobId": "task-uuid-here",
+  "jobId": "task-id",
   "jobType": "task",
   "status": "processing",
-  "progress": 45
+  "progress": 45,
+  "medias": []
 }
 ```
 
-### Response — Success (single image/video)
+**Done:**
 
 ```json
 {
-  "jobId": "task-uuid-here",
+  "jobId": "task-id",
   "jobType": "task",
   "status": "success",
   "progress": 100,
   "medias": [
     {
-      "id": "media-uuid",
-      "path": "https://cdn.postzee.app/generated/image.jpg",
+      "id": "media-id",
+      "path": "https://cdn.postzee.app/generated/image.png",
       "type": "image"
     }
   ]
 }
 ```
 
-### Response — Success (batch)
-
-When generating multiple images (via `generate-media` with `quantity > 1`):
+**Failed:**
 
 ```json
 {
-  "jobId": "group-uuid-here",
+  "jobId": "task-id",
+  "jobType": "task",
+  "status": "failed",
+  "progress": 0,
+  "medias": [],
+  "error": "Generation failed"
+}
+```
+
+### Batch job (`jobType: "group"`)
+
+Returned for `generate-media` with `quantity` 2 to 4. `medias` grows as images finish, sorted by `order`.
+
+```json
+{
+  "jobId": "group-id",
   "jobType": "group",
-  "status": "complete",
+  "status": "processing",
   "completed": 4,
   "total": 4,
   "medias": [
     {
-      "id": "media-uuid-1",
-      "path": "https://cdn.postzee.app/generated/image1.jpg",
+      "id": "media-id-1",
+      "path": "https://cdn.postzee.app/generated/image1.png",
       "type": "image",
       "order": 0
     },
     {
-      "id": "media-uuid-2",
-      "path": "https://cdn.postzee.app/generated/image2.jpg",
+      "id": "media-id-2",
+      "path": "https://cdn.postzee.app/generated/image2.png",
       "type": "image",
       "order": 1
     }
@@ -83,51 +92,131 @@ When generating multiple images (via `generate-media` with `quantity > 1`):
 }
 ```
 
-### Response — Failed
-
-```json
-{
-  "jobId": "task-uuid-here",
-  "jobType": "task",
-  "status": "failed",
-  "error": "Generation failed: insufficient credits"
-}
-```
+<Note>
+A batch of images is finished when `completed` equals `total`. Read the images from `medias` at that point; do not wait for a different `status`.
+</Note>
 
 ### Response fields
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `jobId` | string | The job identifier |
-| `jobType` | string | `"task"` (single) or `"group"` (batch) |
-| `status` | string | `"processing"`, `"success"`, `"complete"`, or `"failed"` |
-| `progress` | number | Progress percentage (0-100), for single tasks |
-| `completed` | number | Number of completed items, for batch jobs |
-| `total` | number | Total items in batch |
-| `medias` | array | Generated media objects (only when done) |
-| `medias[].id` | string | Media ID — use in Create Post to attach |
-| `medias[].path` | string | CDN URL to download the media |
-| `medias[].type` | string | `"image"` or `"video"` |
-| `error` | string | Error description (only when failed) |
+| Field | Description |
+|-------|-------------|
+| `jobId` | The job ID |
+| `jobType` | `"task"` (single) or `"group"` (batch) |
+| `status` | Single job: `"processing"`, `"success"` or `"failed"`. Batch: `"processing"`, `"complete"` or `"failed"` |
+| `progress` | Progress from 0 to 100 (single jobs) |
+| `completed` / `total` | Finished images and total images (batches) |
+| `medias` | The generated files. Empty until there is a result |
+| `medias[].id` | Media ID, to [attach to a post](/api-reference/posts#attaching-media) |
+| `medias[].path` | Public URL of the file |
+| `medias[].type` | `"image"` or `"video"` |
+| `medias[].order` | Position in the batch |
+| `error` | Why the job failed (only when it failed) |
 
-## Recommended polling pattern
+Returns `404` if the job does not exist or belongs to another team.
 
+## Polling
+
+This endpoint uses the default limit of **30 requests per hour** (see [Rate Limits](/api-reference/rate-limits)), so poll with increasing intervals.
+
+<CodeGroup>
+
+```javascript JavaScript
+const API = 'https://api.postzee.app/public/v1';
+const headers = { Authorization: process.env.POSTZEE_API_KEY };
+
+async function waitForJob(jobId) {
+  const delays = [15, 30, 60, 60, 120, 120, 180, 300];
+  for (const seconds of delays) {
+    await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+    const job = await (await fetch(`${API}/jobs/${jobId}/status`, { headers })).json();
+    if (job.status === 'failed') throw new Error(job.error);
+    if (job.status === 'success' || job.status === 'complete') return job.medias;
+    if (job.jobType === 'group' && job.total > 0 && job.completed >= job.total) return job.medias;
+  }
+  throw new Error('Timed out waiting for the job');
+}
+
+const medias = await waitForJob('JOB_ID');
+console.log(medias);
 ```
-1. Call generate-image or generate-video-ai → get jobId
-2. Wait 5-10 seconds
-3. Call GET /jobs/{jobId}/status
-4. If status === "processing" → wait 5 seconds, poll again
-5. If status === "success" → use medias[].path or medias[].id
-6. If status === "failed" → read error, retry or abort
+
+```python Python
+import os
+import time
+import requests
+
+API = "https://api.postzee.app/public/v1"
+HEADERS = {"Authorization": os.environ["POSTZEE_API_KEY"]}
+
+
+def wait_for_job(job_id):
+    for seconds in [15, 30, 60, 60, 120, 120, 180, 300]:
+        time.sleep(seconds)
+        job = requests.get(f"{API}/jobs/{job_id}/status", headers=HEADERS, timeout=30).json()
+        if job["status"] == "failed":
+            raise RuntimeError(job.get("error"))
+        if job["status"] in ("success", "complete"):
+            return job["medias"]
+        if job["jobType"] == "group" and job["total"] > 0 and job["completed"] >= job["total"]:
+            return job["medias"]
+    raise TimeoutError("Timed out waiting for the job")
+
+
+print(wait_for_job("JOB_ID"))
 ```
 
-<Note>
-Image generation typically takes 10-30 seconds. Video generation takes 1-5 minutes depending on the model and duration. Avoid polling faster than every 5 seconds to stay within rate limits.
-</Note>
+</CodeGroup>
 
-### Error codes
+Images usually take 10 to 60 seconds, videos 1 to 5 minutes and HeyGen videos a few minutes depending on the script length.
 
-| Status | Meaning |
-|--------|---------|
-| `200` | Job found, status returned |
-| `404` | Job not found (invalid ID or expired) |
+## End-to-end example
+
+Generate an image, wait for it and publish it on Instagram:
+
+```python Python
+import os
+import time
+import requests
+
+API = "https://api.postzee.app/public/v1"
+HEADERS = {"Authorization": os.environ["POSTZEE_API_KEY"]}
+
+job = requests.post(
+    f"{API}/generate-image",
+    headers=HEADERS,
+    json={"model": "nano-banana-2", "prompt": "A cozy coffee shop interior at sunrise", "aspectRatio": "4:5"},
+    timeout=60,
+).json()
+
+media = None
+for seconds in [15, 30, 60, 60, 120]:
+    time.sleep(seconds)
+    status = requests.get(f"{API}/jobs/{job['jobId']}/status", headers=HEADERS, timeout=30).json()
+    if status["status"] == "failed":
+        raise RuntimeError(status.get("error"))
+    if status["status"] == "success":
+        media = status["medias"][0]
+        break
+if media is None:
+    raise TimeoutError("Image not ready yet")
+
+post = requests.post(
+    f"{API}/posts",
+    headers=HEADERS,
+    json={
+        "type": "now",
+        "date": "2026-12-15T14:00:00",
+        "shortLink": False,
+        "tags": [],
+        "posts": [
+            {
+                "channel": {"id": "YOUR_INSTAGRAM_CHANNEL_ID"},
+                "value": [{"content": "Good morning!", "image": [{"id": media["id"], "path": media["path"]}]}],
+                "settings": {"post_type": "post"},
+            }
+        ],
+    },
+    timeout=30,
+)
+print(post.json())
+```

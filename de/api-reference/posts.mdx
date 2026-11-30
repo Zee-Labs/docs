@@ -1,142 +1,241 @@
 ---
-title: Posts
+title: Beiträge
+description: "Erstellen, planen, veröffentlichen, auflisten, verfolgen und löschen Sie Social-Media-Beiträge mit der Postzee-API."
 icon: paper-plane
 ---
 
-Erstellen, auflisten und loeschen Sie Social-Media-Posts ueber die API.
+Erstellen Sie Entwürfe, planen Sie Beiträge oder veröffentlichen Sie sofort auf einem oder mehreren Kanälen und verfolgen Sie jeden Beitrag, bis er live ist.
 
-## Post erstellen
+## Beitrag erstellen
 
 ```
 POST /public/v1/posts
 ```
 
-Erstellen Sie einen neuen Post als Entwurf, planen Sie ihn fuer spaeter oder veroeffentlichen Sie ihn sofort.
+Erstellt pro Kanal in `posts` einen Beitrag. Alle Kanäle einer Anfrage teilen sich dasselbe Datum und denselben Typ.
 
 ### Anfrage
 
-```bash
-curl -X POST \
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/posts \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "type": "schedule",
-    "date": "2026-05-01T14:00:00Z",
+    "date": "2026-12-15T14:00:00",
+    "shortLink": false,
+    "tags": [],
     "posts": [
       {
-        "channel": { "id": "channel-uuid" },
+        "channel": { "id": "YOUR_CHANNEL_ID" },
         "value": [
           {
-            "content": "Schauen Sie sich unsere neueste Produkteinfuehrung an!",
-            "id": "unique-uuid",
-            "image": []
+            "content": "Check out our latest product launch!",
+            "image": [
+              {
+                "id": "MEDIA_ID",
+                "path": "https://cdn.postzee.app/uploads/example.jpg"
+              }
+            ]
           }
-        ]
+        ],
+        "settings": {}
       }
     ]
-  }' \
-  https://api.postzee.app/public/v1/posts
+  }'
 ```
 
-### Parameter
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/posts', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    type: 'schedule',
+    date: '2026-12-15T14:00:00',
+    shortLink: false,
+    tags: [],
+    posts: [
+      {
+        channel: { id: 'YOUR_CHANNEL_ID' },
+        value: [{ content: 'Check out our latest product launch!', image: [] }],
+        settings: {},
+      },
+    ],
+  }),
+});
+console.log(response.status, await response.json());
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.postzee.app/public/v1/posts",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    json={
+        "type": "schedule",
+        "date": "2026-12-15T14:00:00",
+        "shortLink": False,
+        "tags": [],
+        "posts": [
+            {
+                "channel": {"id": "YOUR_CHANNEL_ID"},
+                "value": [{"content": "Check out our latest product launch!", "image": []}],
+                "settings": {},
+            }
+        ],
+    },
+    timeout=30,
+)
+print(response.status_code, response.json())
+```
+
+</CodeGroup>
+
+### Body-Parameter
 
 | Parameter | Typ | Erforderlich | Beschreibung |
 |-----------|-----|:---:|--------------|
-| `type` | string | Ja | `"now"` (sofort veroeffentlichen), `"schedule"` oder `"draft"` |
-| `date` | string | Nur bei Schedule | UTC-Datum im ISO-8601-Format (z.B. `"2026-05-01T14:00:00Z"`) |
-| `posts` | array | Ja | Array von Post-Objekten (eines pro Kanal) |
-| `posts[].channel.id` | string | Ja | Kanal-ID vom [Kanaele-Endpunkt](/de/api-reference/channels) |
-| `posts[].value[].content` | string | Ja | Textinhalt des Posts |
-| `posts[].value[].id` | string | Ja | Eindeutiger Bezeichner (UUID) fuer diesen Inhaltsblock |
-| `posts[].value[].image` | array | Nein | Array von Medienobjekten zum Anfuegen |
-| `posts[].settings` | object | Nein | Plattformspezifische Einstellungen (siehe unten) |
-| `tags` | array | Nein | Inhalts-Tags (`[{ "value": "id", "label": "name" }]`) |
-| `shortLink` | boolean | Nein | URL-Kuerzung und Klick-Tracking aktivieren |
+| `type` | string | Ja | `"draft"`, `"schedule"` oder `"now"` (sofort veröffentlichen) |
+| `date` | string | Ja | Veröffentlichungsdatum und -uhrzeit, z. B. `"2026-12-15T14:00:00"`. Für jeden Typ erforderlich; wird ignoriert, wenn `type` den Wert `"now"` hat |
+| `shortLink` | boolean | Ja | `true` kürzt die Links im Text und erfasst Klicks |
+| `tags` | array | Ja | Beitrags-Tags als `[{ "value": "...", "label": "..." }]`. Senden Sie `[]`, wenn keine vorhanden sind |
+| `posts` | array | Ja | Ein Eintrag pro Kanal (mindestens einer) |
+| `posts[].channel.id` | string | Ja | Kanal-ID aus [Kanäle auflisten](/de/api-reference/channels) |
+| `posts[].value` | array | Ja | Der Beitragsinhalt. Das erste Element ist der Beitrag; weitere Elemente werden, sofern die Plattform dies unterstützt, als Thread oder Kommentare veröffentlicht |
+| `posts[].value[].content` | string | Ja | Beitragstext (HTML wird akzeptiert). Darf nur leer sein, wenn das Element Medien enthält |
+| `posts[].value[].image` | array | Ja | Anzuhängende Medien als `[{ "id": "...", "path": "..." }]`. Senden Sie `[]` für einen reinen Textbeitrag |
+| `posts[].settings` | object | Je nach Plattform | Plattformeinstellungen. Senden Sie `{}`, wenn die Plattform keine hat; einige Plattformen erfordern Felder (siehe unten) |
 
-### Plattformspezifische Einstellungen
+<Note>
+**Zeitzone.** `date` wird als Ortszeit in der Zeitzone Ihres Teams gelesen, die in den [Präferenzen](/de/settings/preferences) festgelegt wird (UTC, wenn keine festgelegt ist). Senden Sie den Wert ohne Offset, etwa `2026-12-15T14:00:00`. Ein Offset oder das Suffix `Z` ändert die verwendete Zeitzone nicht.
+</Note>
 
-Fuegen Sie diese in `posts[].settings` fuer plattformspezifische Funktionen ein:
+<Note>
+Der veraltete Feldname `posts[].integration.id` wird aus Kompatibilitätsgründen weiterhin akzeptiert, ist aber deprecated: Antworten auf Anfragen, die ihn verwenden, enthalten die Header `Deprecation` und `Sunset`. Verwenden Sie `posts[].channel.id`.
+</Note>
 
-**TikTok:**
+### Medien anhängen
+
+Jedes Element in `image` benötigt die `id` und den `path` einer Datei aus Ihrer Mediathek:
+
+- Aus einem [Upload](/de/api-reference/media): Verwenden Sie `id` und `path` der Antwort.
+- Aus einer [KI-Generierung](/de/api-reference/jobs): Verwenden Sie `medias[].id` und `medias[].path` des abgeschlossenen Jobs.
+
+Der `path` muss auf `.png`, `.jpg`, `.jpeg`, `.gif` oder `.mp4` enden. Optionale Felder: `alt` (Alternativtext) und `thumbnail` (URL des Titelbilds für Videos).
+
+### Plattformeinstellungen
+
+`settings` ist ein flaches Objekt, dessen Felder von der Plattform des Kanals abhängen (dem Feld `platform` des Kanals). Hier nicht aufgeführte Plattformen akzeptieren `{}`.
+
+**Instagram** (`instagram`, `instagram-standalone`) — `post_type` ist erforderlich:
+
 ```json
 {
-  "tiktok": {
-    "title": "Video title",
-    "privacy_level": "PUBLIC_TO_EVERYONE",
-    "duet": true,
-    "stitch": true,
-    "comment": true
-  }
+  "post_type": "post",
+  "collaborators": [{ "label": "username" }]
 }
 ```
 
-**YouTube:**
+| Feld | Werte |
+|------|-------|
+| `post_type` | `"post"` (Feed-Beitrag, Karussell oder Reel) oder `"story"` |
+| `collaborators` | Optionale Liste von Konten, die als Kollaborateure eingeladen werden |
+| `trial_reel` | Optional. `true` veröffentlicht ein einzelnes Video als Instagram Trial Reel (wird zuerst Nicht-Followern angezeigt) |
+| `trial_graduation` | Optional, für Trial Reels: `"MANUAL"` oder `"SS_PERFORMANCE"` (Instagram teilt es mit Followern, wenn es gut abschneidet) |
+| `trial_fallback` | Optional, für Trial Reels: `"fail"` oder `"publish_normal"`, falls das Konto keinen Test durchführen kann |
+
+**TikTok** (`tiktok`) — alle Felder außer `title` und `video_made_with_ai` sind erforderlich:
+
 ```json
 {
-  "youtube": {
-    "title": "Video title",
-    "type": "public",
-    "tags": [{ "value": "tag1", "label": "Tag 1" }]
-  }
+  "title": "Video title",
+  "privacy_level": "PUBLIC_TO_EVERYONE",
+  "duet": true,
+  "stitch": true,
+  "comment": true,
+  "autoAddMusic": "no",
+  "brand_content_toggle": false,
+  "brand_organic_toggle": false,
+  "video_made_with_ai": false,
+  "content_posting_method": "DIRECT_POST"
 }
 ```
 
-**Instagram:**
+`privacy_level` ist einer der Werte `PUBLIC_TO_EVERYONE`, `MUTUAL_FOLLOW_FRIENDS`, `FOLLOWER_OF_CREATOR`, `SELF_ONLY`. `content_posting_method` ist `DIRECT_POST` oder `UPLOAD` (wird als Entwurf an den TikTok-Posteingang gesendet).
+
+**YouTube** (`youtube`) — `title` (2 bis 100 Zeichen) und `type` sind erforderlich:
+
 ```json
 {
-  "instagram": {
-    "post_type": "post",
-    "collaborators": [{ "label": "@username" }]
-  }
+  "title": "Video title",
+  "type": "public",
+  "tags": [{ "value": "marketing", "label": "marketing" }],
+  "madeForKids": false,
+  "containsSyntheticMedia": false
 }
 ```
 
-**LinkedIn:**
-```json
-{
-  "linkedin": {
-    "post_as_images_carousel": true
-  }
-}
-```
+`type` ist `public`, `private` oder `unlisted`. Optional: `thumbnail` (ein Medienobjekt), `paidProductPlacement`.
+
+**Pinterest** (`pinterest`) — `board` ist erforderlich. Optional: `title`, `link`, `dominant_color`.
+
+**LinkedIn** (`linkedin`, `linkedin-page`) — optional `post_as_images_carousel: true`, um mehrere Bilder als Karussell zu veröffentlichen.
+
+**X** (`x`) — optional `community`, eine Community-URL wie `https://x.com/i/communities/1493446837214187523`.
+
+Was die einzelnen Netzwerke unterstützen, finden Sie unter [Plattformeinstellungen](/de/channels/platform-settings).
 
 ### Antwort
 
-Gibt ein Array mit einem Eintrag pro erstelltem Post zurueck:
+Ein Eintrag pro Kanal:
 
 ```json
 [
   {
-    "postId": "post-uuid",
-    "channel": { "id": "channel-uuid" }
+    "postId": "post-id",
+    "channel": { "id": "YOUR_CHANNEL_ID" }
   }
 ]
 ```
 
+Die Veröffentlichung erfolgt im Hintergrund. Verwenden Sie **Poststatus abrufen** oder [Webhooks](/de/settings/webhooks), um zu erfahren, wann der Beitrag live ist.
+
+### Fehler
+
+| Status | Ursache |
+|--------|---------|
+| `400` | Ein Feld fehlt oder ist ungültig, eine Kanal-ID gehört nicht zu Ihrem Team oder die Plattformeinstellungen sind unvollständig |
+| `402` | Ihr Plan erlaubt in diesem Monat keine weiteren Beiträge |
+
 ---
 
-## Posts auflisten
+## Beiträge auflisten
 
 ```
 GET /public/v1/posts
 ```
 
-Rufen Sie Posts innerhalb eines Datumsbereichs ab.
-
-### Anfrage
+Gibt die Beiträge zurück, deren Veröffentlichungsdatum in einem Zeitraum liegt.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  "https://api.postzee.app/public/v1/posts?startDate=2026-04-01T00:00:00Z&endDate=2026-04-30T23:59:59Z"
+  "https://api.postzee.app/public/v1/posts?startDate=2026-12-01T00:00:00Z&endDate=2026-12-31T23:59:59Z"
 ```
 
-### Abfrageparameter
+### Query-Parameter
 
 | Parameter | Typ | Erforderlich | Beschreibung |
 |-----------|-----|:---:|--------------|
-| `startDate` | string | Ja | Startdatum (ISO 8601) |
-| `endDate` | string | Ja | Enddatum (ISO 8601) |
-| `customer` | string | Nein | Nach Kunden-ID filtern |
+| `startDate` | string | Ja | Beginn des Zeitraums (ISO 8601, UTC) |
+| `endDate` | string | Ja | Ende des Zeitraums (ISO 8601, UTC) |
+| `customer` | string | Nein | Nur Beiträge von Kanälen, die diesem Kunden zugeordnet sind (siehe [Kunden auflisten](/de/api-reference/channels)) |
 
 ### Antwort
 
@@ -144,14 +243,21 @@ curl -H "Authorization: YOUR_API_KEY" \
 {
   "posts": [
     {
-      "id": "post-uuid",
-      "content": "Post-Textinhalt...",
+      "id": "post-id",
+      "group": "group-id",
+      "content": "Post text...",
+      "image": "[{\"id\":\"media-id\",\"path\":\"https://cdn.postzee.app/...\"}]",
+      "publishDate": "2026-12-15T14:00:00.000Z",
       "state": "PUBLISHED",
       "releaseId": "17895695668004550",
       "releaseURL": "https://www.instagram.com/p/Cabc123/",
-      "publishDate": "2026-04-15T14:00:00Z",
+      "errorMessage": null,
+      "errorCode": null,
+      "intervalInDays": null,
+      "tags": [],
+      "trial": null,
       "channel": {
-        "id": "channel-uuid",
+        "id": "channel-id",
         "platform": "instagram",
         "name": "My Instagram",
         "picture": "https://..."
@@ -161,114 +267,113 @@ curl -H "Authorization: YOUR_API_KEY" \
 }
 ```
 
+Die Beiträge sind nach `publishDate` sortiert. Wiederkehrende Beiträge erscheinen für jedes Vorkommen im Zeitraum einmal. `errorMessage` und `errorCode` erklären eine fehlgeschlagene Veröffentlichung.
+
 ---
 
-## Post-Status abrufen
+## Poststatus abrufen
 
 ```
 GET /public/v1/posts/:id
 ```
 
-Rufen Sie den Veroeffentlichungsstatus eines einzelnen Posts ab. Da die Veroeffentlichung **asynchron** erfolgt, koennen Sie damit einen Post nach dem Erstellen pollen: Sobald `state` den Wert `PUBLISHED` hat, enthaelt die Antwort die Plattform-Post-ID (`releaseId`) und den oeffentlichen Permalink (`releaseURL`).
-
-### Anfrage
+Gibt den Veröffentlichungsstatus eines Beitrags zurück. Unmittelbar nach **Beitrag erstellen** lautet der Status `QUEUE` und `releaseId` ist `null`; sobald das Netzwerk den Beitrag bestätigt, wechselt der Status zu `PUBLISHED`.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/posts/post-uuid-here
+  https://api.postzee.app/public/v1/posts/POST_ID
 ```
-
-### Parameter
-
-| Parameter | Typ | Erforderlich | Beschreibung |
-|-----------|-----|:---:|--------------|
-| `id` | string (path) | Ja | Die von **Post erstellen** zurueckgegebene Post-ID |
 
 ### Antwort
 
 ```json
 {
-  "id": "post-uuid",
+  "id": "post-id",
+  "group": "group-id",
   "state": "PUBLISHED",
   "published": true,
+  "error": null,
   "releaseId": "17895695668004550",
   "releaseURL": "https://www.instagram.com/p/Cabc123/",
-  "publishDate": "2026-04-15T14:00:00Z",
-  "createdAt": "2026-04-15T13:58:00Z",
+  "publishDate": "2026-12-15T14:00:00.000Z",
+  "createdAt": "2026-12-15T13:58:00.000Z",
   "channel": {
-    "id": "channel-uuid",
+    "id": "channel-id",
     "platform": "instagram",
     "name": "My Instagram"
-  }
+  },
+  "trial": null
 }
 ```
 
 | Feld | Beschreibung |
 |------|--------------|
-| `state` | `QUEUE` (wartet auf Veroeffentlichung), `PUBLISHED`, `ERROR` oder `DRAFT` |
+| `state` | `QUEUE` (wartet auf Veröffentlichung), `PUBLISHED`, `ERROR` oder `DRAFT` |
 | `published` | `true`, wenn `state` den Wert `PUBLISHED` hat |
-| `releaseId` | Die native Plattform-Post-ID (z.B. die Instagram-Media-ID). `null` bis veroeffentlicht |
-| `releaseURL` | Der oeffentliche Permalink zum Post. `null` bis veroeffentlicht |
+| `error` | `null` oder `{ "code", "message", "detail" }` mit der Erklärung, warum die Veröffentlichung fehlgeschlagen ist (wird auch bei einer teilweisen Veröffentlichung gesetzt) |
+| `releaseId` | ID des Beitrags im Netzwerk (zum Beispiel die Instagram-Media-ID). `null`, bis er veröffentlicht ist |
+| `releaseURL` | Öffentlicher Link zum Beitrag. `null`, bis er veröffentlicht ist |
+| `trial` | Zusammenfassung des Instagram Trial Reels oder `null` |
 
-<Note>
-Die Veroeffentlichung erfolgt im Hintergrund, daher ist der Status unmittelbar nach **Post erstellen** `QUEUE` und `releaseId` ist `null`. Pollen Sie diesen Endpunkt (oder verwenden Sie einen [Webhook](/de/settings/webhooks)), bis `state` den Wert `PUBLISHED` hat, um die `releaseId` auszulesen.
-</Note>
+Gibt `404` zurück, wenn der Beitrag nicht existiert oder zu einem anderen Team gehört.
+
+<Tip>
+Dieser Endpunkt ist auf 30 Anfragen pro Stunde begrenzt. Bei vielen Beiträgen sind [Webhooks](/de/settings/webhooks) vorzuziehen, die Sie benachrichtigen, sobald ein Beitrag veröffentlicht wurde.
+</Tip>
 
 ---
 
-## Post loeschen
+## Trial-Reel-Ergebnisse abrufen
+
+```
+GET /public/v1/posts/:id/trial-results
+```
+
+Gibt für einen als Instagram Trial Reel veröffentlichten Beitrag die Performance bei Nicht-Followern zurück: `status`, `snapshots` nach 1 h, 6 h, 24 h, 48 h, 72 h und 7 Tagen, das aktuellste `result`, die für den Vergleich verwendete `baseline`, `shareUrl` und `graduationInstructions`. Das Teilen des Reels mit Followern erfolgt durch den Kontoinhaber in der Instagram-App.
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/posts/POST_ID/trial-results
+```
+
+Gibt `404` zurück, wenn der Beitrag kein Trial Reel ist.
+
+---
+
+## Beitrag löschen
 
 ```
 DELETE /public/v1/posts/:id
 ```
 
-Loeschen Sie einen Post anhand seiner ID.
-
-### Anfrage
+Löscht den Beitrag und die weiteren Beiträge, die zusammen mit ihm in derselben Gruppe erstellt wurden.
 
 ```bash
-curl -X DELETE \
-  -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/posts/post-uuid-here
+curl -X DELETE -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/posts/POST_ID
 ```
 
-### Parameter
-
-| Parameter | Typ | Erforderlich | Beschreibung |
-|-----------|-----|:---:|--------------|
-| `id` | string (path) | Ja | Die zu loeschende Post-ID |
-
-### Antwort
-
-Gibt bei Erfolg `200 OK` zurueck.
-
 <Note>
-Das Loeschen eines veroeffentlichten Posts entfernt ihn aus Postzee, aber **nicht** von der Social-Media-Plattform. Um veroeffentlichte Inhalte zu entfernen, muessen Sie diese direkt auf der Plattform loeschen.
+Das Löschen eines veröffentlichten Beitrags entfernt ihn nur aus Postzee. Er bleibt im sozialen Netzwerk bestehen; löschen Sie ihn dort bei Bedarf separat.
 </Note>
 
 ---
 
-## Beste Zeit finden
+## Freien Zeitslot finden
 
 ```
-GET /public/v1/find-slot/:id
+GET /public/v1/find-slot/:channelId
 ```
 
-Finden Sie den am wenigsten belegten Zeitslot fuer die Veroeffentlichung.
-
-### Anfrage
+Schlägt den nächsten Zeitslot aus dem Veröffentlichungsplan des Kanals vor, in dem die wenigsten Beiträge liegen. Das zurückgegebene `date` ist in UTC: Rechnen Sie es in die Zeitzone Ihres Teams um, bevor Sie es an **Beitrag erstellen** senden.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/find-slot/channel-uuid
+  https://api.postzee.app/public/v1/find-slot/YOUR_CHANNEL_ID
 ```
-
-### Antwort
 
 ```json
 {
-  "date": "2026-05-01T10:00:00Z"
+  "date": "2026-12-16T10:00:00"
 }
 ```
-
-Gibt einen vorgeschlagenen UTC-Zeitpunkt zurueck, zu dem Ihr Kalender am wenigsten belegt ist.

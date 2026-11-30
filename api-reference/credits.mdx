@@ -1,9 +1,10 @@
 ---
 title: Credits
+description: "Check your team's AI credit balance and enhance prompts for free with the Postzee API."
 icon: coins
 ---
 
-Check your AI credit balance and enhance prompts via the API.
+AI generation uses credits. **1,000 credits = 1 USD.** Use these endpoints to check the balance before generating and to improve prompts at no cost.
 
 ## Get credit balance
 
@@ -11,38 +12,58 @@ Check your AI credit balance and enhance prompts via the API.
 GET /public/v1/credits
 ```
 
-Returns your current credit balance.
+<CodeGroup>
 
-### Request
-
-```bash
+```bash curl
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/credits
 ```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/credits', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+const { availableCredits } = await response.json();
+console.log(`${availableCredits} credits available`);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/credits",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+print(response.json()["availableCredits"], "credits available")
+```
+
+</CodeGroup>
 
 ### Response
 
 ```json
 {
-  "monthlyCredits": 5.0,
-  "purchasedCredits": 2.0,
-  "usedCredits": 0.5,
-  "availableCredits": 6.5,
-  "lastReset": "2026-04-01T00:00:00.000Z"
+  "monthlyCredits": 5000,
+  "purchasedCredits": 2000,
+  "usedCredits": 500,
+  "availableCredits": 6500,
+  "lastReset": "2026-12-01T00:00:00.000Z"
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `monthlyCredits` | number | Monthly credits from your plan (in USD) |
-| `purchasedCredits` | number | Purchased credits that never expire (in USD) |
-| `usedCredits` | number | Credits used in the current billing cycle (in USD) |
-| `availableCredits` | number | Total available credits — monthly + purchased - used (in USD) |
-| `lastReset` | string | ISO timestamp of the last monthly credit reset |
+All values are **credits** (whole numbers).
 
-<Note>
-All credit values are in USD. To convert to credit count: `value × 1,000`. For example, `availableCredits: 6.5` = `6,500` credits available.
-</Note>
+| Field | Description |
+|-------|-------------|
+| `monthlyCredits` | Credits included in your plan for the current cycle. They reset every month |
+| `purchasedCredits` | Credits you bought. They never expire |
+| `usedCredits` | Credits used in the current cycle |
+| `availableCredits` | Credits you can spend now: monthly + purchased - used (never below 0) |
+| `lastReset` | When the monthly credits were last reset |
+
+To buy more credits, see [Purchasing credits](/billing/purchasing-credits).
 
 ---
 
@@ -52,44 +73,36 @@ All credit values are in USD. To convert to credit count: `value × 1,000`. For 
 POST /public/v1/enhance-prompt
 ```
 
-Optimize a prompt for better AI generation results. This endpoint is **free** — no credits are consumed.
-
-**Rate limit:** 10 requests per minute.
-
-### Request
+Rewrites a short idea into a detailed prompt for image or video generation. **Free**: no credits are used. The prompt is written in the language of the team owner's account.
 
 ```bash
-curl -X POST \
+curl -X POST https://api.postzee.app/public/v1/enhance-prompt \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "prompt": "a cat on a windowsill",
-    "mediaType": "image"
-  }' \
-  https://api.postzee.app/public/v1/enhance-prompt
+    "mediaType": "image",
+    "model": "nano-banana-2"
+  }'
 ```
 
-### Parameters
+### Body parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `prompt` | string | Yes | The prompt to enhance (max 2,000 characters) |
+| `prompt` | string | Yes | Your idea (up to 2,000 characters) |
 | `mediaType` | string | Yes | `"image"` or `"video"` |
-| `model` | string | No | Target AI model ID for model-specific optimization |
-| `stylePreferences` | string | No | Style hints (max 500 characters) |
-| `sourceImageUrls` | string[] | No | Reference image URLs (max 5) |
+| `model` | string | No | Target model ID, to adapt the prompt to that model |
+| `stylePreferences` | string | No | Style hints such as `"cinematic, warm light"` (up to 500 characters) |
+| `sourceImageUrls` | string[] | No | Reference image URLs (up to 5) |
 
 ### Response
 
 ```json
 {
-  "enhancedPrompt": "A fluffy ginger cat perched on a sunlit windowsill, warm afternoon light casting soft shadows through lace curtains...",
+  "enhancedPrompt": "A fluffy ginger cat perched on a sunlit windowsill, warm afternoon light casting soft shadows...",
   "success": true
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `enhancedPrompt` | string | The optimized prompt |
-| `success` | boolean | Whether enhancement succeeded |
-| `error` | string | Error message (only if `success` is `false`) |
+If the enhancement fails, the response still has status `200`, with `"success": false`, your original prompt in `enhancedPrompt` and an `error` message.

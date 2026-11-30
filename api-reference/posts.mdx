@@ -1,9 +1,10 @@
 ---
 title: Posts
+description: "Create, schedule, publish, list, track and delete social media posts with the Postzee API."
 icon: paper-plane
 ---
 
-Create, list, and delete social media posts via the API.
+Create drafts, schedule posts or publish right away on one or more channels, then track each post until it is live.
 
 ## Create post
 
@@ -11,107 +12,207 @@ Create, list, and delete social media posts via the API.
 POST /public/v1/posts
 ```
 
-Create a new post as a draft, schedule it for later, or publish immediately.
+Creates one post per channel in `posts`. All channels of one request share the same date and type.
 
 ### Request
 
-```bash
-curl -X POST \
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/posts \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "type": "schedule",
-    "date": "2026-05-01T14:00:00Z",
+    "date": "2026-12-15T14:00:00",
+    "shortLink": false,
+    "tags": [],
     "posts": [
       {
-        "channel": { "id": "channel-uuid" },
+        "channel": { "id": "YOUR_CHANNEL_ID" },
         "value": [
           {
             "content": "Check out our latest product launch!",
-            "id": "unique-uuid",
-            "image": []
+            "image": [
+              {
+                "id": "MEDIA_ID",
+                "path": "https://cdn.postzee.app/uploads/example.jpg"
+              }
+            ]
           }
-        ]
+        ],
+        "settings": {}
       }
     ]
-  }' \
-  https://api.postzee.app/public/v1/posts
+  }'
 ```
 
-### Parameters
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/posts', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    type: 'schedule',
+    date: '2026-12-15T14:00:00',
+    shortLink: false,
+    tags: [],
+    posts: [
+      {
+        channel: { id: 'YOUR_CHANNEL_ID' },
+        value: [{ content: 'Check out our latest product launch!', image: [] }],
+        settings: {},
+      },
+    ],
+  }),
+});
+console.log(response.status, await response.json());
+```
+
+```python Python
+import os
+import requests
+
+response = requests.post(
+    "https://api.postzee.app/public/v1/posts",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    json={
+        "type": "schedule",
+        "date": "2026-12-15T14:00:00",
+        "shortLink": False,
+        "tags": [],
+        "posts": [
+            {
+                "channel": {"id": "YOUR_CHANNEL_ID"},
+                "value": [{"content": "Check out our latest product launch!", "image": []}],
+                "settings": {},
+            }
+        ],
+    },
+    timeout=30,
+)
+print(response.status_code, response.json())
+```
+
+</CodeGroup>
+
+### Body parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `type` | string | Yes | `"now"` (publish immediately), `"schedule"`, or `"draft"` |
-| `date` | string | Schedule only | UTC datetime in ISO 8601 format (e.g., `"2026-05-01T14:00:00Z"`) |
-| `posts` | array | Yes | Array of post objects (one per channel) |
-| `posts[].channel.id` | string | Yes | Channel ID from the [Channels endpoint](/api-reference/channels) |
-| `posts[].value[].content` | string | Yes | Post text content |
-| `posts[].value[].id` | string | Yes | Unique identifier (UUID) for this content block |
-| `posts[].value[].image` | array | No | Array of media objects to attach |
-| `posts[].settings` | object | No | Platform-specific settings (see below) |
-| `tags` | array | No | Content tags (`[{ "value": "id", "label": "name" }]`) |
-| `shortLink` | boolean | No | Enable URL shortening and click tracking |
+| `type` | string | Yes | `"draft"`, `"schedule"` or `"now"` (publish immediately) |
+| `date` | string | Yes | Publication date and time, e.g. `"2026-12-15T14:00:00"`. Required for every type; ignored when `type` is `"now"` |
+| `shortLink` | boolean | Yes | `true` shortens the links in the text and tracks clicks |
+| `tags` | array | Yes | Post tags as `[{ "value": "...", "label": "..." }]`. Send `[]` for none |
+| `posts` | array | Yes | One entry per channel (at least one) |
+| `posts[].channel.id` | string | Yes | Channel ID from [List channels](/api-reference/channels) |
+| `posts[].value` | array | Yes | The post content. The first item is the post; any further items are published as a thread or comments, where the platform supports it |
+| `posts[].value[].content` | string | Yes | Post text (HTML is accepted). Can be empty only if the item has media |
+| `posts[].value[].image` | array | Yes | Media to attach, as `[{ "id": "...", "path": "..." }]`. Send `[]` for a text-only post |
+| `posts[].settings` | object | Depends | Platform settings. Send `{}` when the platform has none; some platforms require fields (see below) |
 
-### Platform-specific settings
+<Note>
+**Time zone.** `date` is read as a local time in your team's time zone, set in [Preferences](/settings/preferences) (UTC when none is set). Send it without an offset, such as `2026-12-15T14:00:00`. An offset or `Z` suffix does not change the time zone used.
+</Note>
 
-Include these in `posts[].settings` for platform-specific features:
+<Note>
+The legacy field name `posts[].integration.id` is still accepted for compatibility, but it is deprecated: responses to requests that use it carry `Deprecation` and `Sunset` headers. Use `posts[].channel.id`.
+</Note>
 
-**TikTok:**
+### Attaching media
+
+Each item in `image` needs the `id` and `path` of a file from your media library:
+
+- From an [upload](/api-reference/media#upload-file): use the `id` and `path` of the response.
+- From an [AI generation](/api-reference/jobs): use `medias[].id` and `medias[].path` of the finished job.
+
+The `path` must end in `.png`, `.jpg`, `.jpeg`, `.gif` or `.mp4`. Optional fields: `alt` (alternative text) and `thumbnail` (cover image URL for videos).
+
+### Platform settings
+
+`settings` is a flat object whose fields depend on the channel's platform (the `platform` field of the channel). Platforms not listed here accept `{}`.
+
+**Instagram** (`instagram`, `instagram-standalone`) — `post_type` is required:
+
 ```json
 {
-  "tiktok": {
-    "title": "Video title",
-    "privacy_level": "PUBLIC_TO_EVERYONE",
-    "duet": true,
-    "stitch": true,
-    "comment": true
-  }
+  "post_type": "post",
+  "collaborators": [{ "label": "username" }]
 }
 ```
 
-**YouTube:**
+| Field | Values |
+|-------|--------|
+| `post_type` | `"post"` (feed post, carousel or Reel) or `"story"` |
+| `collaborators` | Optional list of accounts to invite as collaborators |
+| `trial_reel` | Optional. `true` publishes a single video as an Instagram Trial Reel (shown to non-followers first) |
+| `trial_graduation` | Optional, for Trial Reels: `"MANUAL"` or `"SS_PERFORMANCE"` (Instagram shares it with followers if it performs well) |
+| `trial_fallback` | Optional, for Trial Reels: `"fail"` or `"publish_normal"` when the account cannot run a trial |
+
+**TikTok** (`tiktok`) — all fields except `title` and `video_made_with_ai` are required:
+
 ```json
 {
-  "youtube": {
-    "title": "Video title",
-    "type": "public",
-    "tags": [{ "value": "tag1", "label": "Tag 1" }]
-  }
+  "title": "Video title",
+  "privacy_level": "PUBLIC_TO_EVERYONE",
+  "duet": true,
+  "stitch": true,
+  "comment": true,
+  "autoAddMusic": "no",
+  "brand_content_toggle": false,
+  "brand_organic_toggle": false,
+  "video_made_with_ai": false,
+  "content_posting_method": "DIRECT_POST"
 }
 ```
 
-**Instagram:**
+`privacy_level` is one of `PUBLIC_TO_EVERYONE`, `MUTUAL_FOLLOW_FRIENDS`, `FOLLOWER_OF_CREATOR`, `SELF_ONLY`. `content_posting_method` is `DIRECT_POST` or `UPLOAD` (sent to the TikTok inbox as a draft).
+
+**YouTube** (`youtube`) — `title` (2 to 100 characters) and `type` are required:
+
 ```json
 {
-  "instagram": {
-    "post_type": "post",
-    "collaborators": [{ "label": "@username" }]
-  }
+  "title": "Video title",
+  "type": "public",
+  "tags": [{ "value": "marketing", "label": "marketing" }],
+  "madeForKids": false,
+  "containsSyntheticMedia": false
 }
 ```
 
-**LinkedIn:**
-```json
-{
-  "linkedin": {
-    "post_as_images_carousel": true
-  }
-}
-```
+`type` is `public`, `private` or `unlisted`. Optional: `thumbnail` (a media object), `paidProductPlacement`.
+
+**Pinterest** (`pinterest`) — `board` is required. Optional: `title`, `link`, `dominant_color`.
+
+**LinkedIn** (`linkedin`, `linkedin-page`) — optional `post_as_images_carousel: true` to publish several images as a carousel.
+
+**X** (`x`) — optional `community`, a community URL such as `https://x.com/i/communities/1493446837214187523`.
+
+For what each network supports, see [Platform settings](/channels/platform-settings).
 
 ### Response
 
-Returns an array with one entry per post that was created:
+One entry per channel:
 
 ```json
 [
   {
-    "postId": "post-uuid",
-    "channel": { "id": "channel-uuid" }
+    "postId": "post-id",
+    "channel": { "id": "YOUR_CHANNEL_ID" }
   }
 ]
 ```
+
+Publishing happens in the background. Use [Get post status](#get-post-status) or [webhooks](/settings/webhooks) to know when the post is live.
+
+### Errors
+
+| Status | Cause |
+|--------|-------|
+| `400` | A field is missing or invalid, a channel ID does not belong to your team, or the platform settings are incomplete |
+| `402` | Your plan does not allow more posts this month |
 
 ---
 
@@ -121,22 +222,20 @@ Returns an array with one entry per post that was created:
 GET /public/v1/posts
 ```
 
-Retrieve posts within a date range.
-
-### Request
+Returns the posts whose publication date is in a date range.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  "https://api.postzee.app/public/v1/posts?startDate=2026-04-01T00:00:00Z&endDate=2026-04-30T23:59:59Z"
+  "https://api.postzee.app/public/v1/posts?startDate=2026-12-01T00:00:00Z&endDate=2026-12-31T23:59:59Z"
 ```
 
 ### Query parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `startDate` | string | Yes | Start date (ISO 8601) |
-| `endDate` | string | Yes | End date (ISO 8601) |
-| `customer` | string | No | Filter by customer ID |
+| `startDate` | string | Yes | Start of the range (ISO 8601, UTC) |
+| `endDate` | string | Yes | End of the range (ISO 8601, UTC) |
+| `customer` | string | No | Only posts of channels assigned to this customer (see [List customers](/api-reference/channels#list-customers)) |
 
 ### Response
 
@@ -144,14 +243,21 @@ curl -H "Authorization: YOUR_API_KEY" \
 {
   "posts": [
     {
-      "id": "post-uuid",
-      "content": "Post text content...",
+      "id": "post-id",
+      "group": "group-id",
+      "content": "Post text...",
+      "image": "[{\"id\":\"media-id\",\"path\":\"https://cdn.postzee.app/...\"}]",
+      "publishDate": "2026-12-15T14:00:00.000Z",
       "state": "PUBLISHED",
       "releaseId": "17895695668004550",
       "releaseURL": "https://www.instagram.com/p/Cabc123/",
-      "publishDate": "2026-04-15T14:00:00Z",
+      "errorMessage": null,
+      "errorCode": null,
+      "intervalInDays": null,
+      "tags": [],
+      "trial": null,
       "channel": {
-        "id": "channel-uuid",
+        "id": "channel-id",
         "platform": "instagram",
         "name": "My Instagram",
         "picture": "https://..."
@@ -161,6 +267,8 @@ curl -H "Authorization: YOUR_API_KEY" \
 }
 ```
 
+Posts are sorted by `publishDate`. Repeating posts appear once for each occurrence in the range. `errorMessage` and `errorCode` explain a failed publication.
+
 ---
 
 ## Get post status
@@ -169,50 +277,66 @@ curl -H "Authorization: YOUR_API_KEY" \
 GET /public/v1/posts/:id
 ```
 
-Retrieve a single post's publication status. Because publishing is **asynchronous**, use this to poll a post after creating it: once `state` is `PUBLISHED`, the response carries the platform post id (`releaseId`) and the public permalink (`releaseURL`).
-
-### Request
+Returns the publication status of one post. Right after **Create post** the state is `QUEUE` and `releaseId` is `null`; once the network confirms the post, the state becomes `PUBLISHED`.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/posts/post-uuid-here
+  https://api.postzee.app/public/v1/posts/POST_ID
 ```
-
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `id` | string (path) | Yes | The post ID returned by **Create post** |
 
 ### Response
 
 ```json
 {
-  "id": "post-uuid",
+  "id": "post-id",
+  "group": "group-id",
   "state": "PUBLISHED",
   "published": true,
+  "error": null,
   "releaseId": "17895695668004550",
   "releaseURL": "https://www.instagram.com/p/Cabc123/",
-  "publishDate": "2026-04-15T14:00:00Z",
-  "createdAt": "2026-04-15T13:58:00Z",
+  "publishDate": "2026-12-15T14:00:00.000Z",
+  "createdAt": "2026-12-15T13:58:00.000Z",
   "channel": {
-    "id": "channel-uuid",
+    "id": "channel-id",
     "platform": "instagram",
     "name": "My Instagram"
-  }
+  },
+  "trial": null
 }
 ```
 
 | Field | Description |
 |-------|-------------|
-| `state` | `QUEUE` (waiting to publish), `PUBLISHED`, `ERROR`, or `DRAFT` |
+| `state` | `QUEUE` (waiting to publish), `PUBLISHED`, `ERROR` or `DRAFT` |
 | `published` | `true` when `state` is `PUBLISHED` |
-| `releaseId` | The native platform post id (e.g. the Instagram media id). `null` until published |
-| `releaseURL` | The public permalink to the post. `null` until published |
+| `error` | `null`, or `{ "code", "message", "detail" }` explaining why publishing failed (also set for a partial publication) |
+| `releaseId` | ID of the post on the network (for example the Instagram media ID). `null` until published |
+| `releaseURL` | Public link to the post. `null` until published |
+| `trial` | Instagram Trial Reel summary, or `null` |
 
-<Note>
-Publishing happens in the background, so right after **Create post** the state is `QUEUE` and `releaseId` is `null`. Poll this endpoint (or use a [webhook](/settings/webhooks)) until `state` is `PUBLISHED` to read the `releaseId`.
-</Note>
+Returns `404` if the post does not exist or belongs to another team.
+
+<Tip>
+This endpoint is limited to 30 requests per hour. For many posts, prefer [webhooks](/settings/webhooks), which notify you when a post is published.
+</Tip>
+
+---
+
+## Get Trial Reel results
+
+```
+GET /public/v1/posts/:id/trial-results
+```
+
+For a post published as an Instagram Trial Reel, returns its performance with non-followers: `status`, `snapshots` taken at 1 h, 6 h, 24 h, 48 h, 72 h and 7 days, the latest `result`, the `baseline` used for comparison, `shareUrl` and `graduationInstructions`. Sharing the Reel with followers is done by the account owner in the Instagram app.
+
+```bash
+curl -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/posts/POST_ID/trial-results
+```
+
+Returns `404` if the post is not a Trial Reel.
 
 ---
 
@@ -222,53 +346,34 @@ Publishing happens in the background, so right after **Create post** the state i
 DELETE /public/v1/posts/:id
 ```
 
-Delete a post by ID.
-
-### Request
+Deletes the post and the other posts created with it in the same group.
 
 ```bash
-curl -X DELETE \
-  -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/posts/post-uuid-here
+curl -X DELETE -H "Authorization: YOUR_API_KEY" \
+  https://api.postzee.app/public/v1/posts/POST_ID
 ```
 
-### Parameters
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `id` | string (path) | Yes | The post ID to delete |
-
-### Response
-
-Returns `200 OK` on success.
-
 <Note>
-Deleting a published post removes it from Postzee but does **not** remove it from the social media platform. To remove published content, you must delete it directly on the platform.
+Deleting a published post removes it from Postzee only. It stays on the social network; delete it there if needed.
 </Note>
 
 ---
 
-## Find best time
+## Find a free time slot
 
 ```
-GET /public/v1/find-slot/:id
+GET /public/v1/find-slot/:channelId
 ```
 
-Find the least congested time slot for posting.
-
-### Request
+Suggests the next time slot of the channel's posting schedule that has the fewest posts. The returned `date` is in UTC: convert it to your team's time zone before sending it to **Create post**.
 
 ```bash
 curl -H "Authorization: YOUR_API_KEY" \
-  https://api.postzee.app/public/v1/find-slot/channel-uuid
+  https://api.postzee.app/public/v1/find-slot/YOUR_CHANNEL_ID
 ```
-
-### Response
 
 ```json
 {
-  "date": "2026-05-01T10:00:00Z"
+  "date": "2026-12-16T10:00:00"
 }
 ```
-
-Returns a suggested UTC datetime when your calendar is least busy.

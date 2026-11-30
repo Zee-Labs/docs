@@ -1,157 +1,113 @@
 ---
-title: Modeles video
+title: Modèles vidéo
+description: "Les modèles vidéo IA disponibles dans Postzee : Veo 3.1, Kling 4.0, Seedance 2.5, Gemini Omni Flash, Wan 3.0, MiniMax H3, PixVerse V6, Vidu Q3 et les avatars HeyGen. Comparez les durées, résolutions et options audio."
 icon: video
 ---
 
-Postzee propose **plus de 30 modeles video IA** repartis en plusieurs familles. Generez des videos a partir de prompts textuels ou animez des images fixes avec des modeles allant du rapide et abordable au cinematique et professionnel.
+Postzee propose **15 modèles vidéo IA** issus de plusieurs familles, ainsi que les avatars « talking head » de **HeyGen**. Générez une vidéo à partir d'un prompt texte, ou animez une image fixe (image vers vidéo). De nombreux modèles peuvent aussi se terminer sur une image de votre choix, et plusieurs créent une bande sonore.
 
-## Famille Sora 2
+<Note>
+Les crédits vidéo sont facturés **à la seconde** et dépendent du modèle, de la résolution et, sur certains modèles, de l'option audio. Le coût exact s'affiche sur le bouton **Générer** avant que vous ne confirmiez. Voir [Tarifs](/fr/ai-models/pricing).
+</Note>
 
-Generation video rapide et economique avec une tarification forfaitaire par video.
+## En un coup d'œil
 
-| Modele | Modes | Duree | Resolution | Cout en credits |
-|--------|-------|-------|------------|-----------------|
-| **Sora 2** | Texte-vers-Video, Image-vers-Video | 10s, 15s | Standard | ~300-350 credits |
-| **Sora 2 Pro (720p)** | Texte-vers-Video, Image-vers-Video | 10s, 15s | 720p HD | ~1 500-2 700 credits |
-| **Sora 2 Pro (1080p)** | Texte-vers-Video, Image-vers-Video | 10s, 15s | 1080p Full HD | ~3 300-6 300 credits |
+| Modèle | ID | Durée | Résolution | Audio | Image de début/fin | Coût relatif |
+|--------|----|-------|------------|-------|:---:|--------------|
+| **Veo 3.1** | `veo3.1` | 4, 6 ou 8 s | 720p, 1080p, 4K | Optionnel | Non | Élevé |
+| **Veo 3.1 Fast** | `veo3.1/fast` | 4, 6 ou 8 s | 720p, 1080p, 4K | Optionnel | Non | Moyen |
+| **Kling 4.0** | `kling-4.0` | 3 à 15 s | 720p, 1080p | Non | Oui | Moyen |
+| **Kling 3.0 Pro** | `kling-3.0-pro` | Préréglages du modèle | Fixe | Optionnel | Non | Élevé |
+| **Kling O3 Standard** | `kling-o3-standard` | Préréglages du modèle | 720p | Optionnel | Non | Moyen |
+| **Seedance 2.5** | `seedance-2.5` | 4 à 15 s | 480p, 720p | Inclus | Oui | Élevé |
+| **Seedance 2.5 Flash** | `seedance-2.5-flash` | 4 à 15 s | 480p, 720p | Inclus | Oui | Moyen |
+| **Seedance 2.0** | `seedance-2.0` | Préréglages du modèle | 480p, 720p | Inclus | Non | Moyen |
+| **Seedance 2.0 Fast** | `seedance-2.0/fast` | 4 à 15 s | 480p, 720p | Inclus | Non | Moyen |
+| **Gemini Omni Flash 1.2** | `gemini-omni-flash-1.2` | 3 à 15 s | 720p, 1080p | Toujours actif | Oui (jusqu'à 10 s) | Faible |
+| **Wan 3.0** | `wan-3.0` | 2 à 15 s | 720p, 1080p | Inclus | Oui | Faible |
+| **MiniMax H3 Max** | `minimax-h3-max` | 1 à 15 s | 768p, 1080p | Non | Oui | Faible |
+| **PixVerse V6** | `pixverse-v6` | 1 à 15 s | 540p, 720p, 1080p | Optionnel (coût supplémentaire) | Non | Très faible |
+| **Vidu Q3** | `vidu-q3` | 1 à 16 s | 540p, 720p, 1080p | Inclus | Oui | Faible |
 
-**Ideal pour :** Iterations rapides, contenu pour les reseaux sociaux, production video economique. Le niveau Pro pour une qualite cinematique professionnelle.
-
-### Fonctionnalites supplementaires de Sora 2
-
-- **Mode storyboard** — composez des videos multi-plans avec des descriptions de scenes et des durees par plan (10s, 15s, 25s au total)
-- **Suppression du filigrane** — supprimez les filigranes des videos generees par Sora (~100 credits)
+« Inclus » signifie un audio natif sans coût supplémentaire ; sur Seedance 2.5, Seedance 2.5 Flash, Wan 3.0 et Vidu Q3, vous pouvez le désactiver. « Optionnel » signifie que l'audio est désactivé sauf si vous l'activez, ce qui augmente le prix. Veo 3.1 dispose aussi d'IDs pour l'image vers vidéo : `veo3.1/image-to-video` et `veo3.1/fast/image-to-video`. Les autres modèles passent en image vers vidéo lorsque vous ajoutez une image de départ.
 
 ## Famille Veo 3.1
 
-Modele de generation video de Google. Utilise une **tarification a la seconde** qui varie selon la resolution et la generation audio.
+Les modèles vidéo premium de Google, avec un rendu naturel, des mouvements stables et un audio optionnel qui inclut la parole avec synchronisation labiale. Disponibles en 720p, 1080p et 4K (4K pour le texte vers vidéo). Les durées sont de 4, 6 ou 8 secondes ; l'audio et la résolution modifient le prix à la seconde.
 
-| Modele | Modes | Duree | Ideal pour |
-|--------|-------|-------|------------|
-| **Veo 3.1** | Texte-vers-Video, Image-vers-Video | 4s, 6s, 8s | Qualite maximale, visuels fluides et stables |
-| **Veo 3.1 Fast** | Texte-vers-Video, Image-vers-Video | 4s, 6s, 8s | Iterations rapides, audio synchronise optionnel |
-
-### Tarification a la seconde Veo 3.1
-
-#### Veo 3.1 (Standard)
-
-| Resolution | Sans audio | Avec audio |
-|------------|-----------|------------|
-| 720p / 1080p | 400 credits/s | 800 credits/s |
-| 4K | 800 credits/s | 1 200 credits/s |
-
-#### Veo 3.1 Fast
-
-| Resolution | Sans audio | Avec audio |
-|------------|-----------|------------|
-| 720p / 1080p | 200 credits/s | 300 credits/s |
-| 4K | 600 credits/s | 700 credits/s |
-
-### Exemples de couts (Veo 3.1 Fast, 720p)
-
-| Duree | Sans audio | Avec audio |
-|-------|-----------|------------|
-| 4 secondes | ~800 credits | ~1 200 credits |
-| 6 secondes | ~1 200 credits | ~1 800 credits |
-| 8 secondes | ~1 600 credits | ~2 400 credits |
-
-<Note>
-Veo 3.1 prend en charge la **generation audio** — l'IA cree une bande sonore synchronisee pour votre video. Cette fonctionnalite est disponible sur les niveaux Standard et Fast et augmente le cout a la seconde.
-</Note>
+- **Veo 3.1** : la meilleure qualité.
+- **Veo 3.1 Fast** : beaucoup moins cher, idéal pour le contenu social du quotidien.
 
 ## Famille Kling
 
-Modeles de generation video de Kuaishou. Connus pour la physique realiste et les mouvements haute fidelite.
+Les modèles de Kuaishou, réputés pour leur physique réaliste et leurs mouvements cinématographiques.
 
-| Modele | Ideal pour |
-|--------|------------|
-| **Kling 3.0 Pro** | Derniere generation, mouvements et physique de la plus haute qualite |
-| **Kling 2.6 Pro** | Mouvements realistes avec une sortie stable et professionnelle |
-| **Kling 2.5 Turbo Pro** | Generation rapide avec une bonne qualite — ideal pour les iterations rapides |
-| **Kling O3 Standard** | Qualite standard, option Kling la plus economique |
-| **Kling 2.1 Master** | Styles artistiques et cinematiques avec une touche creative |
-
-**Ideal pour :** Mouvements realistes, simulation physique, animation de personnages, scenes cinematiques.
-
-## Famille Luma Ray
-
-Modeles de Luma AI pour la generation video artistique et onirique.
-
-| Modele | Ideal pour |
-|--------|------------|
-| **Luma Ray 2** | Video artistique de haute qualite avec une esthetique onirique |
-| **Luma Ray 2 Flash** | Video artistique rapide — meme style, sortie plus rapide |
-
-**Ideal pour :** Visuels artistiques, transitions creatives, scenes oniriques et surreales.
+- **Kling 4.0** : le plus récent, de 3 à 15 secondes en 720p ou 1080p, avec contrôle des images de début et de fin. Produit une vidéo sans son.
+- **Kling 3.0 Pro** : mouvements premium avec audio optionnel et contrôle de la voix.
+- **Kling O3 Standard** : qualité standard à un prix plus bas.
 
 ## Famille Seedance
 
-Modeles de ByteDance specialises dans la danse et l'animation de personnages.
+Les modèles de ByteDance, performants pour le mouvement cinématographique avec audio natif (parole et synchronisation labiale).
 
-| Modele | Ideal pour |
-|--------|------------|
-| **Seedance 2.0** | Derniere generation d'animation de danse et de personnages |
-| **Seedance 1.0 Pro** | Qualite d'animation de personnages professionnelle |
-| **Seedance 1.0 Lite** | Leger, option Seedance la plus rapide |
+- **Seedance 2.5** : le plus récent et de meilleure qualité, de 4 à 15 secondes, avec contrôle des images de début et de fin.
+- **Seedance 2.5 Flash** : plus rapide et moins cher que la 2.5.
+- **Seedance 2.0** et **Seedance 2.0 Fast** : la génération précédente, toujours disponible.
 
-**Ideal pour :** Choregraphies de danse, mouvements de personnages, sequences animees.
+## Autres modèles
 
-## Famille Wan
+- **Gemini Omni Flash 1.2** (Google) : vidéo verticale ou horizontale abordable (16:9 et 9:16 uniquement), avec audio natif toujours inclus.
+- **Wan 3.0** (Alibaba) : vidéo abordable avec audio optionnel et contrôle des images de début et de fin.
+- **MiniMax H3 Max** : mouvements réalistes de 1 à 15 secondes, sans son.
+- **PixVerse V6** : l'option la moins chère pour de courts clips stylisés ; l'audio s'ajoute au prix. Les prompts sont limités à 2 048 octets.
+- **Vidu Q3** : clips jusqu'à 16 secondes avec audio et contrôle des images de début et de fin. Les prompts sont limités à 2 000 caractères.
 
-Modeles de generation video d'Alibaba pour la creation de contenu polyvalente.
+## Avatars HeyGen
 
-| Modele | Ideal pour |
-|--------|------------|
-| **Wan 2.5** | Derniere generation — qualite maximale |
-| **Wan 2.1 Pro** | Generation video de qualite professionnelle |
-| **Wan 2.1** | Qualite standard, economique |
-| **Wan FLF2V** | Generation video premier-dernier-cadre |
+Des vidéos « talking head » avec un présentateur réaliste qui lit votre script, réalisées avec votre propre compte HeyGen. Elles sont facturées par HeyGen, et non en crédits Postzee. Voir [Avatars HeyGen](/fr/zee-studio/heygen-avatars).
 
-**Ideal pour :** Video polyvalente, creation de contenu versatile, animation premier/dernier cadre.
+## Ratios d'aspect
 
-## Autres modeles
+| Modèle | Ratios d'aspect |
+|--------|-----------------|
+| Veo 3.1, Gemini Omni Flash 1.2 | 16:9, 9:16 |
+| Kling 3.0 Pro, Kling O3 Standard, Seedance 2.0 | 16:9, 9:16, 1:1 |
+| Kling 4.0, Seedance 2.5, MiniMax H3 Max | 16:9, 9:16, 1:1, 4:3, 3:4, 21:9 |
+| Wan 3.0, Vidu Q3 | 16:9, 9:16, 1:1, 4:3, 3:4 |
+| PixVerse V6 | 16:9, 9:16, 1:1, 4:3, 3:4, 2:3, 3:2, 21:9 |
 
-| Modele | Ideal pour |
-|--------|------------|
-| **PixVerse V4.5** | Effets video creatifs et sortie stylisee |
-| **Vidu Q1** | Generation video polyvalente |
-| **MiniMax Video** | Generation video polyvalente de bonne qualite |
-| **MiniMax Video Live** | Generation video en temps reel |
-| **Hunyuan Video** | Modele video cinematique de Tencent |
+En image vers vidéo, la plupart des modèles suivent le format de l'image de départ.
 
-## Modes de generation
+| Ratio | Usage typique |
+|-------|---------------|
+| `9:16` | Reels, TikTok, YouTube Shorts, Stories |
+| `16:9` | YouTube, X, vidéo en format paysage |
+| `1:1` | Posts carrés dans le fil |
 
-### Texte vers Video
+## Modèles retirés
 
-Tous les modeles video supportent le **Texte vers Video** — decrivez la scene et le mouvement souhaites, et l'IA genere une video a partir de zero.
+Ces modèles ont été retirés de Postzee, le plus souvent parce que leurs fournisseurs les ont arrêtés. Les requêtes qui les utilisent sont refusées avec une erreur « no longer available ».
 
-### Image vers Video
+| Modèle retiré | À utiliser à la place |
+|---------------|-----------------------|
+| Sora 2, Sora 2 Pro (toutes les variantes) | Veo 3.1 ou Seedance 2.5 |
+| Kling 2.6 Pro, Kling 2.5 Turbo Pro, Kling 2.1 Master | Kling 4.0 ou Kling 3.0 Pro |
+| Seedance 1.0 Pro, Seedance 1.0 Lite | Seedance 2.5 Flash ou Seedance 2.0 |
+| Wan 2.5, Wan 2.1, Wan 2.1 Pro, Wan First-Last Frame | Wan 3.0 |
+| MiniMax Video 01, MiniMax Video 01 Live | MiniMax H3 Max |
+| PixVerse V4.5 | PixVerse V6 |
+| Vidu Q1 | Vidu Q3 |
+| Luma Ray 2, Luma Ray 2 Flash, Hunyuan Video | N'importe quel modèle actuel, par exemple Veo 3.1 Fast |
 
-Plusieurs modeles supportent l'**Image vers Video** — fournissez une image fixe et decrivez le mouvement que vous souhaitez ajouter :
+## Utiliser les modèles via l'API
 
-| Modele | Support Image-vers-Video |
-|--------|:---:|
-| Sora 2 | Oui |
-| Sora 2 Pro | Oui |
-| Veo 3.1 | Oui |
-| Veo 3.1 Fast | Oui |
-| Autres modeles | Variable |
-
-## Formats d'image
-
-Tous les modeles video supportent au moins ces formats d'image :
-
-| Format | Cas d'utilisation |
-|--------|-------------------|
-| **16:9** | YouTube, Facebook Video, contenu paysage |
-| **9:16** | Instagram Reels, TikTok, YouTube Shorts, Stories |
-| **1:1** | Instagram Feed, LinkedIn, contenu carre |
+Utilisez l'ID du tableau comme `model` dans [Générer une vidéo](/fr/api-reference/media). `GET /public/v1/video-models` renvoie toujours la liste à jour.
 
 <CardGroup cols={2}>
-  <Card title="Modeles d'images" icon="image" href="/ai-models/image-models">
-    Parcourir tous les modeles de generation d'images disponibles.
+  <Card title="Modèles d'image" icon="image" href="/fr/ai-models/image-models">
+    Parcourez les modèles de génération d'images.
   </Card>
-  <Card title="Tarification" icon="tag" href="/ai-models/pricing">
-    Reference complete des couts en credits pour tous les modeles.
+  <Card title="Tarifs" icon="tag" href="/fr/ai-models/pricing">
+    Comment les coûts en crédits sont calculés.
   </Card>
 </CardGroup>

@@ -1,159 +1,85 @@
 ---
-title: Precos dos Modelos de IA
+title: Preços dos modelos de IA
+description: "Como o Postzee cobra as gerações de IA em créditos: 1 USD = 1.000 créditos, o que muda o preço de imagens e vídeos e onde ver o custo exato antes de gerar."
 icon: tag
 ---
 
-Referencia completa de custo em creditos para todos os modelos de IA no Postzee. Todos os precos sao exibidos em **creditos** (1.000 creditos = $1 USD).
+Toda geração de IA no Postzee é paga em **créditos**. Você vê o custo exato antes de gerar e só paga pelo que gerar.
 
-<Note>
-O custo exato em creditos para cada geracao e sempre mostrado no botao **Gerar** antes de voce confirmar. Os custos mostrados aqui sao valores base — os custos reais podem variar ligeiramente por proporcao de aspecto e configuracoes de qualidade.
-</Note>
+## O básico
 
-## Como os precos funcionam
+- **1 USD = 1.000 créditos.**
+- O custo exato de uma geração aparece no botão **Gerar** antes de você confirmar.
+- Os créditos são cobrados quando a geração começa. Se o seu saldo for insuficiente, a geração não começa e nada é cobrado.
+- Os preços acompanham o custo de cada provedor de IA, então podem mudar quando um provedor altera os próprios preços. Por isso esta página explica como os preços funcionam em vez de listar valores fixos.
 
-- **$1 USD = 1.000 creditos**
-- Os creditos sao deduzidos quando voce clica em **Gerar**
-- O **Otimizador de Prompts** e sempre gratuito (0 creditos)
-- Os custos variam por modelo, resolucao, qualidade e duracao (para videos)
+## O que muda o preço
 
-## Precos dos modelos de imagem
+### Imagens
 
-### Familia Nano Banana
+| Fator | Como afeta o custo |
+|-------|--------------------|
+| **Modelo** | Cada modelo tem o próprio preço. Veja o custo relativo em [Modelos de imagem](/pt-BR/ai-models/image-models) |
+| **Qualidade ou velocidade** | GPT Image 2 e 2.5 (Low, Medium, High) e Ideogram V3 (Turbo, Balanced, Quality): quanto maior a configuração, mais cara |
+| **Proporção** | Em alguns modelos (GPT Image, FLUX.2 [pro]), imagens em retrato e paisagem custam mais que as quadradas |
+| **Formato de saída** | A saída vetorial (SVG) do Recraft custa mais que a raster |
+| **Imagens de referência** | No GPT Image 2, GPT Image 2.5, Seedream 5.5 e Nano Banana 2.1, cada imagem de referência extra adiciona um pequeno custo |
+| **Número de imagens** | Cada imagem de um lote é cobrada |
 
-| Modelo | Quadrado (1:1) | Retrato/Paisagem |
-|--------|---------------|-----------------|
-| **Nano Banana** | ~78 creditos | ~78 creditos |
-| **Nano Banana 2** | ~160 creditos | ~160 creditos |
-| **Nano Banana Pro** | ~300 creditos | ~300 creditos |
+### Vídeos
 
-### Familia GPT Image
+| Fator | Como afeta o custo |
+|-------|--------------------|
+| **Modelo** | Cada modelo tem o próprio preço por segundo. Veja o custo relativo em [Modelos de vídeo](/pt-BR/ai-models/video-models) |
+| **Duração** | O vídeo é cobrado por segundo: um vídeo de 10 segundos custa cerca do dobro de um de 5 segundos |
+| **Resolução** | Resoluções maiores custam mais por segundo (por exemplo, 1080p ou 4K em comparação com 720p) |
+| **Áudio** | No Veo 3.1, Kling 3.0 Pro, Kling O3 Standard e PixVerse V6, ativar o áudio aumenta o preço. Nos outros modelos, o áudio está incluído ou não está disponível |
 
-**GPT Image 2** (3 niveis de qualidade):
-
-| Qualidade | Quadrado (1:1) | Retrato/Paisagem |
-|-----------|---------------|-----------------|
-| Low | ~20 creditos | ~20 creditos |
-| Medium | ~120 creditos | ~100 creditos |
-| High | ~440 creditos | ~340 creditos |
-
-**GPT Image 1.5 / 1 / Mini:**
-
-| Modelo | Quadrado (1:1) | Retrato/Paisagem |
-|--------|---------------|-----------------|
-| GPT Image 1.5 | ~68 creditos | ~100 creditos |
-| GPT Image 1 | ~84 creditos | ~126 creditos |
-| GPT Image Mini | ~22 creditos | ~32 creditos |
-
-### Familia FLUX
-
-| Modelo | Quadrado (1:1) | Retrato/Paisagem |
-|--------|---------------|-----------------|
-| **FLUX.2 Pro** | ~60 creditos | ~90 creditos |
-| **FLUX 1.1 Pro** | ~80 creditos | ~160 creditos |
-| **FLUX 1.1 Ultra** | ~120 creditos | ~120 creditos (fixo) |
-
-### Familia Recraft
-
-| Modelo | Raster (PNG) | Vetor (SVG) |
-|--------|-------------|-------------|
-| **Recraft V4** | ~80 creditos | ~160 creditos |
-| **Recraft V4 Pro** | ~500 creditos | ~600 creditos |
-| **Recraft V3** | ~80 creditos | ~160 creditos |
-
-### Familia Ideogram
-
-**Ideogram V3** (3 niveis de velocidade de renderizacao):
-
-| Nivel | Custo em creditos |
-|-------|-------------------|
-| Turbo (mais rapido) | ~60 creditos |
-| Balanced | ~120 creditos |
-| Quality (melhor) | ~180 creditos |
-
-**Ideogram V2:** ~160 creditos (fixo)
-
----
-
-## Precos dos modelos de video
-
-### Sora 2 — preco fixo por video
-
-| Modelo | 10 segundos | 15 segundos |
-|--------|------------|------------|
-| **Sora 2** | ~300 creditos | ~350 creditos |
-| **Sora 2 Pro (720p)** | ~1.500 creditos | ~2.700 creditos |
-| **Sora 2 Pro (1080p)** | ~3.300 creditos | ~6.300 creditos |
-
-O Sora 2 Imagem-para-Video usa o mesmo preco do Texto-para-Video.
-
-**Recursos adicionais:**
-| Recurso | Custo em creditos |
-|---------|-------------------|
-| Remocao de marca d'agua | ~100 creditos |
-| Storyboard (720p, 10s) | ~1.500 creditos |
-| Storyboard (720p, 15-25s) | ~2.700 creditos |
-
-### Veo 3.1 — preco por segundo
-
-#### Veo 3.1 Fast (creditos por segundo)
-
-| Resolucao | Sem audio | Com audio |
-|-----------|----------|----------|
-| 720p / 1080p | 200 creditos/s | 300 creditos/s |
-| 4K | 600 creditos/s | 700 creditos/s |
-
-#### Veo 3.1 Standard (creditos por segundo)
-
-| Resolucao | Sem audio | Com audio |
-|-----------|----------|----------|
-| 720p / 1080p | 400 creditos/s | 800 creditos/s |
-| 4K | 800 creditos/s | 1.200 creditos/s |
-
-#### Referencia rapida (Veo 3.1 Fast, 720p, sem audio)
-
-| Duracao | Creditos |
-|---------|---------|
-| 4 segundos | ~800 |
-| 6 segundos | ~1.200 |
-| 8 segundos | ~1.600 |
-
-### Outros modelos de video
-
-Kling, Luma Ray, Seedance, Wan, PixVerse, Vidu, MiniMax e Hunyuan usam precos dinamicos baseados em duracao e configuracoes. O custo exato e sempre exibido no botao **Gerar** antes de voce confirmar.
-
----
-
-## Recursos gratuitos
-
-Estes recursos sao sempre gratuitos e nunca consomem creditos:
+### Outros recursos de IA
 
 | Recurso | Custo |
 |---------|-------|
-| **Otimizador de Prompts** | Gratuito |
-| **Entrada por voz** | Gratuito |
-| **Navegar na galeria Explore** | Gratuito |
-| **Upload de midia** | Gratuito |
-| **Agendamento e publicacao de posts** | Gratuito (usa o plano, nao creditos) |
+| **Avatares Digitais** | Cobrados por ângulo gerado (6 imagens, mais 1 com tatuagem). O total é exibido antes de você criar. Criar um avatar a partir das suas próprias fotos, como elas são, é gratuito |
+| **Vídeos com avatares HeyGen** | Cobrados pela HeyGen na sua conta HeyGen, não em créditos do Postzee |
 
-## Creditos mensais do plano
+## Onde ver o custo exato
 
-Planos pagos incluem uma alocacao mensal de creditos que reseta a cada ciclo de cobranca:
+- **No app**: o botão **Gerar** sempre mostra o custo das configurações atuais.
+- **Avatares Digitais**: a tela de criação mostra o total, e a API oferece [um endpoint de estimativa](/pt-BR/api-reference/avatars).
+- **MCP e assistentes de IA**: o [servidor MCP](/pt-BR/integrations/mcp/overview) tem uma ferramenta de estimativa de custo para conferir os preços antes de gerar.
+- **Seu saldo**: veja no app ou com [Consultar saldo de créditos](/pt-BR/api-reference/credits).
 
-| Plano | Creditos mensais |
-|-------|-----------------|
+## Recursos gratuitos
+
+Estes recursos nunca consomem créditos:
+
+| Recurso | Custo |
+|---------|-------|
+| **Otimizador de Prompt** | Gratuito |
+| **Entrada por voz** | Gratuita |
+| **Navegar pela galeria Explorar** | Gratuito |
+| **Upload de mídia** | Gratuito |
+| **Agendar e publicar posts** | Gratuito (incluído no seu plano) |
+
+## Créditos mensais do plano
+
+Os planos pagos incluem créditos que são renovados a cada ciclo de cobrança:
+
+| Plano | Créditos mensais |
+|-------|------------------|
 | Free | 0 |
-| Standard ($27/mes) | 2.000 |
-| Team ($37/mes) | 3.000 |
-| Pro ($47/mes) | 5.000 |
-| Ultimate ($97/mes) | 10.000 |
+| Standard | 2.000 |
+| Team | 3.000 |
+| Pro | 5.000 |
+| Ultimate | 10.000 |
 
-Precisa de mais? [Compre creditos adicionais](/billing/purchasing-credits) — eles nunca expiram.
+Os créditos do plano são renovados todo mês. Os créditos que você compra nunca expiram, mesmo que você cancele o plano. [Compre créditos adicionais](/pt-BR/billing/purchasing-credits) ou compare os [planos](/pt-BR/billing/plans).
 
 <CardGroup cols={2}>
-  <Card title="Modelos de Imagem" icon="image" href="/ai-models/image-models">
-    Guia detalhado de todos os modelos de imagem e suas capacidades.
+  <Card title="Modelos de imagem" icon="image" href="/pt-BR/ai-models/image-models">
+    Todos os modelos de imagem e seus pontos fortes.
   </Card>
-  <Card title="Modelos de Video" icon="video" href="/ai-models/video-models">
-    Guia detalhado de todos os modelos de video e suas capacidades.
+  <Card title="Modelos de vídeo" icon="video" href="/pt-BR/ai-models/video-models">
+    Todos os modelos de vídeo, durações e resoluções.
   </Card>
 </CardGroup>

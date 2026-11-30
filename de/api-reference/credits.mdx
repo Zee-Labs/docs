@@ -1,48 +1,69 @@
 ---
 title: Credits
+description: "Prüfen Sie das KI-Credit-Guthaben Ihres Teams und verbessern Sie Prompts mit der Postzee-API kostenlos."
 icon: coins
 ---
 
-Pruefen Sie Ihr KI-Guthaben und verbessern Sie Prompts ueber die API.
+Die KI-Generierung verbraucht Credits. **1.000 Credits = 1 USD.** Mit diesen Endpunkten prüfen Sie das Guthaben vor der Generierung und verbessern Prompts kostenlos.
 
-## Guthaben abfragen
+## Credit-Guthaben abrufen
 
 ```
 GET /public/v1/credits
 ```
 
-Gibt Ihr aktuelles Guthaben zurueck.
+<CodeGroup>
 
-### Anfrage
-
-```bash
+```bash curl
 curl -H "Authorization: YOUR_API_KEY" \
   https://api.postzee.app/public/v1/credits
 ```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/credits', {
+  headers: { Authorization: process.env.POSTZEE_API_KEY },
+});
+const { availableCredits } = await response.json();
+console.log(`${availableCredits} credits available`);
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.postzee.app/public/v1/credits",
+    headers={"Authorization": os.environ["POSTZEE_API_KEY"]},
+    timeout=30,
+)
+print(response.json()["availableCredits"], "credits available")
+```
+
+</CodeGroup>
 
 ### Antwort
 
 ```json
 {
-  "monthlyCredits": 5.0,
-  "purchasedCredits": 2.0,
-  "usedCredits": 0.5,
-  "availableCredits": 6.5,
-  "lastReset": "2026-04-01T00:00:00.000Z"
+  "monthlyCredits": 5000,
+  "purchasedCredits": 2000,
+  "usedCredits": 500,
+  "availableCredits": 6500,
+  "lastReset": "2026-12-01T00:00:00.000Z"
 }
 ```
 
-| Feld | Typ | Beschreibung |
-|------|-----|--------------|
-| `monthlyCredits` | number | Monatliche Credits aus Ihrem Plan (in USD) |
-| `purchasedCredits` | number | Gekaufte Credits, die nie ablaufen (in USD) |
-| `usedCredits` | number | Im aktuellen Abrechnungszeitraum verbrauchte Credits (in USD) |
-| `availableCredits` | number | Insgesamt verfuegbare Credits — monatlich + gekauft - verbraucht (in USD) |
-| `lastReset` | string | ISO-Zeitstempel der letzten monatlichen Credit-Zuruecksetzung |
+Alle Werte sind **Credits** (ganze Zahlen).
 
-<Note>
-Alle Credit-Werte sind in USD angegeben. Zur Umrechnung in die Credit-Anzahl: `Wert × 1.000`. Beispiel: `availableCredits: 6.5` = `6.500` verfuegbare Credits.
-</Note>
+| Feld | Beschreibung |
+|------|--------------|
+| `monthlyCredits` | In Ihrem Plan enthaltene Credits für den aktuellen Zyklus. Sie werden jeden Monat zurückgesetzt |
+| `purchasedCredits` | Von Ihnen gekaufte Credits. Sie verfallen nie |
+| `usedCredits` | Im aktuellen Zyklus verbrauchte Credits |
+| `availableCredits` | Credits, die Sie jetzt ausgeben können: monatlich + gekauft - verbraucht (nie unter 0) |
+| `lastReset` | Zeitpunkt, an dem die monatlichen Credits zuletzt zurückgesetzt wurden |
+
+Informationen zum Kauf weiterer Credits finden Sie unter [Credits kaufen](/de/billing/purchasing-credits).
 
 ---
 
@@ -52,44 +73,36 @@ Alle Credit-Werte sind in USD angegeben. Zur Umrechnung in die Credit-Anzahl: `W
 POST /public/v1/enhance-prompt
 ```
 
-Optimieren Sie einen Prompt fuer bessere KI-Generierungsergebnisse. Dieser Endpunkt ist **kostenlos** — es werden keine Credits verbraucht.
-
-**Rate-Limit:** 10 Anfragen pro Minute.
-
-### Anfrage
+Verwandelt eine kurze Idee in einen ausführlichen Prompt für die Bild- oder Videogenerierung. **Kostenlos**: Es werden keine Credits verbraucht. Der Prompt wird in der Sprache des Kontos des Team-Eigentümers verfasst.
 
 ```bash
-curl -X POST \
+curl -X POST https://api.postzee.app/public/v1/enhance-prompt \
   -H "Authorization: YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "prompt": "a cat on a windowsill",
-    "mediaType": "image"
-  }' \
-  https://api.postzee.app/public/v1/enhance-prompt
+    "mediaType": "image",
+    "model": "nano-banana-2"
+  }'
 ```
 
-### Parameter
+### Body-Parameter
 
 | Parameter | Typ | Erforderlich | Beschreibung |
 |-----------|-----|:---:|--------------|
-| `prompt` | string | Ja | Der zu verbessernde Prompt (max. 2.000 Zeichen) |
+| `prompt` | string | Ja | Ihre Idee (bis zu 2.000 Zeichen) |
 | `mediaType` | string | Ja | `"image"` oder `"video"` |
-| `model` | string | Nein | Ziel-KI-Modell-ID fuer modellspezifische Optimierung |
-| `stylePreferences` | string | Nein | Stil-Hinweise (max. 500 Zeichen) |
-| `sourceImageUrls` | string[] | Nein | Referenzbild-URLs (max. 5) |
+| `model` | string | Nein | ID des Zielmodells, um den Prompt an dieses Modell anzupassen |
+| `stylePreferences` | string | Nein | Stilhinweise wie `"cinematic, warm light"` (bis zu 500 Zeichen) |
+| `sourceImageUrls` | string[] | Nein | URLs von Referenzbildern (bis zu 5) |
 
 ### Antwort
 
 ```json
 {
-  "enhancedPrompt": "A fluffy ginger cat perched on a sunlit windowsill, warm afternoon light casting soft shadows through lace curtains...",
+  "enhancedPrompt": "A fluffy ginger cat perched on a sunlit windowsill, warm afternoon light casting soft shadows...",
   "success": true
 }
 ```
 
-| Feld | Typ | Beschreibung |
-|------|-----|--------------|
-| `enhancedPrompt` | string | Der optimierte Prompt |
-| `success` | boolean | Ob die Verbesserung erfolgreich war |
-| `error` | string | Fehlermeldung (nur wenn `success` `false` ist) |
+Schlägt die Verbesserung fehl, hat die Antwort trotzdem den Status `200`, mit `"success": false`, Ihrem ursprünglichen Prompt in `enhancedPrompt` und einer `error`-Meldung.
