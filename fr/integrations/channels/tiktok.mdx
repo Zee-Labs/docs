@@ -1,55 +1,70 @@
 ---
 title: TikTok
+description: "Connectez un profil TikTok et publiez des vidéos et des posts photo, avec les choix de confidentialité et de divulgation exigés par TikTok."
 icon: tiktok
 ---
 
-Connectez votre compte TikTok a Postzee pour publier des videos directement depuis le tableau de bord. TikTok necessite des parametres specifiques de divulgation de contenu que Postzee gere pour vous.
+Publiez des vidéos et des posts photo sur TikTok depuis Postzee. TikTok vous demande de faire quelques choix pour **chaque post** (qui peut le voir, interactions et divulgation de contenu commercial). Postzee les affiche dans l'éditeur de post et ne les remplit jamais à votre place.
 
-## Prerequis
+## Prérequis
 
 - Un compte **TikTok**
-- Le contenu doit etre au format video (TikTok ne prend pas en charge les posts d'images seules via l'API)
 
-## Comment connecter
+## Comment se connecter
 
-1. Allez dans **Canaux** dans la barre de navigation superieure
-2. Cliquez sur **Ajouter un Canal** → **TikTok**
-3. Connectez-vous avec votre compte TikTok
-4. Autorisez Postzee
-5. Configurez les parametres de divulgation de contenu requis
-6. Votre canal TikTok apparait dans la liste des canaux
+1. Ouvrez [Canaux](https://postzee.app/channels) et cliquez sur **Connecter un réseau**.
+2. Choisissez **TikTok** (Profil).
+3. Connectez-vous avec TikTok et autorisez Postzee.
+4. Le profil apparaît dans votre liste de canaux.
 
-## Parametres de divulgation de contenu
-
-L'API de TikTok exige des parametres de divulgation specifiques pour chaque post. Ceux-ci sont configures par canal et peuvent etre remplaces par post :
-
-| Parametre | Options | Description |
-|-----------|---------|-------------|
-| **Titre** | Texte (max 90 caracteres) | Titre/description de la video |
-| **Confidentialite** | Public, Amis en commun, Abonnes uniquement, Prive | Qui peut voir votre video |
-| **Autoriser les Duos** | Active / Desactive | Si d'autres peuvent creer des duos |
-| **Autoriser les Stitches** | Active / Desactive | Si d'autres peuvent stitcher votre video |
-| **Autoriser les commentaires** | Active / Desactive | Si les spectateurs peuvent commenter |
-| **Ajouter de la musique automatiquement** | Oui / Non | Laisser TikTok ajouter une musique de fond |
-| **Contenu de marque** | Active / Desactive | Divulguer le contenu sponsorise/de marque |
-| **Fait avec l'IA** | Active / Desactive | Divulguer le contenu genere par l'IA |
-
-<Warning>
-Ces parametres de divulgation sont requis par les regles de conformite de l'API de TikTok et ne peuvent pas etre ignores. Postzee les valide avant chaque publication pour assurer la conformite.
-</Warning>
-
-## Types de contenu pris en charge
+## Ce que vous pouvez publier
 
 | Type | Description |
 |------|-------------|
-| **Video** | Video verticale (9:16 recommande) |
+| **Vidéo** | Vidéo verticale (9:16 recommandé). La durée maximale dépend de votre compte TikTok ; Postzee vous prévient si votre vidéo est trop longue. |
+| **Post photo** | 2 à 35 images dans un même post |
+
+Les légendes peuvent atteindre 2 200 caractères.
+
+## Paramètres du post
+
+Lorsque vous ajoutez un canal TikTok à un post, vérifiez ces options. Le post ne peut pas être publié tant qu'elles ne sont pas renseignées.
+
+| Paramètre | Options |
+|-----------|---------|
+| **Qui peut voir cette vidéo ?** | Public pour tous, Amis qui se suivent mutuellement, Abonnés du créateur, Soi-même seulement. Seules les options autorisées par votre compte s'affichent. Vous devez en choisir une : il n'y a pas de valeur par défaut. |
+| **Titre (optionnel)** | Jusqu'à 90 caractères |
+| **Autoriser l'utilisateur à** | **Commentaires**, **Duo**, **Stitch**. Les options désactivées dans vos paramètres TikTok sont grisées. |
+| **Méthode de publication de contenu** | **Publier directement sur TikTok**, ou **Télécharger sur TikTok sans publier** (le contenu va dans votre boîte de réception TikTok pour être modifié et publié dans l'application) |
+| **Ajouter de la musique automatiquement** | Posts photo uniquement |
+| **Vidéo créée avec l'IA** | Signaler un contenu créé ou modifié avec l'IA |
+| **Divulguer le contenu de la vidéo** | À activer quand le post fait la promotion de biens ou de services, puis choisissez **Votre marque** (étiquette « Promotional content ») et/ou **Contenu de marque** (étiquette « Paid partnership ») |
+
+<Warning>
+**Règles du contenu commercial :**
+- Si vous activez **Divulguer le contenu de la vidéo**, choisissez au moins une option (**Votre marque** ou **Contenu de marque**).
+- Le **Contenu de marque** ne peut pas être privé : si vous le choisissez, la visibilité passe automatiquement en Public.
+- L'étiquette est définitive une fois la vidéo publiée.
+- En publiant, vous acceptez la **Politique de Contenu de Marque** et la **Confirmation d'Utilisation Musicale** de TikTok.
+</Warning>
+
+Après la publication, TikTok peut mettre quelques minutes à traiter le contenu avant qu'il n'apparaisse sur votre profil.
+
+<Note>
+Les brouillons déplacés vers TikTok dans le calendrier doivent quand même faire l'objet d'une vérification de ces options avant de pouvoir être programmés.
+</Note>
+
+## Limites imposées par TikTok
+
+- TikTok peut bloquer la publication pendant un certain temps (limite quotidienne de posts du compte, ou restriction sur le compte). Postzee affiche la raison dans l'éditeur.
+- En cas d'envoi vers la boîte de réception, TikTok autorise au maximum 5 brouillons en attente sur 24 heures. Publiez ou supprimez des brouillons dans l'application TikTok pour libérer de la place.
 
 ## Conseils
 
-- **Format d'image :** Utilisez toujours le 9:16 (portrait) pour TikTok — il est concu pour la visualisation verticale.
-- **Duree :** Les videos jusqu'a 10 minutes sont prises en charge, mais 15 a 60 secondes tend a obtenir les meilleurs resultats.
-- **Divulgation IA :** Si votre video a ete generee avec l'IA, activez le bouton "Fait avec l'IA" pour vous conformer aux politiques de TikTok.
+- **Format :** 9:16 pour les vidéos et les posts photo.
+- **Durée :** les vidéos courtes (15 à 60 secondes) performent généralement le mieux.
+- **Contenu IA :** activez **Vidéo créée avec l'IA** quand la vidéo a été générée ou modifiée avec l'IA.
 
-<Card title="Connecter des canaux" icon="plug" href="/channels/connecting">
-  Guide general pour connecter des comptes de reseaux sociaux.
+<Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+  Guide général pour connecter vos comptes.
 </Card>

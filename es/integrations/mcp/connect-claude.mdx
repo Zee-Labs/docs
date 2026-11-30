@@ -1,0 +1,79 @@
+---
+title: Conectar con Claude
+description: "Agrega Postzee a Claude.ai, Claude Desktop y Claude móvil con un clic. Sin clave de API, funciona en todos los planes de Postzee."
+icon: link
+---
+
+Usa Postzee dentro de Claude: crea imágenes, videos y carruseles y programa posts conversando. La conexión usa una autorización segura (OAuth), así que **no hay ninguna clave de API que copiar**.
+
+- Funciona en **Claude.ai, la app de escritorio de Claude y Claude móvil**.
+- Funciona en **todos los planes de Postzee, incluido Free**. Las generaciones usan los créditos de tu Equipo.
+- Tú eliges qué **Equipo** puede usar Claude y **qué puede hacer**, y puedes desconectarlo cuando quieras.
+
+## Opción 1: desde Postzee (un clic)
+
+1. En Postzee, abre [Configuración → Conexiones y API → Claude](https://postzee.app/settings/account/claude).
+2. Haz clic en **Conectar con Claude**. Claude se abre con el conector de Postzee ya completado.
+3. En Claude, haz clic en **Añadir** y luego en **Conectar**.
+4. Postzee pregunta qué Equipo puede usar Claude y qué puede hacer. Revisa y haz clic en **Permitir**.
+5. De vuelta en Claude, abre un chat nuevo y prueba: *"Usa Postzee para crear una imagen para mi próximo post de Instagram"*.
+
+## Opción 2: desde Claude
+
+1. En Claude, abre **Settings → Connectors** y elige **Add custom connector**.
+2. Completa:
+   - **Name:** `Postzee`
+   - **URL:** `https://api.postzee.app/mcp`
+3. Haz clic en **Add** y luego en **Connect**.
+4. Inicia sesión en Postzee si te lo pide, elige el Equipo y los permisos, y haz clic en **Permitir**.
+
+<Note>
+La solicitud de autorización es válida por 10 minutos. Si caduca, vuelve a iniciar la conexión en Claude.
+</Note>
+
+## Permisos
+
+| Permiso | Qué puede hacer Claude | Planes |
+|---------|------------------------|--------|
+| **Crear contenido con IA** (siempre incluido) | Leer el contexto, los créditos y los modelos de tu Equipo, generar imágenes y videos, renderizar carruseles, subir medios y gestionar avatares. Las generaciones usan tus créditos. | Todos los planes, incluido Free |
+| **Publicar y programar posts** | Listar tus Canales y crear, programar y consultar posts | Planes con la suite social (Standard y superiores) |
+
+En el plan Free, Claude puede crear contenido con tus créditos; para publicar necesitas un plan con la suite social. Puedes comprar créditos cuando quieras en la página de [Créditos](https://postzee.app/credits).
+
+## Equipos y acceso
+
+- Cualquier miembro activo de un Equipo puede conectarlo. Claude solo ve el Equipo que elijas.
+- Para darle acceso a Claude a otro Equipo, haz clic en **Conectar otro Equipo** y repite los pasos.
+- La pantalla de autorización indica si la app está verificada. Continúa solo si iniciaste la conexión tú mismo en Claude.
+
+## Desconectar
+
+1. Abre [Configuración → Conexiones y API → Claude](https://postzee.app/settings/account/claude).
+2. En **Apps conectadas**, haz clic en **Desconectar** junto a la conexión.
+
+El acceso termina de inmediato. Puedes volver a conectar más tarde.
+
+## Mejores resultados con el skill
+
+El conector le da a Claude las herramientas de Postzee. El [skill de Postzee](/es/integrations/mcp/skill-overview) le enseña a usarlas como un equipo creativo (briefs, elección de modelo, carruseles editoriales, textos por red). Para agregarlo en Claude:
+
+1. Descarga el ZIP más reciente del skill desde [GitHub Releases](https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip).
+2. En Claude, abre la configuración de **Skills** y sube el ZIP.
+
+## Solución de problemas
+
+| Problema | Solución |
+|----------|----------|
+| "Esta solicitud ha caducado" | Las solicitudes duran 10 minutos. Vuelve a iniciar la conexión en Claude. |
+| No se ofrece publicar | El plan del Equipo no incluye la suite social. Mejora el plan, vuelve a conectar y autoriza **Publicar y programar posts**. |
+| "No eres miembro activo de ningún Equipo" | Pide una invitación a un Equipo y vuelve a intentarlo. |
+| Claude dice que no tienes créditos | Compra créditos en la página de [Créditos](https://postzee.app/credits) o revisa tu plan. |
+
+<CardGroup cols={2}>
+  <Card title="Referencia de herramientas" icon="wrench" href="/es/integrations/mcp/tools-reference">
+    Todas las herramientas que Claude puede usar.
+  </Card>
+  <Card title="Claude Code" icon="terminal" href="/es/integrations/mcp/claude-code">
+    Usa Postzee desde la línea de comandos.
+  </Card>
+</CardGroup>

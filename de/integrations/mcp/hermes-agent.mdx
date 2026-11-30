@@ -1,20 +1,21 @@
 ---
 title: Hermes Agent
+description: "Verbinde Postzee mit Hermes Agent über die MCP-URL und den Postzee-Skill."
 icon: brain
 ---
 
-Verbinden Sie Postzee mit **Hermes Agent** von Nous Research, um KI-Bilder/Videos zu generieren, HeyGen-Avatar-Videos zu erstellen und auf 30+ Social-Media-Plattformen zu veroeffentlichen -- alles durch natuerlichsprachliche Konversation auf Telegram.
+Verbinde Postzee mit **Hermes Agent** von Nous Research, um per Chat Bilder und Videos zu generieren, Karussells zu rendern und auf deinen Kanälen zu veröffentlichen, zum Beispiel über Telegram.
 
-## Schritt 1: MCP-URL abrufen
+## Schritt 1: MCP-URL holen
 
-1. Gehen Sie zu [Postzee-Einstellungen](https://postzee.app/settings) → Registerkarte **API Publica**
-2. Kopieren Sie die **MCP-URL (HTTP Streamable)** aus dem Abschnitt "MCP (Model Context Protocol)"
+1. Öffne [Einstellungen → Verbindungen und API → API und MCP](https://postzee.app/settings/account/api).
+2. Kopiere die **MCP-HTTP-URL** (HTTP Streamable).
 
-Die URL sieht aus wie `https://api.postzee.app/mcp/YOUR_API_KEY/http`.
+Sie sieht so aus: `https://api.postzee.app/mcp/YOUR_API_KEY/http`. Der API-Schlüssel ist in Plänen mit Public API verfügbar (ab Standard).
 
-## Schritt 2: MCP-Server konfigurieren
+## Schritt 2: MCP-Server hinzufügen
 
-Fuegen Sie den Postzee MCP-Server zu Ihrer Hermes-Konfigurationsdatei (`~/.hermes/config.yaml`) hinzu:
+Füge Postzee zu deiner Hermes-Konfiguration hinzu (`~/.hermes/config.yaml`):
 
 ```yaml
 mcp_servers:
@@ -23,78 +24,58 @@ mcp_servers:
     timeout: 120
 ```
 
-Ersetzen Sie `YOUR_API_KEY` durch den Schluessel aus Ihrer MCP-URL.
-
-Laden Sie nach dem Speichern die MCP-Server neu:
+Lade dann die MCP-Server neu:
 
 ```bash
 hermes reload-mcp
 ```
 
-Dies registriert alle 20 Postzee-Tools (Bildgenerierung, Videogenerierung, HeyGen-Avatare, Veroeffentlichung usw.) als `mcp_postzee_*`-Tools in Ihrem Agenten.
+Die 38 Postzee-Tools stehen deinem Agenten danach mit dem Präfix `mcp_postzee_` zur Verfügung.
 
-## Schritt 3: Postzee Skill installieren
+## Schritt 3: Postzee-Skill installieren
 
-Der Skill lehrt Ihren Agenten, **wie** er Postzee-Tools effektiv nutzt -- Modellempfehlungen, plattformgerechte Seitenverhaeltnisse, Workflows und Best Practices.
+Der Skill bringt deinem Agenten bei, **wie** er die Tools gut einsetzt: Modellwahl, Seitenverhältnisse pro Netzwerk, redaktionelle Karussells und Texte.
 
 ```bash
 hermes skills install https://github.com/Zee-Labs/postzee-skill --path skills/postzee
 ```
 
 <Note>
-Der MCP-Server stellt die **Tools** bereit (was der Agent tun kann). Der Skill liefert das **Wissen** (wie er sie gut einsetzt). Beides wird fuer das beste Erlebnis empfohlen.
+Der MCP-Server liefert die **Tools** (was der Agent tun kann). Der Skill liefert das **Know-how** (wie er es gut macht). Installiere beides.
 </Note>
 
-## Verbindung ueberpruefen
+## Verbindung prüfen
 
-Sagen Sie Ihrem Agenten:
+Frag deinen Agenten:
 
 ```
 List my Postzee channels
 ```
 
-Hermes sollte das Tool `POSTZEE_LIST_CHANNELS` aufrufen und Ihre verbundenen Konten anzeigen.
+Hermes sollte `POSTZEE_LIST_CHANNELS` aufrufen und deine verbundenen Kanäle zeigen.
 
-## Anwendungsbeispiele
+## Beispiele
 
-Nach der Verbindung verwenden Sie natuerliche Sprache:
+- *„Erstelle ein professionelles Porträt in einem modernen Büro“*
+- *„Verwandle dieses Foto in Anime-Stil“* (schick das Foto oder einen Link)
+- *„Animiere dieses Foto zu einem filmischen Video für Instagram Reels“*
+- *„Erstelle ein HeyGen-Video, in dem ein Avatar unser neues Produkt vorstellt“*
+- *„Erstelle ein Strandfoto bei Sonnenuntergang und poste es auf meinem Instagram“*
+- *„Wie viele Credits habe ich noch?“*
 
-### Ein Bild generieren
+## Empfohlener Ablauf
 
-> "Generate a professional headshot in a modern office"
-
-### Ein Foto transformieren
-
-> "Transform this photo into anime style" (Bild-URL bereitstellen)
-
-### Ein Foto als Video animieren
-
-> "Animate this photo into a cinematic video for Instagram Reels"
-
-### Ein HeyGen-Avatar-Video erstellen
-
-> "Create a HeyGen video of an avatar presenting our new product"
-
-### Generieren und posten
-
-> "Generate a sunset beach photo and post it to my Instagram"
-
-### Credits pruefen
-
-> "How many AI credits do I have left?"
-
-## Empfohlener Workflow
-
-1. **Credits pruefen** -- stellen Sie sicher, dass Sie genuegend Credits haben
-2. **Prompt verbessern** -- nutzen Sie den Prompt Optimizer fuer bessere Ergebnisse (kostenlos)
-3. **Generieren** -- erstellen Sie das Bild oder Video
-4. **Posten** -- veroeffentlichen oder planen Sie auf Ihren Kanaelen
+1. **Konto prüfen**: Credits, Plan und Kanäle.
+2. **Preis in Credits ansehen**, bevor generiert wird.
+3. **Prompt optimieren** (kostenlos).
+4. **Bild oder Video generieren**.
+5. **Veröffentlichen oder planen** und dann bestätigen, dass der Beitrag live ist.
 
 <CardGroup cols={2}>
-  <Card title="Tools-Referenz" icon="wrench" href="/integrations/mcp/tools-reference">
-    Vollstaendige Referenz fuer alle 20 MCP-Tools.
+  <Card title="Tools-Referenz" icon="wrench" href="/de/integrations/mcp/tools-reference">
+    Die 38 MCP-Tools.
   </Card>
-  <Card title="Claude Code" icon="terminal" href="/integrations/mcp/claude-code">
-    Postzee stattdessen mit Claude Code verbinden.
+  <Card title="Postzee-Skill" icon="sparkles" href="/de/integrations/mcp/skill-overview">
+    Was der Skill deinem Agenten beibringt.
   </Card>
 </CardGroup>

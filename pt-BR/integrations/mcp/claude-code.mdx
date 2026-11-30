@@ -1,21 +1,47 @@
 ---
 title: Claude Code
+description: "Use o Postzee no Claude Code com o plugin do Postzee, ou com a skill e uma conexão MCP."
 icon: terminal
 ---
 
-Conecte o Postzee ao **Claude Code** para gerar imagens/vídeos com IA, criar vídeos com avatar HeyGen e publicar em mais de 30 redes sociais — tudo por conversa em linguagem natural.
+Conecte o Postzee ao **Claude Code** para gerar imagens e vídeos, renderizar carrosséis e publicar nos seus canais direto do terminal.
 
-## Instalar a Skill do Postzee
+Há duas formas de configurar:
 
-A forma mais fácil de conectar — instale a skill do GitHub.
+| | Plugin do Postzee | Skill + conexão MCP |
+|---|---|---|
+| **Instalação** | Dois comandos no Claude Code | Instale a skill e depois adicione o servidor MCP |
+| **Inclui** | Conexão MCP e uma skill, configuradas juntas | A skill completa do Postzee (v4.3.1) e a conexão que você preferir |
+| **Login** | Chave da API (pedida no primeiro uso) | Entrar com o Postzee (OAuth) ou chave da API |
 
-### Opção 1: GitHub CLI
+## Opção 1: plugin do Postzee
+
+No Claude Code, rode:
+
+```
+/plugin marketplace add Zee-Labs/postzee-claude-plugin
+/plugin install postzee@zee-labs-plugins
+```
+
+No primeiro uso, o Claude Code pede a sua **chave da API do Postzee** e a guarda no chaveiro do sistema.
+
+<Warning>
+Cole a **chave da API**, não a URL MCP. Ela fica em [Configurações → Conexões e API → API e MCP](https://postzee.app/settings/account/api): clique em **Revelar** e copie o campo **Chave da API**. A chave da API está disponível em planos com API pública (Standard ou superior).
+</Warning>
+
+Se a conexão falhar, confira a chave e rode `/reload-plugins`.
+
+## Opção 2: skill + conexão MCP
+
+### Passo 1: instale a skill
+
+Com o GitHub CLI:
 
 ```bash
 gh skill install Zee-Labs/postzee-skill
 ```
 
-### Opção 2: Instalação manual
+Ou manualmente:
 
 ```bash
 git clone https://github.com/Zee-Labs/postzee-skill /tmp/postzee-skill
@@ -23,70 +49,62 @@ mkdir -p ~/.claude/skills
 cp -r /tmp/postzee-skill/skills/postzee ~/.claude/skills/postzee
 ```
 
-## Configurar a Conexão MCP
+### Passo 2: adicione o servidor MCP
 
-Após instalar a skill, conecte-se à sua conta Postzee:
+Escolha uma opção:
 
-1. Acesse [Configurações do Postzee](https://postzee.app/settings) → aba **API Pública**
-2. Copie a **URL do MCP** na seção "MCP (Model Context Protocol)"
-3. Execute o seguinte comando no Claude Code:
+<Tabs>
+  <Tab title="Entrar com o Postzee (OAuth)">
+    Não precisa de chave da API e funciona em todos os planos (publicar exige um plano com a suíte social).
 
-```bash
-claude mcp add postzee SUA_URL_MCP
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp
+    ```
+
+    Depois rode `/mcp` no Claude Code, selecione **postzee** e faça a autenticação. O navegador abre o Postzee: escolha o Time e as permissões e clique em **Permitir**.
+  </Tab>
+  <Tab title="Chave da API">
+    Copie a **URL MCP HTTP** em [Configurações → Conexões e API → API e MCP](https://postzee.app/settings/account/api) e rode:
+
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp/YOUR_API_KEY/http
+    ```
+  </Tab>
+</Tabs>
+
+### Verifique a conexão
+
+Peça ao Claude Code:
+
+```
+List my Postzee channels
 ```
 
-Substitua `SUA_URL_MCP` pela URL completa copiada (parece com `https://api.postzee.app/mcp/.../http`).
-
-### Verificar a conexão
-
-```
-Liste meus canais do Postzee
-```
-
-O Claude Code deve chamar a ferramenta `POSTZEE_LIST_CHANNELS` e mostrar suas contas de redes sociais conectadas.
+Ele deve chamar `POSTZEE_LIST_CHANNELS` e mostrar os seus canais conectados.
 
 ## Exemplos de uso
 
-Uma vez conectado, use linguagem natural para interagir com o Postzee:
+- *"Gere um retrato profissional de uma mulher em um escritório moderno"*
+- *"Transforme esta foto em estilo anime"* (passe a URL de uma imagem ou um arquivo)
+- *"Anime esta foto em um vídeo cinematográfico para Reels do Instagram"*
+- *"Crie um carrossel de 7 slides para o LinkedIn sobre erros de produtividade"*
+- *"Crie um vídeo HeyGen com um avatar apresentando nosso novo produto"*
+- *"Poste esta imagem no Instagram amanhã às 9 com a legenda 'Golden hour vibes'"*
+- *"Quantos créditos eu ainda tenho?"*
 
-### Gerar uma imagem
+## Fluxo recomendado
 
-> "Gere uma foto profissional de uma mulher em um escritório moderno"
-
-### Transformar uma foto (imagem-para-imagem)
-
-> "Transforme essa foto em estilo anime" (forneça uma URL de imagem)
-
-### Animar uma foto em vídeo
-
-> "Anime essa foto em um vídeo cinematográfico para Reels do Instagram"
-
-### Criar um vídeo com avatar HeyGen
-
-> "Crie um vídeo HeyGen de um avatar apresentando nosso novo produto"
-
-### Gerar e publicar
-
-> "Gere uma foto de praia ao pôr do sol e poste no meu Instagram com a legenda 'Hora dourada'"
-
-### Verificar créditos
-
-> "Quantos créditos de IA eu tenho?"
-
-## Workflow recomendado
-
-Para melhores resultados:
-
-1. **Verificar créditos** — confirme que tem créditos suficientes
-2. **Otimizar prompt** — use o otimizador para melhores resultados (grátis)
-3. **Gerar** — crie a imagem ou vídeo
-4. **Publicar** — publique ou agende nos seus canais
+1. **Confira a conta**: créditos, plano e canais.
+2. **Veja o preço**: o agente mostra o custo em créditos antes de gerar.
+3. **Melhore o prompt** (grátis).
+4. **Gere** a imagem ou o vídeo.
+5. **Publique ou agende** e confirme que o post foi ao ar.
 
 <CardGroup cols={2}>
-  <Card title="Referência de Tools" icon="wrench" href="/pt-BR/integrations/mcp/tools-reference">
-    Referência completa das 22 ferramentas MCP.
+  <Card title="Referência de ferramentas" icon="wrench" href="/pt-BR/integrations/mcp/tools-reference">
+    As 38 ferramentas MCP.
   </Card>
-  <Card title="OpenClaw" icon="plug" href="/pt-BR/integrations/mcp/openclaw">
-    Conecte o Postzee ao OpenClaw.
+  <Card title="Skill do Postzee" icon="sparkles" href="/pt-BR/integrations/mcp/skill-overview">
+    O que a skill ensina ao seu agente.
   </Card>
 </CardGroup>

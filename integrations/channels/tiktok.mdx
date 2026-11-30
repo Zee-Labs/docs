@@ -1,55 +1,70 @@
 ---
 title: TikTok
+description: "Connect a TikTok profile and publish videos and photo posts, with the privacy and disclosure choices TikTok requires."
 icon: tiktok
 ---
 
-Connect your TikTok account to Postzee to publish videos directly from the dashboard. TikTok requires specific content disclosure settings that Postzee handles for you.
+Publish videos and photo posts to TikTok from Postzee. TikTok asks you to make a few choices on **every post** (who can see it, interactions and commercial content disclosure). Postzee shows them in the post editor and never fills them in for you.
 
 ## Requirements
 
 - A **TikTok** account
-- Content must be in video format (TikTok does not support image-only posts via API)
 
 ## How to connect
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel** → **TikTok**
-3. Log in with your TikTok account
-4. Authorize Postzee
-5. Configure the required content disclosure settings
-6. Your TikTok channel appears in the channel list
+1. Open [Channels](https://postzee.app/channels) and click **Connect a network**.
+2. Choose **TikTok** (Profile).
+3. Sign in with TikTok and authorize Postzee.
+4. The profile appears in your channel list.
 
-## Content disclosure settings
-
-TikTok's API requires specific disclosure settings on every post. These are configured per channel and can be overridden per post:
-
-| Setting | Options | Description |
-|---------|---------|-------------|
-| **Title** | Text (max 90 characters) | Video title/description |
-| **Privacy** | Public, Mutual Follow Friends, Followers Only, Private | Who can see your video |
-| **Allow Duets** | On / Off | Whether others can create duets |
-| **Allow Stitches** | On / Off | Whether others can stitch your video |
-| **Allow Comments** | On / Off | Whether viewers can comment |
-| **Auto-add Music** | Yes / No | Let TikTok add background music |
-| **Brand Content** | On / Off | Disclose branded/sponsored content |
-| **Made with AI** | On / Off | Disclose AI-generated content |
-
-<Warning>
-These disclosure settings are required by TikTok's API compliance rules and cannot be skipped. Postzee validates them before every publish to ensure compliance.
-</Warning>
-
-## Supported content types
+## What you can publish
 
 | Type | Description |
 |------|-------------|
-| **Video** | Vertical video (9:16 recommended) |
+| **Video** | Vertical video (9:16 recommended). The maximum length depends on your TikTok account; Postzee shows it if your video is too long. |
+| **Photo post** | 2 to 35 images in one post |
+
+Captions can be up to 2,200 characters.
+
+## Post settings
+
+When you add a TikTok channel to a post, review these options. The post cannot be published until they are filled in.
+
+| Setting | Options |
+|---------|---------|
+| **Who can see this video?** | Public to everyone, Mutual follow friends, Follower of creator, Self only. Only the options your account allows are shown. You must choose one: there is no default. |
+| **Title (optional)** | Up to 90 characters |
+| **Allow User To** | **Comments**, **Duet**, **Stitch**. Options turned off in your TikTok settings are greyed out. |
+| **Content posting method** | **Post content directly to TikTok**, or **Upload content to TikTok without posting it** (it goes to your TikTok inbox to edit and publish in the app) |
+| **Auto add music** | Photo posts only |
+| **Video made with AI** | Label content created or changed with AI |
+| **Disclose video content** | Turn on when the post promotes goods or services, then choose **Your brand** (labeled "Promotional content") and/or **Branded content** (labeled "Paid partnership") |
+
+<Warning>
+**Commercial content rules:**
+- If you turn on **Disclose video content**, choose at least one option (**Your brand** or **Branded content**).
+- **Branded content** cannot be private: if you choose it, the visibility changes to Public automatically.
+- The label is permanent once the video is posted.
+- By posting, you agree to TikTok's **Branded Content Policy** and **Music Usage Confirmation**.
+</Warning>
+
+After publishing, TikTok can take a few minutes to process the content before it shows on your profile.
+
+<Note>
+Drafts dragged on the calendar to TikTok still need these options reviewed before they can be scheduled.
+</Note>
+
+## Limits from TikTok
+
+- TikTok may block posting for a while (daily post limit of the account, or a restriction on the account). Postzee shows the reason in the editor.
+- When uploading to the inbox, TikTok allows at most 5 pending drafts in 24 hours. Publish or delete drafts in the TikTok app to free space.
 
 ## Tips
 
-- **Aspect ratio:** Always use 9:16 (portrait) for TikTok — it's designed for vertical viewing.
-- **Duration:** Videos up to 10 minutes are supported, but 15-60 seconds tends to perform best.
-- **AI disclosure:** If your video was generated with AI, enable the "Made with AI" toggle to comply with TikTok's policies.
+- **Aspect ratio:** 9:16 for videos and photo posts.
+- **Length:** shorter videos (15 to 60 seconds) usually perform best.
+- **AI content:** turn on **Video made with AI** when the video was generated or changed with AI.
 
-<Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-  General guide for connecting social media accounts.
+<Card title="Connecting channels" icon="plug" href="/channels/connecting">
+  General guide to connecting your accounts.
 </Card>

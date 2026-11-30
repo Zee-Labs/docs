@@ -1,49 +1,84 @@
 ---
 title: Agentes de IA (MCP)
-description: "Conecta Postzee a agentes de IA como Claude Code, OpenClaw y Hermes Agent vía MCP. Genera imágenes, videos y publica en redes sociales con lenguaje natural."
+description: "Usa Postzee desde Claude, Claude Code, OpenClaw, Hermes Agent o cualquier cliente MCP: genera imágenes y videos, renderiza carruseles y publica en tus canales conversando."
 icon: robot
 ---
 
-Postzee incluye un **servidor MCP** (Model Context Protocol) integrado que permite a agentes de IA interactuar con tu cuenta. Genera imágenes, crea videos, crea videos con avatar HeyGen, publica posts y gestiona tus redes sociales — todo por conversación en lenguaje natural.
+Postzee incluye un **servidor MCP** (Model Context Protocol). Permite que los asistentes de IA usen tu cuenta de Postzee: generar imágenes y videos, crear avatares, renderizar carruseles, subir tus medios y publicar o programar posts, todo desde una conversación.
 
-## ¿Qué es MCP?
+## Dos formas de conectarse
 
-El [Model Context Protocol](https://modelcontextprotocol.io) es un estándar abierto para conectar modelos de IA a herramientas externas. El servidor MCP de Postzee expone **22 herramientas**.
-
-## Agentes de IA compatibles
-
-| Agente | Tipo de integración | Tiempo de setup |
-|--------|-------------------|-----------------|
-| **Claude Code** | Skill (GitHub) | < 1 minuto |
-| **OpenClaw** | Skill (ClawHub) | < 1 minuto |
-| **Hermes Agent** | Skill (GitHub) | < 1 minuto |
-| **Cualquier cliente MCP** | Conexión HTTP directa | ~ 1 minuto |
-
-## Detalles de conexión
-
-| Propiedad | Valor |
-|-----------|-------|
-| **Versión** | 3.4.1 |
-| **Transporte** | HTTP Streamable (recomendado) + SSE (legacy) |
-| **Endpoint HTTP** | `https://api.postzee.app/mcp/{apiKey}/http` |
-| **Herramientas** | 22 |
-
-## Requisitos
-
-- Una **cuenta Postzee** (gratuita o de pago)
-- La **URL del MCP** (copia en Configuración → API Pública → sección MCP)
+| | Conectar con Claude | Clave de API (URL MCP) |
+|---|---|---|
+| **Para** | Claude.ai, Claude Desktop y Claude móvil (también Claude Code) | Claude Code, OpenClaw, Hermes Agent, n8n y cualquier cliente MCP |
+| **Cómo** | Un clic: autorizas en Postzee, sin clave que copiar | Pegas tu URL MCP, que contiene tu clave de API |
+| **Planes** | Todos los planes, incluido Free | Planes con API pública (Standard y superiores) |
+| **Qué puede hacer** | Lo que autorices: crear contenido (siempre) y publicar posts (planes con la suite social) | Todo |
+| **Desconectar** | Configuración → Conexiones y API → Claude → Desconectar | Rota la clave de API |
 
 <CardGroup cols={2}>
+  <Card title="Conectar con Claude" icon="link" href="/es/integrations/mcp/connect-claude">
+    Recomendado para Claude.ai, Desktop y móvil. Sin clave de API.
+  </Card>
   <Card title="Claude Code" icon="terminal" href="/es/integrations/mcp/claude-code">
-    Conecta Postzee a Claude Code.
+    Plugin, skill y conexión MCP para la línea de comandos.
   </Card>
   <Card title="OpenClaw" icon="plug" href="/es/integrations/mcp/openclaw">
-    Conecta Postzee a OpenClaw.
+    Plugin o skill de Postzee para OpenClaw.
   </Card>
   <Card title="Hermes Agent" icon="brain" href="/es/integrations/mcp/hermes-agent">
     Conecta Postzee a Hermes Agent.
   </Card>
-  <Card title="Referencia de Tools" icon="wrench" href="/es/integrations/mcp/tools-reference">
-    Referencia completa de las 22 herramientas.
-  </Card>
 </CardGroup>
+
+## Qué pueden hacer los agentes
+
+- **Leer la cuenta** en una sola llamada: plan, créditos, almacenamiento, canales y funciones disponibles
+- **Elegir el modelo adecuado** con una matriz de capacidades en vivo, y **mostrar el precio en créditos** antes de generar
+- **Verificar parámetros antes de gastar**: duraciones incorrectas, imágenes faltantes, créditos insuficientes, almacenamiento lleno
+- **Generar imágenes y videos**, incluido imagen a imagen e imagen a video
+- **Mantener un personaje consistente** con avatares, o generar con un influencer de IA
+- **Crear videos con avatar de HeyGen** (se cobran en tu cuenta de HeyGen)
+- **Renderizar imágenes y carruseles editoriales** con texto exacto, y cambiar un slide sin rehacer los demás
+- **Subir tus imágenes y videos** desde un enlace y reutilizar medios anteriores
+- **Publicar, programar o guardar borradores** en cualquier canal conectado, incluidos los Reels de prueba de Instagram, y seguir cada post hasta que esté publicado
+- **Sugerir los mejores horarios de publicación** en la zona horaria de tu Equipo
+
+Consulta la [Referencia de herramientas](/es/integrations/mcp/tools-reference) para ver las 38 herramientas.
+
+## Cómo funciona
+
+```
+You → AI assistant → Postzee MCP server → AI models and social networks
+```
+
+1. Describes lo que quieres ("Crea una foto de atardecer y publícala en Instagram mañana a las 9").
+2. El asistente llama a las herramientas de Postzee que necesita.
+3. Postzee genera, renderiza y publica.
+4. El asistente te cuenta el resultado, con enlaces.
+
+## El skill de Postzee
+
+El servidor MCP le da al asistente las **herramientas**. El [skill de Postzee](/es/integrations/mcp/skill-overview) le da el **conocimiento**: briefs creativos, elección de modelo, carruseles editoriales, textos por red y control de costos. Instala ambos para obtener los mejores resultados.
+
+## Datos de conexión
+
+| Propiedad | Valor |
+|-----------|-------|
+| **Nombre del servidor** | Postzee |
+| **Endpoint OAuth** (Conectar con Claude) | `https://api.postzee.app/mcp` |
+| **Endpoint HTTP Streamable** (clave de API) | `https://api.postzee.app/mcp/{apiKey}/http` |
+| **Endpoint SSE** (clave de API, legado) | `https://api.postzee.app/mcp/{apiKey}/sse` |
+| **Herramientas** | 38 (32 solo con el permiso `content`) |
+| **Versión actual del skill** | 4.3.1 |
+
+<Warning>
+Tu URL MCP contiene tu clave de API. Quien la tenga puede usar los créditos y canales de tu Equipo. Mantenla en privado y rota la clave en **Configuración → Conexiones y API → API y MCP** si se filtra. Rotarla corta todas las conexiones que usan la clave anterior.
+</Warning>
+
+## Dónde encontrar tu URL MCP
+
+1. Abre [Configuración → Conexiones y API → API y MCP](https://postzee.app/settings/account/api).
+2. Copia la **URL MCP HTTP** (HTTP Streamable, recomendada). La URL SSE es solo para clientes antiguos.
+
+La clave de API y la URL MCP se muestran al Super Admin y a los administradores del Equipo, en planes con API pública. En el plan Free, usa [Conectar con Claude](/es/integrations/mcp/connect-claude).

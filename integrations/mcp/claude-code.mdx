@@ -1,21 +1,47 @@
 ---
 title: Claude Code
+description: "Use Postzee from Claude Code with the Postzee plugin, or with the skill and an MCP connection."
 icon: terminal
 ---
 
-Connect Postzee to **Claude Code** to generate AI images/videos, create HeyGen avatar videos, and publish to 30+ social media platforms — all through natural language conversation.
+Connect Postzee to **Claude Code** to generate images and videos, render carousels and publish to your channels from the terminal.
 
-## Install the Postzee Skill
+There are two ways to set it up:
 
-The easiest way to connect — install the Postzee skill from GitHub.
+| | Postzee plugin | Skill + MCP connection |
+|---|---|---|
+| **Install** | Two commands in Claude Code | Install the skill, then add the MCP server |
+| **Includes** | MCP connection and a skill, configured together | The full Postzee skill (v4.3.1) and the connection of your choice |
+| **Login** | API key (asked on first use) | Sign in with Postzee (OAuth) or API key |
 
-### Option 1: GitHub CLI
+## Option 1: Postzee plugin
+
+In Claude Code, run:
+
+```
+/plugin marketplace add Zee-Labs/postzee-claude-plugin
+/plugin install postzee@zee-labs-plugins
+```
+
+On first use, Claude Code asks for your **Postzee API key** and stores it in your system keychain.
+
+<Warning>
+Paste the **API key**, not the MCP URL. Find it in [Settings → Connections & API → API & MCP](https://postzee.app/settings/account/api): click **Reveal** and copy the **API key** field. The API key is available on plans with the Public API (Standard and above).
+</Warning>
+
+If the connection fails, check the key and run `/reload-plugins`.
+
+## Option 2: skill + MCP connection
+
+### Step 1: install the skill
+
+With the GitHub CLI:
 
 ```bash
 gh skill install Zee-Labs/postzee-skill
 ```
 
-### Option 2: Manual installation
+Or manually:
 
 ```bash
 git clone https://github.com/Zee-Labs/postzee-skill /tmp/postzee-skill
@@ -23,70 +49,62 @@ mkdir -p ~/.claude/skills
 cp -r /tmp/postzee-skill/skills/postzee ~/.claude/skills/postzee
 ```
 
-## Configure the MCP Connection
+### Step 2: add the MCP server
 
-After installing the skill, connect to your Postzee account:
+Choose one:
 
-1. Go to [Postzee Settings](https://postzee.app/settings) → **API Pública** tab
-2. Copy the **MCP URL** from the "MCP (Model Context Protocol)" section
-3. Run the following command in Claude Code:
+<Tabs>
+  <Tab title="Sign in with Postzee (OAuth)">
+    No API key needed, and it works on every plan (publishing needs a plan with the social suite).
 
-```bash
-claude mcp add postzee YOUR_MCP_URL
-```
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp
+    ```
 
-Replace `YOUR_MCP_URL` with the full URL you copied (it looks like `https://api.postzee.app/mcp/.../http`).
+    Then run `/mcp` in Claude Code, select **postzee** and authenticate. Your browser opens Postzee: choose the Team and the permissions, then click **Allow**.
+  </Tab>
+  <Tab title="API key">
+    Copy the **MCP HTTP URL** from [Settings → Connections & API → API & MCP](https://postzee.app/settings/account/api) and run:
+
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp/YOUR_API_KEY/http
+    ```
+  </Tab>
+</Tabs>
 
 ### Verify the connection
+
+Ask Claude Code:
 
 ```
 List my Postzee channels
 ```
 
-Claude Code should call the `POSTZEE_LIST_CHANNELS` tool and show your connected social media accounts.
+It should call `POSTZEE_LIST_CHANNELS` and show your connected channels.
 
 ## Usage examples
 
-Once connected, use natural language to interact with Postzee:
-
-### Generate an image
-
-> "Generate a professional headshot of a woman in a modern office"
-
-### Transform a photo (image-to-image)
-
-> "Transform this photo into anime style" (provide an image URL)
-
-### Animate a photo into video
-
-> "Animate this photo into a cinematic video for Instagram Reels"
-
-### Create a HeyGen avatar video
-
-> "Create a HeyGen video of an avatar presenting our new product"
-
-### Generate and post
-
-> "Generate a sunset beach photo and post it to my Instagram with the caption 'Golden hour vibes'"
-
-### Check your credits
-
-> "How many AI credits do I have left?"
+- *"Generate a professional headshot of a woman in a modern office"*
+- *"Transform this photo into anime style"* (give an image URL or a file)
+- *"Animate this photo into a cinematic video for Instagram Reels"*
+- *"Create a 7-slide LinkedIn carousel about productivity mistakes"*
+- *"Create a HeyGen video of an avatar presenting our new product"*
+- *"Post this image to Instagram tomorrow at 9 with the caption 'Golden hour vibes'"*
+- *"How many credits do I have left?"*
 
 ## Recommended workflow
 
-For best results:
-
-1. **Check credits** — verify you have enough credits
-2. **Enhance prompt** — use the prompt optimizer for better results (free)
-3. **Generate** — create the image or video
-4. **Post** — publish or schedule to your channels
+1. **Check the account**: credits, plan and channels.
+2. **See the price**: the agent shows the cost in credits before generating.
+3. **Enhance the prompt** (free).
+4. **Generate** the image or video.
+5. **Publish or schedule**, then confirm the post went live.
 
 <CardGroup cols={2}>
-  <Card title="Tools Reference" icon="wrench" href="/integrations/mcp/tools-reference">
-    Complete reference for all 20 MCP tools.
+  <Card title="Tools reference" icon="wrench" href="/integrations/mcp/tools-reference">
+    The 38 MCP tools.
   </Card>
-  <Card title="OpenClaw" icon="plug" href="/integrations/mcp/openclaw">
-    Connect Postzee to OpenClaw instead.
+  <Card title="Postzee skill" icon="sparkles" href="/integrations/mcp/skill-overview">
+    What the skill teaches your agent.
   </Card>
 </CardGroup>

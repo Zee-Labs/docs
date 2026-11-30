@@ -1,0 +1,79 @@
+---
+title: Connecter à Claude
+description: "Ajoutez Postzee à Claude.ai, Claude Desktop et Claude mobile en un clic. Sans clé API, sur toutes les offres Postzee."
+icon: link
+---
+
+Utilisez Postzee dans Claude : créez des images, des vidéos et des carrousels et programmez des posts simplement en discutant. La connexion repose sur une autorisation sécurisée (OAuth) : **aucune clé API à copier**.
+
+- Fonctionne sur **Claude.ai, l'application de bureau Claude et Claude mobile**.
+- Fonctionne sur **toutes les offres Postzee, y compris Free**. Les générations utilisent les crédits de votre Équipe.
+- Vous choisissez quelle **Équipe** Claude peut utiliser et **ce qu'il peut faire**, et vous pouvez vous déconnecter à tout moment.
+
+## Option 1 : depuis Postzee (un clic)
+
+1. Dans Postzee, ouvrez [Paramètres → Connexions et API → Claude](https://postzee.app/settings/account/claude).
+2. Cliquez sur **Connecter à Claude**. Claude s'ouvre avec le connecteur Postzee déjà rempli.
+3. Dans Claude, cliquez sur **Ajouter**, puis sur **Connecter**.
+4. Postzee demande quelle Équipe Claude peut utiliser et ce qu'il peut faire. Vérifiez puis cliquez sur **Autoriser**.
+5. De retour dans Claude, ouvrez une nouvelle conversation et essayez : *« Utilise Postzee pour créer une image pour mon prochain post Instagram »*.
+
+## Option 2 : depuis Claude
+
+1. Dans Claude, ouvrez **Settings → Connectors** et choisissez **Add custom connector**.
+2. Renseignez :
+   - **Name :** `Postzee`
+   - **URL :** `https://api.postzee.app/mcp`
+3. Cliquez sur **Add**, puis sur **Connect**.
+4. Connectez-vous à Postzee si nécessaire, choisissez l'Équipe et les autorisations, puis cliquez sur **Autoriser**.
+
+<Note>
+La demande d'autorisation est valable 10 minutes. Si elle expire, relancez la connexion dans Claude.
+</Note>
+
+## Autorisations
+
+| Autorisation | Ce que Claude peut faire | Offres |
+|--------------|--------------------------|--------|
+| **Créer du contenu avec l'IA** (toujours inclus) | Lire le contexte de l'Équipe, les crédits et les modèles, générer des images et des vidéos, rendre des carrousels, importer des médias et gérer les avatars. Les générations utilisent vos crédits. | Toutes les offres, y compris Free |
+| **Publier et programmer des posts** | Lister vos Canaux et créer, programmer et lire des posts | Offres avec la suite sociale (Standard et au-delà) |
+
+Avec l'offre Free, Claude peut créer du contenu avec vos crédits ; la publication nécessite une offre avec la suite sociale. Vous pouvez acheter des crédits à tout moment sur la page [Crédits](https://postzee.app/credits).
+
+## Équipes et accès
+
+- Tout membre actif d'une Équipe peut la connecter. Claude ne voit que l'Équipe que vous choisissez.
+- Pour donner à Claude l'accès à une autre Équipe, cliquez sur **Connecter une autre Équipe** et répétez les étapes.
+- L'écran de consentement indique si l'application est vérifiée. Ne continuez que si vous avez lancé la connexion vous-même dans Claude.
+
+## Déconnexion
+
+1. Ouvrez [Paramètres → Connexions et API → Claude](https://postzee.app/settings/account/claude).
+2. Sous **Apps connectées**, cliquez sur **Déconnecter** à côté de la connexion.
+
+L'accès prend fin immédiatement. Vous pourrez vous reconnecter plus tard.
+
+## De meilleurs résultats avec la skill
+
+Le connecteur donne à Claude les outils Postzee. La [skill Postzee](/fr/integrations/mcp/skill-overview) lui apprend à les utiliser comme une équipe créative (briefs, choix du modèle, carrousels éditoriaux, légendes par réseau). Pour l'ajouter dans Claude :
+
+1. Téléchargez le ZIP de la dernière version de la skill depuis [GitHub Releases](https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip).
+2. Dans Claude, ouvrez les paramètres **Skills** et importez le ZIP.
+
+## Dépannage
+
+| Problème | Solution |
+|----------|----------|
+| « Cette demande a expiré » | Les demandes durent 10 minutes. Relancez la connexion dans Claude. |
+| La publication n'est pas proposée | L'offre de l'Équipe n'inclut pas la suite sociale. Passez à une offre supérieure, puis reconnectez-vous et autorisez **Publier et programmer des posts**. |
+| « Vous n'êtes membre actif d'aucune Équipe » | Demandez à être invité dans une Équipe, puis réessayez. |
+| Claude indique qu'il n'a pas de crédits | Achetez des crédits sur la page [Crédits](https://postzee.app/credits) ou vérifiez votre offre. |
+
+<CardGroup cols={2}>
+  <Card title="Référence des outils" icon="wrench" href="/fr/integrations/mcp/tools-reference">
+    Tous les outils que Claude peut utiliser.
+  </Card>
+  <Card title="Claude Code" icon="terminal" href="/fr/integrations/mcp/claude-code">
+    Utilisez Postzee en ligne de commande.
+  </Card>
+</CardGroup>

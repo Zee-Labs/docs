@@ -1,92 +1,74 @@
 ---
 title: Beispiel-Workflows
+description: "Fertige n8n-Workflow-Muster mit dem Postzee-Node."
 icon: diagram-project
 ---
 
-Sofort einsetzbare Workflow-Muster fuer gaengige Automatisierungsszenarien mit dem Postzee n8n-Node.
+Häufige Automatisierungsmuster mit dem Postzee-n8n-Node.
 
 ## 1. KI-Bild generieren und auf Instagram posten
 
-Automatisch ein KI-Bild generieren und auf Instagram veroeffentlichen.
+1. **Trigger**: Schedule Trigger (z. B. jeden Tag um 9:00) oder manuell.
+2. **Postzee: Generate Image with AI**: dein Prompt, ein Modell (z. B. Nano Banana 2), Seitenverhältnis 4:5.
+3. **Wait**: 20 Sekunden.
+4. **Postzee: Job Status**: Job ID `{{ $json.jobId }}`.
+5. **IF**: `{{ $json.status }}` ist gleich `success`.
+   - **True**: weiter.
+   - **False**: zurück zu **Wait** (oder abbrechen, wenn der Status `failed` ist).
+6. **Postzee: Create Post**: Type **Now**, Platform **Instagram**, dein Kanal, Text in **Content**, und in **Images/Videos** nutzt du `{{ $json.medias[0].id }}` und `{{ $json.medias[0].path }}`.
 
-**Workflow-Schritte:**
+## 2. RSS-Feed in Social Media
 
-1. **Trigger** -- Zeitplan (z. B. taeglich um 9:00 Uhr) oder manuell
-2. **Postzee: Generate Image** -- Prompt: Ihr Text, Modell: Nano Banana Pro
-3. **Wait** -- 30 Sekunden (fuer den Abschluss der Generierung)
-4. **Postzee: Job Status** -- pruefen, ob das Bild fertig ist
-5. **IF** -- Status = "success"
-6. **Postzee: Create Post** -- Typ: "now", Kanal: Instagram, Medien: mediaId aus Schritt 4
+1. **RSS Feed Trigger**: beobachtet deinen Blog oder Newsfeed.
+2. **Postzee: Create Post**: Type **Now**, Titel und Link des Eintrags als **Content**, dein Kanal.
 
-**Wichtige Konfiguration:**
-- Verwenden Sie den **Job Status**-Node in einer Schleife, um abzufragen, bis `status === "success"`
-- Uebergeben Sie die `mediaId` von Job Status an Create Post
+<Tip>
+Für einfache Fälle brauchst du kein n8n: Postzee hat ein eingebautes **Auto Post (RSS)** unter Einstellungen → Veröffentlichung.
+</Tip>
 
-## 2. RSS-Feed an soziale Medien
+## 3. Eine Woche Inhalte aus einer Tabelle planen
 
-Neue RSS-Feed-Eintraege automatisch auf mehreren sozialen Kanaelen veroeffentlichen.
+1. **Google Sheets**: den Plan lesen (Spalten: Datum, Uhrzeit, Text, Kanal, Bild-Prompt).
+2. **Loop Over Items**: für jede Zeile:
+   - **Postzee: Generate Image with AI** mit dem Prompt der Zeile
+   - **Wait** + **Postzee: Job Status** bis `success`
+   - **Postzee: Create Post**: Type **Schedule**, das Datum der Zeile, das generierte Medium
 
-**Workflow-Schritte:**
+## 4. Bildmodelle vergleichen
 
-1. **RSS Feed Trigger** -- Ihren Blog- oder News-Feed ueberwachen
-2. **Postzee: Get Channels** -- verfuegbare Kanaele abrufen
-3. **Postzee: Create Post** -- fuer jeden neuen RSS-Eintrag:
-   - `type`: "now"
-   - `content`: RSS-Titel + Link
-   - `channel`: Zielkanal-ID
+1. **Trigger**: manuell oder Webhook.
+2. Mehrere **Postzee: Generate Image with AI**-Nodes mit demselben Prompt und verschiedenen Modellen (z. B. Nano Banana Pro, FLUX.2 [Pro], Recraft V4).
+3. **Wait** + **Postzee: Job Status** für jeden Job.
+4. **Merge**: die Bilder sammeln und das beste auswählen oder alle zusammen als Karussell posten.
 
-## 3. Woechenliche Inhalte im Stapel planen
+## 5. Eine Idee, viele Netzwerke
 
-Eine Woche an Inhalten in einem Durchgang vorbereiten und planen.
+1. **Trigger**: Webhook mit dem Thema.
+2. **KI-Node** (z. B. OpenAI): eine Bildunterschrift pro Netzwerk schreiben (kurz für X, länger für LinkedIn).
+3. **Postzee: Generate Image with AI**: das Visual.
+4. **Wait** + **Postzee: Job Status** bis es fertig ist.
+5. **Postzee: Create Post** dreimal: Instagram, LinkedIn und X, jeweils mit eigener Bildunterschrift und demselben Medium.
 
-**Workflow-Schritte:**
+## 6. Bericht zu einem Instagram-Test-Reel
 
-1. **Google Sheets** -- Inhaltsplan lesen (Spalten: Datum, Uhrzeit, Text, Kanal, Bild-Prompt)
-2. **Loop** -- fuer jede Zeile:
-   - **Postzee: Generate Image** -- den Bild-Prompt verwenden
-   - **Wait + Job Status** -- abfragen, bis fertig
-   - **Postzee: Create Post** -- Typ: "schedule", Datum: aus Tabelle, Medien: generiertes Bild
+1. **Postzee: Create Post**: Instagram, ein einzelnes Video, Post Type **Post**, **Trial Reel** an.
+2. **Wait**: 24 Stunden (Instagram liefert die ersten Zahlen nach etwa einem Tag).
+3. **Postzee: Get Instagram Trial Reel Results** mit der Beitrags-ID.
+4. Die Zusammenfassung per E-Mail oder Slack verschicken.
 
-## 4. KI-Bildgenerierungs-Pipeline
+## Tipps
 
-Mehrere KI-Bilder mit verschiedenen Modellen und Stilen fuer A/B-Tests generieren.
-
-**Workflow-Schritte:**
-
-1. **Trigger** -- manuell oder Webhook
-2. **Split in Batches** -- Variationen desselben Prompts erstellen
-3. **Postzee: Generate Image** -- unterschiedliches Modell pro Stapel (Nano Banana Pro, FLUX, Recraft)
-4. **Wait + Job Status** -- alle Auftraege abfragen
-5. **Merge** -- alle generierten Bilder zusammenfuehren
-6. **Postzee: Create Post** -- das beste posten oder ein Karussell erstellen
-
-## 5. Content-Wiederverwendungs-Pipeline
-
-Ein KI-Bild generieren und dann Beitraege fuer mehrere Plattformen mit plattformoptimiertem Inhalt erstellen.
-
-**Workflow-Schritte:**
-
-1. **Trigger** -- Webhook mit Thema/Prompt
-2. **OpenAI Node** -- plattformspezifische Bildunterschriften generieren (kurz fuer X, laenger fuer LinkedIn)
-3. **Postzee: Generate Image** -- das Bild generieren
-4. **Wait + Job Status** -- abfragen, bis fertig
-5. **Postzee: Create Post (Instagram)** -- Bild + Instagram-Bildunterschrift + Hashtags
-6. **Postzee: Create Post (LinkedIn)** -- gleiches Bild + LinkedIn-Bildunterschrift
-7. **Postzee: Create Post (X)** -- gleiches Bild + kurzer Tweet
-
-## Tipps fuer die Workflow-Erstellung
-
-- **Immer Job Status abfragen** -- Bild- und Videogenerierung ist asynchron. Gehen Sie niemals davon aus, dass die Medien sofort bereit sind.
-- **Wait-Node verwenden** -- fuegen Sie eine Wartezeit von 15-30 Sekunden vor der ersten Job-Status-Abfrage hinzu, um unnoetige Abfragen zu vermeiden.
-- **Fehlerbehandlung** -- fuegen Sie einen IF-Node nach Job Status hinzu, um `status === "failed"` Faelle zu behandeln.
-- **Dynamische Kanalauswahl** -- verwenden Sie Get Channels, um dynamische Kanallisten zu erstellen, anstatt Kanal-IDs fest zu codieren.
-- **Ratenbegrenzungen** -- Postzees API erlaubt 30 Anfragen/Stunde fuer allgemeine Endpunkte und 10 Anfragen/Minute fuer KI-Generierung. Planen Sie Stapeloperationen entsprechend.
+- **Immer Job Status prüfen.** Die Generierung ist asynchron; Medien sind nie sofort fertig.
+- **Vor der ersten Prüfung warten.** Bilder brauchen meist 10 bis 60 Sekunden; Videos können mehrere Minuten dauern.
+- **Fehler behandeln.** Füge nach Job Status ein **IF** für `status = failed` hinzu.
+- **Kanäle nicht fest eintragen.** Nutze **Get Channels**, um Kanal-IDs zu finden.
+- **Rate Limits beachten.** Verteile große Batches zeitlich. Siehe [Rate Limits](/de/api-reference/rate-limits).
 
 <CardGroup cols={2}>
-  <Card title="Operationen-Referenz" icon="list" href="/integrations/n8n/operations">
-    Detaillierte Referenz fuer alle 9 Operationen.
+  <Card title="Operationen" icon="list" href="/de/integrations/n8n/operations">
+    Parameter jeder Operation.
   </Card>
-  <Card title="API-Referenz" icon="code" href="/api-reference/authentication">
-    Die REST API direkt fuer benutzerdefinierte Integrationen verwenden.
+  <Card title="API-Referenz" icon="code" href="/de/api-reference/authentication">
+    Die REST-API direkt nutzen.
   </Card>
 </CardGroup>

@@ -1,9 +1,10 @@
 ---
 title: YouTube
+description: "Connect a YouTube channel and upload videos and Shorts with title, visibility and the disclosures YouTube asks for."
 icon: youtube
 ---
 
-Connect your YouTube channel to Postzee to upload videos and Shorts with titles, descriptions, thumbnails, and visibility settings.
+Upload videos and Shorts to your **YouTube channel** from Postzee.
 
 ## Requirements
 
@@ -11,36 +12,38 @@ Connect your YouTube channel to Postzee to upload videos and Shorts with titles,
 
 ## How to connect
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel** → **YouTube**
-3. Log in with your Google account
-4. Select the YouTube channel you want to manage
-5. Authorize the required permissions
-6. Your YouTube channel appears in the channel list
+1. Open [Channels](https://postzee.app/channels) and click **Connect a network**.
+2. Choose **YouTube** (Channel).
+3. Sign in with Google, choose the account of the channel and authorize the permissions.
+4. The channel appears in your list.
 
-## Supported content types
+## What you can publish
 
 | Type | Description |
 |------|-------------|
-| **Video** | Standard video upload with title, description, and tags |
-| **Short** | Vertical short-form video (9:16, up to 60 seconds) |
+| **Video** | Horizontal video (16:9) with title and description |
+| **Short** | Short vertical video (9:16). YouTube decides whether it shows as a Short. |
 
-## Platform-specific settings
+The post text becomes the video description (up to 5,000 characters).
 
-| Setting | Options | Description |
-|---------|---------|-------------|
-| **Title** | Text (2-100 characters) | Video title — required for all YouTube uploads |
-| **Visibility** | Public, Private, Unlisted | Who can see your video |
-| **Thumbnail** | Image upload | Custom video thumbnail |
-| **Tags** | Text tags | Searchable keywords for discovery |
+## Post settings
+
+| Setting | Description |
+|---------|-------------|
+| **Video Title** | Required, 2 to 100 characters |
+| **Visibility** | **Public**, **Private** or **Unlisted** |
+| **Altered or synthetic content** | Turn on if the video shows realistic people, places or events that were made or changed with AI |
+| **Includes paid promotion** | Turn on if the video has paid product placement, sponsorship or endorsement |
+| **Made for kids** | Turn on if the video is made for children |
+
+Tags and a custom thumbnail can be sent through the [API](/api-reference/posts); in the app editor they are coming soon.
 
 ## Tips
 
-- **Title is required:** YouTube requires a title for every video. Postzee will prompt you to add one if you forget.
-- **Thumbnails:** Custom thumbnails significantly improve click-through rates. Upload a 1280x720 image.
-- **Aspect ratios:** Use 16:9 for standard videos and 9:16 for Shorts.
-- **Tags:** Add relevant tags to help YouTube's algorithm recommend your content.
+- **Title is required:** Postzee does not let you publish to YouTube without one.
+- **Disclosures:** answer the synthetic content, paid promotion and kids questions honestly; YouTube may apply its own labels or restrictions.
+- **Thumbnails:** if YouTube refuses a custom thumbnail (account not verified or image too large), the video is still published.
 
-<Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-  General guide for connecting social media accounts.
+<Card title="Connecting channels" icon="plug" href="/channels/connecting">
+  General guide to connecting your accounts.
 </Card>

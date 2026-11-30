@@ -1,20 +1,21 @@
 ---
 title: Hermes Agent
+description: "Connect Postzee to Hermes Agent with the MCP URL and the Postzee skill."
 icon: brain
 ---
 
-Connect Postzee to **Hermes Agent** by Nous Research to generate AI images/videos, create HeyGen avatar videos, and publish to 30+ social media platforms — all through natural language conversation on Telegram.
+Connect Postzee to **Hermes Agent** by Nous Research to generate images and videos, render carousels and publish to your channels by chatting, for example on Telegram.
 
-## Step 1: Get your MCP URL
+## Step 1: get your MCP URL
 
-1. Go to [Postzee Settings](https://postzee.app/settings) → **API Pública** tab
-2. Copy the **MCP URL (HTTP Streamable)** from the "MCP (Model Context Protocol)" section
+1. Open [Settings → Connections & API → API & MCP](https://postzee.app/settings/account/api).
+2. Copy the **MCP HTTP URL** (HTTP Streamable).
 
-The URL looks like `https://api.postzee.app/mcp/YOUR_API_KEY/http`.
+It looks like `https://api.postzee.app/mcp/YOUR_API_KEY/http`. The API key is available on plans with the Public API (Standard and above).
 
-## Step 2: Configure the MCP server
+## Step 2: add the MCP server
 
-Add the Postzee MCP server to your Hermes config file (`~/.hermes/config.yaml`):
+Add Postzee to your Hermes config (`~/.hermes/config.yaml`):
 
 ```yaml
 mcp_servers:
@@ -23,78 +24,58 @@ mcp_servers:
     timeout: 120
 ```
 
-Replace `YOUR_API_KEY` with the key from your MCP URL.
-
-After saving, reload the MCP servers:
+Then reload the MCP servers:
 
 ```bash
 hermes reload-mcp
 ```
 
-This registers all 20 Postzee tools (image generation, video generation, HeyGen avatars, posting, etc.) as `mcp_postzee_*` tools in your agent.
+The 38 Postzee tools become available to your agent with the `mcp_postzee_` prefix.
 
-## Step 3: Install the Postzee Skill
+## Step 3: install the Postzee skill
 
-The skill teaches your agent **how** to use Postzee tools effectively — model recommendations, platform-aware aspect ratios, workflows, and best practices.
+The skill teaches your agent **how** to use the tools well: model choice, aspect ratios per network, editorial carousels and captions.
 
 ```bash
 hermes skills install https://github.com/Zee-Labs/postzee-skill --path skills/postzee
 ```
 
 <Note>
-The MCP server provides the **tools** (what the agent can do). The skill provides the **knowledge** (how to use them well). Both are recommended for the best experience.
+The MCP server provides the **tools** (what the agent can do). The skill provides the **know-how** (how to do it well). Install both.
 </Note>
 
 ## Verify the connection
 
-Tell your agent:
+Ask your agent:
 
 ```
 List my Postzee channels
 ```
 
-Hermes should call the `POSTZEE_LIST_CHANNELS` tool and show your connected accounts.
+Hermes should call `POSTZEE_LIST_CHANNELS` and show your connected channels.
 
 ## Usage examples
 
-Once connected, use natural language:
-
-### Generate an image
-
-> "Generate a professional headshot in a modern office"
-
-### Transform a photo
-
-> "Transform this photo into anime style" (provide an image URL)
-
-### Animate a photo into video
-
-> "Animate this photo into a cinematic video for Instagram Reels"
-
-### Create a HeyGen avatar video
-
-> "Create a HeyGen video of an avatar presenting our new product"
-
-### Generate and post
-
-> "Generate a sunset beach photo and post it to my Instagram"
-
-### Check your credits
-
-> "How many AI credits do I have left?"
+- *"Generate a professional headshot in a modern office"*
+- *"Transform this photo into anime style"* (send the photo or a link)
+- *"Animate this photo into a cinematic video for Instagram Reels"*
+- *"Create a HeyGen video of an avatar presenting our new product"*
+- *"Generate a sunset beach photo and post it to my Instagram"*
+- *"How many credits do I have left?"*
 
 ## Recommended workflow
 
-1. **Check credits** — verify you have enough credits
-2. **Enhance prompt** — use the prompt optimizer for better results (free)
-3. **Generate** — create the image or video
-4. **Post** — publish or schedule to your channels
+1. **Check the account**: credits, plan and channels.
+2. **See the price** in credits before generating.
+3. **Enhance the prompt** (free).
+4. **Generate** the image or video.
+5. **Publish or schedule**, then confirm the post went live.
 
 <CardGroup cols={2}>
-  <Card title="Tools Reference" icon="wrench" href="/integrations/mcp/tools-reference">
-    Complete reference for all 20 MCP tools.
+  <Card title="Tools reference" icon="wrench" href="/integrations/mcp/tools-reference">
+    The 38 MCP tools.
   </Card>
-  <Card title="Claude Code" icon="terminal" href="/integrations/mcp/claude-code">
-    Connect Postzee to Claude Code instead.
+  <Card title="Postzee skill" icon="sparkles" href="/integrations/mcp/skill-overview">
+    What the skill teaches your agent.
   </Card>
 </CardGroup>

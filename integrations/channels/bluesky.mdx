@@ -1,34 +1,39 @@
 ---
 title: Bluesky
+description: "Connect a Bluesky account with an app password and publish posts with images or video."
 icon: bluesky
 ---
 
-Connect your Bluesky account to Postzee to publish posts and images to the AT Protocol-based social network.
+Publish posts with text, images and video to **Bluesky** from Postzee.
 
 ## Requirements
 
 - A **Bluesky** account
+- An **app password**, created in Bluesky under **Settings → Privacy and security → App passwords**. Use it instead of your main password.
 
 ## How to connect
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel** → **Bluesky**
-3. Enter your Bluesky credentials
-4. Your Bluesky channel appears in the channel list
+1. Open [Channels](https://postzee.app/channels) and click **Connect a network**.
+2. Choose **Bluesky** (Profile).
+3. Fill in the access details:
+   - **Service:** `https://bsky.social` (already filled in; change it only if your account is on another server)
+   - **Identifier:** your handle, for example `yourname.bsky.social`
+   - **Password:** the app password
+4. Click **Connect**. The details are stored encrypted.
 
-## Supported content types
+## What you can publish
 
 | Type | Description |
 |------|-------------|
-| **Text post** | Text-only post (up to 300 characters) |
-| **Image post** | Post with images |
+| **Text** | Up to 300 characters |
+| **Images** | Up to 4 images per post |
+| **Video** | One video per post |
 
 ## Tips
 
-- **Character limit:** Bluesky allows up to 300 characters per post.
-- **AT Protocol:** Bluesky uses the decentralized AT Protocol. Your posts are published to the Bluesky network.
-- **Images:** Supported formats include JPEG and PNG.
+- **Short and direct:** with 300 characters, lead with the main idea.
+- **Revoke anytime:** deleting the app password in Bluesky disconnects Postzee without changing your main password.
 
-<Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-  General guide for connecting social media accounts.
+<Card title="Connecting channels" icon="plug" href="/channels/connecting">
+  General guide to connecting your accounts.
 </Card>

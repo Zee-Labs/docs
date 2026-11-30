@@ -1,61 +1,88 @@
 ---
 title: Instagram
+description: "Conecte uma conta profissional do Instagram e publique posts, carrosséis, Reels, Stories e Reels de teste."
 icon: instagram
 ---
 
-Conecte seu perfil Instagram Business ou Creator ao Postzee para publicar fotos, carrosseis, Reels e Stories diretamente do painel.
+Publique fotos, carrosséis, Reels, Stories e Reels de teste no Instagram pelo Postzee.
 
-## Requisitos
+## Duas formas de conectar
 
-- Um perfil **Instagram Business** ou **Creator** (contas pessoais nao sao suportadas pela API)
-- Uma **Pagina do Facebook** vinculada ao seu perfil do Instagram
-- Uma **conta do Facebook** com acesso de administrador a essa Pagina
+Na lista de conexão, o Instagram aparece duas vezes. As duas publicam o mesmo conteúdo; escolha de acordo com a configuração da sua conta:
 
-<Note>
-A API do Instagram e gerenciada pelo Facebook. Voce fara login com sua conta do Facebook durante o processo de conexao.
-</Note>
+| Opção | Na lista | Requisitos |
+|--------|-------------|--------------|
+| **Instagram (Facebook Business)** | Comercial via Facebook | Uma conta **profissional** do Instagram (Empresa ou Criador de conteúdo) vinculada a uma **Página do Facebook**, e uma conta do Facebook que gerencie essa Página |
+| **Instagram (Standalone)** | Conta profissional | Uma conta **profissional** do Instagram (Empresa ou Criador de conteúdo). Não precisa de Página do Facebook. |
+
+Contas pessoais do Instagram não podem ser conectadas: mude para uma conta profissional no app do Instagram antes (é grátis).
 
 ## Como conectar
 
-1. Va para **Canais** na barra de navegacao superior
-2. Clique em **Adicionar Canal** → **Instagram**
-3. Faca login com sua conta do **Facebook**
-4. Selecione a Pagina do Facebook vinculada ao seu perfil do Instagram
-5. Autorize as permissoes necessarias
-6. Seu canal do Instagram aparece na lista de canais
+1. Abra [Canais](https://postzee.app/channels) e clique em **Conectar nova rede**.
+2. Escolha **Instagram** (Comercial via Facebook) ou **Instagram** (Conta profissional).
+3. Entre:
+   - **Comercial via Facebook:** entre com o Facebook e selecione a conta do Instagram a conectar.
+   - **Conta profissional:** entre com o Instagram.
+4. Autorize as permissões. O canal aparece na sua lista.
 
-## Tipos de conteudo suportados
+<Tip>
+Vai conectar para um cliente? Clique em **Link** ao lado da rede para criar um link de conexão. O seu cliente autoriza a própria conta, sem precisar de login no Postzee.
+</Tip>
 
-| Tipo | Descricao |
-|------|-----------|
-| **Foto** | Post de imagem unica no seu feed |
-| **Carrossel** | Multiplas imagens em um post deslizavel (ate 10 imagens) |
-| **Reel** | Video curto (vertical, ate 90 segundos) |
-| **Story** | Conteudo temporario que desaparece apos 24 horas |
+## O que você pode publicar
 
-## Configuracoes especificas da plataforma
+| Tipo | Como |
+|------|-----|
+| **Foto** | Uma imagem, Tipo de Postagem **Post / Reel** |
+| **Carrossel** | De 2 a 20 imagens ou vídeos em um post |
+| **Reel** | Um vídeo, Tipo de Postagem **Post / Reel**. Os Reels saem pelo mesmo canal: não existe um canal separado para Reels. |
+| **Story** | Tipo de Postagem **Story** |
+| **Reel de teste** | Um vídeo com **Publicar como Reel de teste** ligado (veja abaixo) |
 
-Ao criar um post para o Instagram, voce pode configurar:
+Limites verificados antes de publicar: até **2.200 caracteres** de legenda e **30 hashtags**.
 
-| Configuracao | Opcoes |
-|-------------|--------|
-| **Tipo de Post** | Post no Feed ou Story |
-| **Colaboradores** | Marque outras contas do Instagram como colaboradores |
+## Configurações do post
+
+| Configuração | Opções |
+|---------|---------|
+| **Tipo de Postagem** | **Post / Reel** ou **Story** |
+| **Reel de teste** | **Publicar como Reel de teste** e, em seguida, **Como o teste termina**: **Automático** ou **Manual** |
+
+A marcação de **colaboradores** está disponível pela [API](/pt-BR/api-reference/posts), pelas [ferramentas MCP](/pt-BR/integrations/mcp/tools-reference) e pelo [n8n](/pt-BR/integrations/n8n/operations); no editor do app, ela chega em breve.
+
+## Reels de teste
+
+Um Reel de teste é mostrado principalmente para quem **ainda não segue você**. Ele fica fora do seu perfil enquanto é um teste, então você pode testar uma ideia sem afetar o feed dos seus seguidores.
+
+**Requisitos:**
+- Um único vídeo, Tipo de Postagem **Post / Reel**
+- Sem colaboradores, sem primeiro comentário e sem repetição
+- Uma conta profissional com **pelo menos 200 seguidores** (abaixo disso, o Instagram recusa o teste e nada é publicado)
+
+**Como o teste termina:**
+- **Automático:** se o Reel for bem nas primeiras 72 horas, o Instagram também o mostra aos seus seguidores.
+- **Manual:** você decide depois e compartilha com os seus seguidores no app do Instagram.
+
+**Resultados:** cerca de 24 horas depois da publicação, o calendário mostra os resultados do teste (visualizações, alcance, curtidas, compartilhamentos, salvamentos, tempo médio assistido e taxa de pulo) em 1 h, 6 h, 24 h, 48 h, 72 h e 7 dias, comparados com os seus testes anteriores ou Reels comuns. Para compartilhar um teste com os seus seguidores, abra-o no app do Instagram (o calendário mostra um QR code e um link) e depois marque como compartilhado no Postzee.
+
+Se o Instagram não aceitar o teste, nada é publicado e o Postzee diz o motivo. Você pode então publicá-lo como um Reel comum.
 
 ## Dicas
 
-- **Proporcoes de aspecto:** Quadrado (1:1) e retrato (4:5) funcionam melhor para posts no feed. Use 9:16 para Reels e Stories.
-- **Hashtags:** Adicione hashtags relevantes na sua legenda para descoberta (ate 30, mas 5-10 hashtags direcionadas costumam ter melhor desempenho).
-- **Posts em carrossel:** Otimos para conteudo passo a passo, comparacoes antes/depois ou contar uma historia visual.
+- **Proporções:** 4:5 ou 1:1 para posts no feed e carrosséis; 9:16 para Reels e Stories.
+- **Hashtags:** poucas hashtags certeiras (de 3 a 5) costumam funcionar melhor que muitas.
+- **Carrosséis:** ótimos para passo a passo, antes e depois e histórias em slides.
 
-## Solucao de problemas
+## Solução de problemas
 
-| Problema | Solucao |
-|----------|---------|
-| Instagram nao aparece durante a conexao | Certifique-se de que seu Instagram e um perfil Business ou Creator vinculado a uma Pagina do Facebook |
-| "Erro de permissoes" | Verifique se sua conta do Facebook tem acesso de administrador a Pagina vinculada |
-| Posts falhando | Verifique se sua midia atende aos requisitos de formato do Instagram (JPEG/PNG para imagens, MP4 para Reels) |
+| Problema | Solução |
+|---------|----------|
+| A conta não aparece ao conectar com o Facebook | Confirme que é uma conta profissional vinculada a uma Página do Facebook que você gerencia, ou use a opção **Conta profissional** |
+| Erro de permissão | A sua conta do Facebook precisa gerenciar a Página vinculada. Reconecte e aceite todas as permissões. |
+| O post falhou | Confira o formato (imagens JPG ou PNG, vídeos MP4 ou MOV), o número de mídias (até 20) e o tamanho da legenda |
+| O canal mostra **Reconectar** | O acesso expirou. Clique em **Reconectar** e entre com a mesma conta. |
 
-<Card title="Conectando Canais" icon="plug" href="/channels/connecting">
-  Guia geral para conectar contas de redes sociais.
+<Card title="Conectando canais" icon="plug" href="/pt-BR/channels/connecting">
+  Guia geral para conectar as suas contas.
 </Card>

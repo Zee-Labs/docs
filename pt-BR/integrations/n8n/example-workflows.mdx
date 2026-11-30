@@ -1,92 +1,74 @@
 ---
-title: Exemplos de Workflows
+title: Fluxos de exemplo
+description: "Modelos de fluxo prontos para o n8n com o node do Postzee."
 icon: diagram-project
 ---
 
-Padrões de workflow prontos para uso em cenários comuns de automação com o node do Postzee para n8n.
+Padrões de automação comuns com o node do Postzee para n8n.
 
-## 1. Gerar imagem com IA e postar no Instagram
+## 1. Gerar uma imagem com IA e postar no Instagram
 
-Gere automaticamente uma imagem com IA e publique no Instagram.
+1. **Gatilho**: Schedule Trigger (ex.: todo dia às 9:00) ou manual.
+2. **Postzee: Generate Image with AI**: o seu prompt, um modelo (ex.: Nano Banana 2), proporção 4:5.
+3. **Wait**: 20 segundos.
+4. **Postzee: Job Status**: Job ID `{{ $json.jobId }}`.
+5. **IF**: `{{ $json.status }}` igual a `success`.
+   - **True**: continue.
+   - **False**: volte para o **Wait** (ou pare se o status for `failed`).
+6. **Postzee: Create Post**: Type **Now**, Platform **Instagram**, o seu canal, o texto em **Content** e, em **Images/Videos**, use `{{ $json.medias[0].id }}` e `{{ $json.medias[0].path }}`.
 
-**Passos do workflow:**
+## 2. Feed RSS para as redes sociais
 
-1. **Trigger** — Agendamento (ex.: todo dia às 9:00) ou manual
-2. **Postzee: Generate Image** — prompt: seu texto, model: Nano Banana Pro
-3. **Wait** — 30 segundos (para a geração ser concluída)
-4. **Postzee: Job Status** — verificar se a imagem está pronta
-5. **IF** — status = "success"
-6. **Postzee: Create Post** — type: "now", channel: Instagram, media: mediaId do passo 4
+1. **RSS Feed Trigger**: acompanhe o feed do seu blog ou de notícias.
+2. **Postzee: Create Post**: Type **Now**, o título e o link do item em **Content**, o seu canal.
 
-**Configuração principal:**
-- Use o node **Job Status** em um loop para consultar até `status === "success"`
-- Passe o `mediaId` do Job Status para o Create Post
+<Tip>
+Para casos simples você não precisa do n8n: o Postzee tem um **Auto Post (RSS)** nativo em Configurações → Publicação.
+</Tip>
 
-## 2. Feed RSS para redes sociais
+## 3. Agendar uma semana de conteúdo a partir de uma planilha
 
-Publique automaticamente novos itens de feed RSS em múltiplos canais sociais.
+1. **Google Sheets**: leia o planejamento (colunas: data, hora, texto, canal, prompt da imagem).
+2. **Loop Over Items**: para cada linha:
+   - **Postzee: Generate Image with AI** com o prompt da linha
+   - **Wait** + **Postzee: Job Status** até `success`
+   - **Postzee: Create Post**: Type **Schedule**, a data da linha, a mídia gerada
 
-**Passos do workflow:**
+## 4. Comparar modelos de imagem
 
-1. **RSS Feed Trigger** — monitore seu blog ou feed de notícias
-2. **Postzee: Get Channels** — obtenha os canais disponíveis
-3. **Postzee: Create Post** — para cada novo item RSS:
-   - `type`: "now"
-   - `content`: título RSS + link
-   - `channel`: ID do canal de destino
+1. **Gatilho**: manual ou webhook.
+2. Vários nodes **Postzee: Generate Image with AI** com o mesmo prompt e modelos diferentes (ex.: Nano Banana Pro, FLUX.2 [Pro], Recraft V4).
+3. **Wait** + **Postzee: Job Status** para cada job.
+4. **Merge**: junte as imagens e escolha a melhor, ou poste todas juntas como carrossel.
 
-## 3. Agendamento em lote de conteúdo semanal
+## 5. Uma ideia, várias redes
 
-Prepare e agende o conteúdo de uma semana inteira em um único lote.
+1. **Gatilho**: webhook com o tema.
+2. **Node de IA** (ex.: OpenAI): escreva uma legenda por rede (curta para o X, mais longa para o LinkedIn).
+3. **Postzee: Generate Image with AI**: o visual.
+4. **Wait** + **Postzee: Job Status** até ficar pronto.
+5. **Postzee: Create Post** três vezes: Instagram, LinkedIn e X, cada um com a sua legenda e a mesma mídia.
 
-**Passos do workflow:**
+## 6. Relatório de Reel de teste do Instagram
 
-1. **Google Sheets** — leia o plano de conteúdo (colunas: data, hora, texto, canal, prompt de imagem)
-2. **Loop** — para cada linha:
-   - **Postzee: Generate Image** — use o prompt de imagem
-   - **Wait + Job Status** — consulte até estar pronto
-   - **Postzee: Create Post** — type: "schedule", date: da planilha, media: imagem gerada
+1. **Postzee: Create Post**: Instagram, um único vídeo, Post Type **Post**, **Trial Reel** ligado.
+2. **Wait**: 24 horas (o Instagram libera os primeiros números depois de cerca de um dia).
+3. **Postzee: Get Instagram Trial Reel Results** com o ID do post.
+4. Envie o resumo por e-mail ou Slack.
 
-## 4. Pipeline de geração de imagens com IA
+## Dicas
 
-Gere múltiplas imagens com IA usando diferentes modelos e estilos para teste A/B.
-
-**Passos do workflow:**
-
-1. **Trigger** — manual ou webhook
-2. **Split in Batches** — crie variações do mesmo prompt
-3. **Postzee: Generate Image** — modelo diferente por lote (Nano Banana Pro, FLUX, Recraft)
-4. **Wait + Job Status** — consulte todos os jobs
-5. **Merge** — colete todas as imagens geradas
-6. **Postzee: Create Post** — publique a melhor, ou crie um carrossel
-
-## 5. Pipeline de reaproveitamento de conteúdo
-
-Gere uma imagem com IA, depois crie posts para múltiplas plataformas com conteúdo otimizado para cada uma.
-
-**Passos do workflow:**
-
-1. **Trigger** — webhook com tópico/prompt
-2. **OpenAI Node** — gere legendas específicas por plataforma (curta para X, mais longa para LinkedIn)
-3. **Postzee: Generate Image** — gere o visual
-4. **Wait + Job Status** — consulte até estar pronto
-5. **Postzee: Create Post (Instagram)** — imagem + legenda do Instagram + hashtags
-6. **Postzee: Create Post (LinkedIn)** — mesma imagem + legenda do LinkedIn
-7. **Postzee: Create Post (X)** — mesma imagem + tweet curto
-
-## Dicas para criar workflows
-
-- **Sempre consulte o Job Status** — geração de imagem e vídeo é assíncrona. Nunca presuma que a mídia está pronta imediatamente.
-- **Use o node Wait** — adicione uma espera de 15-30 segundos antes da primeira verificação de Job Status para evitar consultas desnecessárias.
-- **Tratamento de erros** — adicione um node IF após o Job Status para lidar com casos de `status === "failed"`.
-- **Seleção dinâmica de canais** — use Get Channels para construir listas dinâmicas de canais em vez de codificar IDs de canais fixos.
-- **Limites de taxa** — a API do Postzee permite 30 requisições/hora para endpoints gerais e 10 requisições/minuto para geração com IA. Espalhe operações em lote de acordo.
+- **Sempre consulte o Job Status.** A geração é assíncrona; a mídia nunca fica pronta na hora.
+- **Espere antes da primeira consulta.** Imagens costumam levar de 10 a 60 segundos; vídeos podem levar vários minutos.
+- **Trate as falhas.** Adicione um **IF** depois do Job Status para `status = failed`.
+- **Não fixe canais no fluxo.** Use **Get Channels** para descobrir os IDs dos canais.
+- **Respeite os limites de requisições.** Espace os lotes grandes. Veja [Limites de requisições](/pt-BR/api-reference/rate-limits).
 
 <CardGroup cols={2}>
-  <Card title="Referência de Operações" icon="list" href="/integrations/n8n/operations">
-    Referência detalhada para todas as 9 operações.
+  <Card title="Operações" icon="list" href="/pt-BR/integrations/n8n/operations">
+    Parâmetros de cada operação.
   </Card>
-  <Card title="Referência da API" icon="code" href="/api-reference/authentication">
-    Use a API REST diretamente para integrações personalizadas.
+  <Card title="Referência da API" icon="code" href="/pt-BR/api-reference/authentication">
+    Use a API REST diretamente.
   </Card>
 </CardGroup>

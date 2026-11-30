@@ -1,54 +1,45 @@
 ---
 title: n8n-Integration
-description: "Automatisieren Sie Ihre Social-Media-Workflows mit Postzees benutzerdefiniertem n8n-Node. Erstellen Sie Beitraege, generieren Sie KI-Medien, verwalten Sie Kanaele und bauen Sie komplexe Automatisierungspipelines -- ganz ohne Code."
+description: "Automatisiere Veröffentlichung und KI-Generierung mit dem Postzee-Community-Node für n8n."
 icon: arrows-rotate
 ---
 
-Automatisieren Sie Ihre Social-Media-Workflows mit Postzees benutzerdefiniertem **n8n-Node**. Erstellen Sie Beitraege, generieren Sie KI-Medien, verwalten Sie Kanaele und bauen Sie komplexe Automatisierungspipelines -- ganz ohne Code.
+Automatisiere dein Social Media mit dem Postzee-**Community-Node für n8n**: Beiträge veröffentlichen und planen, KI-Bilder und -Videos generieren, HeyGen-Avatarvideos erstellen und Ergebnisse von Instagram-Test-Reels lesen, ganz ohne Code.
 
 ## Was ist n8n?
 
-[n8n](https://n8n.io) ist eine Open-Source-Plattform fuer Workflow-Automatisierung. Sie ermoeglicht es Ihnen, Apps und Dienste mit visuellen Workflows zu verbinden. Postzees benutzerdefinierter n8n-Node bringt alle Postzee-Funktionen in Ihre Automatisierungspipelines.
+[n8n](https://n8n.io) ist eine Plattform zur Workflow-Automatisierung. Du verbindest Apps in visuellen Workflows; der Postzee-Node bringt Postzee dort hinein.
 
-## Was Sie automatisieren koennen
-
-Mit dem Postzee n8n-Node koennen Sie:
-
-- **Beitraege erstellen und planen** auf jedem verbundenen Kanal
-- **KI-Bilder generieren** mit jedem der 16 Bildmodelle von Postzee
-- **KI-Videos generieren** mit 30+ Videomodellen
-- **Avatar-Videos generieren** mit HeyGen
-- **Dateien hochladen** in Ihre Medienbibliothek
-- **Kanaele auflisten**, um Veroeffentlichungsziele dynamisch auszuwaehlen
-- **Auftragsstatus pruefen**, um auf den Abschluss der KI-Generierung zu warten
-- **Beitraege abrufen**, um vorhandene geplante oder veroeffentlichte Inhalte abzurufen
-- **Beitraege loeschen**, um Inhalte aufzuraeumen
-
-## Verfuegbare Operationen
+## Verfügbare Operationen
 
 | Operation | Beschreibung |
 |-----------|-------------|
-| **Create Post** | Einen Beitrag auf einem oder mehreren Kanaelen planen, veroeffentlichen oder als Entwurf speichern |
-| **Delete Post** | Einen geplanten oder veroeffentlichten Beitrag loeschen |
-| **Generate Image** | Ein KI-Bild generieren (asynchron -- gibt Job-ID zurueck) |
-| **Generate Video** | Ein KI-Video generieren (asynchron -- gibt Job-ID zurueck) |
-| **Generate Avatar Video** | Ein HeyGen-Avatar-Video erstellen |
-| **Get Channels** | Alle verbundenen Social-Media-Kanaele auflisten |
-| **Get Posts** | Geplante und veroeffentlichte Beitraege abrufen |
-| **Job Status** | Fortschritt eines asynchronen Generierungsauftrags pruefen |
-| **Upload File** | Ein Bild oder Video in die Medienbibliothek hochladen |
+| **Create Post** | Sofort veröffentlichen, planen oder Entwurf speichern auf einem Kanal, mit den Einstellungen des jeweiligen Netzwerks |
+| **Delete Post** | Einen Beitrag per ID löschen |
+| **Generate Image with AI** | 1 bis 4 Bilder aus einem Prompt generieren (liefert eine Job-ID) |
+| **Generate Video with AI** | Ein Video aus einem Prompt oder Bild generieren (liefert eine Job-ID) |
+| **Generate Avatar Video (HeyGen)** | Ein Video mit sprechendem Avatar über dein HeyGen-Konto erstellen |
+| **Job Status** | Einen Generierungsjob prüfen und die Medien abholen, sobald sie fertig sind |
+| **Upload File** | Ein Bild oder Video in deine Mediathek hochladen |
+| **Get Channels** | Deine verbundenen Kanäle auflisten |
+| **Get Posts** | Beiträge in einem Zeitraum auflisten |
+| **Get Instagram Trial Reel Results** | Die Ergebnisse eines Instagram-Test-Reels lesen |
 
 ## Voraussetzungen
 
-- Ein **Postzee-Konto** mit einem bezahlten Plan (Standard oder hoeher)
-- Eine **n8n-Instanz** (selbst gehostet oder n8n Cloud)
-- Ein **Postzee API-Schluessel** (erstellen unter Einstellungen → API-Registerkarte)
+- Ein **Postzee-Konto** mit einem Plan mit Public API (**ab Standard**). Zum Veröffentlichen brauchst du außerdem einen Plan mit Social Suite.
+- Eine **n8n-Instanz** (selbst gehostet oder n8n Cloud), die Community-Nodes erlaubt.
+- Deinen **Postzee-API-Schlüssel** unter [Einstellungen → Verbindungen und API → API und MCP](https://postzee.app/settings/account/api).
+
+<Note>
+Diese Seiten beschreiben Version 2.1 des Nodes. Eine neue Hauptversion, nach Ressourcen organisiert (Post, Channel, Image, Video, Avatar, Media, Job, Prompt, Account, Customer), ist in Vorbereitung; diese Dokumentation wird aktualisiert, sobald sie veröffentlicht ist.
+</Note>
 
 <CardGroup cols={2}>
-  <Card title="Einrichtungsanleitung" icon="wrench" href="/integrations/n8n/setup">
-    Den Postzee-Node installieren und Anmeldedaten konfigurieren.
+  <Card title="Einrichtung" icon="wrench" href="/de/integrations/n8n/setup">
+    Node installieren und Zugangsdaten hinzufügen.
   </Card>
-  <Card title="Operationen" icon="list" href="/integrations/n8n/operations">
-    Detaillierte Referenz fuer alle 9 Operationen.
+  <Card title="Operationen" icon="list" href="/de/integrations/n8n/operations">
+    Parameter jeder Operation.
   </Card>
 </CardGroup>

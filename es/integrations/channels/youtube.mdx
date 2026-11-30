@@ -1,9 +1,10 @@
 ---
 title: YouTube
+description: "Conecta un canal de YouTube y sube videos y Shorts con título, visibilidad y las declaraciones que pide YouTube."
 icon: youtube
 ---
 
-Conecta tu canal de YouTube a Postzee para subir videos y Shorts con títulos, descripciones, miniaturas y configuraciones de visibilidad.
+Sube videos y Shorts a tu **canal de YouTube** desde Postzee.
 
 ## Requisitos
 
@@ -11,36 +12,38 @@ Conecta tu canal de YouTube a Postzee para subir videos y Shorts con títulos, d
 
 ## Cómo conectar
 
-1. Ve a **Canales** en la barra de navegación superior
-2. Haz clic en **Agregar Canal** → **YouTube**
-3. Inicia sesión con tu cuenta de Google
-4. Selecciona el canal de YouTube que deseas gestionar
-5. Autoriza los permisos requeridos
-6. Tu canal de YouTube aparece en la lista de canales
+1. Abre [Canales](https://postzee.app/channels) y haz clic en **Conectar red**.
+2. Elige **YouTube** (Canal).
+3. Inicia sesión con Google, elige la cuenta del canal y autoriza los permisos.
+4. El canal aparece en tu lista.
 
-## Tipos de contenido soportados
+## Qué puedes publicar
 
 | Tipo | Descripción |
 |------|-------------|
-| **Video** | Carga de video estándar con título, descripción y etiquetas |
-| **Short** | Video corto vertical (9:16, hasta 60 segundos) |
+| **Video** | Video horizontal (16:9) con título y descripción |
+| **Short** | Video vertical corto (9:16). YouTube decide si se muestra como Short. |
 
-## Configuración específica de la plataforma
+El texto del post se convierte en la descripción del video (hasta 5.000 caracteres).
 
-| Configuración | Opciones | Descripción |
-|--------------|----------|-------------|
-| **Título** | Texto (2-100 caracteres) | Título del video — obligatorio para todas las cargas en YouTube |
-| **Visibilidad** | Público, Privado, No listado | Quién puede ver tu video |
-| **Miniatura** | Carga de imagen | Miniatura personalizada del video |
-| **Etiquetas** | Etiquetas de texto | Palabras clave buscables para descubrimiento |
+## Ajustes del post
+
+| Ajuste | Descripción |
+|--------|-------------|
+| **Título del Video** | Obligatorio, de 2 a 100 caracteres |
+| **Visibilidad** | **Público**, **Privado** o **No listado** |
+| **Contenido alterado o sintético** | Actívalo si el video muestra personas, lugares o hechos realistas creados o modificados con IA |
+| **Incluye promoción pagada** | Actívalo si el video tiene colocación de producto pagada, patrocinio o respaldo |
+| **Contenido para niños** | Actívalo si el video está hecho para niños |
+
+Las etiquetas y una miniatura personalizada se pueden enviar por la [API](/es/api-reference/posts); en el editor de la app llegarán pronto.
 
 ## Consejos
 
-- **El título es obligatorio:** YouTube requiere un título para cada video. Postzee te pedirá que añadas uno si lo olvidas.
-- **Miniaturas:** Las miniaturas personalizadas mejoran significativamente las tasas de clics. Sube una imagen de 1280x720.
-- **Relaciones de aspecto:** Usa 16:9 para videos estándar y 9:16 para Shorts.
-- **Etiquetas:** Añade etiquetas relevantes para ayudar al algoritmo de YouTube a recomendar tu contenido.
+- **El título es obligatorio:** Postzee no te deja publicar en YouTube sin él.
+- **Declaraciones:** responde con honestidad las preguntas sobre contenido sintético, promoción pagada y niños; YouTube puede aplicar sus propias etiquetas o restricciones.
+- **Miniaturas:** si YouTube rechaza una miniatura personalizada (cuenta no verificada o imagen demasiado grande), el video se publica igual.
 
-<Card title="Conectar Canales" icon="plug" href="/channels/connecting">
-  Guía general para conectar cuentas de redes sociales.
+<Card title="Conectar canales" icon="plug" href="/es/channels/connecting">
+  Guía general para conectar tus cuentas.
 </Card>

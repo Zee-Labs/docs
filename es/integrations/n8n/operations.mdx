@@ -1,119 +1,168 @@
 ---
 title: Operaciones de n8n
+description: "Parámetros y resultados de cada operación del nodo de Postzee para n8n."
 icon: list
 ---
 
-Referencia completa de las 9 operaciones disponibles en el nodo de Postzee para n8n.
+Referencia de las operaciones del nodo de Postzee para n8n (versión 2.1). Los nombres de operaciones y campos aparecen en inglés, tal como los muestra n8n.
 
 ## Create Post
 
-Programa, publica inmediatamente o guarda como borrador un post en uno o más canales de redes sociales.
+Publica ahora, programa o guarda un borrador en un canal.
 
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Type** | Select | Sí | `now` (publicar inmediatamente), `schedule` o `draft` |
-| **Channel** | Select | Sí | Canal de destino (de tus canales conectados) |
-| **Content** | Text | Sí | Contenido de texto del post |
-| **Date** | DateTime | Solo schedule | Fecha y hora UTC para programación |
-| **Media** | String | No | ID(s) de medios de Upload File o generación IA |
-| **Tags** | String | No | Etiquetas de contenido |
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Type** | Sí | **Now** (predeterminado), **Schedule** o **Draft** |
+| **Date** | Para Schedule | Fecha y hora de publicación |
+| **Platform** | Sí | La red del canal (Instagram, TikTok, YouTube...). Sirve para mostrar los ajustes correctos. |
+| **Channel Name or ID** | Sí | El canal. Solo se listan los canales de la plataforma elegida. Si cambias la plataforma, vuelve a elegir el canal. |
+| **Content Items** | Sí | El contenido del post: **Content** (texto) e **Images/Videos** (cada uno con **Media ID** y **Media URL**, de Upload File o Job Status) |
+| **Tags** | No | Hasta 3 etiquetas para organizar tus posts |
+| **Short Link** | No | Acorta los enlaces del texto |
+| **Group** | No | Solo para editar un post existente. Déjalo vacío para crear uno nuevo. |
 
-**Configuraciones específicas por plataforma** están disponibles para Instagram (tipo de post, colaboradores), LinkedIn (carrusel), YouTube (título, visibilidad, miniatura, etiquetas), TikTok (privacidad, duetos, stitches, comentarios, contenido de marca) y otras plataformas.
+Los **ajustes de cada red** aparecen según la plataforma:
+
+| Plataforma | Ajustes |
+|------------|---------|
+| Instagram | **Post Type** (Post o Story), **Collaborators**, **Trial Reel** (activado/desactivado), **Trial Mode** (Automatic o Manual), **If the Account Cannot Run a Trial** (Do Not Publish o Publish as a Regular Reel) |
+| TikTok | **Video Title** (hasta 90 caracteres), **Privacy Level**, **Allow Duet**, **Allow Stitch**, **Allow Comments** |
+| YouTube | **Video Title** (obligatorio, hasta 100 caracteres), **Privacy** (Public, Private, Unlisted), **Tags** |
+| LinkedIn | **Post as Image Carousel** |
+| X | **Community URL** (`https://x.com/i/communities/{ID}`) |
+| Facebook | **Link URL** |
+| Pinterest | **Board** (obligatorio), **Pin Title**, **Link** |
+| Medium | **Title**, **Subtitle**, **Tags** (hasta 4) |
+
+<Note>
+El **Reel de prueba de Instagram** requiere un solo video, Post Type **Post**, sin colaboradores, y una cuenta profesional con al menos 200 seguidores. Con **Automatic**, Instagram muestra el Reel a tus seguidores si funciona bien en las primeras 72 horas; con **Manual**, lo compartes tú en la app de Instagram.
+</Note>
+
+<Warning>
+**TikTok:** elige tú mismo el **Privacy Level** en cada post. TikTok no permite definirlo por defecto.
+</Warning>
 
 ## Delete Post
 
-Elimina un post programado o publicado por ID.
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Post ID** | Sí | ID del post, tal como lo devuelve Create Post |
 
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Post ID** | String | Sí | El ID del post a eliminar |
+## Generate Image with AI
 
-## Generate Image
+Genera imágenes de forma asíncrona y devuelve un `jobId`.
 
-Genera una imagen con IA de forma asíncrona. Devuelve un ID de trabajo para consultar.
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Model** | Sí | Modelo de imagen, p. ej. Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
+| **Prompt** | Sí | Descripción de la imagen |
+| **Quantity** | No | De 1 a 4 imágenes con el mismo prompt. Más de 1 crea un grupo. |
+| **Reference Images** | No | URLs de imágenes que la IA debe usar como referencia (logos, productos) |
+| **Aspect Ratio** | No | Elígela según la red donde vas a publicar |
 
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Prompt** | Text | Sí | Descripción de la imagen |
-| **Model** | Select | Sí | Modelo de IA (FLUX, GPT Image, Nano Banana, Recraft, Ideogram) |
-| **Quantity** | Number | No | Número de imágenes (1-4, por defecto: 1) |
+Algunos modelos muestran opciones extra: **Rendering Speed**, **Style** y **Negative Prompt** (Ideogram V3), **Style** u **Output Format** (Recraft; el vectorial cuesta más), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra).
 
-**Devuelve:** `{ jobId, status: "processing" }`
+**Devuelve:** `{ "jobId": "...", "status": "processing" }`. Usa **Job Status** para obtener la imagen.
 
-Usa la operación **Job Status** para consultar hasta que la imagen esté lista.
+## Generate Video with AI
 
-## Generate Video
+Genera un video de forma asíncrona y devuelve un `jobId`.
 
-Genera un video con IA de forma asíncrona. Devuelve un ID de trabajo para consultar.
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Model** | Sí | Modelo de video (lista cargada desde Postzee) |
+| **Prompt** | Sí | Descripción del video |
+| **Duration (Seconds)** | No | Los valores permitidos dependen del modelo |
+| **Aspect Ratio** | No | La mayoría de los modelos admite 16:9, 9:16 y 1:1 |
+| **Resolution** | No | Depende del modelo |
+| **Generate Audio** | No | Audio con el video, en los modelos que lo admiten (puede costar más) |
+| **Negative Prompt** | No | Lo que no debe aparecer |
+| **Image URL** | No | Imagen inicial para imagen a video. Los modelos sin imagen a video la ignoran. |
 
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Prompt** | Text | Sí | Descripción del video |
-| **Model** | Select | No | Modelo de video |
-| **Duration** | Number | No | Duración en segundos |
-| **Aspect Ratio** | Select | No | 16:9, 9:16, 1:1 |
+## Generate Avatar Video (HeyGen)
 
-**Devuelve:** `{ jobId, status: "processing" }`
+Crea un video con un avatar que habla usando tu cuenta de HeyGen (lo cobra HeyGen, no en créditos de Postzee). Primero conecta HeyGen en [Configuración → Conexiones y API → Integraciones](https://postzee.app/settings/account/integrations).
 
-## Generate Avatar Video
-
-Crea un video de avatar con HeyGen con un guion.
-
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Avatar ID** | String | Sí | ID de avatar de HeyGen |
-| **Voice ID** | String | Sí | ID de voz de HeyGen |
-| **Script** | Text | Sí | Texto que el avatar dirá |
-
-## Get Channels
-
-Lista todos los canales de redes sociales conectados con sus IDs, nombres y plataformas.
-
-**Parámetros:** Ninguno
-
-**Devuelve:** Array de canales, cada uno con `id`, `name`, `platform`, `picture`, `disabled`.
-
-## Get Posts
-
-Recupera posts programados y publicados filtrados por rango de fechas.
-
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Start Date** | DateTime | Sí | Inicio del rango de fechas |
-| **End Date** | DateTime | Sí | Fin del rango de fechas |
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Script** | Sí | Lo que dice el avatar |
+| **Avatar Type** | Sí | Tipo de avatar de HeyGen |
+| **Avatar ID** | Sí | ID del avatar de HeyGen |
+| **Voice ID** | Sí | ID de la voz de HeyGen |
+| **Speed** | No | De 0,5 a 1,5 |
+| **Pitch** | No | De -50 a 50 |
+| **Emotion** | No | p. ej. Neutral, Happy, Serious, Friendly |
+| **Background** | No | URL de una imagen o un video de fondo |
+| **Aspect Ratio** | No | Usa 9:16 para TikTok, Reels y Shorts |
+| **Enable Captions** | No | Agrega subtítulos automáticos |
 
 ## Job Status
 
-Consulta el progreso de un trabajo asíncrono de generación de imagen o video.
+Consulta un job de generación. Úsalo en un bucle con un nodo **Wait**.
 
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **Job ID** | String | Sí | ID de trabajo de Generate Image o Generate Video |
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Job ID** | Sí | El `jobId` devuelto por una operación de generación |
 
 **Devuelve:**
 
-| Campo | Descripción |
-|-------|-------------|
-| `status` | `processing`, `success` o `failed` |
-| `progress` | Porcentaje 0-100 |
-| `mediaUrl` | URL de descarga (cuando `success`) |
-| `mediaId` | ID de medio para usar en Create Post (cuando `success`) |
+```json
+{
+  "jobId": "abc-123",
+  "jobType": "task",
+  "status": "success",
+  "medias": [
+    { "id": "media-uuid", "path": "https://cdn.postzee.app/image.jpg", "type": "image" }
+  ]
+}
+```
+
+Cuando generaste varias imágenes, `jobType` es `"group"` y el resultado incluye `completed`, `total` y una lista ordenada `medias`.
+
+| `status` | Significado |
+|----------|-------------|
+| `processing` | Todavía se está generando |
+| `success` | Un medio está listo |
+| `complete` | Todos los medios del grupo están listos |
+| `failed` | La generación falló (ver `error`) |
+
+Usa `medias[].id` y `medias[].path` en **Create Post**.
 
 ## Upload File
 
-Sube un archivo de imagen o video a la biblioteca de medios de Postzee.
+Sube una imagen o un video desde una propiedad binaria de n8n a tu biblioteca de medios.
 
-| Parámetro | Tipo | Obligatorio | Descripción |
-|-----------|------|:---:|-------------|
-| **File** | Binary | Sí | El archivo a subir |
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Binary Property** | Sí | Nombre de la propiedad binaria con el archivo (normalmente `data`) |
 
-**Devuelve:** `{ mediaId }` — usa este ID en Create Post para adjuntar el medio.
+**Devuelve** el medio con su `id` y su `path`, para usar en **Create Post**.
+
+## Get Channels
+
+Lista tus canales conectados con ID, nombre, red y estado. **Parámetros:** ninguno.
+
+## Get Posts
+
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Start Date (UTC)** | Sí | Inicio del período |
+| **End Date (UTC)** | Sí | Fin del período |
+| **Customer Name or ID** | No | Solo los posts de un cliente |
+
+## Get Instagram Trial Reel Results
+
+Lee los resultados de un Reel de prueba de Instagram: reproducciones, alcance, me gusta, compartidos, guardados, tiempo medio de visualización y tasa de abandono a 1 h, 6 h, 24 h, 48 h, 72 h y 7 días, además del enlace para compartir. Compartir el Reel con tus seguidores se hace en la app de Instagram.
+
+| Parámetro | Obligatorio | Descripción |
+|-----------|:---:|-------------|
+| **Post ID** | Sí | ID del post, tal como lo devuelve Create Post |
 
 <CardGroup cols={2}>
-  <Card title="Flujos de Trabajo de Ejemplo" icon="diagram-project" href="/integrations/n8n/example-workflows">
-    Plantillas de flujos de trabajo listas para usar.
+  <Card title="Flujos de ejemplo" icon="diagram-project" href="/es/integrations/n8n/example-workflows">
+    Patrones listos para usar.
   </Card>
-  <Card title="Guía de Configuración" icon="wrench" href="/integrations/n8n/setup">
-    Instala y configura el nodo de Postzee.
+  <Card title="Configuración" icon="wrench" href="/es/integrations/n8n/setup">
+    Instala y conecta el nodo.
   </Card>
 </CardGroup>

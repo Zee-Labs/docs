@@ -1,53 +1,45 @@
 ---
 title: n8n Integration
+description: "Automate publishing and AI generation with the Postzee community node for n8n."
 icon: arrows-rotate
 ---
 
-Automate your social media workflows with Postzee's custom **n8n node**. Create posts, generate AI media, manage channels, and build complex automation pipelines — all without writing code.
+Automate your social media with the Postzee **community node for n8n**: publish and schedule posts, generate AI images and videos, create HeyGen avatar videos and read Instagram Trial Reel results, all without writing code.
 
 ## What is n8n?
 
-[n8n](https://n8n.io) is an open-source workflow automation platform. It lets you connect apps and services together with visual workflows. Postzee's custom n8n node brings all of Postzee's features into your automation pipelines.
-
-## What you can automate
-
-With the Postzee n8n node, you can:
-
-- **Create and schedule posts** to any connected channel
-- **Generate AI images** with any of Postzee's 16 image models
-- **Generate AI videos** with 30+ video models
-- **Generate avatar videos** with HeyGen
-- **Upload files** to your media library
-- **List channels** to dynamically select publishing targets
-- **Check job status** to wait for AI generation to complete
-- **Get posts** to retrieve existing scheduled or published content
-- **Delete posts** to clean up content
+[n8n](https://n8n.io) is a workflow automation platform. You connect apps in visual workflows; the Postzee node brings Postzee into them.
 
 ## Available operations
 
 | Operation | Description |
 |-----------|-------------|
-| **Create Post** | Schedule, publish, or draft a post to one or more channels |
-| **Delete Post** | Delete a scheduled or published post |
-| **Generate Image** | Generate an AI image (async — returns job ID) |
-| **Generate Video** | Generate an AI video (async — returns job ID) |
-| **Generate Avatar Video** | Create a HeyGen avatar video |
-| **Get Channels** | List all connected social media channels |
-| **Get Posts** | Retrieve scheduled and published posts |
-| **Job Status** | Check async generation job progress |
-| **Upload File** | Upload an image or video to the media library |
+| **Create Post** | Publish now, schedule or save a draft on a channel, with each network's settings |
+| **Delete Post** | Delete a post by ID |
+| **Generate Image with AI** | Generate 1 to 4 images from a prompt (returns a job ID) |
+| **Generate Video with AI** | Generate a video from a prompt or an image (returns a job ID) |
+| **Generate Avatar Video (HeyGen)** | Create a talking avatar video with your HeyGen account |
+| **Job Status** | Check a generation job and get the media when it is ready |
+| **Upload File** | Upload an image or video to your media library |
+| **Get Channels** | List your connected channels |
+| **Get Posts** | List posts in a date range |
+| **Get Instagram Trial Reel Results** | Read the results of an Instagram Trial Reel |
 
 ## Requirements
 
-- A **Postzee account** with a paid plan (Standard or higher)
-- An **n8n instance** (self-hosted or n8n Cloud)
-- A **Postzee API key** (create one in Settings → API tab)
+- A **Postzee account** on a plan with the Public API (**Standard or higher**). Publishing also needs a plan with the social suite.
+- An **n8n instance** (self-hosted or n8n Cloud) that allows community nodes.
+- Your **Postzee API key**, from [Settings → Connections & API → API & MCP](https://postzee.app/settings/account/api).
+
+<Note>
+These pages describe version 2.1 of the node. A new major version, organized by resource (Post, Channel, Image, Video, Avatar, Media, Job, Prompt, Account, Customer), is being prepared; this documentation will be updated when it is published.
+</Note>
 
 <CardGroup cols={2}>
-  <Card title="Setup Guide" icon="wrench" href="/integrations/n8n/setup">
-    Install the Postzee node and configure credentials.
+  <Card title="Setup" icon="wrench" href="/integrations/n8n/setup">
+    Install the node and add your credentials.
   </Card>
   <Card title="Operations" icon="list" href="/integrations/n8n/operations">
-    Detailed reference for all 9 operations.
+    Parameters of each operation.
   </Card>
 </CardGroup>

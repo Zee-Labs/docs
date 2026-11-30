@@ -1,164 +1,163 @@
 ---
-title: Postzee Skill Uebersicht
-description: "Die Skill, die Ihren KI-Agenten in einen Creative Director, Copywriter, Video-Produzenten und Social-Media-Manager der Weltklasse verwandelt — angetrieben von Postzee."
+title: Postzee-Skill
+description: "Der Skill, der deinen KI-Agenten zu Creative Director, Texter, Videoproduzent und Social-Media-Manager mit Postzee macht."
 icon: sparkles
 ---
 
-Die **Postzee Skill** ist ein strukturiertes Set von Anweisungen, das ueber GitHub (und ClawHub fuer OpenClaw) verteilt wird und Ihrem KI-Agenten beibringt, Postzee so zu nutzen, wie es ein erfahrenes Creative-Team tun wuerde.
-
-Nach der Installation hoert Ihr Agent auf, ein blosser "Tool-Wrapper" zu sein, und beginnt sich wie eine Kreativagentur zu verhalten: erstellt Briefs, waehlt das richtige Modell, validiert die Kosten, schreibt Captions, die konvertieren, und veroeffentlicht in optimaler Reihenfolge.
+Der **Postzee-Skill** ist eine Sammlung von Anweisungen, die deinem KI-Agenten beibringt, Postzee wie ein erfahrenes Kreativteam zu nutzen. Damit erstellt der Agent Briefs, wählt das passende Modell, zeigt die Kosten vor dem Ausgeben, schreibt Texte für jedes Netzwerk und veröffentlicht in der richtigen Reihenfolge.
 
 <Note>
-Die Skill wird oeffentlich verteilt und funktioniert mit jedem MCP-kompatiblen Agenten, der Skills unterstuetzt (Claude Code, OpenClaw, Hermes Agent und andere). Die gesamte Postzee-Arbeit wird ueber den [MCP-HTTP-Server](/integrations/mcp/overview) abgewickelt — niemals ueber direkte REST-Aufrufe.
+Der Skill ist öffentlich und wird über [GitHub](https://github.com/Zee-Labs/postzee-skill) verteilt (für OpenClaw auch über ClawHub). Er funktioniert mit Claude (Claude.ai, Desktop und Claude Code), OpenClaw, Hermes Agent und anderen Agenten, die Skills unterstützen. Die gesamte Arbeit mit Postzee läuft über den [MCP-Server](/de/integrations/mcp/overview).
 </Note>
 
-## Neu in v4.0.0
+**Aktuelle Version: 4.3.1**
 
-v4.0.0 vereinfacht den Kreativ-Loop und schaerft die Disziplin des Agenten in den Bereichen, die *Sie* direkt betreffen: Kostentransparenz, Plan-Faehigkeiten, Ihre Assets und die Art, wie der Agent mit Ihnen spricht.
+## Neuigkeiten
 
-<CardGroup cols={2}>
-  <Card title="🎯 Render-Direkt-Workflow" icon="bolt">
-    Der Agent geht vom freigegebenen Skript direkt zum echt gerenderten Karussell — kein zwischengeschaltetes Preview, das gepflegt werden muss. Sie sehen die echten Slides in der Konversation. Iteration laeuft auf den echten Slides via Einzel-Slide-Replace oder Append.
-  </Card>
-  <Card title="💰 Kostentransparenz, durchgesetzt" icon="coins">
-    Der Agent **nennt niemals einen Credit-Preis aus dem Gedaechtnis**. Jede Zahl, die er Ihnen sagt, stammt aus einem Live-Preisaufruf in derselben Antwort. Karussell-Rendering, Slide-Ersatz, Uploads und Veroeffentlichungen sind alle credit-frei — nur KI-Bild- und Videogenerierung verbrauchen Credits.
-  </Card>
-  <Card title="✅ Plan-Faehigkeit, proaktiv" icon="circle-check">
-    Der Agent liest Ihre Plan-Faehigkeit zu Beginn der Konversation. Wenn Sie in einem Plan sind, der nicht auf soziale Kanaele veroeffentlichen kann, sagt er es Ihnen vorab und bietet das Upgrade an — nie eine Ueberraschungs-Paywall, nachdem Sie Zeit ins Skript gesteckt haben.
-  </Card>
-  <Card title="📎 Ihre Bilder, ein Schritt" icon="image">
-    Legen Sie ein Bild in die Konversation — Anhang, Link, Paste — und der Agent laedt es in einem Schritt zu Postzee hoch. Kein "hoste es woanders und gib mir die URL" mehr.
-  </Card>
-</CardGroup>
+### 4.3: Instagram-Test-Reels
 
-## Was sie tut
+- Der Agent kann ein Reel als **Test-Reel** veröffentlichen, das vor allem Leuten gezeigt wird, die dem Konto noch nicht folgen, und seine Ergebnisse lesen (Aufrufe, Reichweite, Shares, Wiedergabezeit, Skip-Rate) nach 1 h, 6 h, 24 h, 48 h, 72 h und 7 Tagen.
+- Reels werden über den normalen Instagram-Kanal veröffentlicht: Ein einzelnes Video als Beitrag wird zum Reel. Ein eigener Kanal ist nicht nötig.
+- Threads und Google Business Profile sind als „bald verfügbar“ markiert, deshalb bietet der Agent sie nie an.
 
-Die Skill macht Ihren Agenten in fuenf Disziplinen gleichzeitig fluessig:
+### 4.2: Renderings und Uploads ohne Zeitüberschreitung
+
+- Lange Renderings und Uploads antworten jetzt rechtzeitig und laufen im Hintergrund weiter; der Agent verfolgt sie bis zum Ende, statt es erneut zu versuchen und Duplikate zu erzeugen.
+- Hochgeladene Dateien werden anhand ihres tatsächlichen Inhalts geprüft, sodass das gespeicherte Format immer zur Datei passt.
+
+### 4.0: Render-Direct-Workflow
+
+- Karussells gehen vom freigegebenen Skript direkt zu den echten gerenderten Slides, die im Gespräch angezeigt werden. Änderungen erfolgen an diesen Slides, einer nach dem anderen.
+- **Kostentransparenz:** Der Agent nennt nie einen Preis aus dem Gedächtnis. Jede Zahl stammt aus einer Live-Preisabfrage. Nur KI-Bild-, Video- und Avatargenerierung verbrauchen Credits; Rendern, Uploads und Veröffentlichen sind kostenlos.
+- **Plan-Bewusstsein:** Der Agent prüft zu Beginn deinen Plan. Kann er nicht veröffentlichen, sagt er das, bevor du Zeit in ein Skript steckst.
+- **Deine Bilder in einem Schritt:** Schick ein Bild (Anhang, Link oder Einfügen), und der Agent lädt es für dich zu Postzee hoch.
+
+## Was er kann
 
 <CardGroup cols={2}>
   <Card title="Creative Director" icon="lightbulb">
-    Erschafft Konzepte, die zu Ihrem Ziel, Publikum und Plattform passen. Stellt die richtigen Fragen waehrend des Briefs, schlaegt alternative Blickwinkel vor, regt Hook-Variationen an.
+    Entwickelt Konzepte für dein Ziel, dein Publikum und dein Netzwerk. Stellt im Brief die richtigen Fragen und schlägt Blickwinkel und Hooks vor.
   </Card>
-  <Card title="Copywriter" icon="pen-nib">
-    Schreibt Hooks, Captions und CTAs mit erprobten Frameworks (AIDA, PAS, BAB, FAB, 4Ps). 80+ Hook-Vorlagen in 10 Kategorien.
+  <Card title="Texter" icon="pen-nib">
+    Schreibt Hooks, Bildunterschriften und Calls to Action mit bewährten Frameworks (AIDA, PAS, BAB, FAB, 4Ps) und über 80 Hook-Vorlagen.
   </Card>
-  <Card title="Video-Produzent" icon="film">
-    Zerlegt Ideen in Szenen, haelt Charakter-Konsistenz aufrecht, komponiert Multi-Clip-Erzaehlungen. ffmpeg-Rezepte fuer Agenten mit Shell-Zugriff.
+  <Card title="Videoproduzent" icon="film">
+    Zerlegt Ideen in Szenen, hält Figuren konsistent und setzt Geschichten aus mehreren Clips zusammen. Enthält ffmpeg-Rezepte für Agenten mit Shell-Zugriff.
   </Card>
   <Card title="Social-Media-Manager" icon="bullhorn">
-    Kennt Algorithmus, Format und Engagement-Muster jeder Plattform. Aspect Ratios pro Netzwerk, Caption-Limits, Hashtag-Strategie.
+    Kennt Formate, Limits und Gepflogenheiten jedes Netzwerks: Seitenverhältnisse, Textlänge, Hashtags und Veröffentlichungszeiten.
   </Card>
 </CardGroup>
 
-## Hauptfunktionen
+## Wichtige Funktionen
 
-### 🌍 Mehrsprachigkeit von Haus aus
+### Spricht deine Sprache
 
-Ihr Agent **antwortet immer in Ihrer Sprache** — Deutsch, Englisch, Portugiesisch, Spanisch, Franzoesisch, Japanisch oder andere. Obwohl die Skill auf Englisch geschrieben ist, uebersetzt der Agent alles in Ihre Sprache und passt den Ton kulturell an.
+Der Agent antwortet in deiner Sprache (Portugiesisch, Englisch, Spanisch, Französisch, Deutsch und weitere) und passt den Ton an, obwohl der Skill selbst auf Englisch geschrieben ist.
 
-### 💳 Plan- und Kreditbewusstsein
+### Plan- und Credit-Bewusstsein
 
-Bevor irgendetwas generiert wird, liest der Agent den vollstaendigen Account-Kontext — Plan-Stufe, Kreditstand, Speicherplatz, Kanalstatus — und **antizipiert Probleme, statt mittendrin auf sie zu stossen**:
+Vor dem Generieren liest der Agent deinen Plan, deine Credits, deinen Speicher und deine Kanäle und erkennt Probleme im Voraus:
 
-- **Free-Plan + moechte posten?** Generiert das Asset, schlaegt dann den richtigen kostenpflichtigen Plan mit ueberzeugender Copy vor und bietet Dateilieferung als Alternative.
-- **Wenig Credits?** Zeigt das Defizit und empfiehlt das passende Kreditpaket — keine Paywall-Ueberraschungen.
-- **Kanaele muessen neu verbunden werden?** Sagt Ihnen welche und wie (Reconnect vs Reenable — verschiedene Aktionen).
-- **Speicher fast voll?** Warnt Sie vor der Generierung, damit keine Credits an Dateien verschwendet werden, die beim Speichern fehlschlagen.
+- **Free-Plan und du willst veröffentlichen?** Er erstellt den Inhalt, erklärt, welcher Plan veröffentlicht, und bietet die Datei als Alternative an.
+- **Wenig Credits?** Er zeigt, wie viele fehlen, und schlägt das passende Credit-Paket vor.
+- **Ein Kanal braucht Aufmerksamkeit?** Er sagt dir, welcher und ob du ihn neu verbinden oder wieder aktivieren musst.
+- **Speicher fast voll?** Er warnt dich vor dem Generieren.
 
-### 💰 Kostentransparenz
+### Kosten in Credits, vor dem Generieren
 
-Der Agent **zeigt immer die Generierungskosten in Credits vor der Generierung** — nie in Dollar, nie als Ueberraschung. Er nutzt das Live-Tool `POSTZEE_ESTIMATE_GENERATION_COST`, um exakte Zahlen aus der aktuellen Preisgestaltung zu berechnen — kein Raten, keine hardcoded Werte.
+Der Agent zeigt die Generierungskosten immer vor dem Generieren in Credits an, mit dem Live-Preis von Postzee.
 
-### 🎨 Bild- und Karussell-Meisterschaft
+### Redaktionelle Bilder und Karussells
 
-Karussells und textreiche einzelne Bilder laufen ueber eine dedizierte editoriale Pipeline: der Agent komponiert die Folien mit pixelgenauem Text und Ihrer Typografie, und Postzee rendert sie. KI-Bildmodelle rendern Text schlecht — diese Pipeline beseitigt diese Einschraenkung vollstaendig.
+Karussells und textlastige Bilder laufen durch eine redaktionelle Pipeline: Der Agent gestaltet die Slides mit exaktem Text und deiner Typografie, dann rendert Postzee sie. KI-Bildmodelle sind schwach bei Text; diese Pipeline umgeht das Problem. Wenn das Karussell steht, kann der Agent einen Slide ändern oder einen neuen hinzufügen, ohne die anderen anzufassen.
 
-Die Skill bringt eine vollstaendige redaktionelle Methodologie, die Arbeit produziert, die nicht von dem zu unterscheiden ist, was ein erstklassiges menschliches Redaktionsteam veroeffentlichen wuerde — starke Winkelauswahl, rigorose Qualitaetspruefung und ein visuelles System, das den Scroll erobert. Der Nutzer sieht den Vorschlag, gibt frei, und der Agent liefert das gerenderte Karussell veroeffentlichungsbereit. Iteration nachdem das Karussell existiert ist chirurgisch — eine Folie aendern ohne die anderen zu beruehren, eine neue Folie hinzufuegen um ein wachsendes Karussell zu erweitern.
+### Netzwerkeinstellungen
 
-### ⚙️ Plattform-Settings-Awareness
+Der Skill kennt die Optionen jedes Netzwerks: Instagram-Beitrag, Reel, Story und Test-Reel; TikTok-Sichtbarkeit, Interaktionen und Musik; YouTube-Sichtbarkeit und Tags; LinkedIn-Karussellmodus; Pinterest-Board und mehr. Sag *„poste es als Story“*, und der Agent setzt die passende Einstellung.
 
-Die Skill kennt die Settings jedes sozialen Netzwerks — Instagram Story vs Feed, TikTok-Privatsphaere + Duet + Musik-Steuerung, YouTube-Sichtbarkeit + Tags, LinkedIn-Karussell-Modus, Pinterest-Board und mehr. Wenn Sie sagen „poste das als Story" oder „privater Upload auf TikTok", routet der Agent das richtige Setting automatisch — Sie muessen die Plattform-Mechaniken nicht ausspecifizieren.
+### Karussell-Limits vor dem Veröffentlichen geprüft
 
-### ✅ Plattformbewusste Publish-Guards
+Postzee prüft das Limit jedes Netzwerks vor dem Veröffentlichen, und der Skill begrenzt die Anzahl der Slides schon im Brief:
 
-Postzee setzt die nativen Karussell-Limits jedes sozialen Netzwerks durch, **bevor** der Plattform-API-Aufruf erfolgt — keine 4 Minuten Retries und 30+ Media-Container, die fuer ein Karussell verschwendet werden, das das Netzwerk sowieso abgelehnt haette.
-
-| Netzwerk | Max. Slides pro Karussell |
+| Netzwerk | Medien pro Beitrag |
 |---|---|
-| Instagram / Facebook | 10 |
-| LinkedIn | 20 |
-| TikTok | 35 |
-| Reddit | 20 |
-| Threads (demnächst) | 20 |
-| Pinterest | 5 |
-| X | 4 |
-| Bluesky / Mastodon | 4 |
-| Telegram / VK | 10 |
+| Instagram | bis zu 20 |
+| Facebook | bis zu 10 |
+| LinkedIn | bis zu 20 |
+| TikTok (Fotomodus) | bis zu 35 |
+| Reddit | bis zu 20 |
+| Pinterest | bis zu 5 |
+| Telegram, VK, Discord | bis zu 10 |
+| X, Bluesky, Mastodon | bis zu 4 |
 
-Wenn ein Karussell das Limit des Ziel-Netzwerks ueberschreitet (z. B. 13 Slides → Instagram), bricht Postzee sofort ab — mit einer Meldung, die **in die Sprache des Nutzers uebersetzt** ist — *"Instagram akzeptiert maximal 10 Slides pro Karussell. Dein Beitrag hat 13."* — statt die Netzwerk-API einen `fbtrace_id` zurueckgeben zu lassen. Die Skill deckelt zudem die Slide-Anzahl bereits im Brief, wenn die Zielplattform bekannt ist, sodass der Nutzer vor dem ersten Render korrigiert wird.
+Liegt ein Beitrag über dem Limit, stoppt Postzee ihn mit einer klaren Meldung in deiner Sprache, zum Beispiel *„Facebook akzeptiert höchstens 10 Slides pro Karussell. Dein Beitrag hat 13.“*
 
-### 🎬 Multi-Szenen-Video
+### Videos mit mehreren Szenen
 
-Fuer Geschichten mit 2+ verbundenen Szenen orchestriert die Skill Charakter- und Schauplatz-Konsistenz ueber mehrere Generierungen hinweg. Strategien sind an das gebunden, was im MCP aktuell verfuegbar ist — der Agent schlaegt nur vor, was Ende-zu-Ende funktioniert.
+Bei Geschichten mit mehreren zusammenhängenden Szenen hält der Skill Figuren und Schauplätze über alle Generierungen hinweg konsistent und nutzt dabei nur, was Postzee gerade liefern kann.
 
-### 🎙️ Talking-Head-Entscheidungen
+### Talking-Head-Entscheidungen
 
-Wenn Sie jemanden bitten, einen bestimmten Text zu sprechen, waehlt die Skill intelligent zwischen **HeyGen** (perfekte Lip-Sync, Stimmkontrolle, mehrsprachig, Langform) und **Sora 2** / **Veo 3.1** (cinematische Szenen mit nativem Audio) — und sagt Ihnen vorher, welche Postzee-Credits abrechnet und welche HeyGen-Credits nutzt.
+Wenn jemand ein Skript sprechen soll, wählt der Skill zwischen **HeyGen** (präzise Lippensynchronität, viele Sprachen, lange Videos, Abrechnung über dein HeyGen-Konto) und KI-Videomodellen mit nativem Audio (Abrechnung in Postzee-Credits) und sagt dir, was er verwendet.
 
-### 🎞️ Komposition mit ffmpeg + Whisper
+### ffmpeg und Untertitel
 
-Fuer Agenten mit Shell-Zugriff (OpenClaw, Hermes, Claude Code mit Shell) enthaelt die Skill ein vollstaendiges Cookbook: Concat mit Crossfades, Audio-Mischung mit Sidechain-Ducking, Loudness-Normalisierung (-14 LUFS), Aspect-Ratio-Konvertierung, Ken Burns, Picture-in-Picture. Plus Whisper-Untertitel-Workflows mit 5 Stilen.
+Für Agenten mit Shell-Zugriff (Claude Code, OpenClaw, Hermes) enthält der Skill Rezepte, um Clips zusammenzufügen, Audio zu mischen, die Lautheit zu normalisieren, Seitenverhältnisse zu ändern und Untertitel in fünf Stilen einzubrennen.
 
-### 🔍 Trend-Bewusstsein
+### Beste Veröffentlichungszeiten
 
-Fuer Kreativarbeit fuehrt der Agent eine schnelle Websuche nach aktuellen viralen Mustern durch, bevor er Konzepte vorschlaegt — ohne Quellenangabe, sofern Sie nicht danach fragen.
+Der Agent kennt die besten Zeitfenster pro Netzwerk in **deiner Zeitzone** und rechnet sie automatisch in den passenden Zeitplan um.
 
-### 📅 Intelligente Terminplanung
+### Kluge Modellwahl
 
-Der Agent kennt die besten Veroeffentlichungszeiten pro Plattform, **in Ihrer Zeitzone** (gelesen aus Ihren Postzee-Org-Einstellungen) — und konvertiert beim Planen in UTC ISO.
+Du musst nicht wissen, welches Modell du brauchst. Sag *„erstelle ein Sonnenuntergangsfoto für Instagram“*, und der Agent wählt Modellfamilie, Qualitätsstufe und Seitenverhältnis. Nennst du ein Modell (*„nimm Nano Banana“*), folgt er dir.
 
-### 🧭 Intelligentes Modell-Routing
+### Versionsprüfung
 
-Sie muessen nicht wissen, welches Modell zu verwenden ist. Sagen Sie *"erstelle ein Sonnenuntergangs-Foto fuer Instagram"* und der Agent waehlt die richtige Familie (textlastig vs fotorealistisch vs Illustration), das richtige Tier (fast / balanced / premium) und das richtige Aspect-Ratio fuer die Plattform — automatisch. Das Standard-Tier ist **fast**, um die Automatisierungskosten vorhersehbar zu halten. Karussells laufen ueber die editoriale Pipeline und brauchen keine Modellauswahl.
-
-Wenn Sie WISSEN, was Sie wollen — sagen Sie *"mit Nano Banana"* oder *"mit hoechster Qualitaet"* — respektiert der Agent Ihren Override. Das mehrsprachige Signal-Vokabular (PT / EN / ES / FR / DE) ist nativ eingebaut.
-
-### 🔄 Selbst-Versionspruefung
-
-Bei jeder neuen Session prueft der Agent, ob die installierte Skill-Version mit der aktuell veroeffentlichten uebereinstimmt. Falls Sie veraltet sind, sagt er es Ihnen einmal (in Ihrer Sprache) mit dem Update-Befehl fuer Ihren Client — und arbeitet weiter mit der Version, die Sie haben.
-
-## Architektur
-
-Die Skill wird als **Orchestrator-Datei** verteilt, die bei jeder Session geladen wird, plus einer Reihe von Referenzdateien, die der Orchestrator bei Bedarf laedt (kreatives Briefing, Model-Routing, Video-Komposition usw.). Das haelt den Session-Kontext schlank und gibt dem Agenten tiefes Wissen genau dort, wo jeder Teil des Workflows es benoetigt.
-
-Die Skill wird als offenes Archiv ueber GitHub Releases publiziert — Sie koennen sie von Anfang bis Ende lesen, wenn Sie genau verstehen wollen, was Ihr Agent tut.
+Zu Beginn jeder Sitzung vergleicht der Agent seine installierte Version mit der aktuellen. Ist deine älter, sagt er dir einmal, wie du aktualisierst, und arbeitet weiter.
 
 ## Installation
 
-<CardGroup cols={3}>
-  <Card title="Claude Code" icon="terminal" href="/integrations/mcp/claude-code">
-    `gh skill install Zee-Labs/postzee-skill`
+<CardGroup cols={2}>
+  <Card title="Claude.ai und Claude Desktop" icon="link" href="/de/integrations/mcp/connect-claude">
+    Lade das [Skill-ZIP](https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip) herunter und lade es in den Skills-Einstellungen von Claude hoch.
   </Card>
-  <Card title="OpenClaw" icon="plug" href="/integrations/mcp/openclaw">
+  <Card title="Claude Code" icon="terminal" href="/de/integrations/mcp/claude-code">
+    `gh skill install Zee-Labs/postzee-skill` oder das Postzee-Plugin.
+  </Card>
+  <Card title="OpenClaw" icon="plug" href="/de/integrations/mcp/openclaw">
     `clawhub install postzee`
   </Card>
-  <Card title="Hermes Agent" icon="brain" href="/integrations/mcp/hermes-agent">
+  <Card title="Hermes Agent" icon="brain" href="/de/integrations/mcp/hermes-agent">
     `hermes skills install https://github.com/Zee-Labs/postzee-skill --path skills/postzee`
   </Card>
 </CardGroup>
 
-Nach der Installation konfigurieren Sie Ihre Postzee-MCP-URL einmal und beginnen zu chatten.
+Verbinde den Agenten nach der Installation mit Postzee (mit [Mit Claude verbinden](/de/integrations/mcp/connect-claude) oder deiner MCP-URL) und leg los.
 
-## Was die Skill nie tut
+<Note>
+Claude Desktop und Claude.ai laden Skills beim Start einer Unterhaltung. Starte nach einem Skill-Update eine neue Unterhaltung.
+</Note>
 
-- ❌ Preise in Dollar fuer KI-Generierungen nennen (immer Credits — `1 USD = 1.000 Credits` ist das Anzeigeverhaeltnis)
-- ❌ Eine Funktion empfehlen, die nicht ueber MCP verfuegbar ist
-- ❌ Generieren, ohne Ihnen zuerst die Kosten zu zeigen
-- ❌ Die Versionspruefung in einer neuen Session ueberspringen
-- ❌ Automatisch auf einen getrennten oder reauth-pflichtigen Kanal posten
-- ❌ Captions zwischen Sprachen woertlich uebersetzen — passt kulturell an
+## Beispielanfragen
 
-## Update
+- *„Erstelle ein professionelles Produktfoto für Instagram.“* Der Agent wählt ein fotorealistisches Modell, zeigt die Kosten, optimiert den Prompt, generiert und fragt, ob du veröffentlichen willst.
+- *„Erstelle ein LinkedIn-Karussell mit 10 Slides über Produktivitätsfehler.“* Der Agent durchläuft den redaktionellen Workflow (Brief, Blickwinkel, Skript, Freigabe) und liefert das gerenderte Karussell fertig zum Veröffentlichen.
+- *„Erstelle ein Hero-Bild für Instagram, das die neuen Preise ankündigt.“* Dieselbe redaktionelle Pipeline, für ein einzelnes Bild.
+- *„Mach ein 30-Sekunden-Transformationsvideo für Reels.“* Der Agent plant die Szenen, hält die Figur konsistent, zeigt die Gesamtkosten und generiert jede Szene.
+- *„Teste dieses Reel zuerst als Test-Reel.“* Der Agent veröffentlicht ein Test-Reel und berichtet später, wie es gelaufen ist.
+- *„Ich will 100 Bilder für eine Kampagne.“* Der Agent berechnet die Summe in Credits und legt entweder los oder schlägt das passende Credit-Paket vor.
+
+## Was der Skill nie tut
+
+- Preise für KI-Generierung in Dollar nennen (immer Credits; $1 USD = 1.000 Credits)
+- Eine Funktion anbieten, die Postzee gerade nicht liefern kann, auch keine Netzwerke, die erst bald kommen
+- Generieren, ohne vorher die Kosten zu zeigen
+- Auf einem Kanal veröffentlichen, der getrennt ist oder neu verbunden werden muss
+- Texte zwischen Sprachen Wort für Wort übersetzen (er passt sie an)
+
+## Aktualisieren
 
 ```bash
 # Claude Code
@@ -169,22 +168,15 @@ clawhub update postzee
 
 # Hermes Agent
 hermes skills update postzee
-
-# Manuell (jeder Client)
-cd ~/.claude/skills/postzee && git pull
 ```
 
+In Claude.ai und Claude Desktop lädst du das aktuelle ZIP herunter und lädst es erneut hoch. Die aktuelle Version meldet Postzee immer in `POSTZEE_GET_CONTEXT`, und der Agent sagt dir, wenn du im Rückstand bist.
+
 <CardGroup cols={2}>
-  <Card title="Claude Code Setup" icon="terminal" href="/integrations/mcp/claude-code">
-    Installieren und konfigurieren Sie die Postzee Skill in Claude Code.
+  <Card title="Tools-Referenz" icon="wrench" href="/de/integrations/mcp/tools-reference">
+    Die 38 MCP-Tools, die der Skill nutzt.
   </Card>
-  <Card title="OpenClaw Setup" icon="plug" href="/integrations/mcp/openclaw">
-    Installieren und konfigurieren Sie die Postzee Skill in OpenClaw.
-  </Card>
-  <Card title="Hermes Agent Setup" icon="brain" href="/integrations/mcp/hermes-agent">
-    Installieren und konfigurieren Sie die Postzee Skill in Hermes Agent.
-  </Card>
-  <Card title="Tools-Referenz" icon="wrench" href="/integrations/mcp/tools-reference">
-    Die 25 MCP-Tools, die die Skill orchestriert.
+  <Card title="MCP-Überblick" icon="robot" href="/de/integrations/mcp/overview">
+    Alle Wege zur Verbindung.
   </Card>
 </CardGroup>

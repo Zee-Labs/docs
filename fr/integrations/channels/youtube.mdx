@@ -1,46 +1,49 @@
 ---
 title: YouTube
+description: "Connectez une chaîne YouTube et mettez en ligne des vidéos et des Shorts avec titre, visibilité et les déclarations demandées par YouTube."
 icon: youtube
 ---
 
-Connectez votre chaine YouTube a Postzee pour telecharger des videos et des Shorts avec des titres, descriptions, miniatures et parametres de visibilite.
+Mettez en ligne des vidéos et des Shorts sur votre **chaîne YouTube** depuis Postzee.
 
-## Prerequis
+## Prérequis
 
-- Un **compte Google** avec une **chaine YouTube**
+- Un **compte Google** avec une **chaîne YouTube**
 
-## Comment connecter
+## Comment se connecter
 
-1. Allez dans **Canaux** dans la barre de navigation superieure
-2. Cliquez sur **Ajouter un Canal** → **YouTube**
-3. Connectez-vous avec votre compte Google
-4. Selectionnez la chaine YouTube que vous souhaitez gerer
-5. Autorisez les permissions requises
-6. Votre chaine YouTube apparait dans la liste des canaux
+1. Ouvrez [Canaux](https://postzee.app/channels) et cliquez sur **Connecter un réseau**.
+2. Choisissez **YouTube** (Chaîne).
+3. Connectez-vous avec Google, choisissez le compte de la chaîne et autorisez les permissions.
+4. La chaîne apparaît dans votre liste.
 
-## Types de contenu pris en charge
+## Ce que vous pouvez publier
 
 | Type | Description |
 |------|-------------|
-| **Video** | Telechargement de video standard avec titre, description et tags |
-| **Short** | Video courte verticale (9:16, jusqu'a 60 secondes) |
+| **Vidéo** | Vidéo horizontale (16:9) avec titre et description |
+| **Short** | Vidéo verticale courte (9:16). YouTube décide si elle s'affiche en Short. |
 
-## Parametres specifiques a la plateforme
+Le texte du post devient la description de la vidéo (jusqu'à 5 000 caractères).
 
-| Parametre | Options | Description |
-|-----------|---------|-------------|
-| **Titre** | Texte (2-100 caracteres) | Titre de la video — obligatoire pour tous les telechargements YouTube |
-| **Visibilite** | Public, Prive, Non repertorie | Qui peut voir votre video |
-| **Miniature** | Telechargement d'image | Miniature video personnalisee |
-| **Tags** | Tags textuels | Mots-cles recherchables pour la decouverte |
+## Paramètres du post
+
+| Paramètre | Description |
+|-----------|-------------|
+| **Titre de la Vidéo** | Obligatoire, 2 à 100 caractères |
+| **Visibilité** | **Public**, **Privé** ou **Non répertorié** |
+| **Contenu modifié ou synthétique** | À activer si la vidéo montre des personnes, lieux ou événements réalistes créés ou modifiés par IA |
+| **Inclut une promotion payée** | À activer si la vidéo contient un placement de produit payant, un sponsoring ou une recommandation rémunérée |
+| **Conçu pour les enfants** | À activer si la vidéo s'adresse aux enfants |
+
+Les tags et une miniature personnalisée peuvent être envoyés via l'[API](/fr/api-reference/posts) ; dans l'éditeur de l'application, ils arrivent bientôt.
 
 ## Conseils
 
-- **Le titre est obligatoire :** YouTube exige un titre pour chaque video. Postzee vous invitera a en ajouter un si vous oubliez.
-- **Miniatures :** Les miniatures personnalisees ameliorent considerablement les taux de clics. Telechargez une image de 1280x720.
-- **Formats d'image :** Utilisez le 16:9 pour les videos standard et le 9:16 pour les Shorts.
-- **Tags :** Ajoutez des tags pertinents pour aider l'algorithme de YouTube a recommander votre contenu.
+- **Le titre est obligatoire :** Postzee ne vous laisse pas publier sur YouTube sans titre.
+- **Déclarations :** répondez honnêtement aux questions sur le contenu synthétique, la promotion payée et les enfants ; YouTube peut appliquer ses propres étiquettes ou restrictions.
+- **Miniatures :** si YouTube refuse une miniature personnalisée (compte non vérifié ou image trop lourde), la vidéo est quand même publiée.
 
-<Card title="Connecter des canaux" icon="plug" href="/channels/connecting">
-  Guide general pour connecter des comptes de reseaux sociaux.
+<Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+  Guide général pour connecter vos comptes.
 </Card>

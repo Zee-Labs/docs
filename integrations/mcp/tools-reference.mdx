@@ -1,54 +1,64 @@
 ---
 title: MCP Tools Reference
+description: "Every tool exposed by the Postzee MCP server: parameters, responses, error codes and the scope each one needs."
 icon: wrench
 ---
 
-Complete reference for all **25 tools** exposed by Postzee's MCP server. These tools are available to any MCP-compatible AI agent (Claude Code, OpenClaw, Hermes Agent, or direct MCP clients).
+Complete reference for the **38 tools** exposed by the Postzee MCP server. They work in any MCP client: Claude (with [Connect with Claude](/integrations/mcp/connect-claude)), Claude Code, OpenClaw, Hermes Agent or your own client.
 
 <Note>
-All tools accept the API key embedded in your MCP URL. They are scoped to a single organization. **Costs for AI generation are always returned in credits, never in USD.** ($1 USD = 1,000 credits.)
+Every tool acts on **one Team** (the Team of the API key, or the Team you chose when you connected Claude). Costs are always returned in **credits**, never in dollars ($1 USD = 1,000 credits). Only `POSTZEE_GENERATE_IMAGE`, `POSTZEE_GENERATE_VIDEO` and `POSTZEE_CREATE_AVATAR` spend Postzee credits. HeyGen videos are billed on your HeyGen account. Rendering, uploading, prompt enhancement and posting are free.
 </Note>
+
+## Scopes
+
+When you connect with an API key, every tool is available. When you connect Claude with OAuth, the tools you see depend on the scopes you allowed:
+
+| Scope | Who gets it | Tools |
+|-------|-------------|-------|
+| `content` (always included) | Every plan, including Free | Context, credits, plans, models, platform specs, cost estimates, prompt enhancement, image and video generation, avatars, renders, uploads, media library, jobs, HeyGen |
+| `publish` (optional) | Plans with the social suite (Standard and above) | `POSTZEE_LIST_CHANNELS`, `POSTZEE_GET_BEST_POSTING_TIMES`, `POSTZEE_CREATE_POST`, `POSTZEE_GET_POST`, `POSTZEE_GET_TRIAL_REEL_RESULTS`, `POSTZEE_MARK_TRIAL_SHARED` |
 
 ## Quick reference
 
 | Category | Tools |
 |----------|-------|
-| **Context & Discovery** | `POSTZEE_GET_CONTEXT`, `POSTZEE_LIST_PLANS`, `POSTZEE_LIST_CREDIT_PACKAGES` |
-| **Models & Specs** | `POSTZEE_LIST_MODELS_DETAILED`, `POSTZEE_LIST_PLATFORM_SPECS`, `POSTZEE_GET_BEST_POSTING_TIMES` |
-| **Cost & Validation** | `POSTZEE_ESTIMATE_GENERATION_COST`, `POSTZEE_VALIDATE_GENERATION` |
-| **Channels & Credits** | `POSTZEE_LIST_CHANNELS`, `POSTZEE_GET_CREDITS` |
-| **Media Memory** | `POSTZEE_LIST_MEDIA`, `POSTZEE_UPLOAD_MEDIA` |
-| **Prompt Enhancement** | `POSTZEE_ENHANCE_PROMPT` |
+| **Context and plans** | `POSTZEE_GET_CONTEXT`, `POSTZEE_GET_CREDITS`, `POSTZEE_LIST_PLANS`, `POSTZEE_LIST_CREDIT_PACKAGES` |
+| **Models and specs** | `POSTZEE_LIST_MODELS_DETAILED`, `POSTZEE_LIST_PLATFORM_SPECS`, `POSTZEE_LIST_IMAGE_MODELS`, `POSTZEE_LIST_VIDEO_MODELS` |
+| **Cost and validation** | `POSTZEE_ESTIMATE_GENERATION_COST`, `POSTZEE_VALIDATE_GENERATION` |
+| **Prompt** | `POSTZEE_ENHANCE_PROMPT` |
 | **Generation** | `POSTZEE_GENERATE_IMAGE`, `POSTZEE_GENERATE_VIDEO`, `POSTZEE_CHECK_JOB` |
-| **Images & Carousels** | `POSTZEE_RENDER_IMAGE`, `POSTZEE_RENDER_CAROUSEL`, `POSTZEE_REPLACE_CAROUSEL_SLIDE`, `POSTZEE_APPEND_CAROUSEL_SLIDE` |
+| **Avatars and influencers** | `POSTZEE_LIST_AVATARS`, `POSTZEE_GET_AVATAR`, `POSTZEE_ESTIMATE_AVATAR_COST`, `POSTZEE_CREATE_AVATAR`, `POSTZEE_RENAME_AVATAR`, `POSTZEE_DELETE_AVATAR`, `POSTZEE_LIST_LORAS` |
 | **HeyGen** | `POSTZEE_LIST_HEYGEN_AVATARS`, `POSTZEE_LIST_HEYGEN_VOICES`, `POSTZEE_GENERATE_HEYGEN_VIDEO` |
-| **Posting** | `POSTZEE_CREATE_POST`, `POSTZEE_GET_POST` |
-| **Legacy (deprecated)** | `POSTZEE_LIST_IMAGE_MODELS`, `POSTZEE_LIST_VIDEO_MODELS` |
+| **Images and carousels** | `POSTZEE_RENDER_IMAGE`, `POSTZEE_RENDER_CAROUSEL`, `POSTZEE_REPLACE_CAROUSEL_SLIDE`, `POSTZEE_APPEND_CAROUSEL_SLIDE`, `POSTZEE_UPLOAD_RENDERED_IMAGE`, `POSTZEE_UPLOAD_RENDERED_CAROUSEL` |
+| **Media library** | `POSTZEE_LIST_MEDIA`, `POSTZEE_UPLOAD_MEDIA` |
+| **Channels and posts** (`publish`) | `POSTZEE_LIST_CHANNELS`, `POSTZEE_GET_BEST_POSTING_TIMES`, `POSTZEE_CREATE_POST`, `POSTZEE_GET_POST` |
+| **Instagram Trial Reels** (`publish`) | `POSTZEE_GET_TRIAL_REEL_RESULTS`, `POSTZEE_MARK_TRIAL_SHARED` |
 
 ---
 
-## Context & Discovery
+## Context and plans
 
 ### POSTZEE_GET_CONTEXT
 
-Single-shot context aggregation. **Recommended first call of every session.** Returns plan, credits, storage, channels, features, and skill version in one round-trip.
+Everything the agent needs to know about the account in one call. **Recommended first call of every session.**
 
-**Parameters:** None
+**Parameters:** none
 
 **Returns:**
 ```json
 {
   "skill": {
-    "currentVersion": "4.0.0",
+    "currentVersion": "4.3.1",
     "repoUrl": "https://github.com/Zee-Labs/postzee-skill",
     "downloadUrl": "https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip",
     "releaseNotesUrl": "https://github.com/Zee-Labs/postzee-skill/releases/latest"
   },
   "plan": {
-    "tier": "FREE | STANDARD | TEAM | PRO | ULTIMATE",
+    "tier": "STANDARD",
     "isLifetime": false,
-    "period": "MONTHLY | YEARLY | null",
-    "cancelAt": "string | null",
+    "period": "MONTHLY",
+    "cancelAt": null,
     "canPost": true,
     "canConnectChannels": true,
     "canUseAi": true,
@@ -65,70 +75,71 @@ Single-shot context aggregation. **Recommended first call of every session.** Re
     "monthly": 2000,
     "purchased": 2500,
     "used": 0,
-    "lastResetAt": "2026-04-15T10:00:00Z",
-    "nextResetAt": "2026-05-15T10:00:00Z"
+    "lastResetAt": "2026-11-15T10:00:00.000Z",
+    "nextResetAt": "2026-12-15T10:00:00.000Z"
   },
   "storage": { "usedGB": 1.2, "limitGB": 15, "percentUsed": 8 },
-  "channels": {
-    "connected": 5,
-    "active": 4,
-    "requiresReauth": 1,
-    "disabled": 0,
-    "withIssues": 1
-  },
+  "channels": { "connected": 5, "active": 4, "requiresReauth": 1, "disabled": 0, "withIssues": 1 },
   "organization": { "id": "...", "timezone": "America/Sao_Paulo" },
   "features": {
     "img2vid": true,
     "veoR2V": false,
     "soraStoryboard": false,
-    "sora1080p": true,
+    "sora1080p": false,
     "audioControl": true,
-    "firstLastFrame": true,
-    "firstLastFrameProvider": "wan-flf2v",
+    "firstLastFrame": false,
+    "firstLastFrameProvider": null,
     "heygen": true
   }
 }
 ```
 
-`features.*` flags reflect what the MCP can drive **right now** — agents should only suggest features where the corresponding flag is `true`.
+- `plan.tier` is one of `FREE`, `STANDARD`, `TEAM`, `PRO`, `ULTIMATE`.
+- `postsRemaining` is `null` on plans with unlimited posts.
+- `features.*` tells the agent what it can offer **right now**. Only suggest a feature when its flag is `true`. `heygen` is `true` when a HeyGen API key is connected in Postzee.
 
----
+### POSTZEE_GET_CREDITS
 
-### POSTZEE_LIST_PLANS
+Credit balance only (a subset of `POSTZEE_GET_CONTEXT`).
 
-List the 5 subscription tiers with pricing and limits.
-
-**Parameters:** None
+**Parameters:** none
 
 **Returns:**
 ```json
-[
-  {
-    "tier": "STANDARD",
-    "monthPriceUSD": 27,
-    "yearPriceUSD": 252,
-    "yearMonthlyDisplayUSD": 21,
-    "channelsLimit": 5,
-    "postsPerMonth": 400,
-    "postsUnlimited": false,
-    "monthlyCredits": 2000,
-    "storageLimitGB": 15,
-    "canPost": true,
-    "canUseAi": true,
-    "teamMembers": false,
-    "publicApi": true,
-    "webhooks": 2
-  }
-]
+{ "available": 4500, "monthly": 2000, "used": 0, "purchased": 2500 }
 ```
 
----
+### POSTZEE_LIST_PLANS
+
+The 5 subscription tiers with prices and limits.
+
+**Parameters:** none
+
+**Returns (one item per tier):**
+```json
+{
+  "tier": "STANDARD",
+  "monthPriceUSD": 27,
+  "yearPriceUSD": 252,
+  "yearMonthlyDisplayUSD": 21,
+  "channelsLimit": 5,
+  "postsPerMonth": 400,
+  "postsUnlimited": false,
+  "monthlyCredits": 2000,
+  "storageLimitGB": 15,
+  "canPost": true,
+  "canUseAi": true,
+  "teamMembers": false,
+  "publicApi": true,
+  "webhooks": 2
+}
+```
 
 ### POSTZEE_LIST_CREDIT_PACKAGES
 
-List one-time credit packages (eternal — never expire).
+One-time credit packs. Purchased credits never expire.
 
-**Parameters:** None
+**Parameters:** none
 
 **Returns:**
 ```json
@@ -143,108 +154,79 @@ List one-time credit packages (eternal — never expire).
 
 ---
 
-## Models & Specs
+## Models and specs
 
 ### POSTZEE_LIST_MODELS_DETAILED
 
-Capability matrix for all available image and video models — durations, resolutions, audio capabilities, accepted custom params, and a relative cost tier.
+Capability matrix for every image and video model the MCP can drive: durations, resolutions, audio, accepted parameters and a relative cost tier.
 
 **Parameters:**
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `type` | string | No | `"image"`, `"video"`, or `"all"` (default) |
-| `includeHeygen` | boolean | No | Include the synthetic HeyGen entry. Default: `true` |
-| `family` | string | No | Filter to a single family (e.g. `"ideogram-v3"`, `"sora-2"`, `"veo3.1"`) |
-| `agenticDefault` | boolean | No | When `true`, return only entries flagged as the recommended pick for automation |
+| `type` | string | No | `"image"`, `"video"` or `"all"` (default) |
+| `includeHeygen` | boolean | No | Include the HeyGen avatar video entry. Default `true` |
+| `family` | string | No | Only one family, e.g. `"ideogram-v3"`, `"kling"`, `"veo3.1"` |
+| `agenticDefault` | boolean | No | Only the models recommended for automation |
 
 **Returns (per model):**
 ```json
 {
-  "modelId": "sora-2-t2v-pro-1080p",
-  "displayName": "Sora 2 Pro 1080p (Text-to-Video)",
+  "modelId": "kling-3.0-pro",
+  "displayName": "Kling 3.0 Pro",
   "type": "video",
-  "family": "sora-2-pro",
+  "family": "kling",
   "tierWithinFamily": "premium",
-  "audio": "speech-lipsync",
+  "audio": "voice-control",
   "supportsImg2Img": false,
-  "supportsImg2Vid": false,
+  "supportsImg2Vid": true,
   "supportsVector": false,
-  "durations": [10, 15],
-  "resolutions": ["1080p"],
-  "aspectRatios": ["16:9", "9:16"],
-  "recommendedAspectsByPlatform": {
-    "instagram_reels": "9:16",
-    "tiktok_feed": "9:16",
-    "youtube_feed": "16:9"
-  },
-  "customParamsAccepted": {
-    "duration": { "type": "enum", "enum": [10, 15], "description": "..." }
-  },
-  "costTier": "premium",
+  "supportsFirstLastFrame": false,
+  "durations": null,
+  "resolutions": ["720p", "1080p"],
+  "aspectRatios": ["16:9", "9:16", "1:1"],
+  "recommendedAspectsByPlatform": {},
+  "customParamsAccepted": { "generateAudio": {}, "voiceControl": {}, "imageUrl": {} },
+  "costTier": "high",
   "popular": false,
   "agenticDefault": false,
   "agenticDefaultFree": false,
-  "bestFor": ["highest cinematic quality", "1080p Pro", "final publication"],
-  "notRecommendedFor": ["high-volume automation"]
+  "bestFor": ["premium cinematic motion", "voice control"],
+  "notRecommendedFor": []
 }
 ```
 
-`costTier` is one of `very-low`, `low`, `mid`, `high`, `premium` — the absolute credit cost is intentionally not exposed; use `POSTZEE_ESTIMATE_GENERATION_COST` instead.
+`costTier` is one of `very-low`, `low`, `mid`, `high` or `premium`. The exact price is not exposed here: use `POSTZEE_ESTIMATE_GENERATION_COST`. The `heygen-avatar-video` entry has `costTier: "external"`, a `billingNote` (billed on your HeyGen account), `configured` (whether HeyGen is connected) and `tool: "POSTZEE_GENERATE_HEYGEN_VIDEO"`.
 
-The synthetic `heygen-avatar-video` entry has `costTier: "external"` and a `billingNote` indicating that HeyGen bills on the user's HeyGen account, not Postzee credits.
-
----
+<Note>
+The model list changes over time. Always read it live instead of hardcoding model ids. See [Image models](/ai-models/image-models) and [Video models](/ai-models/video-models) for what each model is good at.
+</Note>
 
 ### POSTZEE_LIST_PLATFORM_SPECS
 
-Per-platform specs (aspect ratios, max slides for carousels, caption character limits, hashtag recommendations).
+Per-network specs: aspect ratios, video length, carousel size, caption limits and hashtag guidance.
 
 **Parameters:**
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `platforms` | string[] | No | Filter to specific platforms (e.g. `["instagram", "tiktok"]`). Omit for all. |
+| `platforms` | string[] | No | Only these networks, e.g. `["instagram", "tiktok"]`. Omit for all. |
 
-Covered platforms: instagram, facebook, linkedin, x, tiktok, youtube, pinterest, threads, bluesky, reddit (threads is listed with `comingSoon: true`: it cannot be connected or posted to yet).
+Covered networks: `instagram`, `facebook`, `linkedin`, `x`, `tiktok`, `youtube`, `pinterest`, `threads`, `bluesky`, `reddit`. The Instagram entry also describes **Trial Reels** (requirements, settings, 72-hour window). Threads is returned with `comingSoon: true` and a note: it cannot be connected or posted to yet, so agents never offer it.
 
----
+### POSTZEE_LIST_IMAGE_MODELS / POSTZEE_LIST_VIDEO_MODELS
 
-### POSTZEE_GET_BEST_POSTING_TIMES
+Simple model catalogs, kept for compatibility. Prefer `POSTZEE_LIST_MODELS_DETAILED` with `type: "image"` or `type: "video"`.
 
-Curated heuristic best-posting-time windows per channel, returned in the organization's timezone.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `channelIds` | string[] | No | Filter to specific channels. Omit for all active channels. |
-
-**Returns:**
-```json
-[
-  {
-    "channelId": "...",
-    "platform": "instagram",
-    "name": "My Instagram",
-    "timezone": "America/Sao_Paulo",
-    "bestTimes": [
-      { "time": "11:00", "timezone": "America/Sao_Paulo", "nextDateLocal": "2026-05-06", "score": 90, "reason": "Lunchtime peak", "source": "heuristic" },
-      { "time": "19:00", "timezone": "America/Sao_Paulo", "nextDateLocal": "2026-05-06", "score": 95, "reason": "Evening prime", "source": "heuristic" }
-    ]
-  }
-]
-```
-
-Channels with `disabled` or `requiresReauth` status are filtered out — recommendations are only returned for channels that can actually post.
+**Parameters:** none
 
 ---
 
-## Cost & Validation
+## Cost and validation
 
 ### POSTZEE_ESTIMATE_GENERATION_COST
 
-Single source of truth for cost estimates. **Always returns credits, never USD.**
+The single source of truth for prices. **Always answers in credits.**
 
 **Parameters:**
 
@@ -252,47 +234,42 @@ Single source of truth for cost estimates. **Always returns credits, never USD.*
 |-----------|------|:---:|-------------|
 | `type` | string | Yes | `"image"` or `"video"` |
 | `model` | string | Yes | Model id from `POSTZEE_LIST_MODELS_DETAILED` |
-| `duration` | number | No | Seconds (video, for per-second-priced models) |
-| `resolution` | string | No | `"480p"`, `"540p"`, `"720p"`, `"1080p"`, `"4k"` |
-| `quality` | string | No | Sora 2 Pro: `"standard"` (720p) or `"high"` (1080p) |
-| `generateAudio` | boolean | No | Affects cost on Veo, Pixverse, Wan 2.5 |
-| `voiceControl` | boolean | No | Kling 2.6/3.0 Pro |
-| `aspectRatio` | string | No | Informational |
+| `duration` | number | No | Seconds (video) |
+| `resolution` | string | No | `"480p"`, `"540p"`, `"720p"`, `"1080p"` or `"4k"` (video) |
+| `quality` | string | No | `"standard"` or `"high"` on models that offer it |
+| `generateAudio` | boolean | No | Changes the price on models with optional audio |
+| `voiceControl` | boolean | No | Kling 2.6 / 3.0 Pro |
+| `aspectRatio` | string | No | Some image models price by size |
+| `imageUrls` | string[] | No | Reference images you will send (image, max 8). Some models charge per extra reference. |
+| `avatarId` | string | No | Avatar you will use (image). An avatar sends up to 4 reference images. |
 
 **Returns:**
 ```json
 {
-  "modelId": "sora-2-t2v-pro",
-  "displayName": "Sora 2 Pro Text-to-Video",
-  "estimatedCredits": 5000,
+  "modelId": "kling-3.0-pro",
+  "displayName": "Kling 3.0 Pro",
+  "estimatedCredits": 1400,
   "currentBalance": 4500,
-  "willExceedBalance": true,
-  "creditsAfter": 0,
-  "shortfall": 500,
+  "willExceedBalance": false,
+  "creditsAfter": 3100,
+  "shortfall": 0,
   "warnings": []
 }
 ```
 
----
+Errors: `unsupported_model` and `unknown_model` (both with up to 3 `suggestions`), `wrong_type`, `estimation_failed`.
 
 ### POSTZEE_VALIDATE_GENERATION
 
-Pre-flight validation — catches param errors, insufficient credits, storage issues, and plan blocks **before** burning credits.
+Pre-flight check that catches wrong parameters, missing inputs, low credits, full storage and plan limits **before** any credit is spent.
 
-**Parameters:**
+**Parameters:** the same as `POSTZEE_ESTIMATE_GENERATION_COST`, plus:
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `type` | string | Yes | `"image"` or `"video"` |
-| `model` | string | Yes | Model id |
-| `duration` | number | No | Seconds |
-| `aspectRatio` | string | No | e.g. `"4:5"` |
-| `resolution` | string | No | Output resolution |
-| `quality` | string | No | Sora Pro `"standard"` / `"high"` |
-| `generateAudio` | boolean | No | |
-| `voiceControl` | boolean | No | |
 | `imageUrl` | string | No | Required for image-to-video models |
-| `slideCount` | number | No | Batch multiplier (e.g., N variations of the same prompt). **Not for carousels** — those go through `POSTZEE_RENDER_CAROUSEL` with its own cost model. |
+| `endImageUrl` | string | No | End frame, for models with first and last frame |
+| `slideCount` | number | No | How many independent generations this covers (multiplies the cost). Not for carousels: those use `POSTZEE_RENDER_CAROUSEL`. |
 
 **Returns:**
 ```json
@@ -301,89 +278,360 @@ Pre-flight validation — catches param errors, insufficient credits, storage is
   "errors": [],
   "warnings": ["Storage at 85% — approaching limit."],
   "estimatedCreditsPerItem": 160,
-  "totalEstimatedCredits": 1600,
-  "slideCount": 10,
+  "totalEstimatedCredits": 640,
+  "slideCount": 4,
   "currentBalance": 4500,
   "willExceedBalance": false,
   "shortfall": 0
 }
 ```
 
-When `valid: false`, the `errors[]` array contains human-readable problems — e.g. duration not in the model's allowed set, missing `imageUrl` for an i2v model, storage 100%, or a model that's registered but not yet driveable through MCP.
+When `valid` is `false`, `errors` explains each problem (duration not allowed for the model, image missing for an image-to-video model, storage full, model not available through MCP).
 
 ---
 
-## Channels & Credits
+## Prompt
 
-### POSTZEE_LIST_CHANNELS
+### POSTZEE_ENHANCE_PROMPT
 
-List connected social media channels with explicit action flags.
-
-**Parameters:** None
-
-**Returns:**
-```json
-[
-  {
-    "id": "channel-uuid",
-    "name": "My Instagram",
-    "platform": "instagram",
-    "picture": "https://...",
-    "profile": "https://...",
-    "disabled": false,
-    "requiresReauth": false,
-    "canPostNow": true,
-    "actionRequired": "none",
-    "actionUrl": null,
-    "actionMessage": null,
-    "status": "active",
-    "statusMessage": null
-  }
-]
-```
-
-`actionRequired` is one of `"none"` (ready to post), `"reconnect"` (token expired — user reconnects), or `"reenable"` (admin/billing — user re-enables, **not** the same as reconnect).
-
-`statusMessage` is a human-readable explanation when the channel requires action (e.g., `"Channel token expired. Reconnect to keep posting."`). It is `null` when `actionRequired` is `"none"`.
-
----
-
-### POSTZEE_GET_CREDITS
-
-Lightweight credit balance. Subset of `POSTZEE_GET_CONTEXT.credits` — prefer the latter for new code.
-
-**Parameters:** None
-
-**Returns:**
-```json
-{
-  "available": 4500,
-  "monthly": 2000,
-  "used": 0,
-  "purchased": 2500
-}
-```
-
-All values in credits ($1 USD = 1,000 credits).
-
----
-
-## Media Memory
-
-The two tools below let an agent recall and reuse media assets — both AI-generated and user-uploaded — across turns and across sessions, instead of asking the user to paste URLs again.
-
-### POSTZEE_LIST_MEDIA
-
-Recent media list, scoped to the organization. Returns the newest items first.
+Rewrites a prompt for better results. **Free.**
 
 **Parameters:**
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `type` | string | No | `"image"`, `"video"`, or `"all"` (default) |
-| `source` | string | No | `"generated"` (AI-created), `"uploaded"` (imported via `POSTZEE_UPLOAD_MEDIA`), or `"all"` (default) |
-| `search` | string | No | Case-insensitive search over the original prompt (AI media) and file name |
-| `since` | string | No | ISO date — only return media created after this instant |
+| `prompt` | string | Yes | The idea to improve |
+| `mediaType` | string | Yes | `"image"` or `"video"` |
+| `model` | string | No | Target model id, for model-specific tuning |
+| `language` | string | No | Output language, e.g. `"pt"`, `"es"`, `"fr"`, `"de"`. Defaults to the account owner's language, then English. |
+
+**Returns:**
+```json
+{ "success": true, "enhancedPrompt": "A young woman in a tailored trench coat walks through..." }
+```
+
+---
+
+## Generation
+
+Generation is **asynchronous**: the tool returns a `jobId` and you poll `POSTZEE_CHECK_JOB` until the job ends.
+
+### POSTZEE_GENERATE_IMAGE
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `prompt` | string | Yes | Image description (up to 20,000 characters) |
+| `model` | string | Yes | Model id from `POSTZEE_LIST_MODELS_DETAILED` (type `image`). Ignored when `loraId` is set. |
+| `aspectRatio` | string | No | e.g. `"1:1"`, `"4:5"`, `"9:16"`, `"16:9"`, `"4:3"`. Default `"1:1"` |
+| `imageUrls` | string[] | No | Up to 8 reference images (`https` URLs or `data:` URIs) for image-to-image |
+| `quality` | string | No | GPT Image 2: `"low"`, `"medium"` or `"high"` (default) |
+| `style` | string | No | Recraft V3/V4: `"realistic_image"`, `"digital_illustration"`, `"vector_illustration"` |
+| `renderingSpeed` | string | No | Ideogram V3: `"turbo"`, `"balanced"` or `"quality"` |
+| `negativePrompt` | string | No | What to leave out |
+| `seed` | number | No | Seed for reproducible results |
+| `avatarId` | string | No | Avatar from `POSTZEE_LIST_AVATARS`, to keep the same character |
+| `avatarReferenceKinds` | string[] | No | Which avatar angles to use, e.g. `["front", "profile-left", "body-full"]`. Omit to pick automatically. |
+| `loraId` | string | No | Influencer from `POSTZEE_LIST_LORAS`. Generates with that identity. |
+| `loraScale` | number | No | Influencer identity strength, 0 to 2 (default 0.9) |
+
+**Returns (success):**
+```json
+{ "success": true, "jobId": "job-uuid", "status": "processing", "message": "Image generation started. Use POSTZEE_CHECK_JOB to poll for completion." }
+```
+
+**Returns (failure):**
+```json
+{ "success": false, "error": "unknown_model", "message": "...", "suggestions": [{ "modelId": "...", "reason": "..." }] }
+```
+
+Error codes: `unsupported_model`, `unknown_model`, `wrong_type`, `blocked_url` (a reference URL points to a private or local address), `organization_not_found`, `generation_failed`.
+
+### POSTZEE_GENERATE_VIDEO
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `prompt` | string | Yes | Video description |
+| `model` | string | Yes | Model id from `POSTZEE_LIST_MODELS_DETAILED` (type `video`), e.g. `"kling-2.6-pro"`, `"veo3.1"`, `"seedance-2.0"` |
+| `duration` | number | No | Seconds. Allowed values depend on the model (see `durations`). |
+| `aspectRatio` | string | No | e.g. `"16:9"` (default) or `"9:16"` |
+| `imageUrl` | string | No | Start image for image-to-video models (animate a photo) |
+| `endImageUrl` | string | No | End frame, only for models with first and last frame support |
+| `resolution` | string | No | `"480p"`, `"540p"`, `"720p"`, `"1080p"` or `"4k"`, depending on the model |
+| `quality` | string | No | `"standard"` or `"high"` on models that offer it |
+| `generateAudio` | boolean | No | Generate audio (Veo 3.1, Pixverse, Wan 2.5). Changes the price. |
+| `voiceControl` | boolean | No | Voice control (Kling 2.6 / 3.0 Pro). Changes the price. |
+| `negativePrompt` | string | No | What to avoid |
+| `seed` | number | No | Seed for reproducible results |
+
+**Returns:** the same shape as `POSTZEE_GENERATE_IMAGE`.
+
+<Warning>
+A few catalog models cannot be driven through MCP yet (for example Veo 3.1 reference-to-video and first-last-frame variants, Sora 2 storyboard). They are rejected before anything is charged, with up to 3 `suggestions` to use instead.
+</Warning>
+
+### POSTZEE_CHECK_JOB
+
+Polls an asynchronous job.
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `jobId` | string | Yes | A `jobId` from `POSTZEE_GENERATE_IMAGE`, `POSTZEE_GENERATE_VIDEO` or `POSTZEE_GENERATE_HEYGEN_VIDEO`, or an `mcpjob_…` id returned by a render, slide or upload tool that answered `status: "processing"` |
+
+**Generation jobs return:**
+```json
+{ "jobId": "...", "status": "processing", "progress": 45 }
+{ "jobId": "...", "status": "success", "progress": 100, "mediaUrl": "https://cdn.postzee.app/...", "mediaId": "media-uuid" }
+{ "jobId": "...", "status": "failed", "progress": 0, "error": "..." }
+{ "jobId": "...", "status": "not_found" }
+```
+
+**Render and upload jobs (`mcpjob_…`)** return the tool's own result with `status: "success"` when done, `"processing"` while running, `"partial"` when only part of a carousel rendered, or `"failed"` with an `error` code.
+
+Typical times: 10 to 60 seconds for images, 30 seconds to a few minutes for videos, up to about 5 minutes for HeyGen.
+
+---
+
+## Avatars and influencers
+
+Avatars are consistent AI characters: Postzee generates a set of reference angles once, then any image generated with `avatarId` keeps the same person. See [Digital avatars](/zee-studio/avatars).
+
+### POSTZEE_LIST_AVATARS
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `scope` | string | No | `"mine"` (default, your Team) or `"public"` (community catalog) |
+| `cursor` | string | No | Pagination cursor from a previous call |
+| `gender` | string | No | `"male"`, `"female"` or `"non-binary"` |
+| `ethnicity`, `hairColor`, `hairLength`, `ageRange` | string | No | Filters |
+| `renderStyle` | string | No | `"realistic"` or `"illustration"` |
+| `q` | string | No | Search by avatar name |
+
+### POSTZEE_GET_AVATAR
+
+Details and creation progress of one avatar (yours or a public one).
+
+**Parameters:** `avatarId` (string, required)
+
+### POSTZEE_ESTIMATE_AVATAR_COST
+
+Credits needed to create an avatar. Free to call.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `renderStyle` | string | Yes | `"realistic"` or `"illustration"` |
+| `illustrationDimension` | string | No | `"d2"` or `"d3"` (illustration only) |
+| `aspectRatio` | string | No | `"1:1"`, `"4:5"` (default), `"3:4"` or `"9:16"` |
+| `model` | string | No | Picked automatically when omitted |
+| `tattooStyle` | string | No | A tattooed avatar generates one extra image |
+| `tattooPlacement` | string[] | No | e.g. `["forearm", "arm-sleeve"]` |
+
+### POSTZEE_CREATE_AVATAR
+
+Starts creating an avatar (6 angles, 7 with a tattoo). **Spends credits.** Poll `POSTZEE_GET_AVATAR` for progress.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `name` | string | Yes | Avatar name |
+| `renderStyle` | string | Yes | `"realistic"` (photo) or `"illustration"` |
+| `illustrationDimension` | string | No | `"d2"` or `"d3"` |
+| `gender`, `ageRange`, `ethnicity`, `skinTone`, `bodyType`, `hairColor`, `hairStyle`, `hairLength`, `eyeColor`, `facialHair`, `outfitStyle`, `defaultExpression` | string | No | Appearance |
+| `accessories` | string[] | No | Accessories |
+| `tattooStyle` / `tattooPlacement` | string / string[] | No | Tattoo (adds a close-up angle) |
+| `model` | string | No | Picked by style when omitted |
+| `userPrompt` | string | No | Extra free-text description |
+| `referenceUrls` | string[] | No | Up to 4 reference images |
+| `referenceMediaIds` | string[] | No | Media already in your library to use as reference |
+| `referenceMode` | string | No | `"person"` or `"style"` |
+| `usePhotosAsIs` | boolean | No | With `referenceMode: "person"`: use your photos as they are, without AI and at no cost |
+| `aspectRatio` | string | No | Output aspect ratio |
+
+**Returns:** `{ "success": true, "avatarId": "...", "status": "...", "message": "..." }`
+
+### POSTZEE_RENAME_AVATAR
+
+**Parameters:** `avatarId` (string, required), `name` (string, required, up to 80 characters)
+
+### POSTZEE_DELETE_AVATAR
+
+Deletes one of your Team's avatars. **Parameters:** `avatarId` (string, required)
+
+### POSTZEE_LIST_LORAS
+
+Lists the AI influencers (LoRA identities) you can generate with. Pass an item's `id` as `loraId` in `POSTZEE_GENERATE_IMAGE`.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `cursor` | string | No | Pagination cursor |
+| `category` | string | No | `"realistic"`, `"illustration"`, `"style"` or `"other"` |
+| `q` | string | No | Search by name |
+
+---
+
+## HeyGen
+
+<Note>
+HeyGen tools need your HeyGen API key connected in Postzee: [Settings → Connections & API → Integrations](https://postzee.app/settings/account/integrations). HeyGen videos are billed on **your HeyGen account**, not in Postzee credits.
+</Note>
+
+### POSTZEE_LIST_HEYGEN_AVATARS
+
+Avatars of your HeyGen account (video and photo avatars). **Parameters:** none
+
+### POSTZEE_LIST_HEYGEN_VOICES
+
+Voices of your HeyGen account, with language and gender. **Parameters:** none
+
+### POSTZEE_GENERATE_HEYGEN_VIDEO
+
+Creates a talking avatar video. **Asynchronous:** poll `POSTZEE_CHECK_JOB`.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `script` | string | Yes | What the avatar says (20 to 1,500 characters) |
+| `avatarId` | string | Yes | From `POSTZEE_LIST_HEYGEN_AVATARS` (video or photo avatar) |
+| `voiceId` | string | Yes | From `POSTZEE_LIST_HEYGEN_VOICES` |
+| `aspectRatio` | string | No | `"16:9"` (default) or `"9:16"` |
+
+**Returns:** `{ "jobId": "...", "status": "processing", "message": "..." }`. Videos are rendered at 720p.
+
+---
+
+## Images and carousels
+
+These tools turn finished HTML designs into images, so text comes out exactly as written with your fonts and layout. The skill teaches the agent how to compose them.
+
+<Note>
+**Long renders answer in time.** Render, slide and upload tools answer within about 25 seconds. If the work takes longer, they return `status: "processing"` with a `jobId` starting with `mcpjob_`: poll `POSTZEE_CHECK_JOB` every 5 seconds. Do not call the tool again with the same payload: identical calls within 1 hour return the same job instead of creating duplicates.
+</Note>
+
+### POSTZEE_RENDER_IMAGE
+
+Renders one HTML document to one PNG image, for standalone editorial posts (quote cards, covers, announcements).
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `html` | string | Yes | Complete `<!doctype html>` document. Scripts are disabled: use CSS only. Embed images as `data:` URIs. |
+| `width` | number | No | 256 to 2160 px. Default `1080` |
+| `height` | number | No | 256 to 2160 px. Default `1350` (4:5) |
+| `name` | string | No | Title shown in the gallery |
+
+**Returns:**
+```json
+{
+  "success": true,
+  "status": "success",
+  "jobId": "mcpjob_...",
+  "mediaId": "media-uuid",
+  "mediaUrl": "https://cdn.postzee.app/...",
+  "width": 1080,
+  "height": 1350,
+  "mediaGroupId": "group-uuid",
+  "message": "Image rendered successfully (1080×1350). Use 'mediaUrl' when calling POSTZEE_CREATE_POST."
+}
+```
+
+### POSTZEE_RENDER_CAROUSEL
+
+Renders 1 to 15 HTML slides and groups them, in order, as one carousel.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `slides` | array | Yes | 1 to 15 objects `{ html, width?, height? }` in display order. The array index is the slide position. |
+| `aspectRatio` | string | No | Default size when a slide has no width/height: `"1:1"` (1080×1080, default), `"4:5"` (1080×1350) or `"9:16"` (1080×1920) |
+| `name` | string | No | Title shown in the gallery |
+
+Limits: 15 slides per call, 256 to 2160 px per side, about 7 MB of HTML per slide, 50 MB per call.
+
+**Returns:**
+```json
+{
+  "success": true,
+  "status": "success",
+  "jobId": "mcpjob_...",
+  "mediaGroupId": "uuid",
+  "totalSlides": 10,
+  "aspectRatio": "4:5",
+  "slides": [
+    { "mediaId": "...", "url": "https://cdn.postzee.app/.../slide-0.png", "orderInGroup": 0 }
+  ],
+  "mediaUrls": ["https://cdn.postzee.app/.../slide-0.png"]
+}
+```
+
+`mediaUrls` is already in display order: pass it straight to `POSTZEE_CREATE_POST`. If only part of the slides render, the answer has `status: "partial"` and `error: "partial_render"`; the carousel is kept, so retry the missing slides with `POSTZEE_REPLACE_CAROUSEL_SLIDE`. Other errors: `invalid_aspect_ratio`, `missing_html`, `invalid_slide_json`, `render_failed`.
+
+**Publishing limits.** Rendering accepts up to 15 slides, but each network has its own maximum per post. Postzee checks it before publishing and answers with a clear message in the user's language. See [carousel limits per network](#carousel-limits-per-network).
+
+### POSTZEE_REPLACE_CAROUSEL_SLIDE
+
+Replaces one slide of an existing carousel. The other slides keep their URLs.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `mediaGroupId` | string | Yes | Carousel id from `POSTZEE_RENDER_CAROUSEL` |
+| `orderInGroup` | number | Yes | Zero-based position: slide 1 is `0`, slide 4 is `3` |
+| `slide` | object | Yes | `{ html, width?, height? }` |
+
+Returns the new slide (`newMediaId`, `newMediaUrl`) and the full ordered `slides` and `mediaUrls`. If you already attached the carousel to a draft, attach the new `mediaUrls`: the old slide URL is removed.
+
+### POSTZEE_APPEND_CAROUSEL_SLIDE
+
+Adds one slide to the **end** of an existing carousel, for building a carousel slide by slide.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `mediaGroupId` | string | Yes | Carousel id from `POSTZEE_RENDER_CAROUSEL` or a previous append |
+| `slide` | object | Yes | `{ html, width?, height? }` |
+
+Create the carousel with `POSTZEE_RENDER_CAROUSEL` (first slide), then append. There is no insert, reorder or delete: to change the order, render the carousel again.
+
+### POSTZEE_UPLOAD_RENDERED_IMAGE
+
+Uploads an image the agent already rendered on its side (for example with a local browser), as one image in the gallery.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `imageBase64` | string | Yes | Base64 PNG, JPEG or WebP bytes (up to 10 MB). The `data:` prefix is optional. |
+| `mimeType` | string | Yes | `"image/png"`, `"image/jpeg"` or `"image/webp"`. Must match the bytes. |
+| `width` / `height` | number | Yes | 256 to 2160 px |
+| `name` | string | No | Title shown in the gallery |
+
+**Returns:** `{ "success": true, "mediaId": "...", "mediaUrl": "...", "width": 1080, "height": 1350 }`
+
+### POSTZEE_UPLOAD_RENDERED_CAROUSEL
+
+Uploads slides the agent rendered on its side as one ordered carousel.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `slides` | array | Yes | 1 to 15 objects `{ imageBase64, mimeType, width, height }` in display order (up to 10 MB each, 70 MB in total) |
+| `aspectRatio` | string | No | Label for the carousel: `"1:1"` (default), `"4:5"` or `"9:16"`. Images are not resized. |
+| `name` | string | No | Title shown in the gallery |
+
+**Returns:** `{ "success": true, "mediaGroupId": "...", "totalSlides": 7, "aspectRatio": "4:5", "mediaUrls": [...] }`
+
+---
+
+## Media library
+
+### POSTZEE_LIST_MEDIA
+
+Recent media of the Team, newest first, so the agent can reuse earlier images and videos without asking for the URL again.
+
+| Parameter | Type | Required | Description |
+|-----------|------|:---:|-------------|
+| `type` | string | No | `"image"`, `"video"` or `"all"` (default) |
+| `source` | string | No | `"generated"` (made with AI in Postzee), `"uploaded"` or `"all"` (default) |
+| `search` | string | No | Search in the original prompt and the file name |
+| `since` | string | No | ISO date: only media created after it |
 | `limit` | number | No | Default 20, max 100 |
 
 **Returns (per item):**
@@ -396,544 +644,247 @@ Recent media list, scoped to the organization. Returns the newest items first.
   "source": "generated",
   "prompt": "dog on the beach at sunset",
   "modelUsed": "ideogram-v3-turbo",
-  "createdAt": "2026-05-07T14:23:00Z",
+  "createdAt": "2026-11-07T14:23:00Z",
   "sizeBytes": 245678,
   "dimensions": { "width": 1024, "height": 1280 }
 }
 ```
 
-**Returns (failure):**
-```json
-{ "error": "list_media_failed", "message": "..." }
-```
-
-<Note>
-Soft-deleted media is automatically excluded. Media used as a user profile picture is also excluded.
-</Note>
-
----
-
 ### POSTZEE_UPLOAD_MEDIA
 
-Import a public URL into Postzee's storage. Returns a stable `mediaId` and CDN URL for reuse across `GENERATE_*`, `CREATE_POST`, and `LIST_MEDIA` calls.
-
-**Parameters:**
+Imports a public image or video URL into Postzee and returns a stable Postzee URL to use in generation and posts.
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `url` | string | Yes | Public `http://` or `https://` URL. Must be reachable without authentication. |
-| `description` | string | No | Short label stored alongside the media (helps the agent track its manifest) |
+| `url` | string | Yes | Public `http(s)` URL, reachable without login |
+| `description` | string | No | Short label stored with the media |
+
+- **Accepted formats** (checked on the file itself, not the URL): JPG, PNG, WebP, GIF, MP4, MOV, WebM. HTML pages, SVG, AVIF, HEIC, PDF and text files are rejected.
+- **Default size limits:** 25 MB for images, 500 MB for videos.
+- Private, local and internal addresses are blocked. Links that need a login or a bot token (for example Telegram file links) must be re-hosted publicly first.
+- Large files may answer with `status: "processing"` and an `mcpjob_…` id to poll with `POSTZEE_CHECK_JOB`.
 
 **Returns (success):**
 ```json
-{
-  "success": true,
-  "mediaId": "uuid",
-  "url": "https://cdn.postzee.app/uploads/xyz.jpg",
-  "type": "image",
-  "sizeBytes": 524288,
-  "dimensions": { "width": 1080, "height": 1920 }
-}
+{ "success": true, "mediaId": "uuid", "url": "https://cdn.postzee.app/uploads/xyz.jpg", "type": "image", "sizeBytes": 524288, "dimensions": { "width": 1080, "height": 1920 } }
 ```
 
-**Returns (failure):**
-```json
-{
-  "success": false,
-  "error": "blocked_url | unsupported_type | size_limit_exceeded | fetch_failed | storage_full | upload_failed | save_failed",
-  "message": "..."
-}
-```
-
-**Validation order (each step rejects before the next):**
-
-1. URL is parseable and uses `http`/`https`
-2. Hostname is **not** localhost / private IP / cloud-metadata endpoint (SSRF defense)
-3. HEAD probe succeeds (or ranged GET fallback)
-4. Content-Type matches the configured allowlist (default: `image/jpeg`, `image/png`, `image/webp`, `image/gif` / `video/mp4`, `video/quicktime`, `video/webm`)
-5. Size within the per-kind cap (default: 25 MB image, 500 MB video)
-6. Organization storage quota has room
-
-**Default upload limits (configurable via SystemConfig):**
-
-| Kind | Max size | Accepted formats |
-|------|----------|------------------|
-| Image | 25 MB | JPG, PNG, WebP, GIF |
-| Video | 500 MB | MP4, MOV, WebM |
-
-Limits and accepted formats can be tuned at runtime by updating the corresponding `UPLOAD_*` keys in `SystemConfig`. Both this MCP tool and the REST upload endpoints share the same source of truth — change once, applies everywhere within ~5 minutes (cache TTL).
-
-<Warning>
-For privacy and security, the tool never accepts authentication headers or auth tokens. URLs that require a Bot Token (e.g. Telegram `getFile` URLs) must be re-hosted by the chat client to a public URL first. For base64 / direct file uploads, use the existing REST `/media/upload-server` endpoint instead — the MCP tool handles URL imports only.
-</Warning>
-
-<Note>
-After a successful import, the media appears in `POSTZEE_LIST_MEDIA` with `source: "uploaded"`.
-</Note>
+Error codes: `blocked_url`, `unsupported_type`, `size_limit_exceeded`, `fetch_failed`, `storage_full`, `upload_failed`, `save_failed`.
 
 ---
 
-## Prompt Enhancement
+## Channels and posts
 
-### POSTZEE_ENHANCE_PROMPT
+These tools need the `publish` scope (a plan with the social suite) when Claude is connected with OAuth.
 
-Optimize a user prompt for better AI generation results. **Free** — no credit cost.
+### POSTZEE_LIST_CHANNELS
 
-**Parameters:**
+Connected channels with clear action flags.
+
+**Parameters:** none
+
+**Returns (per channel):**
+```json
+{
+  "id": "channel-uuid",
+  "name": "My Instagram",
+  "platform": "instagram",
+  "picture": "https://...",
+  "profile": "myinstagram",
+  "disabled": false,
+  "requiresReauth": false,
+  "canPostNow": true,
+  "actionRequired": "none",
+  "actionUrl": null,
+  "actionMessage": null,
+  "status": "active"
+}
+```
+
+`actionRequired` is `"none"` (ready), `"reconnect"` (access expired: reconnect the channel) or `"reenable"` (the channel is disabled: re-enable it or check the plan's channel limit). When action is needed, `actionUrl` points to `https://postzee.app/channels` and `statusMessage` repeats the explanation.
+
+### POSTZEE_GET_BEST_POSTING_TIMES
+
+Recommended posting windows per channel, in the Team's time zone. Only channels that can post are returned.
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `prompt` | string | Yes | The user's prompt to optimize |
-| `mediaType` | string | Yes | `"image"` or `"video"` |
-| `model` | string | No | Target AI model id (for model-specific optimization) |
-| `language` | string | No | Output language code (e.g., `"pt"`, `"es"`, `"fr"`, `"de"`). If omitted, uses the account owner's language or defaults to English. |
+| `channelIds` | string[] | No | Only these channels. Omit for all. |
 
 **Returns:**
 ```json
-{ "success": true, "enhancedPrompt": "A young woman in a tailored trench coat walks through..." }
+[
+  {
+    "channelId": "...",
+    "platform": "instagram",
+    "name": "My Instagram",
+    "timezone": "America/Sao_Paulo",
+    "bestTimes": [
+      { "time": "11:00", "timezone": "America/Sao_Paulo", "nextDateLocal": "2026-12-02", "score": 90, "reason": "Lunchtime peak", "source": "heuristic" }
+    ]
+  }
+]
 ```
-
----
-
-## Generation
-
-### POSTZEE_GENERATE_IMAGE
-
-Generate an AI image from a text prompt. **Async operation** — returns a job id to poll with `POSTZEE_CHECK_JOB`.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `prompt` | string | Yes | Detailed image description |
-| `model` | string | Yes | Model id from `POSTZEE_LIST_MODELS_DETAILED` (type `"image"`) |
-| `aspectRatio` | string | No | e.g. `"1:1"`, `"4:5"`, `"9:16"`, `"16:9"`. Default: `"1:1"` |
-| `imageUrls` | string[] | No | Reference image URLs for image-to-image |
-| `quality` | string | No | GPT Image 2: `"low"`, `"medium"`, or `"high"`. Default: `"high"` |
-| `style` | string | No | Recraft V3/V4: `"realistic_image"`, `"digital_illustration"`, `"vector_illustration"` |
-| `renderingSpeed` | string | No | Ideogram V3 tier: `"turbo"`, `"balanced"`, or `"quality"` |
-| `negativePrompt` | string | No | Things to exclude from the image |
-| `seed` | number | No | Optional deterministic seed |
-
-**Returns (success):**
-```json
-{ "success": true, "jobId": "job-uuid", "status": "processing", "message": "Image generation started..." }
-```
-
-**Returns (failure):**
-```json
-{ "success": false, "error": "unsupported_model | unknown_model | wrong_type | organization_not_found | generation_failed", "message": "...", "suggestions": [{ "modelId": "...", "reason": "..." }] }
-```
-
----
-
-### POSTZEE_GENERATE_VIDEO
-
-Generate an AI video from a text prompt or reference image. **Async operation.**
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `prompt` | string | Yes | Detailed video description |
-| `model` | string | Yes | Model id from `POSTZEE_LIST_MODELS_DETAILED` (type `"video"`) |
-| `duration` | number | No | Seconds. Allowed values vary per model — check `model.durations` |
-| `aspectRatio` | string | No | `"16:9"` or `"9:16"`. Default: `"16:9"` |
-| `imageUrl` | string | No | Reference image URL for image-to-video models |
-| `endImageUrl` | string | No | End frame URL for first-last-frame interpolation (e.g. `wan-flf2v`) |
-| `resolution` | string | No | `"480p"`, `"540p"`, `"720p"`, `"1080p"`, `"4k"` (model-dependent) |
-| `quality` | string | No | Sora 2 Pro only: `"standard"` (720p) or `"high"` (1080p) |
-| `generateAudio` | boolean | No | Generate ambient audio (Veo 3.1, Pixverse, Wan 2.5). Affects credits. |
-| `voiceControl` | boolean | No | Voice control (Kling 2.6/3.0 Pro). Affects credits. |
-| `negativePrompt` | string | No | Things to avoid in the video |
-| `seed` | number | No | Optional deterministic seed |
-
-**Returns:** same shape as `POSTZEE_GENERATE_IMAGE`.
-
-<Note>
-Tier-specific model ids returned by `POSTZEE_LIST_MODELS_DETAILED` (e.g. `ideogram-v3-turbo`, `gpt-image-2-high`, `sora-2-t2v-pro-1080p`, `recraft-v4-vector`) can be passed directly to `model`. The MCP translates them to the right backend payload automatically — no separate `tier` or `quality` param required for tier selection.
-</Note>
-
-<Warning>
-A few model ids in the catalog are not yet driveable through MCP and will be rejected upfront (Sora 2 storyboard variants, some Veo 3.1 paths). The error response includes a `suggestions[]` array with up to three close alternatives — pick one of those.
-</Warning>
-
----
-
-### POSTZEE_CHECK_JOB
-
-Poll the status of an async image or video generation job.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `jobId` | string | Yes | Job id from `POSTZEE_GENERATE_*` |
-
-**Returns (processing):**
-```json
-{ "jobId": "...", "status": "processing", "progress": 45 }
-```
-
-**Returns (success):**
-```json
-{ "jobId": "...", "status": "success", "progress": 100, "mediaUrl": "https://cdn.postzee.app/...", "mediaId": "media-uuid" }
-```
-
-**Returns (failed):**
-```json
-{ "jobId": "...", "status": "failed", "error": "Generation failed: ..." }
-```
-
-**Returns (not found):**
-```json
-{ "jobId": "...", "status": "not_found" }
-```
-
----
-
-## Images & Carousels
-
-The image and carousel pipeline lets the agent compose editorial slides with pixel-perfect typography, consistent fonts, and no hallucinated words. The agent submits the composed slide(s); Postzee renders and returns the final media ready to publish.
-
-Four tools cover the lifecycle: a single-image render for standalone posts with editorial typography, a full carousel render for the initial batch, surgical replacement for fixes, and incremental append for iterative authoring.
-
-### POSTZEE_RENDER_IMAGE
-
-Render ONE HTML document to a single PNG `Media`. The single-image counterpart to `POSTZEE_RENDER_CAROUSEL`, for standalone editorial posts (text-heavy single images, magazine-style covers, hero quote cards) where the value is in the layout + typography rather than in a swipeable sequence.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `html` | string | Yes | Complete `<!doctype html>` document for the slide. Reference images by their Postzee CDN URL (returned by `POSTZEE_GENERATE_IMAGE` or `POSTZEE_UPLOAD_MEDIA`). Static composition only — no interactive scripts. |
-| `width` | number | No | Output width in px (256-2160). Default `1080`. |
-| `height` | number | No | Output height in px (256-2160). Default `1350` (4:5 — optimized for Instagram feed). |
-| `name` | string | No | Optional title shown in the gallery. |
-
-**Same hard limits as `POSTZEE_RENDER_CAROUSEL`:** 7 MB max payload, 256-2160 px per dimension, 45 s render timeout.
-
-**Returns (success):**
-```json
-{
-  "success": true,
-  "mediaId": "media-uuid",
-  "mediaUrl": "https://cdn.postzee.app/...",
-  "width": 1080,
-  "height": 1350,
-  "mediaGroupId": "group-uuid",
-  "message": "Image rendered successfully (1080×1350). Use 'mediaUrl' when calling POSTZEE_CREATE_POST."
-}
-```
-
-`mediaGroupId` is exposed for advanced callers but typical use is to pass `mediaUrl` directly to `POSTZEE_CREATE_POST` as a single-element `mediaUrls` array.
-
-**Returns (failure):**
-```json
-{ "success": false, "error": "render_failed", "message": "..." }
-```
-
-Same idempotency cache as the carousel render: identical payloads inside a 1-hour window return the cached `mediaId` instead of re-rendering.
-
----
-
-### POSTZEE_RENDER_CAROUSEL
-
-Render N HTML slides to PNG and atomically group them as one carousel `MediaGroup`. **Synchronous** — blocks until all slides finish.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `slides` | array | Yes | 1-15 slide objects in display order. Each: `{ html: string, width?: number, height?: number }`. The array index becomes the slide order. |
-| `aspectRatio` | string | No | Default canvas size when slide width/height are omitted: `"1:1"` (1080×1080), `"4:5"` (1080×1350), `"9:16"` (1080×1920). Default `"1:1"`. |
-| `name` | string | No | Optional title shown in the gallery. |
-
-**Hard limits enforced server-side:**
-- Max **15 slides** per call
-- Min 256 / max **2160** px per dimension
-- **7 MB** max HTML per slide
-- **50 MB** max total payload per call (sum of all slides)
-- **45 s** timeout per slide
-
-**Platform-aware publish guards.** Rendering accepts up to 15 slides, but **publishing** is bound by each social network's native limit (Instagram/Facebook ≤ 10, LinkedIn ≤ 20, TikTok ≤ 35, Reddit ≤ 20, Threads (coming soon) ≤ 20, Pinterest ≤ 5, X ≤ 4, Bluesky/Mastodon ≤ 4, Telegram/VK ≤ 10). When `POSTZEE_CREATE_POST` is called with `mediaUrls` exceeding the destination limit, Postzee rejects the post before calling the platform API, with an error message translated to the user's language. Call `POSTZEE_LIST_PLATFORM_SPECS` for the live table.
-
-**Partial-tolerant failure model.** If a slide errors out or the dispatcher times out before all slides settle, the group is preserved with `renderStatus: "partial"` in `aiMetadata` (instead of being rolled back). Retry missing slides via `POSTZEE_REPLACE_CAROUSEL_SLIDE` or `POSTZEE_APPEND_CAROUSEL_SLIDE`. Slides that DID render are never destroyed — the user keeps their work even on partial failure.
-
-**Order is structural, not temporal.** The array index = `orderInGroup`, assigned BEFORE any worker runs. Slides may render in parallel but order is preserved deterministically.
-
-**Security model.** Slide compositions are rendered as static content — interactive scripts are inert. Network requests for referenced assets are restricted to public hosts (private/internal addresses are blocked).
-
-**Returns:**
-```json
-{
-  "success": true,
-  "mediaGroupId": "uuid",
-  "totalSlides": 10,
-  "aspectRatio": "4:5",
-  "slides": [
-    { "mediaId": "...", "url": "https://cdn.postzee.app/.../slide-0.png", "orderInGroup": 0 },
-    { "mediaId": "...", "url": "https://cdn.postzee.app/.../slide-1.png", "orderInGroup": 1 }
-  ],
-  "mediaUrls": [
-    "https://cdn.postzee.app/.../slide-0.png",
-    "https://cdn.postzee.app/.../slide-1.png"
-  ]
-}
-```
-
-`mediaUrls` is already in display order — pass it straight to `POSTZEE_CREATE_POST`.
-
-**Failure response:**
-```json
-{ "success": false, "error": "render_failed", "message": "Carousel rendering failed: ..." }
-```
-
-### POSTZEE_REPLACE_CAROUSEL_SLIDE
-
-Surgically replace ONE slide in an existing carousel without touching the others. Use when the user says "change slide N" — saves time and credits, and preserves slide identity (other slides keep their URLs and IDs).
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `mediaGroupId` | string | Yes | The id returned by `POSTZEE_RENDER_CAROUSEL`. |
-| `orderInGroup` | number | Yes | Zero-based index of the slide to replace. Slide 4 → `3`. Must point at a non-deleted slide. |
-| `slide` | object | Yes | `{ html, width?, height? }` — same shape as one entry of `RENDER_CAROUSEL.slides`. |
-
-The replaced slide is soft-deleted **after** the new render uploads successfully; the new slide takes the same `orderInGroup`. If `orderInGroup === 0`, the carousel's cover thumbnail is updated automatically.
-
-**Returns:**
-```json
-{
-  "success": true,
-  "mediaGroupId": "uuid",
-  "replacedOrderInGroup": 3,
-  "newMediaId": "...",
-  "newMediaUrl": "https://cdn.postzee.app/.../slide-3-{ts}.png",
-  "totalSlides": 10,
-  "slides": [ /* ... full ordered list ... */ ],
-  "mediaUrls": [ /* ... full ordered list ... */ ],
-  "message": "Slide 4 replaced. The other slides are unchanged. If you already attached the carousel to a draft post, refresh the attachments — the old slide URL is now soft-deleted."
-}
-```
-
-### POSTZEE_APPEND_CAROUSEL_SLIDE
-
-Append ONE new slide to the **end** of an existing carousel. Use for **iterative authoring** — when the user wants to build the carousel slide-by-slide ("show me slide 1… ok now slide 2…"), this keeps every new slide landing in the SAME `MediaGroup` instead of producing N orphan single-slide groups in the gallery.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `mediaGroupId` | string | Yes | The id of the carousel you're growing. Returned by `POSTZEE_RENDER_CAROUSEL` (first slide) or a previous `APPEND_CAROUSEL_SLIDE` call. |
-| `slide` | object | Yes | `{ html, width?, height? }` — same shape as one entry of `RENDER_CAROUSEL.slides`. |
-
-The new slide is appended at the **next available `orderInGroup`** (gap-safe — if intermediate slides were deleted, this picks `max(orderInGroup) + 1`, never reuses a free slot). Cover thumbnail is unchanged.
-
-**Iterative authoring pattern.** First slide should still go through `POSTZEE_RENDER_CAROUSEL` (it's what creates the `MediaGroup`). Every subsequent slide goes through `APPEND_CAROUSEL_SLIDE` with the same `mediaGroupId`. Calling `RENDER_CAROUSEL` a second time for the same logical carousel produces a new group and breaks the iterative flow — don't.
-
-**Returns:**
-```json
-{
-  "success": true,
-  "mediaGroupId": "uuid",
-  "appendedOrderInGroup": 7,
-  "newMediaId": "...",
-  "newMediaUrl": "https://cdn.postzee.app/.../slide-7-{ts}.png",
-  "totalSlides": 8,
-  "slides": [ /* ... full ordered list including the new one ... */ ],
-  "mediaUrls": [ /* ... full ordered list ... */ ]
-}
-```
-
-<Warning>
-There is no insert-in-the-middle, reorder, or delete primitive in v1. `APPEND_CAROUSEL_SLIDE` only adds to the END. If the user asks to insert at a specific position, swap two slides, or remove one, fall back to `POSTZEE_RENDER_CAROUSEL` with a fresh script.
-</Warning>
-
----
-
-## HeyGen
-
-<Note>
-HeyGen tools require a HeyGen API key configured in your Postzee account. Connect at [Settings → HeyGen integration](https://dashboard.postzee.app/settings). HeyGen video generation **bills on your HeyGen account, not Postzee credits.**
-</Note>
-
-### POSTZEE_LIST_HEYGEN_AVATARS
-
-List available HeyGen avatars (filter by gender, age, style, etc. on the client side).
-
-**Parameters:** None
-**Returns:** Array of avatars from your HeyGen account.
-
----
-
-### POSTZEE_LIST_HEYGEN_VOICES
-
-List available HeyGen voices.
-
-**Parameters:** None
-**Returns:** Array of voices from your HeyGen account, with language and gender info.
-
----
-
-### POSTZEE_GENERATE_HEYGEN_VIDEO
-
-Create an avatar video with HeyGen. **Async operation** — poll with `POSTZEE_CHECK_JOB`.
-
-**Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `script` | string | Yes | Text for the avatar to speak (20-1500 chars) |
-| `avatarId` | string | Yes | From `POSTZEE_LIST_HEYGEN_AVATARS` |
-| `voiceId` | string | Yes | From `POSTZEE_LIST_HEYGEN_VOICES` |
-| `aspectRatio` | string | No | `"16:9"` or `"9:16"`. Default: `"16:9"` |
-
-**Returns:** same shape as `POSTZEE_GENERATE_IMAGE` — `jobId` + `status: "processing"`. The response also notes that HeyGen credits (not Postzee) will be consumed.
-
----
-
-## Posting
 
 ### POSTZEE_CREATE_POST
 
-Create, schedule, or publish a post to a social media channel.
-
-**Parameters:**
+Publishes now, schedules or saves a draft on **one** channel. Call it once per channel.
 
 | Parameter | Type | Required | Description |
 |-----------|------|:---:|-------------|
-| `type` | string | Yes | `"now"` (publish immediately), `"draft"`, or `"schedule"` |
-| `date` | string | Schedule only | UTC datetime (e.g. `"2026-04-24T15:00:00Z"`) — **required** when `type` is `"schedule"` |
-| `channelId` | string | Yes | Channel id from `POSTZEE_LIST_CHANNELS` |
-| `text` | string | Yes | Post text content |
-| `mediaUrls` | string[] | No | Media URLs (in display order — array order = slide order for carousels) |
-| `settings` | object | No | Per-platform publish settings. Send a flat object with only the fields relevant to the target channel's network — e.g. `{ "post_type": "story" }` for Instagram, `{ "privacy_level": "PUBLIC_TO_EVERYONE", "duet": true }` for TikTok. The MCP routes settings to the right validator based on the channel. See [channel platform settings](/channels/platform-settings) for the full reference. |
+| `type` | string | Yes | `"now"` (publish immediately), `"schedule"` or `"draft"` |
+| `date` | string | For `schedule` | UTC ISO date, e.g. `"2026-12-24T15:00:00Z"`. Ignored for `now`. |
+| `channelId` | string | Yes | From `POSTZEE_LIST_CHANNELS` |
+| `text` | string | Yes | Post text (up to 64,000 characters; each network has its own limit) |
+| `mediaUrls` | string[] | No | Up to 35 image or video URLs, in display order (array order is the carousel order). Use URLs returned by Postzee tools, never HTML pages. |
+| `settings` | object | No | Network options as a flat object. Postzee detects the network from the channel. |
+
+**Main `settings` fields:**
+
+| Network | Field | Values |
+|---------|-------|--------|
+| Instagram | `post_type` | `"post"` (default; a single video is published as a Reel) or `"story"` |
+| Instagram | `collaborators` | `[{ "label": "@username" }]` |
+| Instagram | `trial_reel` | `true` to publish as a Trial Reel (single video, `post_type: "post"`, no collaborators, no first comment, no repeat; professional account with 200+ followers) |
+| Instagram | `trial_graduation` | `"SS_PERFORMANCE"` (default: Instagram shows it to followers if it performs well in 72 h) or `"MANUAL"` (you share it in the Instagram app) |
+| Instagram | `trial_fallback` | `"fail"` (default: publish nothing if the account cannot run a trial) or `"publish_normal"` (publish as a regular Reel; only with the user's agreement) |
+| TikTok | `privacy_level` | `"PUBLIC_TO_EVERYONE"`, `"MUTUAL_FOLLOW_FRIENDS"`, `"FOLLOWER_OF_CREATOR"` or `"SELF_ONLY"`. Must be chosen by the user. Without it, the content goes to the creator's TikTok inbox. |
+| TikTok | `duet`, `stitch`, `comment` | booleans |
+| TikTok | `title` | Up to 90 characters |
+| TikTok | `autoAddMusic` | `"yes"` or `"no"` (photo posts) |
+| TikTok | `content_posting_method` | `"DIRECT_POST"` (default when `privacy_level` is set) or `"UPLOAD"` (send to the TikTok inbox to finish in the app) |
+| YouTube | `title`, `type` | Title, and `"public"`, `"private"` or `"unlisted"` |
+| YouTube / X | `tags` | `[{ "value": "...", "label": "..." }]` |
+| Pinterest | `board` | Board id. If omitted, the first board is used. |
+| LinkedIn | `post_as_images_carousel` | `true` to publish several images as a swipeable carousel |
+
+See [Platform settings](/channels/platform-settings) for every network.
 
 **Returns (success):**
 ```json
-{ "success": true, "postId": "post-uuid", "message": "Post queued for immediate publishing successfully. Poll POSTZEE_GET_POST with this postId until state is \"PUBLISHED\"..." }
+{ "success": true, "postId": "post-uuid", "message": "Post queued for immediate publishing successfully. Publishing is asynchronous — poll POSTZEE_GET_POST..." }
 ```
 
-Publishing is **asynchronous**: `POSTZEE_CREATE_POST` returns a `postId` immediately, but the post is not live yet. Poll `POSTZEE_GET_POST` with that `postId` until `state` is `"PUBLISHED"` to obtain the platform post id (`releaseId`) and permalink (`releaseURL`).
+Publishing is **asynchronous**: poll `POSTZEE_GET_POST` until `state` is `"PUBLISHED"` to get the network's post id and link.
 
 **Returns (failure):**
 ```json
-{ "success": false, "error": "<error_code>", "message": "...", "upgradeUrl": "https://dashboard.postzee.app/billing" }
+{ "success": false, "error": "subscription_required", "message": "...", "upgradeUrl": "https://postzee.app/billing" }
 ```
-
-**Possible `error` codes:**
 
 | Code | Meaning |
 |------|---------|
-| `subscription_required` | The current plan doesn't allow publishing or the monthly post cap was reached. `upgradeUrl` is included. |
-| `date_required` | `type: "schedule"` was sent without a `date`. |
-| `invalid_date` | The `date` string is not a valid UTC ISO timestamp. |
-| `organization_not_found` | The MCP key resolved to an organization that doesn't exist (rare). |
-| `post_failed` | Provider/network error during publish. Retry once; if it persists, surface the `message`. |
-
----
+| `subscription_required` | The plan cannot publish, or the monthly post limit was reached. Includes `upgradeUrl`. |
+| `date_required` | `type: "schedule"` without `date` |
+| `invalid_date` | `date` is not a valid ISO date |
+| `channel_not_found` | The channel does not exist in this Team |
+| `TRIAL_…` | A Trial Reel rule was broken, e.g. `TRIAL_INVALID_MEDIA` or `TRIAL_REELS_DISABLED` |
+| `post_failed` | Any other error. `message` explains it. |
 
 ### POSTZEE_GET_POST
 
-Get a single post's publication status — poll this after `POSTZEE_CREATE_POST` to obtain the platform post id and permalink once the post goes live.
+Publication status of one post. Poll it after `POSTZEE_CREATE_POST`.
 
-**Parameters:**
+**Parameters:** `postId` (string, required)
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| `postId` | string | Yes | The post id returned by `POSTZEE_CREATE_POST` |
-
-**Returns (success):**
+**Returns:**
 ```json
 {
   "success": true,
   "id": "post-uuid",
   "state": "PUBLISHED",
   "published": true,
+  "errorReason": null,
+  "errorCode": null,
   "releaseId": "17895695668004550",
-  "releaseURL": "https://www.instagram.com/p/Cabc123/",
+  "releaseURL": "https://www.instagram.com/reel/Cabc123/",
   "platform": "instagram",
   "channelId": "channel-uuid",
   "channelName": "My Instagram",
-  "publishDate": "2026-04-29T15:00:00Z",
+  "publishDate": "2026-12-01T15:00:00.000Z",
+  "trial": null,
+  "trialRan": null,
   "message": "Post is published. releaseId is the native platform post id; releaseURL is the public permalink."
 }
 ```
 
 | Field | Description |
 |-------|-------------|
-| `state` | `QUEUE` (waiting), `PUBLISHED`, `ERROR`, or `DRAFT` |
-| `published` | `true` when `state` is `PUBLISHED` |
-| `releaseId` | The native platform post id (e.g. the Instagram media id). `null` until published |
-| `releaseURL` | The public permalink to the post. `null` until published |
+| `state` | `QUEUE` (waiting or retrying), `PUBLISHED`, `ERROR` or `DRAFT` |
+| `errorReason` | Why publishing failed or is on hold, already in the account's language. `null` when there is nothing to report. |
+| `errorCode` | Stable failure code, e.g. `RECONNECT_REQUIRED` or `PLATFORM_CREDITS_EXHAUSTED` |
+| `releaseId` / `releaseURL` | The network's post id and public link, once published |
+| `trial` / `trialRan` | Instagram Trial Reel state, or `null` when the post is not a trial. `trialRan: false` means the trial did not run. |
 
-While the post is still publishing, `state` is `"QUEUE"` and `releaseId`/`releaseURL` are `null` — keep polling until `state` is `"PUBLISHED"` (or `"ERROR"` if publishing failed).
+If the post is published but `errorReason` is set, only part of it went out: show the reason and do not publish again (it would be duplicated).
 
-**Returns (failure):**
-```json
-{ "success": false, "error": "post_not_found", "message": "Post <id> not found for this organization." }
-```
+### POSTZEE_GET_TRIAL_REEL_RESULTS
+
+Results of an Instagram Trial Reel: views, reach, likes, shares, saves, average watch time and skip rate, collected at 1 h, 6 h, 24 h, 48 h, 72 h and 7 days, compared with your earlier trials or regular Reels.
+
+**Parameters:** `postId` (string, required)
+
+Returns `status`, `mode`, `snapshots`, `result`, `baseline`, `shareUrl` and `graduationInstructions`. Metrics are `null` (never `0`) until Instagram reports them, usually about 24 hours after publishing. Error: `trial_not_found`.
+
+### POSTZEE_MARK_TRIAL_SHARED
+
+Records that the user shared a Trial Reel with their followers in the Instagram app. Sharing itself only happens in the app: call this only after the user confirms it.
+
+**Parameters:** `postId` (string, required)
 
 ---
 
-## Legacy tools (deprecated)
+## Carousel limits per network
 
-The following tools still work but are superseded:
+Postzee checks the number of media per post before publishing:
 
-- **`POSTZEE_LIST_IMAGE_MODELS`** → use `POSTZEE_LIST_MODELS_DETAILED({ type: "image" })`
-- **`POSTZEE_LIST_VIDEO_MODELS`** → use `POSTZEE_LIST_MODELS_DETAILED({ type: "video" })`
-
-They will be kept for at least 90 days for backwards compatibility, then removed in a future major version.
+| Network | Media per post |
+|---------|----------------|
+| Instagram | 2 to 20 |
+| Facebook | 2 to 10 |
+| LinkedIn | 2 to 20 |
+| TikTok (photo mode) | 2 to 35 |
+| Reddit | 2 to 20 |
+| Pinterest | 2 to 5 |
+| Telegram, VK | 2 to 10 |
+| Discord | 1 to 10 |
+| X, Bluesky, Mastodon | 1 to 4 |
+| Warpcast | 1 to 2 |
 
 ---
 
-## Async workflow pattern
+## Recommended workflow
 
-Image, video, and HeyGen generation are async. The recommended workflow:
+1. `POSTZEE_GET_CONTEXT`: plan, credits, channels and features.
+2. `POSTZEE_VALIDATE_GENERATION` (and `POSTZEE_ESTIMATE_GENERATION_COST` to show the price).
+3. `POSTZEE_ENHANCE_PROMPT` (free).
+4. `POSTZEE_GENERATE_IMAGE` / `POSTZEE_GENERATE_VIDEO` / `POSTZEE_GENERATE_HEYGEN_VIDEO`, then `POSTZEE_CHECK_JOB` every few seconds.
+5. `POSTZEE_CREATE_POST` with the `mediaUrl`, then `POSTZEE_GET_POST` until it is published.
 
-1. Validate first — `POSTZEE_VALIDATE_GENERATION` to catch param errors and insufficient-credit cases without burning credits
-2. Estimate cost — `POSTZEE_ESTIMATE_GENERATION_COST` if you need the precise number to show the user
-3. Enhance the prompt — `POSTZEE_ENHANCE_PROMPT` (free)
-4. Generate — `POSTZEE_GENERATE_IMAGE` / `POSTZEE_GENERATE_VIDEO` / `POSTZEE_GENERATE_HEYGEN_VIDEO` → returns `jobId`
-5. Poll — `POSTZEE_CHECK_JOB` every few seconds. Typical latencies: 10-60s for images, 30-180s for videos, up to 5 min for HeyGen
-6. On success — use `mediaUrl` in `POSTZEE_CREATE_POST`
+## Errors
 
-## Standard error format
-
-All write/generate tools return:
+Write and generation tools answer with a common shape:
 
 ```json
-{
-  "success": true | false,
-  "error": "<machine_code>",  // only on failure
-  "message": "<human readable>",
-  "...": "tool-specific fields on success"
-}
+{ "success": false, "error": "<machine_code>", "message": "<human-readable explanation>" }
 ```
 
-Branch on the `error` machine code for logic; use `message` to narrate to the user (translated to their language).
+Branch on `error`; show `message` to the user.
 
 ## Rate limits
 
-| Endpoint | Limit |
-|----------|-------|
-| HTTP POST | 60 requests/minute |
-| SSE connection (legacy) | 30 requests/minute |
-| AI generation (`GENERATE_*`) | 10 requests/minute |
+| Connection | Limit |
+|-----------|-------|
+| Connect with Claude (`https://api.postzee.app/mcp`) | 120 requests per minute |
+| API key, HTTP Streamable (`/mcp/{apiKey}/http`) | 300 requests per minute |
+| API key, SSE (legacy): opening the stream | 60 per minute |
+| API key, SSE (legacy): messages | 300 per minute |
 
 <CardGroup cols={2}>
-  <Card title="Claude Code" icon="terminal" href="/integrations/mcp/claude-code">
-    Connect Postzee to Claude Code.
+  <Card title="MCP overview" icon="robot" href="/integrations/mcp/overview">
+    How to connect your AI agent.
   </Card>
-  <Card title="OpenClaw" icon="plug" href="/integrations/mcp/openclaw">
-    Connect Postzee to OpenClaw.
-  </Card>
-  <Card title="Hermes Agent" icon="brain" href="/integrations/mcp/hermes-agent">
-    Connect Postzee to Hermes Agent.
-  </Card>
-  <Card title="MCP Overview" icon="robot" href="/integrations/mcp/overview">
-    Back to MCP overview.
+  <Card title="Connect with Claude" icon="link" href="/integrations/mcp/connect-claude">
+    Add Postzee to Claude in one click.
   </Card>
 </CardGroup>

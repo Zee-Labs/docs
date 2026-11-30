@@ -1,61 +1,88 @@
 ---
 title: Instagram
+description: "Connect an Instagram professional account and publish posts, carousels, Reels, Stories and Trial Reels."
 icon: instagram
 ---
 
-Connect your Instagram Business or Creator profile to Postzee to publish photos, carousels, Reels, and Stories directly from the dashboard.
+Publish photos, carousels, Reels, Stories and Trial Reels to Instagram from Postzee.
 
-## Requirements
+## Two ways to connect
 
-- An **Instagram Business** or **Creator** profile (personal accounts are not supported by the API)
-- A **Facebook Page** linked to your Instagram profile
-- A **Facebook account** with admin access to that Page
+In the connection list, Instagram appears twice. Both publish the same content; choose by how your account is set up:
 
-<Note>
-Instagram's API is managed through Facebook. You'll log in with your Facebook account during the connection process.
-</Note>
+| Option | In the list | Requirements |
+|--------|-------------|--------------|
+| **Instagram (Facebook Business)** | Business via Facebook | An Instagram **professional** account (Business or Creator) linked to a **Facebook Page**, and a Facebook account that manages that Page |
+| **Instagram (Standalone)** | Professional account | An Instagram **professional** account (Business or Creator). No Facebook Page needed. |
+
+Personal Instagram accounts cannot be connected: switch to a professional account in the Instagram app first (it is free).
 
 ## How to connect
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel** → **Instagram**
-3. Log in with your **Facebook** account
-4. Select the Facebook Page linked to your Instagram profile
-5. Authorize the required permissions
-6. Your Instagram channel appears in the channel list
+1. Open [Channels](https://postzee.app/channels) and click **Connect a network**.
+2. Choose **Instagram** (Business via Facebook) or **Instagram** (Professional account).
+3. Sign in:
+   - **Business via Facebook:** sign in with Facebook, then select the Instagram account to connect.
+   - **Professional account:** sign in with Instagram.
+4. Authorize the permissions. The channel appears in your list.
 
-## Supported content types
+<Tip>
+Connecting for a customer? Click **Link** next to the network to create a connection link. Your customer authorizes their own account, without a Postzee login.
+</Tip>
 
-| Type | Description |
-|------|-------------|
-| **Photo** | Single image post to your feed |
-| **Carousel** | Multiple images in a swipeable post (up to 10 images) |
-| **Reel** | Short-form video (vertical, up to 90 seconds) |
-| **Story** | Temporary content that disappears after 24 hours |
+## What you can publish
 
-## Platform-specific settings
+| Type | How |
+|------|-----|
+| **Photo** | One image, Post Type **Post / Reel** |
+| **Carousel** | 2 to 20 images or videos in one post |
+| **Reel** | One video, Post Type **Post / Reel**. Reels are published from the same channel: there is no separate Reels channel. |
+| **Story** | Post Type **Story** |
+| **Trial Reel** | One video with **Publish as a trial Reel** turned on (see below) |
 
-When creating a post for Instagram, you can configure:
+Limits checked before publishing: up to **2,200 characters** of caption and **30 hashtags**.
+
+## Post settings
 
 | Setting | Options |
 |---------|---------|
-| **Post Type** | Feed Post or Story |
-| **Collaborators** | Tag other Instagram accounts as collaborators |
+| **Post Type** | **Post / Reel** or **Story** |
+| **Trial Reel** | **Publish as a trial Reel**, then **How the trial ends**: **Automatic** or **Manual** |
+
+Tagging **collaborators** is available through the [API](/api-reference/posts), the [MCP tools](/integrations/mcp/tools-reference) and [n8n](/integrations/n8n/operations); in the app editor it is coming soon.
+
+## Trial Reels
+
+A Trial Reel is shown mainly to people who **do not follow you yet**. It stays off your profile while it is a trial, so you can test an idea without affecting your followers' feed.
+
+**Requirements:**
+- A single video, Post Type **Post / Reel**
+- No collaborators, no first comment and no repeat
+- A professional account with **at least 200 followers** (below that, Instagram refuses the trial and nothing is published)
+
+**How the trial ends:**
+- **Automatic:** if the Reel does well in the first 72 hours, Instagram shows it to your followers too.
+- **Manual:** you decide later and share it with your followers in the Instagram app.
+
+**Results:** about 24 hours after publishing, the calendar shows the trial results (views, reach, likes, shares, saves, average watch time and skip rate) at 1 h, 6 h, 24 h, 48 h, 72 h and 7 days, compared with your earlier trials or regular Reels. To share a trial with your followers, open it in the Instagram app (the calendar shows a QR code and a link), then mark it as shared in Postzee.
+
+If Instagram does not accept the trial, nothing is published and Postzee tells you why. You can then publish it as a regular Reel.
 
 ## Tips
 
-- **Aspect ratios:** Square (1:1) and portrait (4:5) work best for feed posts. Use 9:16 for Reels and Stories.
-- **Hashtags:** Add relevant hashtags in your caption for discovery (up to 30, but 5-10 targeted hashtags often perform best).
-- **Carousel posts:** Great for step-by-step content, before/after comparisons, or telling a visual story.
+- **Aspect ratios:** 4:5 or 1:1 for feed posts and carousels; 9:16 for Reels and Stories.
+- **Hashtags:** a few targeted hashtags (3 to 5) usually work better than many.
+- **Carousels:** great for step-by-step content, before and after, and stories in slides.
 
 ## Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
-| Instagram not showing during connection | Ensure your Instagram is a Business or Creator profile linked to a Facebook Page |
-| "Permissions error" | Make sure your Facebook account has admin access to the linked Page |
-| Posts failing | Check that your media meets Instagram's format requirements (JPEG/PNG for images, MP4 for Reels) |
+| The account does not appear when connecting with Facebook | Make sure it is a professional account linked to a Facebook Page you manage, or use the **Professional account** option |
+| Permission error | Your Facebook account needs to manage the linked Page. Reconnect and accept every permission. |
+| Post failed | Check the format (JPG or PNG images, MP4 or MOV videos), the number of media (up to 20) and the caption length |
+| The channel shows **Reconnect** | Access expired. Click **Reconnect** and sign in with the same account. |
 
-<Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-  General guide for connecting social media accounts.
+<Card title="Connecting channels" icon="plug" href="/channels/connecting">
+  General guide to connecting your accounts.
 </Card>

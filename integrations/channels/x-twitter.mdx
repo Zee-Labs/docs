@@ -1,38 +1,46 @@
 ---
 title: X (Twitter)
+description: "Connect an X profile and publish posts with images or video."
 icon: x-twitter
 ---
 
-Connect your X (formerly Twitter) account to Postzee to publish tweets, threads, and media from the dashboard.
+Publish posts with text, images and video to **X** (formerly Twitter) from Postzee.
 
 ## Requirements
 
-- An **X (Twitter)** account
+- An **X** account
 
 ## How to connect
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel** → **X (Twitter)**
-3. Log in with your X account
-4. Authorize Postzee
-5. Your X channel appears in the channel list
+1. On X, make sure you are signed in with the account you want to connect. Postzee connects the account that is currently signed in; to connect another one, switch accounts on X first.
+2. Open [Channels](https://postzee.app/channels) and click **Connect a network**.
+3. Choose **X** (Profile).
+4. Authorize Postzee to post on your behalf.
+5. The profile appears in your channel list.
 
-## Supported content types
+To connect several X accounts, repeat the steps signed in with each account.
+
+## What you can publish
 
 | Type | Description |
 |------|-------------|
-| **Tweet** | Text post (up to 280 characters) |
-| **Thread** | Multiple connected tweets |
-| **Image tweet** | Tweet with up to 4 images |
-| **Video tweet** | Tweet with a video attachment |
+| **Text** | Up to 280 characters on standard accounts |
+| **Images** | Up to 4 images per post |
+| **Video** | One video per post. Accounts without X Premium cannot post videos longer than 2 minutes. |
+
+Posting to an X **Community** is available through the [API](/api-reference/posts) and [n8n](/integrations/n8n/operations) (community URL).
+
+## Good to know
+
+- X limits how often an account can post. Postzee publishes to X one post at a time and shows X's message if a limit is reached.
+- X rejects identical posts published in a short time. Change the text before posting again.
+- If X pauses posting for everyone (for example when the publishing app reaches its X API usage limit), the post shows the reason and you can retry later.
 
 ## Tips
 
-- **Character limit:** 280 characters per tweet. Postzee warns you if your content exceeds this limit.
-- **Threads:** Create multi-tweet threads for longer content. Each tweet in the thread is connected automatically.
-- **Images:** Up to 4 images per tweet. Supported formats: JPEG, PNG, GIF, WEBP.
-- **Aspect ratios:** Landscape (16:9) and square (1:1) display best in the timeline.
+- **Images:** JPG, PNG, GIF or WebP. 16:9 and 1:1 display best in the timeline.
+- **Links:** X may refuse links it considers unsafe.
 
-<Card title="Connecting Channels" icon="plug" href="/channels/connecting">
-  General guide for connecting social media accounts.
+<Card title="Connecting channels" icon="plug" href="/channels/connecting">
+  General guide to connecting your accounts.
 </Card>

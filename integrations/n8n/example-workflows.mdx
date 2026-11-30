@@ -1,92 +1,74 @@
 ---
 title: Example Workflows
+description: "Ready-to-use n8n workflow patterns with the Postzee node."
 icon: diagram-project
 ---
 
-Ready-to-use workflow patterns for common automation scenarios with the Postzee n8n node.
+Common automation patterns with the Postzee n8n node.
 
-## 1. Generate AI image and post to Instagram
+## 1. Generate an AI image and post it to Instagram
 
-Automatically generate an AI image and publish it to Instagram.
-
-**Workflow steps:**
-
-1. **Trigger** — Schedule (e.g., every day at 9:00 AM) or manual
-2. **Postzee: Generate Image** — prompt: your text, model: Nano Banana Pro
-3. **Wait** — 30 seconds (for generation to complete)
-4. **Postzee: Job Status** — check if image is ready
-5. **IF** — status = "success"
-6. **Postzee: Create Post** — type: "now", channel: Instagram, media: mediaId from step 4
-
-**Key configuration:**
-- Use the **Job Status** node in a loop to poll until `status === "success"`
-- Pass the `mediaId` from Job Status to Create Post
+1. **Trigger**: Schedule Trigger (e.g. every day at 9:00) or manual.
+2. **Postzee: Generate Image with AI**: your prompt, a model (e.g. Nano Banana 2), aspect ratio 4:5.
+3. **Wait**: 20 seconds.
+4. **Postzee: Job Status**: Job ID `{{ $json.jobId }}`.
+5. **IF**: `{{ $json.status }}` equals `success`.
+   - **True**: continue.
+   - **False**: back to **Wait** (or stop if the status is `failed`).
+6. **Postzee: Create Post**: Type **Now**, Platform **Instagram**, your channel, text in **Content**, and in **Images/Videos** use `{{ $json.medias[0].id }}` and `{{ $json.medias[0].path }}`.
 
 ## 2. RSS feed to social media
 
-Automatically post new RSS feed items to multiple social channels.
+1. **RSS Feed Trigger**: watch your blog or news feed.
+2. **Postzee: Create Post**: Type **Now**, the title and link of the item as **Content**, your channel.
 
-**Workflow steps:**
+<Tip>
+For simple cases you do not need n8n: Postzee has a built-in **Auto Post (RSS)** in Settings → Publishing.
+</Tip>
 
-1. **RSS Feed Trigger** — watch your blog or news feed
-2. **Postzee: Get Channels** — get available channels
-3. **Postzee: Create Post** — for each new RSS item:
-   - `type`: "now"
-   - `content`: RSS title + link
-   - `channel`: target channel ID
+## 3. Schedule a week of content from a spreadsheet
 
-## 3. Bulk schedule weekly content
+1. **Google Sheets**: read the plan (columns: date, time, text, channel, image prompt).
+2. **Loop Over Items**: for each row:
+   - **Postzee: Generate Image with AI** with the row's prompt
+   - **Wait** + **Postzee: Job Status** until `success`
+   - **Postzee: Create Post**: Type **Schedule**, the row's date, the generated media
 
-Prepare and schedule a week's worth of content in one batch.
+## 4. Compare image models
 
-**Workflow steps:**
+1. **Trigger**: manual or webhook.
+2. Several **Postzee: Generate Image with AI** nodes with the same prompt and different models (e.g. Nano Banana Pro, FLUX.2 [Pro], Recraft V4).
+3. **Wait** + **Postzee: Job Status** for each job.
+4. **Merge**: gather the images and pick the best one, or post them together as a carousel.
 
-1. **Google Sheets** — read content plan (columns: date, time, text, channel, image prompt)
-2. **Loop** — for each row:
-   - **Postzee: Generate Image** — use the image prompt
-   - **Wait + Job Status** — poll until ready
-   - **Postzee: Create Post** — type: "schedule", date: from spreadsheet, media: generated image
+## 5. One idea, many networks
 
-## 4. AI image generation pipeline
+1. **Trigger**: webhook with the topic.
+2. **AI node** (e.g. OpenAI): write a caption per network (short for X, longer for LinkedIn).
+3. **Postzee: Generate Image with AI**: the visual.
+4. **Wait** + **Postzee: Job Status** until ready.
+5. **Postzee: Create Post** three times: Instagram, LinkedIn and X, each with its caption and the same media.
 
-Generate multiple AI images with different models and styles for A/B testing.
+## 6. Instagram Trial Reel report
 
-**Workflow steps:**
+1. **Postzee: Create Post**: Instagram, a single video, Post Type **Post**, **Trial Reel** on.
+2. **Wait**: 24 hours (Instagram releases the first numbers after about a day).
+3. **Postzee: Get Instagram Trial Reel Results** with the post ID.
+4. Send the summary by email or Slack.
 
-1. **Trigger** — manual or webhook
-2. **Split in Batches** — create variations of the same prompt
-3. **Postzee: Generate Image** — different model per batch (Nano Banana Pro, FLUX, Recraft)
-4. **Wait + Job Status** — poll all jobs
-5. **Merge** — collect all generated images
-6. **Postzee: Create Post** — post the best one, or create a carousel
+## Tips
 
-## 5. Content repurposing pipeline
-
-Generate an AI image, then create posts for multiple platforms with platform-optimized content.
-
-**Workflow steps:**
-
-1. **Trigger** — webhook with topic/prompt
-2. **OpenAI Node** — generate platform-specific captions (short for X, longer for LinkedIn)
-3. **Postzee: Generate Image** — generate the visual
-4. **Wait + Job Status** — poll until ready
-5. **Postzee: Create Post (Instagram)** — image + Instagram caption + hashtags
-6. **Postzee: Create Post (LinkedIn)** — same image + LinkedIn caption
-7. **Postzee: Create Post (X)** — same image + short tweet
-
-## Tips for building workflows
-
-- **Always poll Job Status** — image and video generation is async. Never assume the media is ready immediately.
-- **Use the Wait node** — add a 15-30 second wait before the first Job Status check to avoid unnecessary polling.
-- **Error handling** — add an IF node after Job Status to handle `status === "failed"` cases.
-- **Dynamic channel selection** — use Get Channels to build dynamic channel lists instead of hardcoding channel IDs.
-- **Rate limits** — Postzee's API allows 30 requests/hour for general endpoints and 10 requests/minute for AI generation. Space out batch operations accordingly.
+- **Always check Job Status.** Generation is asynchronous; media is never ready right away.
+- **Wait before the first check.** Images usually take 10 to 60 seconds; videos can take several minutes.
+- **Handle failures.** Add an **IF** after Job Status for `status = failed`.
+- **Do not hardcode channels.** Use **Get Channels** to find channel IDs.
+- **Respect rate limits.** Space out large batches. See [Rate limits](/api-reference/rate-limits).
 
 <CardGroup cols={2}>
-  <Card title="Operations Reference" icon="list" href="/integrations/n8n/operations">
-    Detailed reference for all 9 operations.
+  <Card title="Operations" icon="list" href="/integrations/n8n/operations">
+    Parameters of each operation.
   </Card>
-  <Card title="API Reference" icon="code" href="/api-reference/authentication">
-    Use the REST API directly for custom integrations.
+  <Card title="API reference" icon="code" href="/api-reference/authentication">
+    Use the REST API directly.
   </Card>
 </CardGroup>

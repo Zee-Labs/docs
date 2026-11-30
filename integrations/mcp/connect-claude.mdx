@@ -1,0 +1,79 @@
+---
+title: Connect with Claude
+description: "Add Postzee to Claude.ai, Claude Desktop and Claude mobile in one click. No API key, works on every Postzee plan."
+icon: link
+---
+
+Use Postzee inside Claude: create images, videos and carousels and schedule posts just by chatting. The connection uses a secure authorization (OAuth), so there is **no API key to copy**.
+
+- Works on **Claude.ai, the Claude desktop app and Claude mobile**.
+- Works on **every Postzee plan, including Free**. Generations use your Team's credits.
+- You choose which **Team** Claude can use and **what it can do**, and you can disconnect at any time.
+
+## Option 1: from Postzee (one click)
+
+1. In Postzee, open [Settings → Connections & API → Claude](https://postzee.app/settings/account/claude).
+2. Click **Connect to Claude**. Claude opens with the Postzee connector already filled in.
+3. In Claude, click **Add**, then **Connect**.
+4. Postzee asks which Team Claude may use and what it can do. Review and click **Allow**.
+5. Back in Claude, start a new chat and try: *"Use Postzee to create an image for my next Instagram post"*.
+
+## Option 2: from Claude
+
+1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
+2. Fill in:
+   - **Name:** `Postzee`
+   - **URL:** `https://api.postzee.app/mcp`
+3. Click **Add**, then **Connect**.
+4. Sign in to Postzee if asked, choose the Team and the permissions, and click **Allow**.
+
+<Note>
+The authorization request is valid for 10 minutes. If it expires, start the connection again in Claude.
+</Note>
+
+## Permissions
+
+| Permission | What Claude can do | Plans |
+|------------|--------------------|-------|
+| **Create content with AI** (always included) | Read your Team context, credits and models, generate images and videos, render carousels, upload media and manage avatars. Generations use your credits. | Every plan, including Free |
+| **Publish and schedule posts** | List your Channels and create, schedule and read posts | Plans with the social suite (Standard and above) |
+
+On the Free plan, Claude can create content with your credits; publishing needs a plan with the social suite. You can buy credits at any time on the [Credits](https://postzee.app/credits) page.
+
+## Teams and access
+
+- Any active member of a Team can connect it. Claude only sees the Team you choose.
+- To give Claude access to another Team, click **Connect another Team** and repeat the steps.
+- The consent screen shows whether the app is verified. Only continue if you started the connection in Claude yourself.
+
+## Disconnect
+
+1. Open [Settings → Connections & API → Claude](https://postzee.app/settings/account/claude).
+2. Under **Connected apps**, click **Disconnect** next to the connection.
+
+Access ends right away. You can connect again later.
+
+## Get better results with the skill
+
+The connector gives Claude the Postzee tools. The [Postzee skill](/integrations/mcp/skill-overview) teaches Claude to use them like a creative team (briefs, model choice, editorial carousels, captions per network). To add it in Claude:
+
+1. Download the latest skill ZIP from [GitHub Releases](https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip).
+2. In Claude, open the **Skills** settings and upload the ZIP.
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| "This request has expired" | Requests last 10 minutes. Start the connection again in Claude. |
+| Publishing is not offered | The Team's plan does not include the social suite. Upgrade, then connect again and allow **Publish and schedule posts**. |
+| "You are not an active member of any Team" | Ask to be invited to a Team, then try again. |
+| Claude says it has no credits | Buy credits on the [Credits](https://postzee.app/credits) page or check your plan. |
+
+<CardGroup cols={2}>
+  <Card title="Tools reference" icon="wrench" href="/integrations/mcp/tools-reference">
+    Every tool Claude can use.
+  </Card>
+  <Card title="Claude Code" icon="terminal" href="/integrations/mcp/claude-code">
+    Use Postzee from the command line.
+  </Card>
+</CardGroup>

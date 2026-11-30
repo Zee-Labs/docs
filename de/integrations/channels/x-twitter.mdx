@@ -1,38 +1,46 @@
 ---
 title: X (Twitter)
+description: "Verbinde ein X-Profil und veröffentliche Beiträge mit Bildern oder Video."
 icon: x-twitter
 ---
 
-Verbinden Sie Ihr X (ehemals Twitter)-Konto mit Postzee, um Tweets, Threads und Medien vom Dashboard aus zu veroeffentlichen.
+Veröffentliche aus Postzee Beiträge mit Text, Bildern und Video auf **X** (ehemals Twitter).
 
 ## Voraussetzungen
 
-- Ein **X (Twitter)**-Konto
+- Ein **X**-Konto
 
-## Verbindung herstellen
+## So verbindest du
 
-1. Gehen Sie zu **Channels** in der oberen Navigationsleiste
-2. Klicken Sie auf **Add Channel** → **X (Twitter)**
-3. Melden Sie sich mit Ihrem X-Konto an
-4. Autorisieren Sie Postzee
-5. Ihr X-Kanal erscheint in der Kanalliste
+1. Stelle sicher, dass du auf X mit dem Konto angemeldet bist, das du verbinden willst. Postzee verbindet das aktuell angemeldete Konto; für ein anderes wechselst du zuerst auf X das Konto.
+2. Öffne [Kanäle](https://postzee.app/channels) und klicke auf **Netzwerk verbinden**.
+3. Wähle **X** (Profil).
+4. Erlaube Postzee, in deinem Namen zu posten.
+5. Das Profil erscheint in deiner Kanalliste.
 
-## Unterstuetzte Inhaltstypen
+Um mehrere X-Konten zu verbinden, wiederhole die Schritte, jeweils mit dem passenden Konto angemeldet.
+
+## Was du veröffentlichen kannst
 
 | Typ | Beschreibung |
 |-----|-------------|
-| **Tweet** | Textbeitrag (bis zu 280 Zeichen) |
-| **Thread** | Mehrere verbundene Tweets |
-| **Bild-Tweet** | Tweet mit bis zu 4 Bildern |
-| **Video-Tweet** | Tweet mit Videoanhang |
+| **Text** | Bis zu 280 Zeichen bei Standardkonten |
+| **Bilder** | Bis zu 4 Bilder pro Beitrag |
+| **Video** | Ein Video pro Beitrag. Konten ohne X Premium können keine Videos über 2 Minuten posten. |
+
+Das Posten in einer X-**Community** ist über die [API](/de/api-reference/posts) und [n8n](/de/integrations/n8n/operations) möglich (Community-URL).
+
+## Gut zu wissen
+
+- X begrenzt, wie oft ein Konto posten kann. Postzee veröffentlicht auf X einen Beitrag nach dem anderen und zeigt die Meldung von X an, wenn ein Limit erreicht ist.
+- X lehnt identische Beiträge ab, die kurz hintereinander veröffentlicht werden. Ändere den Text, bevor du erneut postest.
+- Wenn X das Posten für alle pausiert (zum Beispiel, wenn die veröffentlichende App ihr X-API-Nutzungslimit erreicht), zeigt der Beitrag den Grund an, und du kannst es später erneut versuchen.
 
 ## Tipps
 
-- **Zeichenlimit:** 280 Zeichen pro Tweet. Postzee warnt Sie, wenn Ihr Inhalt dieses Limit ueberschreitet.
-- **Threads:** Erstellen Sie mehrteilige Threads fuer laengere Inhalte. Jeder Tweet im Thread wird automatisch verbunden.
-- **Bilder:** Bis zu 4 Bilder pro Tweet. Unterstuetzte Formate: JPEG, PNG, GIF, WEBP.
-- **Seitenverhaeltnisse:** Querformat (16:9) und quadratisch (1:1) werden in der Timeline am besten dargestellt.
+- **Bilder:** JPG, PNG, GIF oder WebP. 16:9 und 1:1 sehen in der Timeline am besten aus.
+- **Links:** X kann Links ablehnen, die es für unsicher hält.
 
-<Card title="Kanaele verbinden" icon="plug" href="/channels/connecting">
-  Allgemeine Anleitung zum Verbinden von Social-Media-Konten.
+<Card title="Kanäle verbinden" icon="plug" href="/de/channels/connecting">
+  Allgemeine Anleitung zum Verbinden deiner Konten.
 </Card>

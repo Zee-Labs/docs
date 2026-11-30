@@ -1,143 +1,130 @@
 ---
-title: Postzee Skill Overview
-description: "The skill that turns your AI agent into a world-class creative director, copywriter, video producer, and social media manager — powered by Postzee."
+title: Postzee Skill
+description: "The skill that turns your AI agent into a creative director, copywriter, video producer and social media manager powered by Postzee."
 icon: sparkles
 ---
 
-The **Postzee Skill** is a structured set of instructions distributed through GitHub (and ClawHub for OpenClaw) that teaches your AI agent how to use Postzee like a senior creative team would.
-
-When installed, your agent stops being a tool wrapper and starts behaving like a creative agency: it builds briefs, picks the right model, validates cost, writes captions that convert, and publishes in the optimal order.
+The **Postzee skill** is a set of instructions that teaches your AI agent to use Postzee like a senior creative team. With it, the agent builds briefs, picks the right model, shows the cost before spending, writes captions for each network and publishes in the right order.
 
 <Note>
-The skill is distributed publicly and works with any MCP-compatible agent that supports skills (Claude Code, OpenClaw, Hermes Agent, and others). All Postzee work is driven through the [MCP HTTP server](/integrations/mcp/overview) — never through direct REST calls.
+The skill is public, distributed on [GitHub](https://github.com/Zee-Labs/postzee-skill) (and on ClawHub for OpenClaw). It works with Claude (Claude.ai, Desktop and Claude Code), OpenClaw, Hermes Agent and other agents that support skills. All Postzee work goes through the [MCP server](/integrations/mcp/overview).
 </Note>
 
-## What's new in v4.0.0
+**Current version: 4.3.1**
 
-v4.0.0 simplifies the creative loop and tightens the agent's discipline around the things that affect *you* directly: cost transparency, plan capability, your assets, and the way the agent talks to you.
+## What's new
 
-<CardGroup cols={2}>
-  <Card title="🎯 Render-direct workflow" icon="bolt">
-    The agent goes from approved script straight to a real, rendered carousel — no intermediate preview to maintain. You see the actual slides in the conversation. Iteration runs on the real slides via single-slide replace or append.
-  </Card>
-  <Card title="💰 Cost transparency, enforced" icon="coins">
-    The agent **never quotes a credit cost from memory**. Every number it tells you came from a live pricing call in that same response. Carousel rendering, slide replacement, uploads, and posting are all credit-free — only AI image and video generation consume credits.
-  </Card>
-  <Card title="✅ Plan capability, proactive" icon="circle-check">
-    The agent reads your plan capability at the start of the conversation. If you're on a plan that can't publish to social channels, it tells you upfront and offers the upgrade — never a surprise paywall after you invested time scripting.
-  </Card>
-  <Card title="📎 Your images, one step" icon="image">
-    Drop an image in the chat — attachment, link, paste — and the agent uploads it to Postzee for you in one go. No more "host this somewhere and paste the URL", ever.
-  </Card>
-</CardGroup>
+### 4.3: Instagram Trial Reels
+
+- The agent can publish a Reel as a **Trial Reel**, shown mainly to people who do not follow the account yet, and read its results (views, reach, shares, watch time, skip rate) at 1 h, 6 h, 24 h, 48 h, 72 h and 7 days.
+- Reels are published from the regular Instagram channel: a single video posted as a post becomes a Reel. No separate channel is needed.
+- Threads and Google Business Profile are marked as coming soon, so the agent never offers them.
+
+### 4.2: renders and uploads that do not time out
+
+- Long renders and uploads now answer in time and continue in the background; the agent follows them until they finish instead of retrying and creating duplicates.
+- Uploaded files are checked by their real content, so the saved format always matches the file.
+
+### 4.0: render-direct workflow
+
+- Carousels go from the approved script straight to the real rendered slides, shown in the conversation. Changes are made on those slides, one at a time.
+- **Cost transparency:** the agent never quotes a price from memory. Every number comes from a live pricing call. Only AI image, video and avatar generation spend credits; rendering, uploads and posting are free.
+- **Plan awareness:** the agent checks your plan at the start. If it cannot publish, it says so before you invest time in a script.
+- **Your images in one step:** send an image (attachment, link or paste) and the agent uploads it to Postzee for you.
 
 ## What it does
 
-The skill makes your agent fluent in five disciplines at once:
-
 <CardGroup cols={2}>
-  <Card title="Creative Director" icon="lightbulb">
-    Crafts concepts that fit your goal, audience, and platform. Asks the right questions during the brief, proposes alternative angles, suggests hook variants.
+  <Card title="Creative director" icon="lightbulb">
+    Shapes concepts for your goal, audience and network. Asks the right questions in the brief and proposes angles and hooks.
   </Card>
   <Card title="Copywriter" icon="pen-nib">
-    Writes hooks, captions, and CTAs using proven frameworks (AIDA, PAS, BAB, FAB, 4Ps). 80+ hook templates across 10 categories.
+    Writes hooks, captions and calls to action with proven frameworks (AIDA, PAS, BAB, FAB, 4Ps) and 80+ hook templates.
   </Card>
-  <Card title="Video Producer" icon="film">
-    Decomposes ideas into scenes, maintains character consistency, composes multi-clip narratives. ffmpeg recipes for shell-capable agents.
+  <Card title="Video producer" icon="film">
+    Breaks ideas into scenes, keeps characters consistent and composes multi-clip stories. Includes ffmpeg recipes for agents with shell access.
   </Card>
-  <Card title="Social Media Manager" icon="bullhorn">
-    Knows each platform's algorithm, format, and engagement patterns. Per-platform aspect ratios, captions limits, hashtag strategy.
+  <Card title="Social media manager" icon="bullhorn">
+    Knows each network's formats, limits and habits: aspect ratios, caption length, hashtags and posting times.
   </Card>
 </CardGroup>
 
 ## Key features
 
-### 🌍 Multi-language native
+### Speaks your language
 
-Your agent **always responds in your language** — Portuguese, English, Spanish, French, German, Japanese, or any other. Even though the skill is written in English, the agent translates everything to your language and adapts the tone culturally (PT-BR is warmer than EN-US, FR can be more formal in B2B, etc.).
+The agent answers in your language (Portuguese, English, Spanish, French, German and others) and adapts the tone to it, even though the skill itself is written in English.
 
-### 💳 Plan and credit awareness
+### Plan and credit awareness
 
-Before generating anything, the agent reads your full account context — plan tier, credit balance, storage, channel status — and **anticipates issues instead of hitting them mid-flow**:
+Before generating, the agent reads your plan, credits, storage and channels, and anticipates problems:
 
-- **Free plan + wants to post?** Generates the asset, then proposes the right paid plan with persuasive copy and offers file delivery as a fallback.
-- **Low credits?** Shows the shortfall and recommends the matching credit pack — no surprise paywalls.
-- **Channels need reconnection?** Tells you which one and how (reconnect vs re-enable — they're different actions).
-- **Storage near full?** Warns you before generation, so credits aren't wasted on files that fail to save.
+- **Free plan and wants to publish?** It creates the content, explains which plan publishes and offers the file as a fallback.
+- **Low credits?** It shows how many are missing and suggests the right credit pack.
+- **Channel needs attention?** It tells you which one and whether to reconnect or re-enable it.
+- **Storage almost full?** It warns you before generating.
 
-### 💰 Cost transparency
+### Cost in credits, before generating
 
-The agent **always shows generation cost in credits before generating** — never in dollars, never as a surprise. It uses the live `POSTZEE_ESTIMATE_GENERATION_COST` tool to compute exact numbers from the current pricing — no guessing, no hardcoded values.
+The agent always shows the generation cost in credits before generating, using the live price from Postzee.
 
-### 🎨 Image & Carousel mastery
+### Editorial images and carousels
 
-Carousels and text-heavy single images go through a dedicated editorial pipeline: the agent composes the slides with pixel-perfect text and your typography, then Postzee renders them. AI image models render text poorly — this pipeline removes that constraint entirely.
+Carousels and text-heavy images go through an editorial pipeline: the agent composes the slides with exact text and your typography, then Postzee renders them. AI image models are bad at text; this pipeline avoids the problem. After the carousel exists, the agent can change one slide or add a new one without touching the others.
 
-The skill ships a complete editorial methodology that produces work indistinguishable from what a top human editorial team would publish — strong angle selection, rigorous quality validation, and a visual system that earns the scroll. The user sees the proposal, approves, and the agent ships the final carousel ready to publish. Iteration after the carousel exists is surgical — change one slide without touching the others, append a new slide to extend a growing carousel.
+### Network settings
 
-### ⚙️ Per-platform publish awareness
+The skill knows each network's options: Instagram post, Reel, Story and Trial Reel; TikTok privacy, interactions and music; YouTube visibility and tags; LinkedIn carousel mode; Pinterest board; and more. Say *"post it as a story"* and the agent applies the right setting.
 
-The skill knows each social network's settings — Instagram story vs feed, TikTok privacy + duet + music controls, YouTube visibility + tags, LinkedIn carousel mode, Pinterest board target, and more. When you say "post that as a story" or "private upload to TikTok", the agent routes the right setting automatically; you don't have to spell out the platform mechanics.
+### Carousel limits checked before publishing
 
-### ✅ Platform-aware publish guards
+Postzee checks each network's limit before publishing, and the skill limits the number of slides already in the brief:
 
-Postzee enforces each social network's native carousel limits **before** dispatching to the platform API — no more burning 4 minutes of retries and 30+ media containers on a carousel the platform was always going to reject.
-
-| Network | Max slides per carousel |
+| Network | Media per post |
 |---|---|
-| Instagram / Facebook | 10 |
-| LinkedIn | 20 |
-| TikTok | 35 |
-| Reddit | 20 |
-| Threads (coming soon) | 20 |
-| Pinterest | 5 |
-| X | 4 |
-| Bluesky / Mastodon | 4 |
-| Telegram / VK | 10 |
+| Instagram | up to 20 |
+| Facebook | up to 10 |
+| LinkedIn | up to 20 |
+| TikTok (photo mode) | up to 35 |
+| Reddit | up to 20 |
+| Pinterest | up to 5 |
+| Telegram, VK, Discord | up to 10 |
+| X, Bluesky, Mastodon | up to 4 |
 
-When a carousel exceeds the destination limit (e.g., 13 slides → Instagram), Postzee fails fast with a message **translated to the user's language** — *"Instagram accepts at most 10 slides per carousel. Your post has 13."* — instead of letting the social network's API return a `fbtrace_id`. The skill also caps slide count at brief time when the destination platform is known, so the user is corrected before the first render call.
+If a post is over the limit, Postzee stops it with a clear message in your language, for example *"Facebook accepts at most 10 slides per carousel. Your post has 13."*
 
-### 🎬 Multi-scene video
+### Multi-scene video
 
-For stories with 2+ connected scenes, the skill orchestrates character and scene consistency across multiple generations. Strategies are gated by what's currently available in the MCP — the agent only proposes what works end-to-end.
+For stories with several connected scenes, the skill keeps characters and settings consistent across generations, using only what Postzee can deliver at that moment.
 
-### 🎙️ Talking head decisions
+### Talking-head decisions
 
-When you ask for someone speaking specific text, the skill picks intelligently between **HeyGen** (perfect lip-sync, voice control, multi-language, long-form) and **Sora 2** / **Veo 3.1** (cinematic scenes with native audio) — and tells you upfront which one bills on Postzee credits and which uses HeyGen credits.
+When someone needs to speak a script, the skill chooses between **HeyGen** (precise lip-sync, many languages, long videos, billed on your HeyGen account) and AI video models with native audio (billed in Postzee credits), and tells you which one it is using.
 
-### 🎞️ ffmpeg + Whisper composition
+### ffmpeg and subtitles
 
-For shell-capable agents (OpenClaw, Hermes, Claude Code with shell access), the skill includes a complete cookbook: concat with crossfades, audio mixing with sidechain ducking, loudness normalization (-14 LUFS), aspect ratio conversion, Ken Burns, picture-in-picture. Plus Whisper subtitle workflows with 5 styles (standard, highlighted-word, single-word, karaoke, type-on).
+For agents with shell access (Claude Code, OpenClaw, Hermes), the skill includes recipes to join clips, mix audio, normalize loudness, change aspect ratios and burn subtitles in five styles.
 
-### 🔍 Trend awareness
+### Best posting times
 
-For creative work, the agent runs a quick web search for current viral patterns before proposing concepts — without citing sources unless you ask. The result feels like working with someone who's plugged into what's actually trending right now.
+The agent knows the best posting windows per network in **your time zone** and converts them to the right schedule automatically.
 
-### 📅 Smart scheduling
+### Smart model choice
 
-The agent knows the best posting times per platform, in **your timezone** (read from your Postzee org settings) — and converts to UTC ISO when scheduling. No mental math.
+You do not need to know which model to use. Say *"create a sunset photo for Instagram"* and the agent picks the model family, the quality tier and the aspect ratio. Name a model (*"use Nano Banana"*) and it follows you.
 
-### 🧭 Smart model routing
+### Version check
 
-You don't have to know which model to use. Say *"create a sunset photo for Instagram"* and the agent picks the right family (text-rendering vs photoreal vs illustration), the right tier (fast / balanced / premium), and the right aspect ratio for the platform — automatically. Default tier is **fast** to keep automation costs predictable. Carousels go through the editorial pipeline and don't need model selection at all.
-
-If you DO know what you want — say *"using Nano Banana"* or *"with the highest quality"* — the agent honors your override. The multilingual signal vocabulary (PT / EN / ES / FR / DE) is built in.
-
-### 🔄 Self version-check
-
-Every new session, the agent checks whether your installed skill version matches the currently published one. If you're outdated, it tells you once (in your language) with the upgrade command for your client — and keeps working with the version you have. No nagging.
-
-## Architecture
-
-The skill ships as an **orchestrator file** that's loaded on every session, plus a set of on-demand reference files the orchestrator pulls in when it needs them (creative brief, model routing, video composition, etc.). This keeps the session context lean while giving the agent deep knowledge exactly when each part of the workflow needs it.
-
-The skill is published as an open archive distributed through GitHub Releases — you can read it end-to-end if you want to understand exactly what your agent is doing.
+At the start of each session, the agent compares its installed version with the current one. If yours is older, it tells you once how to update and keeps working.
 
 ## Installation
 
-<CardGroup cols={3}>
+<CardGroup cols={2}>
+  <Card title="Claude.ai and Claude Desktop" icon="link" href="/integrations/mcp/connect-claude">
+    Download the [skill ZIP](https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip) and upload it in Claude's Skills settings.
+  </Card>
   <Card title="Claude Code" icon="terminal" href="/integrations/mcp/claude-code">
-    `gh skill install Zee-Labs/postzee-skill`
+    `gh skill install Zee-Labs/postzee-skill`, or the Postzee plugin.
   </Card>
   <Card title="OpenClaw" icon="plug" href="/integrations/mcp/openclaw">
     `clawhub install postzee`
@@ -147,54 +134,28 @@ The skill is published as an open archive distributed through GitHub Releases �
   </Card>
 </CardGroup>
 
-After installing, configure your Postzee MCP URL once and start chatting.
+After installing, connect the agent to Postzee (with [Connect with Claude](/integrations/mcp/connect-claude) or your MCP URL) and start chatting.
 
-## Example interactions
+<Note>
+Claude Desktop and Claude.ai load skills when a conversation starts. After updating the skill, start a new conversation.
+</Note>
 
-The skill shines when you let the agent run a real creative loop. A few examples:
+## Example requests
 
-### Quick generation
-
-> *"Generate a professional product photo for Instagram."*
-
-The agent picks the right photoreal model, validates the cost in credits, enhances your prompt, generates, and asks if you want to publish.
-
-### Full carousel with brief
-
-> *"Create a 10-slide LinkedIn carousel about productivity mistakes."*
-
-The agent runs an editorial workflow: it gathers the brief, drafts a strong angle, validates it, and proposes the final headline + caption for you to approve. Once approved, it ships the rendered carousel ready to publish. If you want to tweak slide 4 after the carousel exists, the agent updates just that slide — the other 9 keep their identity.
-
-### Editorial single-image post
-
-> *"Create a hero image for Instagram announcing the new pricing."*
-
-Same editorial pipeline but for standalone single-image posts: the agent drafts the hook, proposes a layout treatment, composes the design, and ships the rendered image. Useful for text-heavy posts where the value is in the typography + composition rather than in a swipeable sequence.
-
-### Multi-scene story
-
-> *"Make a 30-second video showing a transformation journey for Reels."*
-
-The agent storyboards 3-4 scenes with a locked character and scene bible, picks the strategy that's currently driveable through MCP, validates costs upfront, generates each scene, and (with shell access) composes them with crossfades.
-
-### Cost-aware mode
-
-> *"I want to generate 100 images for a campaign."*
-
-Before generating anything, the agent computes total cost in credits, compares it to your balance, and **either proceeds (if you have enough) or proposes the right credit pack with persuasive copy** — no surprise paywalls mid-batch.
+- *"Generate a professional product photo for Instagram."* The agent picks a photorealistic model, shows the cost, enhances the prompt, generates and asks if you want to publish.
+- *"Create a 10-slide LinkedIn carousel about productivity mistakes."* The agent runs the editorial workflow (brief, angle, script, approval) and delivers the rendered carousel ready to publish.
+- *"Create a hero image for Instagram announcing the new pricing."* The same editorial pipeline, for a single image.
+- *"Make a 30-second transformation video for Reels."* The agent plans the scenes, keeps the character consistent, shows the total cost and generates each scene.
+- *"Test this Reel as a trial first."* The agent publishes a Trial Reel and later reports how it performed.
+- *"I want 100 images for a campaign."* The agent calculates the total in credits and either proceeds or suggests the right credit pack.
 
 ## What the skill never does
 
-- ❌ Quote prices in dollars for AI generations (always credits — `$1 USD = 1,000 credits` is the display ratio)
-- ❌ Recommend a feature that's not currently driveable through MCP
-- ❌ Generate without showing you the cost first
-- ❌ Skip the version check on a new session
-- ❌ Auto-publish to a channel that's disconnected or needs reauth
-- ❌ Translate captions literally across languages — it adapts culturally instead
-
-## Version
-
-The currently published skill version is reported by the MCP server on every `POSTZEE_GET_CONTEXT` call. Your installed version may differ if you haven't updated lately — the skill itself will tell you.
+- Quote AI generation prices in dollars (always credits; $1 USD = 1,000 credits)
+- Offer a feature Postzee cannot deliver right now, including networks that are coming soon
+- Generate without showing the cost first
+- Publish to a channel that is disconnected or needs to be reconnected
+- Translate captions word for word between languages (it adapts them)
 
 ## Updating
 
@@ -207,22 +168,15 @@ clawhub update postzee
 
 # Hermes Agent
 hermes skills update postzee
-
-# Manual (any client)
-cd ~/.claude/skills/postzee && git pull
 ```
 
+On Claude.ai and Claude Desktop, download the latest ZIP and upload it again. The current version is always reported by Postzee in `POSTZEE_GET_CONTEXT`, and the agent tells you when you are behind.
+
 <CardGroup cols={2}>
-  <Card title="Claude Code Setup" icon="terminal" href="/integrations/mcp/claude-code">
-    Install and configure the Postzee Skill in Claude Code.
+  <Card title="Tools reference" icon="wrench" href="/integrations/mcp/tools-reference">
+    The 38 MCP tools the skill uses.
   </Card>
-  <Card title="OpenClaw Setup" icon="plug" href="/integrations/mcp/openclaw">
-    Install and configure the Postzee Skill in OpenClaw.
-  </Card>
-  <Card title="Hermes Agent Setup" icon="brain" href="/integrations/mcp/hermes-agent">
-    Install and configure the Postzee Skill in Hermes Agent.
-  </Card>
-  <Card title="Tools Reference" icon="wrench" href="/integrations/mcp/tools-reference">
-    The 25 MCP tools the skill orchestrates.
+  <Card title="MCP overview" icon="robot" href="/integrations/mcp/overview">
+    All ways to connect.
   </Card>
 </CardGroup>

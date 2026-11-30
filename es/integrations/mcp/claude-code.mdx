@@ -1,21 +1,47 @@
 ---
 title: Claude Code
+description: "Usa Postzee desde Claude Code con el plugin de Postzee, o con el skill y una conexión MCP."
 icon: terminal
 ---
 
-Conecta Postzee a **Claude Code** para generar imágenes/videos con IA, crear videos con avatar HeyGen y publicar en más de 30 redes sociales — todo a través de conversación en lenguaje natural.
+Conecta Postzee a **Claude Code** para generar imágenes y videos, renderizar carruseles y publicar en tus canales desde la terminal.
 
-## Instalar la Skill de Postzee
+Hay dos formas de configurarlo:
 
-La forma más fácil de conectar — instala la skill desde GitHub.
+| | Plugin de Postzee | Skill + conexión MCP |
+|---|---|---|
+| **Instalación** | Dos comandos en Claude Code | Instalas el skill y luego agregas el servidor MCP |
+| **Incluye** | Conexión MCP y un skill, configurados juntos | El skill completo de Postzee (v4.3.1) y la conexión que prefieras |
+| **Acceso** | Clave de API (se pide en el primer uso) | Inicio de sesión con Postzee (OAuth) o clave de API |
 
-### Opción 1: GitHub CLI
+## Opción 1: plugin de Postzee
+
+En Claude Code, ejecuta:
+
+```
+/plugin marketplace add Zee-Labs/postzee-claude-plugin
+/plugin install postzee@zee-labs-plugins
+```
+
+En el primer uso, Claude Code te pide tu **clave de API de Postzee** y la guarda en el llavero de tu sistema.
+
+<Warning>
+Pega la **clave de API**, no la URL MCP. La encuentras en [Configuración → Conexiones y API → API y MCP](https://postzee.app/settings/account/api): haz clic en **Revelar** y copia el campo **Clave de API**. La clave de API está disponible en planes con API pública (Standard y superiores).
+</Warning>
+
+Si la conexión falla, revisa la clave y ejecuta `/reload-plugins`.
+
+## Opción 2: skill + conexión MCP
+
+### Paso 1: instala el skill
+
+Con GitHub CLI:
 
 ```bash
 gh skill install Zee-Labs/postzee-skill
 ```
 
-### Opción 2: Instalación manual
+O manualmente:
 
 ```bash
 git clone https://github.com/Zee-Labs/postzee-skill /tmp/postzee-skill
@@ -23,70 +49,62 @@ mkdir -p ~/.claude/skills
 cp -r /tmp/postzee-skill/skills/postzee ~/.claude/skills/postzee
 ```
 
-## Configurar la Conexión MCP
+### Paso 2: agrega el servidor MCP
 
-Después de instalar la skill, conecta tu cuenta Postzee:
+Elige una opción:
 
-1. Ve a [Configuración de Postzee](https://postzee.app/settings) → pestaña **API Pública**
-2. Copia la **URL del MCP** en la sección "MCP (Model Context Protocol)"
-3. Ejecuta el siguiente comando en Claude Code:
+<Tabs>
+  <Tab title="Iniciar sesión con Postzee (OAuth)">
+    No necesitas clave de API y funciona en todos los planes (publicar requiere un plan con la suite social).
 
-```bash
-claude mcp add postzee TU_URL_MCP
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp
+    ```
+
+    Luego ejecuta `/mcp` en Claude Code, selecciona **postzee** y autentícate. Tu navegador abre Postzee: elige el Equipo y los permisos y haz clic en **Permitir**.
+  </Tab>
+  <Tab title="Clave de API">
+    Copia la **URL MCP HTTP** en [Configuración → Conexiones y API → API y MCP](https://postzee.app/settings/account/api) y ejecuta:
+
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp/YOUR_API_KEY/http
+    ```
+  </Tab>
+</Tabs>
+
+### Verifica la conexión
+
+Pídele a Claude Code:
+
+```
+List my Postzee channels
 ```
 
-Reemplaza `TU_URL_MCP` con la URL completa copiada (se ve como `https://api.postzee.app/mcp/.../http`).
-
-### Verificar la conexión
-
-```
-Lista mis canales de Postzee
-```
-
-Claude Code debería llamar a la herramienta `POSTZEE_LIST_CHANNELS` y mostrar tus cuentas de redes sociales conectadas.
+Debería llamar a `POSTZEE_LIST_CHANNELS` y mostrar tus canales conectados.
 
 ## Ejemplos de uso
 
-Una vez conectado, usa lenguaje natural para interactuar con Postzee:
+- *"Genera un retrato profesional de una mujer en una oficina moderna"*
+- *"Transforma esta foto al estilo anime"* (da una URL de imagen o un archivo)
+- *"Anima esta foto en un video cinematográfico para Instagram Reels"*
+- *"Crea un carrusel de LinkedIn de 7 slides sobre errores de productividad"*
+- *"Crea un video de HeyGen con un avatar presentando nuestro nuevo producto"*
+- *"Publica esta imagen en Instagram mañana a las 9 con el texto 'Golden hour vibes'"*
+- *"¿Cuántos créditos me quedan?"*
 
-### Generar una imagen
+## Flujo recomendado
 
-> "Genera una foto profesional de una mujer en una oficina moderna"
-
-### Transformar una foto (imagen a imagen)
-
-> "Transforma esta foto en estilo anime" (proporciona una URL de imagen)
-
-### Animar una foto en video
-
-> "Anima esta foto en un video cinematográfico para Reels de Instagram"
-
-### Crear un video con avatar HeyGen
-
-> "Crea un video HeyGen de un avatar presentando nuestro nuevo producto"
-
-### Generar y publicar
-
-> "Genera una foto de playa al atardecer y publícala en mi Instagram con el texto 'Hora dorada'"
-
-### Verificar créditos
-
-> "¿Cuántos créditos de IA tengo?"
-
-## Workflow recomendado
-
-Para mejores resultados:
-
-1. **Verificar créditos** — confirma que tienes créditos suficientes
-2. **Optimizar prompt** — usa el optimizador para mejores resultados (gratis)
-3. **Generar** — crea la imagen o video
-4. **Publicar** — publica o programa en tus canales
+1. **Revisa la cuenta**: créditos, plan y canales.
+2. **Mira el precio**: el agente muestra el costo en créditos antes de generar.
+3. **Mejora el prompt** (gratis).
+4. **Genera** la imagen o el video.
+5. **Publica o programa**, y confirma que el post salió.
 
 <CardGroup cols={2}>
-  <Card title="Referencia de Tools" icon="wrench" href="/es/integrations/mcp/tools-reference">
-    Referencia completa de las 22 herramientas MCP.
+  <Card title="Referencia de herramientas" icon="wrench" href="/es/integrations/mcp/tools-reference">
+    Las 38 herramientas MCP.
   </Card>
-  <Card title="OpenClaw" icon="plug" href="/es/integrations/mcp/openclaw">
-    Conecta Postzee a OpenClaw.
+  <Card title="Skill de Postzee" icon="sparkles" href="/es/integrations/mcp/skill-overview">
+    Lo que el skill le enseña a tu agente.
   </Card>
 </CardGroup>

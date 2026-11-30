@@ -1,79 +1,81 @@
 ---
 title: Hermes Agent
+description: "Conecte o Postzee ao Hermes Agent com a URL MCP e a skill do Postzee."
 icon: brain
 ---
 
-Conecte o Postzee ao **Hermes Agent** da Nous Research para gerar imagens/vídeos com IA, criar vídeos com avatar HeyGen e publicar em mais de 30 redes sociais — tudo via conversa no Telegram.
+Conecte o Postzee ao **Hermes Agent**, da Nous Research, para gerar imagens e vídeos, renderizar carrosséis e publicar nos seus canais conversando, no Telegram por exemplo.
 
-## Passo 1: Obtenha sua URL MCP
+## Passo 1: pegue a sua URL MCP
 
-1. Acesse [Configurações do Postzee](https://postzee.app/settings) → aba **API Pública**
-2. Copie a **URL MCP (HTTP Streamable)** na seção "MCP (Model Context Protocol)"
+1. Abra [Configurações → Conexões e API → API e MCP](https://postzee.app/settings/account/api).
+2. Copie a **URL MCP HTTP** (HTTP Streamable).
 
-A URL tem o formato `https://api.postzee.app/mcp/SUA_API_KEY/http`.
+Ela tem este formato: `https://api.postzee.app/mcp/YOUR_API_KEY/http`. A chave da API está disponível em planos com API pública (Standard ou superior).
 
-## Passo 2: Configurar o servidor MCP
+## Passo 2: adicione o servidor MCP
 
-Adicione o servidor MCP do Postzee no arquivo de configuração do Hermes (`~/.hermes/config.yaml`):
+Adicione o Postzee à configuração do Hermes (`~/.hermes/config.yaml`):
 
 ```yaml
 mcp_servers:
   postzee:
-    url: "https://api.postzee.app/mcp/SUA_API_KEY/http"
+    url: "https://api.postzee.app/mcp/YOUR_API_KEY/http"
     timeout: 120
 ```
 
-Substitua `SUA_API_KEY` pela chave da sua URL MCP.
-
-Após salvar, recarregue os servidores MCP:
+Depois recarregue os servidores MCP:
 
 ```bash
 hermes reload-mcp
 ```
 
-Isso registra todas as 22 ferramentas do Postzee (geração de imagem, vídeo, avatares HeyGen, publicação, etc.) como tools `mcp_postzee_*` no seu agente.
+As 38 ferramentas do Postzee ficam disponíveis para o seu agente com o prefixo `mcp_postzee_`.
 
-## Passo 3: Instalar a Skill do Postzee
+## Passo 3: instale a skill do Postzee
 
-A skill ensina ao agente **como** usar as ferramentas do Postzee de forma eficiente — recomendações de modelo, aspect ratios por plataforma, workflows e boas práticas.
+A skill ensina o seu agente a **usar bem** as ferramentas: escolha de modelo, proporções por rede, carrosséis editoriais e legendas.
 
 ```bash
 hermes skills install https://github.com/Zee-Labs/postzee-skill --path skills/postzee
 ```
 
 <Note>
-O servidor MCP fornece as **ferramentas** (o que o agente pode fazer). A skill fornece o **conhecimento** (como usá-las bem). Ambos são recomendados para a melhor experiência.
+O servidor MCP oferece as **ferramentas** (o que o agente pode fazer). A skill oferece o **conhecimento** (como fazer bem). Instale as duas.
 </Note>
 
-## Verificar a conexão
+## Verifique a conexão
 
-Diga ao seu agente:
+Peça ao seu agente:
 
-> "Liste meus canais do Postzee"
+```
+List my Postzee channels
+```
 
-O Hermes deve chamar a tool `POSTZEE_LIST_CHANNELS` e mostrar suas contas conectadas.
+O Hermes deve chamar `POSTZEE_LIST_CHANNELS` e mostrar os seus canais conectados.
 
 ## Exemplos de uso
 
-- "Gere uma foto profissional em um escritório moderno"
-- "Transforme essa foto em estilo anime" (forneça uma URL de imagem)
-- "Anime essa foto em um vídeo para Reels"
-- "Crie um vídeo HeyGen apresentando nosso produto"
-- "Gere uma foto de praia e poste no Instagram"
-- "Quantos créditos eu tenho?"
+- *"Gere um retrato profissional em um escritório moderno"*
+- *"Transforme esta foto em estilo anime"* (envie a foto ou um link)
+- *"Anime esta foto em um vídeo cinematográfico para Reels do Instagram"*
+- *"Crie um vídeo HeyGen com um avatar apresentando nosso novo produto"*
+- *"Gere uma foto de praia ao pôr do sol e poste no meu Instagram"*
+- *"Quantos créditos eu ainda tenho?"*
 
 ## Fluxo recomendado
 
-1. **Verificar créditos** — confirme que tem saldo suficiente
-2. **Otimizar prompt** — use o otimizador para melhores resultados (gratuito)
-3. **Gerar** — crie a imagem ou vídeo
-4. **Publicar** — poste ou agende nos seus canais
+1. **Confira a conta**: créditos, plano e canais.
+2. **Veja o preço** em créditos antes de gerar.
+3. **Melhore o prompt** (grátis).
+4. **Gere** a imagem ou o vídeo.
+5. **Publique ou agende** e confirme que o post foi ao ar.
 
 <CardGroup cols={2}>
-  <Card title="Referência de Tools" icon="wrench" href="/pt-BR/integrations/mcp/tools-reference">
-    Referência completa das 22 ferramentas MCP.
+  <Card title="Referência de ferramentas" icon="wrench" href="/pt-BR/integrations/mcp/tools-reference">
+    As 38 ferramentas MCP.
   </Card>
-  <Card title="Claude Code" icon="terminal" href="/pt-BR/integrations/mcp/claude-code">
-    Conecte o Postzee ao Claude Code.
+  <Card title="Skill do Postzee" icon="sparkles" href="/pt-BR/integrations/mcp/skill-overview">
+    O que a skill ensina ao seu agente.
   </Card>
 </CardGroup>

@@ -1,130 +1,131 @@
 ---
 title: Other Platforms
+description: "How to connect communities, messaging apps, blogs and newsletters to Postzee."
 icon: ellipsis
 ---
 
-Beyond the major social networks, Postzee supports 20+ additional platforms for publishing content. Here's a quick reference for each.
-
-## Messaging & Communication
-
-### Telegram
-
-- **Connection:** Bot token or channel link
-- **Content:** Messages, images, videos
-- **Use case:** Channel updates, group notifications
-
-### Discord
-
-- **Connection:** Webhook URL
-- **Content:** Messages, images
-- **Use case:** Server announcements, community updates
-
-### Slack
-
-- **Connection:** Webhook or OAuth
-- **Content:** Messages
-- **Use case:** Team notifications, content updates
-
-## Community & Forums
-
-### Reddit
-
-- **Connection:** OAuth
-- **Content:** Posts, images
-- **Use case:** Subreddit content, community engagement
-
-### Mastodon
-
-- **Connection:** OAuth (requires instance URL)
-- **Content:** Posts, images
-- **Use case:** Fediverse publishing, decentralized social media
-
-<Note>
-Mastodon is self-hosted — you'll need to provide your instance URL (e.g., `mastodon.social`) during connection.
-</Note>
-
-### Lemmy
-
-- **Connection:** OAuth
-- **Content:** Posts
-- **Use case:** Fediverse community platform
-
-### Warpcast
-
-- **Connection:** OAuth
-- **Content:** Posts
-- **Use case:** Farcaster protocol publishing
-
-### Nostr
-
-- **Connection:** Protocol key
-- **Content:** Posts
-- **Use case:** Decentralized social publishing
-
-### VK
-
-- **Connection:** OAuth
-- **Content:** Posts, images
-- **Use case:** CIS region social network
-
-## Blogging & Publishing
-
-### Medium
-
-- **Connection:** OAuth
-- **Content:** Articles
-- **Use case:** Cross-posting blog content
-
-### Dev.to
-
-- **Connection:** API key
-- **Content:** Articles
-- **Use case:** Developer community publishing
-
-### Hashnode
-
-- **Connection:** API key
-- **Content:** Articles
-- **Use case:** Developer blogging
-
-### WordPress
-
-- **Connection:** Application password (requires site URL)
-- **Content:** Posts
-- **Use case:** Blog publishing, CMS integration
-
-### ListMonk
-
-- **Connection:** API credentials
-- **Content:** Newsletters
-- **Use case:** Email marketing campaigns
-
-## Portfolio & Professional
-
-### Dribbble
-
-- **Connection:** OAuth
-- **Content:** Design shots
-- **Use case:** Designer portfolio publishing
-
-### Google Business Profile (coming soon)
-
-Coming soon: waiting for Google's approval. It cannot be connected yet.
+Besides the main social networks, Postzee publishes to communities, messaging apps, blogs and newsletters. In the connection list they are grouped under **Communities** and **Blogs and newsletters**.
 
 ## How to connect any platform
 
-The process is similar for all platforms:
+1. Open [Channels](https://postzee.app/channels) and click **Connect a network**.
+2. Choose the platform.
+3. Complete the step it asks for: sign in (OAuth), fill in access details, or follow the on-screen steps.
+4. The channel appears in your list.
 
-1. Go to **Channels** in the top navigation bar
-2. Click **Add Channel**
-3. Select the platform
-4. Complete the authorization (OAuth, API key, or webhook depending on the platform)
-5. The channel appears in your list
+Access details you type (keys, passwords, tokens) are stored encrypted.
+
+## Communities and messaging
+
+### Telegram
+
+- **Connects:** a channel or group
+- **How:**
+  1. Add the Postzee bot (shown on screen) as an **admin** of your group or channel and click **I added the bot**.
+  2. Send the command shown on screen in the group or channel.
+  3. Postzee detects the command and connects. If the bot is an admin, it deletes the command message.
+- **Publishes:** messages with text, images and videos (up to 10 media per post)
+
+### Discord
+
+- **Connects:** a server
+- **How:** sign in with Discord and add the Postzee bot to your server
+- **Publishes:** messages with text and images (up to 10 media). Choose the Discord channel in each post's settings.
+
+### Slack
+
+- **Connects:** a workspace
+- **How:** sign in with Slack and authorize Postzee
+- **Publishes:** messages. Choose the Slack channel in each post's settings.
+
+### Reddit
+
+- **Connects:** your account
+- **How:** sign in with Reddit
+- **Publishes:** posts to subreddits. In the post settings, choose the subreddit, title, type and flair when the subreddit requires one. Up to 20 images per post.
+
+### Mastodon
+
+- **Connects:** an account on any instance
+- **How:** enter your instance URL (for example `https://mastodon.social`), then sign in on your instance
+- **Publishes:** posts with up to 4 images or videos
+
+### Lemmy
+
+- **Connects:** your account, to publish in communities
+- **How:** fill in **Service** (your instance URL), **Identifier** (username) and **Password**
+- **Publishes:** posts
+
+### Warpcast (Farcaster)
+
+- **Connects:** your Farcaster account
+- **How:** click **Continue with Farcaster** and sign in in the secure Neynar window (allow pop-ups)
+- **Publishes:** casts with up to 2 images
+
+### Nostr
+
+- **Connects:** your Nostr identity
+- **How:** paste your Nostr private key (`nsec` or hex)
+- **Publishes:** notes
+
+### VK
+
+- **Connects:** a profile or group
+- **How:** sign in with VK
+- **Publishes:** posts with text and up to 10 images
+
+### Dribbble
+
+- **Connects:** your portfolio
+- **How:** sign in with Dribbble
+- **Publishes:** shots
+
+## Blogs and newsletters
+
+### WordPress
+
+- **Connects:** a blog
+- **How:** fill in the **Domain URL**, your **Username** and an **Application Password** (created in WordPress under **Users → Profile → Application Passwords**)
+- **Publishes:** posts
+
+### Medium
+
+- **Connects:** your blog
+- **How:** paste your Medium **API key** (integration token)
+- **Publishes:** articles
+
+### Dev.to
+
+- **Connects:** your blog
+- **How:** paste your Dev.to **API key**
+- **Publishes:** articles
+
+### Hashnode
+
+- **Connects:** your blog
+- **How:** paste your Hashnode **API key**
+- **Publishes:** articles
 
 <Note>
-Self-hosted platforms (Mastodon, WordPress, Lemmy) require you to provide your instance URL during setup. Webhook-based platforms (Discord, Slack, Telegram) require you to configure a webhook URL.
+Hashnode only allows API access on a **Hashnode Pro** publication. Upgrade the publication on Hashnode, then connect again.
 </Note>
 
-<Card title="Supported Platforms" icon="globe" href="/get-started/supported-platforms">
-  See the complete list of all 30+ supported platforms.
+### ListMonk
+
+- **Connects:** your newsletter
+- **How:** fill in your ListMonk **URL**, the **API user** (Admin → Users) and the **API token** (the password on ListMonk versions before 4)
+- **Publishes:** email campaigns
+
+## Coming soon
+
+### Google Business Profile
+
+Waiting for Google's approval. It shows a **Soon** badge in the connection list and cannot be connected yet.
+
+### Threads
+
+Waiting for Meta's approval. See [Threads](/integrations/channels/threads).
+
+<Card title="Supported platforms" icon="globe" href="/get-started/supported-platforms">
+  The full list of supported platforms.
 </Card>

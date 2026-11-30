@@ -1,89 +1,120 @@
 ---
 title: OpenClaw
+description: "Use o Postzee no OpenClaw com o plugin do Postzee, ou com a skill do Postzee e a conexão MCP."
 icon: plug
 ---
 
-Conecte o Postzee ao **OpenClaw** para gerar imagens/vídeos com IA, criar vídeos com avatar HeyGen e gerenciar posts em redes sociais pelo seu agente OpenClaw.
+Conecte o Postzee ao **OpenClaw** para gerar imagens e vídeos, criar avatares e vídeos com apresentador e publicar nos seus canais a partir do seu agente OpenClaw (no Telegram, por exemplo).
 
-## Instalar a Skill do Postzee
+Há duas formas de configurar:
 
-Instale a skill do ClawHub:
+| | Plugin do Postzee | Skill + conexão MCP |
+|---|---|---|
+| **Instalação** | `openclaw plugins install @zeelabs/openclaw-postzee` | `clawhub install postzee` |
+| **Login** | Chave da API | URL MCP (contém a sua chave da API) |
+| **Ferramentas** | Ferramentas `postzee_*` integradas ao OpenClaw | As 38 ferramentas MCP `POSTZEE_*`, mais a skill completa do Postzee |
+
+As duas precisam da sua **chave da API** do Postzee, disponível em planos com API pública (Standard ou superior). Ela fica em [Configurações → Conexões e API → API e MCP](https://postzee.app/settings/account/api).
+
+## Opção 1: plugin do Postzee
+
+### Instale
+
+```bash
+openclaw plugins install @zeelabs/openclaw-postzee
+openclaw gateway restart
+```
+
+### Configure
+
+Adicione a sua chave da API na configuração do plugin:
+
+```json
+{
+  "plugins": {
+    "entries": {
+      "postzee": {
+        "enabled": true,
+        "config": {
+          "apiKey": "YOUR_POSTZEE_API_KEY"
+        }
+      }
+    }
+  }
+}
+```
+
+Depois reinicie o gateway: `openclaw gateway restart`.
+
+<Warning>
+Cole a **chave da API** (clique em **Revelar** e copie o campo Chave da API), não a URL MCP.
+</Warning>
+
+### Ferramentas do plugin
+
+| Ferramenta | O que faz |
+|------|-------------|
+| `postzee_get_credits` | Saldo de créditos |
+| `postzee_list_channels` | Canais conectados |
+| `postzee_list_image_models` / `postzee_list_video_models` | Modelos disponíveis no momento |
+| `postzee_enhance_prompt` | Melhora um prompt (grátis) |
+| `postzee_generate_image` | Gera uma imagem (com imagens de referência, um avatar ou um influenciador de IA) |
+| `postzee_generate_video` | Gera um vídeo (texto para vídeo ou imagem para vídeo) |
+| `postzee_check_job` | Acompanha uma geração até terminar |
+| `postzee_upload_media` | Envia um arquivo local ou um link e devolve uma URL do Postzee |
+| `postzee_list_avatars` / `postzee_get_avatar` | Personagens consistentes (seus ou do catálogo da comunidade) |
+| `postzee_estimate_avatar_cost` / `postzee_create_avatar` | Calcula o preço e cria um personagem |
+| `postzee_rename_avatar` / `postzee_delete_avatar` | Gerencia os seus personagens |
+| `postzee_list_heygen_avatars` / `postzee_list_heygen_voices` | Avatares e vozes do HeyGen |
+| `postzee_generate_heygen_video` | Vídeo com apresentador a partir de um roteiro |
+| `postzee_create_post` | Publica agora, agenda ou salva um rascunho em um canal |
+| `postzee_get_post` | Status da publicação e link do post |
+
+<Note>
+Mantenha o plugin atualizado (versão 1.0.5 ou superior). Versões anteriores têm menos ferramentas e uma publicação imediata (`type: "now"`) menos confiável.
+</Note>
+
+No TikTok, o plugin pede ao usuário que escolha quem pode ver o post (`privacy_level`) e nunca escolhe por ele, como o TikTok exige.
+
+## Opção 2: skill + conexão MCP
+
+### Instale a skill
 
 ```bash
 clawhub install postzee
 ```
 
-Ou diga diretamente ao seu agente OpenClaw:
+Ou peça ao seu agente OpenClaw: *"Instale a skill do Postzee"*.
 
-> "Instale a skill do Postzee"
+### Conecte ao Postzee
 
-## Configurar a Conexão MCP
+1. Copie a **URL MCP HTTP** em [Configurações → Conexões e API → API e MCP](https://postzee.app/settings/account/api).
+2. Diga ao seu agente: *"Configure o Postzee com esta URL MCP: `YOUR_MCP_URL`"*.
 
-Após instalar a skill, conecte-se à sua conta Postzee:
+O agente salva a configuração. As 38 ferramentas MCP ficam disponíveis. Veja a [Referência de ferramentas](/pt-BR/integrations/mcp/tools-reference).
 
-1. Acesse [Configurações do Postzee](https://postzee.app/settings) → aba **API Pública**
-2. Copie a **URL do MCP** na seção "MCP (Model Context Protocol)"
-3. Diga ao seu agente: "Configure o Postzee com esta URL MCP: `SUA_URL_MCP`"
+## Verifique a conexão
 
-O agente armazenará a configuração automaticamente.
-
-### Verificar a conexão
-
-Diga ao seu agente:
-
-> "Liste meus canais do Postzee"
-
-Ele deve mostrar suas contas de redes sociais conectadas.
-
-## Ferramentas disponíveis
-
-Uma vez instalada, 22 ferramentas ficam disponíveis para seu agente:
-
-| Ferramenta | Descrição |
-|------------|-----------|
-| `POSTZEE_LIST_CHANNELS` | Listar canais de redes sociais conectados |
-| `POSTZEE_GET_CREDITS` | Verificar saldo de créditos de IA |
-| `POSTZEE_LIST_IMAGE_MODELS` | Listar modelos de imagem com custos |
-| `POSTZEE_LIST_VIDEO_MODELS` | Listar modelos de vídeo com custos |
-| `POSTZEE_ENHANCE_PROMPT` | Otimizar prompts para melhores resultados (grátis) |
-| `POSTZEE_GENERATE_IMAGE` | Gerar imagem com IA (suporta imagens de referência, aspect ratio, qualidade, estilo) |
-| `POSTZEE_GENERATE_VIDEO` | Gerar vídeo com IA (suporta imagem-para-vídeo, duração, aspect ratio) |
-| `POSTZEE_GENERATE_HEYGEN_VIDEO` | Criar vídeo com avatar HeyGen |
-| `POSTZEE_LIST_HEYGEN_AVATARS` | Listar avatares HeyGen disponíveis |
-| `POSTZEE_LIST_HEYGEN_VOICES` | Listar vozes HeyGen disponíveis |
-| `POSTZEE_CHECK_JOB` | Verificar status da geração |
-| `POSTZEE_RENDER_CAROUSEL` | Renderizar N slides compostos → MediaGroup agrupado atomicamente |
-| `POSTZEE_REPLACE_CAROUSEL_SLIDE` | Substituir cirurgicamente um slide de um carrossel existente |
-| `POSTZEE_CREATE_POST` | Criar, agendar ou publicar post |
+Peça ao seu agente: *"Liste meus canais do Postzee"*. Ele deve mostrar os seus canais conectados.
 
 ## Exemplos de uso
 
-- "Gere uma foto profissional de um produto"
-- "Transforme essa foto em pintura a óleo" (envie foto pelo Telegram)
-- "Anime minha foto em um vídeo para TikTok" (envie foto pelo Telegram)
-- "Crie um vídeo HeyGen apresentando nossa empresa"
-- "Poste uma imagem no LinkedIn com a legenda 'Mais um dia produtivo'"
-- "Quantos créditos eu tenho?"
-- "Gere um vídeo de 10 segundos de ondas do mar e poste no YouTube"
+- *"Gere uma foto profissional de produto de uma xícara de café"*
+- *"Transforme esta foto em uma pintura a óleo"* (envie a foto no chat)
+- *"Anime minha foto em um vídeo para o TikTok"*
+- *"Crie um vídeo com avatar HeyGen apresentando nossa empresa"*
+- *"Poste uma imagem de pôr do sol no meu LinkedIn com a legenda 'Mais um dia lindo'"*
+- *"Quantos créditos eu tenho?"*
 
-### Enviando imagens de referência via Telegram
+### Fotos enviadas no chat
 
-Você pode enviar uma foto diretamente no chat do Telegram. O agente usará automaticamente como referência para geração imagem-para-imagem ou imagem-para-vídeo.
-
-## Detalhes da skill
-
-| Propriedade | Valor |
-|-------------|-------|
-| **Slug** | `postzee` |
-| **Registro** | ClawHub |
-| **Ferramentas** | 12 |
-| **Instalar** | `clawhub install postzee` |
+Quando você envia uma foto no chat (no Telegram, por exemplo), o agente primeiro a envia para o Postzee e depois a usa como referência para imagem para imagem ou imagem para vídeo.
 
 <CardGroup cols={2}>
-  <Card title="Referência de Tools" icon="wrench" href="/pt-BR/integrations/mcp/tools-reference">
-    Referência completa das 22 ferramentas.
+  <Card title="Referência de ferramentas" icon="wrench" href="/pt-BR/integrations/mcp/tools-reference">
+    As 38 ferramentas MCP.
   </Card>
-  <Card title="Claude Code" icon="terminal" href="/pt-BR/integrations/mcp/claude-code">
-    Conecte o Postzee ao Claude Code.
+  <Card title="Skill do Postzee" icon="sparkles" href="/pt-BR/integrations/mcp/skill-overview">
+    O que a skill ensina ao seu agente.
   </Card>
 </CardGroup>

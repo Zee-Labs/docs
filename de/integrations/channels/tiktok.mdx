@@ -1,55 +1,70 @@
 ---
 title: TikTok
+description: "Verbinde ein TikTok-Profil und veröffentliche Videos und Foto-Beiträge mit den Angaben zu Sichtbarkeit und Offenlegung, die TikTok verlangt."
 icon: tiktok
 ---
 
-Verbinden Sie Ihr TikTok-Konto mit Postzee, um Videos direkt vom Dashboard aus zu veroeffentlichen. TikTok erfordert spezifische Inhaltsoffenlegungseinstellungen, die Postzee fuer Sie verwaltet.
+Veröffentliche Videos und Foto-Beiträge aus Postzee auf TikTok. TikTok verlangt bei **jedem Beitrag** einige Entscheidungen (wer ihn sehen kann, Interaktionen und Offenlegung kommerzieller Inhalte). Postzee zeigt sie im Beitragseditor an und füllt sie nie für dich aus.
 
 ## Voraussetzungen
 
 - Ein **TikTok**-Konto
-- Inhalte muessen im Videoformat vorliegen (TikTok unterstuetzt keine reinen Bildbeitraege ueber die API)
 
-## Verbindung herstellen
+## So verbindest du
 
-1. Gehen Sie zu **Channels** in der oberen Navigationsleiste
-2. Klicken Sie auf **Add Channel** → **TikTok**
-3. Melden Sie sich mit Ihrem TikTok-Konto an
-4. Autorisieren Sie Postzee
-5. Konfigurieren Sie die erforderlichen Inhaltsoffenlegungseinstellungen
-6. Ihr TikTok-Kanal erscheint in der Kanalliste
+1. Öffne [Kanäle](https://postzee.app/channels) und klicke auf **Netzwerk verbinden**.
+2. Wähle **TikTok** (Profil).
+3. Melde dich mit TikTok an und autorisiere Postzee.
+4. Das Profil erscheint in deiner Kanalliste.
 
-## Inhaltsoffenlegungseinstellungen
-
-TikToks API erfordert spezifische Offenlegungseinstellungen fuer jeden Beitrag. Diese werden pro Kanal konfiguriert und koennen pro Beitrag ueberschrieben werden:
-
-| Einstellung | Optionen | Beschreibung |
-|-------------|---------|-------------|
-| **Title** | Text (max. 90 Zeichen) | Videotitel/-beschreibung |
-| **Privacy** | Public, Mutual Follow Friends, Followers Only, Private | Wer Ihr Video sehen kann |
-| **Allow Duets** | Ein / Aus | Ob andere Duette erstellen koennen |
-| **Allow Stitches** | Ein / Aus | Ob andere Ihr Video stitchen koennen |
-| **Allow Comments** | Ein / Aus | Ob Zuschauer kommentieren koennen |
-| **Auto-add Music** | Ja / Nein | TikTok Hintergrundmusik hinzufuegen lassen |
-| **Brand Content** | Ein / Aus | Marken-/gesponserte Inhalte offenlegen |
-| **Made with AI** | Ein / Aus | KI-generierte Inhalte offenlegen |
-
-<Warning>
-Diese Offenlegungseinstellungen sind durch TikToks API-Compliance-Regeln vorgeschrieben und koennen nicht uebersprungen werden. Postzee validiert sie vor jeder Veroeffentlichung, um die Einhaltung sicherzustellen.
-</Warning>
-
-## Unterstuetzte Inhaltstypen
+## Was du veröffentlichen kannst
 
 | Typ | Beschreibung |
 |-----|-------------|
-| **Video** | Vertikales Video (9:16 empfohlen) |
+| **Video** | Hochformat-Video (9:16 empfohlen). Die maximale Länge hängt von deinem TikTok-Konto ab; Postzee zeigt es an, wenn dein Video zu lang ist. |
+| **Foto-Beitrag** | 2 bis 35 Bilder in einem Beitrag |
+
+Bildunterschriften können bis zu 2.200 Zeichen lang sein.
+
+## Beitragseinstellungen
+
+Wenn du einem Beitrag einen TikTok-Kanal hinzufügst, prüfe diese Optionen. Der Beitrag kann erst veröffentlicht werden, wenn sie ausgefüllt sind.
+
+| Einstellung | Optionen |
+|-------------|----------|
+| **Wer kann dieses Video sehen?** | Öffentlich für alle, Gegenseitige Follower-Freunde, Follower des Erstellers, Nur Sie selbst. Es werden nur die Optionen angezeigt, die dein Konto erlaubt. Du musst eine wählen: Es gibt keinen Standardwert. |
+| **Titel (optional)** | Bis zu 90 Zeichen |
+| **Benutzern erlauben** | **Kommentare**, **Duett**, **Stitch**. In deinen TikTok-Einstellungen deaktivierte Optionen sind ausgegraut. |
+| **Methode der Inhaltsveröffentlichung** | **Inhalte direkt auf TikTok veröffentlichen** oder **Inhalte auf TikTok hochladen, ohne sie zu veröffentlichen** (der Inhalt landet in deinem TikTok-Posteingang, wo du ihn in der App bearbeitest und veröffentlichst) |
+| **Automatisch Musik hinzufügen** | Nur für Foto-Beiträge |
+| **Video mit KI erstellt** | Kennzeichnet Inhalte, die mit KI erstellt oder verändert wurden |
+| **Videoinhalte offenlegen** | Aktivieren, wenn der Beitrag Waren oder Dienstleistungen bewirbt, dann **Ihre Marke** (Kennzeichnung „Werblicher Inhalt“) und/oder **Markeninhalt** (Kennzeichnung „Bezahlte Partnerschaft“) wählen |
+
+<Warning>
+**Regeln für kommerzielle Inhalte:**
+- Wenn du **Videoinhalte offenlegen** aktivierst, wähle mindestens eine Option (**Ihre Marke** oder **Markeninhalt**).
+- **Markeninhalt** kann nicht privat sein: Wählst du ihn, wird die Sichtbarkeit automatisch auf Öffentlich gesetzt.
+- Die Kennzeichnung ist nach der Veröffentlichung dauerhaft.
+- Mit dem Veröffentlichen stimmst du TikToks **Markeninhalt-Richtlinie** und der **Musiknutzungsbestätigung** zu.
+</Warning>
+
+Nach dem Veröffentlichen kann TikTok einige Minuten brauchen, um den Inhalt zu verarbeiten, bevor er in deinem Profil erscheint.
+
+<Note>
+Entwürfe, die du im Kalender auf TikTok ziehst, brauchen trotzdem eine Prüfung dieser Optionen, bevor sie geplant werden können.
+</Note>
+
+## Limits von TikTok
+
+- TikTok kann das Veröffentlichen zeitweise sperren (tägliches Beitragslimit des Kontos oder eine Einschränkung des Kontos). Postzee zeigt den Grund im Editor an.
+- Beim Hochladen in den Posteingang erlaubt TikTok höchstens 5 offene Entwürfe in 24 Stunden. Veröffentliche oder lösche Entwürfe in der TikTok-App, um Platz zu schaffen.
 
 ## Tipps
 
-- **Seitenverhaeltnis:** Verwenden Sie immer 9:16 (Hochformat) fuer TikTok -- es ist fuer vertikales Ansehen konzipiert.
-- **Dauer:** Videos bis zu 10 Minuten werden unterstuetzt, aber 15-60 Sekunden erzielen in der Regel die beste Performance.
-- **KI-Offenlegung:** Wenn Ihr Video mit KI generiert wurde, aktivieren Sie den Schalter "Made with AI", um TikToks Richtlinien einzuhalten.
+- **Seitenverhältnis:** 9:16 für Videos und Foto-Beiträge.
+- **Länge:** Kürzere Videos (15 bis 60 Sekunden) funktionieren meist am besten.
+- **KI-Inhalte:** Aktiviere **Video mit KI erstellt**, wenn das Video mit KI generiert oder verändert wurde.
 
-<Card title="Kanaele verbinden" icon="plug" href="/channels/connecting">
-  Allgemeine Anleitung zum Verbinden von Social-Media-Konten.
+<Card title="Kanäle verbinden" icon="plug" href="/de/channels/connecting">
+  Allgemeine Anleitung zum Verbinden deiner Konten.
 </Card>

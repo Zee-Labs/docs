@@ -1,0 +1,79 @@
+---
+title: Mit Claude verbinden
+description: "Füge Postzee mit einem Klick zu Claude.ai, Claude Desktop und Claude mobil hinzu. Kein API-Schlüssel, funktioniert in jedem Postzee-Plan."
+icon: link
+---
+
+Nutze Postzee direkt in Claude: Erstelle Bilder, Videos und Karussells und plane Beiträge einfach per Chat. Die Verbindung läuft über eine sichere Autorisierung (OAuth), es gibt also **keinen API-Schlüssel zum Kopieren**.
+
+- Funktioniert in **Claude.ai, der Claude-Desktop-App und Claude mobil**.
+- Funktioniert in **jedem Postzee-Plan, auch Free**. Generierungen verbrauchen die Credits deines Teams.
+- Du wählst, welches **Team** Claude nutzen darf und **was es tun darf**, und kannst die Verbindung jederzeit trennen.
+
+## Option 1: aus Postzee (ein Klick)
+
+1. Öffne in Postzee [Einstellungen → Verbindungen und API → Claude](https://postzee.app/settings/account/claude).
+2. Klicke auf **Mit Claude verbinden**. Claude öffnet sich mit dem bereits ausgefüllten Postzee-Connector.
+3. Klicke in Claude auf **Hinzufügen** und dann auf **Verbinden**.
+4. Postzee fragt, welches Team Claude nutzen darf und was es tun darf. Prüfe die Angaben und klicke auf **Erlauben**.
+5. Starte in Claude einen neuen Chat und probiere: *„Erstelle mit Postzee ein Bild für meinen nächsten Instagram-Beitrag“*.
+
+## Option 2: aus Claude
+
+1. Öffne in Claude **Einstellungen → Connectors** und wähle **Benutzerdefinierten Connector hinzufügen**.
+2. Trage ein:
+   - **Name:** `Postzee`
+   - **URL:** `https://api.postzee.app/mcp`
+3. Klicke auf **Hinzufügen** und dann auf **Verbinden**.
+4. Melde dich bei Postzee an, falls nötig, wähle Team und Berechtigungen und klicke auf **Erlauben**.
+
+<Note>
+Die Autorisierungsanfrage ist 10 Minuten gültig. Wenn sie abläuft, starte die Verbindung in Claude erneut.
+</Note>
+
+## Berechtigungen
+
+| Berechtigung | Was Claude tun kann | Pläne |
+|--------------|---------------------|-------|
+| **Inhalte mit KI erstellen** (immer enthalten) | Kontext, Credits und Modelle deines Teams lesen, Bilder und Videos generieren, Karussells rendern, Medien hochladen und Avatare verwalten. Generierungen verbrauchen deine Credits. | Jeder Plan, auch Free |
+| **Beiträge veröffentlichen und planen** | Deine Kanäle auflisten sowie Beiträge erstellen, planen und lesen | Pläne mit Social Suite (ab Standard) |
+
+Im Free-Plan kann Claude mit deinen Credits Inhalte erstellen; zum Veröffentlichen brauchst du einen Plan mit Social Suite. Credits kannst du jederzeit auf der Seite [Credits](https://postzee.app/credits) kaufen.
+
+## Teams und Zugriff
+
+- Jedes aktive Mitglied eines Teams kann es verbinden. Claude sieht nur das Team, das du wählst.
+- Um Claude Zugriff auf ein weiteres Team zu geben, klicke auf **Weiteres Team verbinden** und wiederhole die Schritte.
+- Der Zustimmungsbildschirm zeigt, ob die App verifiziert ist. Fahre nur fort, wenn du die Verbindung selbst in Claude gestartet hast.
+
+## Trennen
+
+1. Öffne [Einstellungen → Verbindungen und API → Claude](https://postzee.app/settings/account/claude).
+2. Klicke unter **Verbundene Apps** neben der Verbindung auf **Trennen**.
+
+Der Zugriff endet sofort. Du kannst später wieder verbinden.
+
+## Bessere Ergebnisse mit dem Skill
+
+Der Connector gibt Claude die Postzee-Tools. Der [Postzee-Skill](/de/integrations/mcp/skill-overview) bringt Claude bei, sie wie ein Kreativteam einzusetzen (Briefs, Modellwahl, redaktionelle Karussells, Texte pro Netzwerk). So fügst du ihn in Claude hinzu:
+
+1. Lade das aktuelle Skill-ZIP von [GitHub Releases](https://github.com/Zee-Labs/postzee-skill/releases/latest/download/postzee-skill.zip) herunter.
+2. Öffne in Claude die **Skills**-Einstellungen und lade das ZIP hoch.
+
+## Fehlerbehebung
+
+| Problem | Lösung |
+|---------|--------|
+| „Diese Anfrage ist abgelaufen“ | Anfragen gelten 10 Minuten. Starte die Verbindung in Claude erneut. |
+| Veröffentlichen wird nicht angeboten | Der Plan des Teams enthält keine Social Suite. Upgrade, verbinde neu und erlaube **Beiträge veröffentlichen und planen**. |
+| „Du bist in keinem Team aktives Mitglied.“ | Lass dich in ein Team einladen und versuche es erneut. |
+| Claude sagt, es gibt keine Credits | Kaufe Credits auf der Seite [Credits](https://postzee.app/credits) oder prüfe deinen Plan. |
+
+<CardGroup cols={2}>
+  <Card title="Tools-Referenz" icon="wrench" href="/de/integrations/mcp/tools-reference">
+    Alle Tools, die Claude nutzen kann.
+  </Card>
+  <Card title="Claude Code" icon="terminal" href="/de/integrations/mcp/claude-code">
+    Postzee über die Kommandozeile nutzen.
+  </Card>
+</CardGroup>

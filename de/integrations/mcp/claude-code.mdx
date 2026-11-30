@@ -1,21 +1,47 @@
 ---
 title: Claude Code
+description: "Nutze Postzee aus Claude Code mit dem Postzee-Plugin oder mit dem Skill und einer MCP-Verbindung."
 icon: terminal
 ---
 
-Verbinden Sie Postzee mit **Claude Code**, um KI-Bilder/Videos zu generieren, HeyGen-Avatar-Videos zu erstellen und auf 30+ Social-Media-Plattformen zu veroeffentlichen -- alles durch natuerlichsprachliche Konversation.
+Verbinde Postzee mit **Claude Code**, um im Terminal Bilder und Videos zu generieren, Karussells zu rendern und auf deinen Kanälen zu veröffentlichen.
 
-## Postzee Skill installieren
+Es gibt zwei Wege zur Einrichtung:
 
-Der einfachste Weg zur Verbindung -- installieren Sie den Postzee Skill von GitHub.
+| | Postzee-Plugin | Skill + MCP-Verbindung |
+|---|---|---|
+| **Installation** | Zwei Befehle in Claude Code | Skill installieren, dann den MCP-Server hinzufügen |
+| **Enthält** | MCP-Verbindung und einen Skill, zusammen eingerichtet | Den vollständigen Postzee-Skill (v4.3.1) und die Verbindung deiner Wahl |
+| **Anmeldung** | API-Schlüssel (wird bei der ersten Nutzung abgefragt) | Mit Postzee anmelden (OAuth) oder API-Schlüssel |
 
-### Option 1: GitHub CLI
+## Option 1: Postzee-Plugin
+
+Führe in Claude Code aus:
+
+```
+/plugin marketplace add Zee-Labs/postzee-claude-plugin
+/plugin install postzee@zee-labs-plugins
+```
+
+Bei der ersten Nutzung fragt Claude Code nach deinem **Postzee-API-Schlüssel** und speichert ihn im Schlüsselbund deines Systems.
+
+<Warning>
+Füge den **API-Schlüssel** ein, nicht die MCP-URL. Du findest ihn unter [Einstellungen → Verbindungen und API → API und MCP](https://postzee.app/settings/account/api): Klicke auf **Anzeigen** und kopiere das Feld **API-Schlüssel**. Der API-Schlüssel ist in Plänen mit Public API verfügbar (ab Standard).
+</Warning>
+
+Wenn die Verbindung fehlschlägt, prüfe den Schlüssel und führe `/reload-plugins` aus.
+
+## Option 2: Skill + MCP-Verbindung
+
+### Schritt 1: Skill installieren
+
+Mit der GitHub CLI:
 
 ```bash
 gh skill install Zee-Labs/postzee-skill
 ```
 
-### Option 2: Manuelle Installation
+Oder manuell:
 
 ```bash
 git clone https://github.com/Zee-Labs/postzee-skill /tmp/postzee-skill
@@ -23,70 +49,62 @@ mkdir -p ~/.claude/skills
 cp -r /tmp/postzee-skill/skills/postzee ~/.claude/skills/postzee
 ```
 
-## MCP-Verbindung konfigurieren
+### Schritt 2: MCP-Server hinzufügen
 
-Nach der Installation des Skills verbinden Sie sich mit Ihrem Postzee-Konto:
+Wähle eine Variante:
 
-1. Gehen Sie zu [Postzee-Einstellungen](https://postzee.app/settings) → Registerkarte **API Publica**
-2. Kopieren Sie die **MCP-URL** aus dem Abschnitt "MCP (Model Context Protocol)"
-3. Fuehren Sie folgenden Befehl in Claude Code aus:
+<Tabs>
+  <Tab title="Mit Postzee anmelden (OAuth)">
+    Kein API-Schlüssel nötig, und es funktioniert in jedem Plan (zum Veröffentlichen brauchst du einen Plan mit Social Suite).
 
-```bash
-claude mcp add postzee YOUR_MCP_URL
-```
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp
+    ```
 
-Ersetzen Sie `YOUR_MCP_URL` durch die vollstaendige URL, die Sie kopiert haben (sie sieht aus wie `https://api.postzee.app/mcp/.../http`).
+    Führe dann in Claude Code `/mcp` aus, wähle **postzee** und authentifiziere dich. Dein Browser öffnet Postzee: Wähle Team und Berechtigungen und klicke auf **Erlauben**.
+  </Tab>
+  <Tab title="API-Schlüssel">
+    Kopiere die **MCP-HTTP-URL** unter [Einstellungen → Verbindungen und API → API und MCP](https://postzee.app/settings/account/api) und führe aus:
 
-### Verbindung ueberpruefen
+    ```bash
+    claude mcp add --transport http postzee https://api.postzee.app/mcp/YOUR_API_KEY/http
+    ```
+  </Tab>
+</Tabs>
+
+### Verbindung prüfen
+
+Frag Claude Code:
 
 ```
 List my Postzee channels
 ```
 
-Claude Code sollte das Tool `POSTZEE_LIST_CHANNELS` aufrufen und Ihre verbundenen Social-Media-Konten anzeigen.
+Es sollte `POSTZEE_LIST_CHANNELS` aufrufen und deine verbundenen Kanäle zeigen.
 
-## Anwendungsbeispiele
+## Beispiele
 
-Nach der Verbindung interagieren Sie in natuerlicher Sprache mit Postzee:
+- *„Erstelle ein professionelles Porträt einer Frau in einem modernen Büro“*
+- *„Verwandle dieses Foto in Anime-Stil“* (gib eine Bild-URL oder eine Datei an)
+- *„Animiere dieses Foto zu einem filmischen Video für Instagram Reels“*
+- *„Erstelle ein LinkedIn-Karussell mit 7 Slides über Produktivitätsfehler“*
+- *„Erstelle ein HeyGen-Video, in dem ein Avatar unser neues Produkt vorstellt“*
+- *„Poste dieses Bild morgen um 9 Uhr auf Instagram mit der Bildunterschrift ‚Golden hour vibes‘“*
+- *„Wie viele Credits habe ich noch?“*
 
-### Ein Bild generieren
+## Empfohlener Ablauf
 
-> "Generate a professional headshot of a woman in a modern office"
-
-### Ein Foto transformieren (Bild-zu-Bild)
-
-> "Transform this photo into anime style" (Bild-URL bereitstellen)
-
-### Ein Foto als Video animieren
-
-> "Animate this photo into a cinematic video for Instagram Reels"
-
-### Ein HeyGen-Avatar-Video erstellen
-
-> "Create a HeyGen video of an avatar presenting our new product"
-
-### Generieren und posten
-
-> "Generate a sunset beach photo and post it to my Instagram with the caption 'Golden hour vibes'"
-
-### Credits pruefen
-
-> "How many AI credits do I have left?"
-
-## Empfohlener Workflow
-
-Fuer beste Ergebnisse:
-
-1. **Credits pruefen** -- stellen Sie sicher, dass Sie genuegend Credits haben
-2. **Prompt verbessern** -- nutzen Sie den Prompt Optimizer fuer bessere Ergebnisse (kostenlos)
-3. **Generieren** -- erstellen Sie das Bild oder Video
-4. **Posten** -- veroeffentlichen oder planen Sie auf Ihren Kanaelen
+1. **Konto prüfen**: Credits, Plan und Kanäle.
+2. **Preis ansehen**: Der Agent zeigt die Kosten in Credits vor dem Generieren.
+3. **Prompt optimieren** (kostenlos).
+4. **Bild oder Video generieren**.
+5. **Veröffentlichen oder planen** und dann bestätigen, dass der Beitrag live ist.
 
 <CardGroup cols={2}>
-  <Card title="Tools-Referenz" icon="wrench" href="/integrations/mcp/tools-reference">
-    Vollstaendige Referenz fuer alle 20 MCP-Tools.
+  <Card title="Tools-Referenz" icon="wrench" href="/de/integrations/mcp/tools-reference">
+    Die 38 MCP-Tools.
   </Card>
-  <Card title="OpenClaw" icon="plug" href="/integrations/mcp/openclaw">
-    Postzee stattdessen mit OpenClaw verbinden.
+  <Card title="Postzee-Skill" icon="sparkles" href="/de/integrations/mcp/skill-overview">
+    Was der Skill deinem Agenten beibringt.
   </Card>
 </CardGroup>

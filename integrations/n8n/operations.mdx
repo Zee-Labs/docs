@@ -1,119 +1,168 @@
 ---
 title: n8n Operations
+description: "Parameters and results of every operation of the Postzee n8n node."
 icon: list
 ---
 
-Complete reference for all 9 operations available in the Postzee n8n node.
+Reference for the operations of the Postzee n8n node (version 2.1).
 
 ## Create Post
 
-Schedule, publish immediately, or save a draft post to one or more social media channels.
+Publishes now, schedules or saves a draft on one channel.
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Type** | Select | Yes | `now` (publish immediately), `schedule`, or `draft` |
-| **Channel** | Select | Yes | Target channel (from your connected channels) |
-| **Content** | Text | Yes | Post text content |
-| **Date** | DateTime | Schedule only | UTC datetime for scheduling |
-| **Media** | String | No | Media ID(s) from Upload File or AI generation |
-| **Tags** | String | No | Content tags |
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Type** | Yes | **Now** (default), **Schedule** or **Draft** |
+| **Date** | For Schedule | Date and time of publication |
+| **Platform** | Yes | The network of the channel (Instagram, TikTok, YouTube...). Used to show the right settings. |
+| **Channel Name or ID** | Yes | The channel. Only channels of the chosen platform are listed. If you change the platform, pick the channel again. |
+| **Content Items** | Yes | The post content: **Content** (text) and **Images/Videos** (each with **Media ID** and **Media URL**, from Upload File or Job Status) |
+| **Tags** | No | Up to 3 tags to organize your posts |
+| **Short Link** | No | Shorten the links in the text |
+| **Group** | No | Only to edit an existing post. Leave empty to create a new one. |
 
-**Platform-specific settings** are available for Instagram (post type, collaborators), LinkedIn (carousel), YouTube (title, visibility, thumbnail, tags), TikTok (privacy, duets, stitches, comments, brand content), and other platforms.
+**Network settings** appear according to the platform:
+
+| Platform | Settings |
+|----------|----------|
+| Instagram | **Post Type** (Post or Story), **Collaborators**, **Trial Reel** (on/off), **Trial Mode** (Automatic or Manual), **If the Account Cannot Run a Trial** (Do Not Publish or Publish as a Regular Reel) |
+| TikTok | **Video Title** (up to 90 characters), **Privacy Level**, **Allow Duet**, **Allow Stitch**, **Allow Comments** |
+| YouTube | **Video Title** (required, up to 100 characters), **Privacy** (Public, Private, Unlisted), **Tags** |
+| LinkedIn | **Post as Image Carousel** |
+| X | **Community URL** (`https://x.com/i/communities/{ID}`) |
+| Facebook | **Link URL** |
+| Pinterest | **Board** (required), **Pin Title**, **Link** |
+| Medium | **Title**, **Subtitle**, **Tags** (up to 4) |
+
+<Note>
+**Instagram Trial Reel** needs a single video, Post type **Post**, no collaborators, and a professional account with at least 200 followers. With **Automatic**, Instagram shows the Reel to your followers if it performs well in the first 72 hours; with **Manual**, you share it yourself in the Instagram app.
+</Note>
+
+<Warning>
+**TikTok:** choose the **Privacy Level** yourself for each post. TikTok does not allow it to be set by default.
+</Warning>
 
 ## Delete Post
 
-Delete a scheduled or published post by ID.
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Post ID** | Yes | ID of the post, as returned by Create Post |
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Post ID** | String | Yes | The ID of the post to delete |
+## Generate Image with AI
 
-## Generate Image
+Generates images asynchronously and returns a `jobId`.
 
-Generate an AI image asynchronously. Returns a job ID for polling.
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Model** | Yes | Image model, e.g. Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
+| **Prompt** | Yes | Description of the image |
+| **Quantity** | No | 1 to 4 images from the same prompt. More than 1 creates a group. |
+| **Reference Images** | No | Image URLs the AI should use as reference (logos, products) |
+| **Aspect Ratio** | No | Choose it for the network where you will publish |
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Prompt** | Text | Yes | Image description |
-| **Model** | Select | Yes | AI model (FLUX, GPT Image, Nano Banana, Recraft, Ideogram) |
-| **Quantity** | Number | No | Number of images (1-4, default: 1) |
+Some models show extra options: **Rendering Speed**, **Style** and **Negative Prompt** (Ideogram V3), **Style** or **Output Format** (Recraft, vector costs more), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra).
 
-**Returns:** `{ jobId, status: "processing" }`
+**Returns:** `{ "jobId": "...", "status": "processing" }`. Use **Job Status** to get the image.
 
-Use the **Job Status** operation to poll until the image is ready.
+## Generate Video with AI
 
-## Generate Video
+Generates a video asynchronously and returns a `jobId`.
 
-Generate an AI video asynchronously. Returns a job ID for polling.
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Model** | Yes | Video model (list loaded from Postzee) |
+| **Prompt** | Yes | Description of the video |
+| **Duration (Seconds)** | No | Allowed values depend on the model |
+| **Aspect Ratio** | No | Most models support 16:9, 9:16 and 1:1 |
+| **Resolution** | No | Depends on the model |
+| **Generate Audio** | No | Audio with the video, on models that support it (may cost more) |
+| **Negative Prompt** | No | What should not appear |
+| **Image URL** | No | Start image for image-to-video. Ignored by models without image-to-video. |
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Prompt** | Text | Yes | Video description |
-| **Model** | Select | No | Video model |
-| **Duration** | Number | No | Duration in seconds |
-| **Aspect Ratio** | Select | No | 16:9, 9:16, 1:1 |
+## Generate Avatar Video (HeyGen)
 
-**Returns:** `{ jobId, status: "processing" }`
+Creates a talking avatar video with your HeyGen account (billed by HeyGen, not in Postzee credits). Connect HeyGen first in [Settings → Connections & API → Integrations](https://postzee.app/settings/account/integrations).
 
-## Generate Avatar Video
-
-Create a HeyGen avatar video with a script.
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Avatar ID** | String | Yes | HeyGen avatar ID |
-| **Voice ID** | String | Yes | HeyGen voice ID |
-| **Script** | Text | Yes | Text the avatar will speak |
-
-## Get Channels
-
-List all connected social media channels with their IDs, names, and platforms.
-
-**Parameters:** None
-
-**Returns:** Array of channels, each with `id`, `name`, `platform`, `picture`, `disabled`.
-
-## Get Posts
-
-Retrieve scheduled and published posts filtered by date range.
-
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Start Date** | DateTime | Yes | Start of date range |
-| **End Date** | DateTime | Yes | End of date range |
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Script** | Yes | What the avatar says |
+| **Avatar Type** | Yes | Type of HeyGen avatar |
+| **Avatar ID** | Yes | HeyGen avatar ID |
+| **Voice ID** | Yes | HeyGen voice ID |
+| **Speed** | No | 0.5 to 1.5 |
+| **Pitch** | No | -50 to 50 |
+| **Emotion** | No | e.g. Neutral, Happy, Serious, Friendly |
+| **Background** | No | Background image or video URL |
+| **Aspect Ratio** | No | Use 9:16 for TikTok, Reels and Shorts |
+| **Enable Captions** | No | Add automatic captions |
 
 ## Job Status
 
-Check the progress of an async image or video generation job.
+Checks a generation job. Use it in a loop with a **Wait** node.
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **Job ID** | String | Yes | Job ID from Generate Image or Generate Video |
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Job ID** | Yes | The `jobId` returned by a generate operation |
 
 **Returns:**
 
-| Field | Description |
-|-------|-------------|
-| `status` | `processing`, `success`, or `failed` |
-| `progress` | 0-100 percentage |
-| `mediaUrl` | Download URL (when `success`) |
-| `mediaId` | Media ID for use in Create Post (when `success`) |
+```json
+{
+  "jobId": "abc-123",
+  "jobType": "task",
+  "status": "success",
+  "medias": [
+    { "id": "media-uuid", "path": "https://cdn.postzee.app/image.jpg", "type": "image" }
+  ]
+}
+```
+
+When you generated several images, `jobType` is `"group"` and the result includes `completed`, `total` and an ordered `medias` list.
+
+| `status` | Meaning |
+|----------|---------|
+| `processing` | Still generating |
+| `success` | One media is ready |
+| `complete` | Every media of the group is ready |
+| `failed` | Generation failed (see `error`) |
+
+Use `medias[].id` and `medias[].path` in **Create Post**.
 
 ## Upload File
 
-Upload an image or video file to the Postzee media library.
+Uploads an image or video from an n8n binary property to your media library.
 
-| Parameter | Type | Required | Description |
-|-----------|------|:---:|-------------|
-| **File** | Binary | Yes | The file to upload |
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Binary Property** | Yes | Name of the binary property with the file (usually `data`) |
 
-**Returns:** `{ mediaId }` — use this ID in Create Post to attach the media.
+**Returns** the media with its `id` and `path`, to use in **Create Post**.
+
+## Get Channels
+
+Lists your connected channels with ID, name, network and status. **Parameters:** none.
+
+## Get Posts
+
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Start Date (UTC)** | Yes | Start of the period |
+| **End Date (UTC)** | Yes | End of the period |
+| **Customer Name or ID** | No | Only posts of one customer |
+
+## Get Instagram Trial Reel Results
+
+Reads the results of an Instagram Trial Reel: views, reach, likes, shares, saves, average watch time and skip rate at 1 h, 6 h, 24 h, 48 h, 72 h and 7 days, plus the share link. Sharing the Reel with your followers is done in the Instagram app.
+
+| Parameter | Required | Description |
+|-----------|:---:|-------------|
+| **Post ID** | Yes | ID of the post, as returned by Create Post |
 
 <CardGroup cols={2}>
-  <Card title="Example Workflows" icon="diagram-project" href="/integrations/n8n/example-workflows">
-    Ready-to-use workflow templates.
+  <Card title="Example workflows" icon="diagram-project" href="/integrations/n8n/example-workflows">
+    Ready-to-use patterns.
   </Card>
-  <Card title="Setup Guide" icon="wrench" href="/integrations/n8n/setup">
-    Install and configure the Postzee node.
+  <Card title="Setup" icon="wrench" href="/integrations/n8n/setup">
+    Install and connect the node.
   </Card>
 </CardGroup>

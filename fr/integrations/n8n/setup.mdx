@@ -1,87 +1,94 @@
 ---
-title: Installation n8n
+title: Configuration n8n
+description: "Installez le nœud Postzee dans n8n et connectez-le avec votre clé API."
 icon: wrench
 ---
 
-Installez le noeud personnalise Postzee dans votre instance n8n et configurez vos identifiants API.
+Installez le nœud communautaire Postzee et connectez-le à votre compte.
 
-## Etape 1 : Installer le noeud Postzee
+## Étape 1 : installer le nœud
 
-### Noeud communautaire n8n
+### Depuis l'interface n8n
 
-1. Ouvrez votre instance n8n
-2. Allez dans **Settings** → **Community Nodes**
-3. Cliquez sur **Install a community node**
-4. Entrez : `n8n-nodes-postzee`
-5. Cliquez sur **Install**
-6. Le noeud Postzee apparait dans votre palette de noeuds
+1. Dans n8n, ouvrez **Settings → Community Nodes**.
+2. Cliquez sur **Install**.
+3. Saisissez le nom du package `n8n-nodes-postzee`.
+4. Confirmez et cliquez sur **Install**.
 
-### Installation manuelle (auto-heberge)
+Le nœud **Postzee** apparaît désormais dans le panneau des nœuds.
+
+### Installation manuelle (auto-hébergé)
 
 ```bash
-cd ~/.n8n
+cd ~/.n8n/custom
 npm install n8n-nodes-postzee
 ```
 
-Redemarrez votre instance n8n apres l'installation.
+Redémarrez n8n après l'installation.
 
-## Etape 2 : Creer une cle API Postzee
+### Docker
 
-1. Connectez-vous a [Postzee](https://postzee.app)
-2. Ouvrez le panneau de compte (cliquez sur votre avatar en haut a droite)
-3. Allez dans **Parametres** → onglet **API**
-4. Cliquez sur **Creer une cle API**
-5. Copiez la cle — vous en aurez besoin a l'etape suivante
+Installez le package dans un dossier et montez-le comme extensions personnalisées :
+
+```bash
+mkdir -p ~/n8n-custom-nodes && cd ~/n8n-custom-nodes
+npm init -y
+npm install n8n-nodes-postzee
+
+docker run -it --rm \
+  --name n8n \
+  -p 5678:5678 \
+  -e N8N_CUSTOM_EXTENSIONS="/home/node/custom-nodes" \
+  -v ~/n8n-custom-nodes:/home/node/custom-nodes \
+  -v ~/.n8n:/home/node/.n8n \
+  n8nio/n8n
+```
+
+## Étape 2 : copier votre clé API
+
+1. Connectez-vous à [Postzee](https://postzee.app).
+2. Ouvrez [Paramètres → Connexions et API → API et MCP](https://postzee.app/settings/account/api).
+3. Cliquez sur **Révéler** à côté de **Clé API** et copiez-la.
+
+La clé API est créée automatiquement. Elle est visible par le Super Admin et les administrateurs de l'Équipe, sur les offres avec l'API publique (Standard et au-delà).
 
 <Warning>
-Stockez votre cle API de maniere securisee. Elle fournit un acces API complet a votre compte Postzee.
+La clé API donne un accès complet à votre Équipe via l'API. Gardez-la privée. En cas de fuite, cliquez sur **Révoquer et générer une nouvelle** : l'ancienne clé cesse immédiatement de fonctionner, mettez donc à jour tous les endroits qui l'utilisent (n8n, clients MCP).
 </Warning>
 
-## Etape 3 : Configurer les identifiants dans n8n
+## Étape 3 : ajouter l'identifiant dans n8n
 
-1. Dans n8n, allez dans **Credentials** → **New Credential**
-2. Recherchez **Postzee API**
-3. Collez votre cle API dans le champ **API Key**
-4. Cliquez sur **Save**
-5. n8n teste la connexion automatiquement — vous devriez voir un message de succes
+1. Dans n8n, allez dans **Credentials → Add credential**.
+2. Recherchez **Postzee API**.
+3. Collez la clé dans **API Key**.
+4. Cliquez sur **Save**. n8n teste immédiatement la connexion.
 
-La configuration des identifiants utilise l'authentification par en-tete :
+Le nœud appelle `https://api.postzee.app/public/v1` et envoie la clé dans l'en-tête `Authorization`. Il n'y a rien d'autre à configurer.
 
-| Champ | Valeur |
-|-------|--------|
-| **API Key** | Votre cle API Postzee |
-| **Base URL** | `https://api.postzee.app/public/v1` (configure automatiquement) |
+## Étape 4 : ajouter le nœud à un workflow
 
-## Etape 4 : Ajouter le noeud Postzee a un workflow
+1. Ouvrez un workflow et cliquez sur **+**.
+2. Recherchez **Postzee** et ajoutez le nœud.
+3. Choisissez une opération (par exemple **Create Post** ou **Generate Image with AI**).
+4. Sélectionnez votre identifiant **Postzee API**.
+5. Renseignez les paramètres et reliez le nœud au reste du workflow.
 
-1. Creez un nouveau workflow ou ouvrez-en un existant
-2. Cliquez sur **+** pour ajouter un noeud
-3. Recherchez **Postzee**
-4. Selectionnez le noeud **Postzee**
-5. Choisissez une operation (par ex., Create Post, Generate Image)
-6. Selectionnez votre identifiant Postzee
-7. Configurez les parametres de l'operation
-8. Connectez aux autres noeuds et activez votre workflow
+## Tester la connexion
 
-## Verifier la connexion
+1. Ajoutez un nœud Postzee avec l'opération **Get Channels**.
+2. Cliquez sur **Execute step**.
+3. Vous devriez voir vos canaux connectés.
 
-Le moyen le plus rapide de tester votre configuration :
-
-1. Ajoutez un noeud Postzee a un workflow
-2. Selectionnez l'operation **Get Channels**
-3. Cliquez sur **Execute Node**
-4. Vous devriez voir une liste de vos canaux connectes
-
-Si vous voyez une erreur, verifiez :
-- Votre cle API est correcte et active
-- Votre compte Postzee a un plan payant actif
-- Votre instance n8n peut atteindre `api.postzee.app`
+En cas d'erreur, vérifiez que :
+- La clé API est correcte (et n'a pas été régénérée)
+- Votre offre Postzee inclut l'API publique
+- Votre instance n8n peut joindre `api.postzee.app`
 
 <CardGroup cols={2}>
-  <Card title="Operations" icon="list" href="/integrations/n8n/operations">
-    Reference detaillee de toutes les operations.
+  <Card title="Opérations" icon="list" href="/fr/integrations/n8n/operations">
+    Paramètres de chaque opération.
   </Card>
-  <Card title="Exemples de workflows" icon="diagram-project" href="/integrations/n8n/example-workflows">
-    Modeles de workflows prets a l'emploi.
+  <Card title="Exemples de workflows" icon="diagram-project" href="/fr/integrations/n8n/example-workflows">
+    Des modèles prêts à l'emploi.
   </Card>
 </CardGroup>

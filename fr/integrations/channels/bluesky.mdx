@@ -1,34 +1,39 @@
 ---
 title: Bluesky
+description: "Connectez un compte Bluesky avec un mot de passe d'application et publiez des posts avec images ou vidéo."
 icon: bluesky
 ---
 
-Connectez votre compte Bluesky a Postzee pour publier des posts et des images sur le reseau social base sur le protocole AT.
+Publiez des posts avec du texte, des images et des vidéos sur **Bluesky** depuis Postzee.
 
-## Prerequis
+## Prérequis
 
 - Un compte **Bluesky**
+- Un **mot de passe d'application**, créé dans Bluesky sous **Settings → Privacy and security → App passwords**. Utilisez-le à la place de votre mot de passe principal.
 
-## Comment connecter
+## Comment se connecter
 
-1. Allez dans **Canaux** dans la barre de navigation superieure
-2. Cliquez sur **Ajouter un Canal** → **Bluesky**
-3. Entrez vos identifiants Bluesky
-4. Votre canal Bluesky apparait dans la liste des canaux
+1. Ouvrez [Canaux](https://postzee.app/channels) et cliquez sur **Connecter un réseau**.
+2. Choisissez **Bluesky** (Profil).
+3. Renseignez les accès :
+   - **Service :** `https://bsky.social` (déjà rempli ; ne le modifiez que si votre compte est hébergé sur un autre serveur)
+   - **Identifier :** votre identifiant, par exemple `yourname.bsky.social`
+   - **Password :** le mot de passe d'application
+4. Cliquez sur **Connecter**. Les accès sont stockés chiffrés.
 
-## Types de contenu pris en charge
+## Ce que vous pouvez publier
 
 | Type | Description |
 |------|-------------|
-| **Post texte** | Post en texte seul (jusqu'a 300 caracteres) |
-| **Post image** | Post avec des images |
+| **Texte** | Jusqu'à 300 caractères |
+| **Images** | Jusqu'à 4 images par post |
+| **Vidéo** | Une vidéo par post |
 
 ## Conseils
 
-- **Limite de caracteres :** Bluesky autorise jusqu'a 300 caracteres par post.
-- **Protocole AT :** Bluesky utilise le protocole AT decentralise. Vos posts sont publies sur le reseau Bluesky.
-- **Images :** Les formats pris en charge incluent JPEG et PNG.
+- **Court et direct :** avec 300 caractères, commencez par l'idée principale.
+- **Révocable à tout moment :** supprimer le mot de passe d'application dans Bluesky déconnecte Postzee sans changer votre mot de passe principal.
 
-<Card title="Connecter des canaux" icon="plug" href="/channels/connecting">
-  Guide general pour connecter des comptes de reseaux sociaux.
+<Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+  Guide général pour connecter vos comptes.
 </Card>

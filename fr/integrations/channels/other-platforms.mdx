@@ -1,130 +1,131 @@
 ---
 title: Autres plateformes
+description: "Comment connecter des communautés, des messageries, des blogs et des newsletters à Postzee."
 icon: ellipsis
 ---
 
-Au-dela des principaux reseaux sociaux, Postzee prend en charge plus de 20 plateformes supplementaires pour la publication de contenu. Voici une reference rapide pour chacune.
-
-## Messagerie et communication
-
-### Telegram
-
-- **Connexion :** Token de bot ou lien de canal
-- **Contenu :** Messages, images, videos
-- **Cas d'utilisation :** Mises a jour de canal, notifications de groupe
-
-### Discord
-
-- **Connexion :** URL de webhook
-- **Contenu :** Messages, images
-- **Cas d'utilisation :** Annonces de serveur, mises a jour communautaires
-
-### Slack
-
-- **Connexion :** Webhook ou OAuth
-- **Contenu :** Messages
-- **Cas d'utilisation :** Notifications d'equipe, mises a jour de contenu
-
-## Communaute et forums
-
-### Reddit
-
-- **Connexion :** OAuth
-- **Contenu :** Posts, images
-- **Cas d'utilisation :** Contenu de subreddit, engagement communautaire
-
-### Mastodon
-
-- **Connexion :** OAuth (necessite l'URL de l'instance)
-- **Contenu :** Posts, images
-- **Cas d'utilisation :** Publication sur le Fediverse, reseaux sociaux decentralises
-
-<Note>
-Mastodon est auto-heberge — vous devrez fournir l'URL de votre instance (par ex., `mastodon.social`) lors de la connexion.
-</Note>
-
-### Lemmy
-
-- **Connexion :** OAuth
-- **Contenu :** Posts
-- **Cas d'utilisation :** Plateforme communautaire du Fediverse
-
-### Warpcast
-
-- **Connexion :** OAuth
-- **Contenu :** Posts
-- **Cas d'utilisation :** Publication sur le protocole Farcaster
-
-### Nostr
-
-- **Connexion :** Cle de protocole
-- **Contenu :** Posts
-- **Cas d'utilisation :** Publication sociale decentralisee
-
-### VK
-
-- **Connexion :** OAuth
-- **Contenu :** Posts, images
-- **Cas d'utilisation :** Reseau social de la region CEI
-
-## Blogging et publication
-
-### Medium
-
-- **Connexion :** OAuth
-- **Contenu :** Articles
-- **Cas d'utilisation :** Publication croisee de contenu de blog
-
-### Dev.to
-
-- **Connexion :** Cle API
-- **Contenu :** Articles
-- **Cas d'utilisation :** Publication dans la communaute de developpeurs
-
-### Hashnode
-
-- **Connexion :** Cle API
-- **Contenu :** Articles
-- **Cas d'utilisation :** Blogging pour developpeurs
-
-### WordPress
-
-- **Connexion :** Mot de passe d'application (necessite l'URL du site)
-- **Contenu :** Posts
-- **Cas d'utilisation :** Publication de blog, integration CMS
-
-### ListMonk
-
-- **Connexion :** Identifiants API
-- **Contenu :** Newsletters
-- **Cas d'utilisation :** Campagnes d'email marketing
-
-## Portfolio et professionnel
-
-### Dribbble
-
-- **Connexion :** OAuth
-- **Contenu :** Shots de design
-- **Cas d'utilisation :** Publication de portfolio de designer
-
-### Google Business Profile (bientôt disponible)
-
-Bientôt disponible : en attente de l'approbation de Google. Il ne peut pas encore être connecté.
+En plus des principaux réseaux sociaux, Postzee publie sur des communautés, des messageries, des blogs et des newsletters. Dans la liste de connexion, ils sont regroupés sous **Communautés** et **Blogs et newsletters**.
 
 ## Comment connecter n'importe quelle plateforme
 
-Le processus est similaire pour toutes les plateformes :
+1. Ouvrez [Canaux](https://postzee.app/channels) et cliquez sur **Connecter un réseau**.
+2. Choisissez la plateforme.
+3. Effectuez l'étape demandée : connexion (OAuth), saisie des accès, ou étapes affichées à l'écran.
+4. Le canal apparaît dans votre liste.
 
-1. Allez dans **Canaux** dans la barre de navigation superieure
-2. Cliquez sur **Ajouter un Canal**
-3. Selectionnez la plateforme
-4. Completez l'autorisation (OAuth, cle API ou webhook selon la plateforme)
-5. Le canal apparait dans votre liste
+Les accès que vous saisissez (clés, mots de passe, tokens) sont stockés chiffrés.
+
+## Communautés et messageries
+
+### Telegram
+
+- **Connecte :** un canal ou un groupe
+- **Comment :**
+  1. Ajoutez le bot Postzee (affiché à l'écran) comme **administrateur** de votre groupe ou canal et cliquez sur **J'ai ajouté le bot**.
+  2. Envoyez la commande affichée à l'écran dans le groupe ou le canal.
+  3. Postzee détecte la commande et se connecte. Si le bot est administrateur, il supprime le message de commande.
+- **Publie :** des messages avec texte, images et vidéos (jusqu'à 10 médias par post)
+
+### Discord
+
+- **Connecte :** un serveur
+- **Comment :** connectez-vous avec Discord et ajoutez le bot Postzee à votre serveur
+- **Publie :** des messages avec texte et images (jusqu'à 10 médias). Choisissez le salon Discord dans les paramètres de chaque post.
+
+### Slack
+
+- **Connecte :** un workspace
+- **Comment :** connectez-vous avec Slack et autorisez Postzee
+- **Publie :** des messages. Choisissez le canal Slack dans les paramètres de chaque post.
+
+### Reddit
+
+- **Connecte :** votre compte
+- **Comment :** connectez-vous avec Reddit
+- **Publie :** des posts dans des subreddits. Dans les paramètres du post, choisissez le subreddit, le titre, le type et le flair lorsque le subreddit en exige un. Jusqu'à 20 images par post.
+
+### Mastodon
+
+- **Connecte :** un compte sur n'importe quelle instance
+- **Comment :** indiquez l'URL de votre instance (par exemple `https://mastodon.social`), puis connectez-vous sur votre instance
+- **Publie :** des posts avec jusqu'à 4 images ou vidéos
+
+### Lemmy
+
+- **Connecte :** votre compte, pour publier dans des communautés
+- **Comment :** renseignez **Service** (l'URL de votre instance), **Identifier** (nom d'utilisateur) et **Password**
+- **Publie :** des posts
+
+### Warpcast (Farcaster)
+
+- **Connecte :** votre compte Farcaster
+- **Comment :** cliquez sur **Continuer avec Farcaster** et connectez-vous dans la fenêtre sécurisée Neynar (autorisez les pop-ups)
+- **Publie :** des casts avec jusqu'à 2 images
+
+### Nostr
+
+- **Connecte :** votre identité Nostr
+- **Comment :** collez votre clé privée Nostr (`nsec` ou hex)
+- **Publie :** des notes
+
+### VK
+
+- **Connecte :** un profil ou un groupe
+- **Comment :** connectez-vous avec VK
+- **Publie :** des posts avec texte et jusqu'à 10 images
+
+### Dribbble
+
+- **Connecte :** votre portfolio
+- **Comment :** connectez-vous avec Dribbble
+- **Publie :** des shots
+
+## Blogs et newsletters
+
+### WordPress
+
+- **Connecte :** un blog
+- **Comment :** renseignez la **Domain URL**, votre **Username** et un **Application Password** (créé dans WordPress sous **Utilisateurs → Profil → Mots de passe d'application**)
+- **Publie :** des articles
+
+### Medium
+
+- **Connecte :** votre blog
+- **Comment :** collez votre **clé API** Medium (integration token)
+- **Publie :** des articles
+
+### Dev.to
+
+- **Connecte :** votre blog
+- **Comment :** collez votre **clé API** Dev.to
+- **Publie :** des articles
+
+### Hashnode
+
+- **Connecte :** votre blog
+- **Comment :** collez votre **clé API** Hashnode
+- **Publie :** des articles
 
 <Note>
-Les plateformes auto-hebergees (Mastodon, WordPress, Lemmy) necessitent que vous fournissiez l'URL de votre instance lors de la configuration. Les plateformes basees sur les webhooks (Discord, Slack, Telegram) necessitent que vous configuriez une URL de webhook.
+Hashnode n'autorise l'accès API qu'avec une publication **Hashnode Pro**. Passez votre publication à Hashnode Pro, puis reconnectez-vous.
 </Note>
 
-<Card title="Plateformes prises en charge" icon="globe" href="/get-started/supported-platforms">
-  Voir la liste complete de toutes les 30+ plateformes prises en charge.
+### ListMonk
+
+- **Connecte :** votre newsletter
+- **Comment :** renseignez l'**URL** de votre ListMonk, l'**API user** (Admin → Users) et l'**API token** (le mot de passe sur les versions de ListMonk antérieures à la 4)
+- **Publie :** des campagnes e-mail
+
+## Bientôt disponibles
+
+### Google Business Profile
+
+En attente de l'approbation de Google. Il affiche un badge **Bientôt** dans la liste de connexion et ne peut pas encore être connecté.
+
+### Threads
+
+En attente de l'approbation de Meta. Voir [Threads](/fr/integrations/channels/threads).
+
+<Card title="Plateformes prises en charge" icon="globe" href="/fr/get-started/supported-platforms">
+  La liste complète des plateformes prises en charge.
 </Card>

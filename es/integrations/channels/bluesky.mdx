@@ -1,34 +1,39 @@
 ---
 title: Bluesky
+description: "Conecta una cuenta de Bluesky con una contraseña de app y publica posts con imágenes o video."
 icon: bluesky
 ---
 
-Conecta tu cuenta de Bluesky a Postzee para publicar posts e imágenes en la red social basada en el Protocolo AT.
+Publica posts con texto, imágenes y video en **Bluesky** desde Postzee.
 
 ## Requisitos
 
 - Una cuenta de **Bluesky**
+- Una **contraseña de app**, creada en Bluesky en **Settings → Privacy and security → App passwords**. Úsala en lugar de tu contraseña principal.
 
 ## Cómo conectar
 
-1. Ve a **Canales** en la barra de navegación superior
-2. Haz clic en **Agregar Canal** → **Bluesky**
-3. Ingresa tus credenciales de Bluesky
-4. Tu canal de Bluesky aparece en la lista de canales
+1. Abre [Canales](https://postzee.app/channels) y haz clic en **Conectar red**.
+2. Elige **Bluesky** (Perfil).
+3. Completa los datos de acceso:
+   - **Service:** `https://bsky.social` (ya viene completado; cámbialo solo si tu cuenta está en otro servidor)
+   - **Identifier:** tu usuario, por ejemplo `tunombre.bsky.social`
+   - **Password:** la contraseña de app
+4. Haz clic en **Conectar**. Los datos se guardan cifrados.
 
-## Tipos de contenido soportados
+## Qué puedes publicar
 
 | Tipo | Descripción |
 |------|-------------|
-| **Post de texto** | Post solo de texto (hasta 300 caracteres) |
-| **Post con imagen** | Post con imágenes |
+| **Texto** | Hasta 300 caracteres |
+| **Imágenes** | Hasta 4 imágenes por post |
+| **Video** | Un video por post |
 
 ## Consejos
 
-- **Límite de caracteres:** Bluesky permite hasta 300 caracteres por post.
-- **Protocolo AT:** Bluesky usa el Protocolo AT descentralizado. Tus posts se publican en la red de Bluesky.
-- **Imágenes:** Los formatos soportados incluyen JPEG y PNG.
+- **Breve y directo:** con 300 caracteres, empieza por la idea principal.
+- **Revoca cuando quieras:** al eliminar la contraseña de app en Bluesky, Postzee se desconecta sin cambiar tu contraseña principal.
 
-<Card title="Conectar Canales" icon="plug" href="/channels/connecting">
-  Guía general para conectar cuentas de redes sociales.
+<Card title="Conectar canales" icon="plug" href="/es/channels/connecting">
+  Guía general para conectar tus cuentas.
 </Card>

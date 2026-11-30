@@ -1,38 +1,46 @@
 ---
 title: X (Twitter)
+description: "Connectez un profil X et publiez des posts avec images ou vidéo."
 icon: x-twitter
 ---
 
-Connectez votre compte X (anciennement Twitter) a Postzee pour publier des tweets, des threads et des medias depuis le tableau de bord.
+Publiez des posts avec du texte, des images et des vidéos sur **X** (anciennement Twitter) depuis Postzee.
 
-## Prerequis
+## Prérequis
 
-- Un compte **X (Twitter)**
+- Un compte **X**
 
-## Comment connecter
+## Comment se connecter
 
-1. Allez dans **Canaux** dans la barre de navigation superieure
-2. Cliquez sur **Ajouter un Canal** → **X (Twitter)**
-3. Connectez-vous avec votre compte X
-4. Autorisez Postzee
-5. Votre canal X apparait dans la liste des canaux
+1. Sur X, vérifiez que vous êtes connecté avec le compte que vous voulez relier. Postzee connecte le compte actuellement ouvert ; pour en relier un autre, changez d'abord de compte sur X.
+2. Ouvrez [Canaux](https://postzee.app/channels) et cliquez sur **Connecter un réseau**.
+3. Choisissez **X** (Profil).
+4. Autorisez Postzee à publier en votre nom.
+5. Le profil apparaît dans votre liste de canaux.
 
-## Types de contenu pris en charge
+Pour connecter plusieurs comptes X, répétez les étapes en étant connecté avec chaque compte.
+
+## Ce que vous pouvez publier
 
 | Type | Description |
 |------|-------------|
-| **Tweet** | Post texte (jusqu'a 280 caracteres) |
-| **Thread** | Plusieurs tweets connectes |
-| **Tweet avec image** | Tweet avec jusqu'a 4 images |
-| **Tweet avec video** | Tweet avec une video en piece jointe |
+| **Texte** | Jusqu'à 280 caractères sur les comptes standard |
+| **Images** | Jusqu'à 4 images par post |
+| **Vidéo** | Une vidéo par post. Les comptes sans X Premium ne peuvent pas publier de vidéos de plus de 2 minutes. |
+
+La publication dans une **Communauté** X est disponible via l'[API](/fr/api-reference/posts) et [n8n](/fr/integrations/n8n/operations) (URL de la communauté).
+
+## Bon à savoir
+
+- X limite la fréquence de publication d'un compte. Postzee publie sur X un post à la fois et affiche le message de X si une limite est atteinte.
+- X refuse les posts identiques publiés à peu d'intervalle. Modifiez le texte avant de republier.
+- Si X suspend la publication pour tous (par exemple lorsque l'application de publication atteint sa limite d'utilisation de l'API X), le post en indique la raison et vous pouvez réessayer plus tard.
 
 ## Conseils
 
-- **Limite de caracteres :** 280 caracteres par tweet. Postzee vous avertit si votre contenu depasse cette limite.
-- **Threads :** Creez des threads multi-tweets pour du contenu plus long. Chaque tweet du thread est connecte automatiquement.
-- **Images :** Jusqu'a 4 images par tweet. Formats pris en charge : JPEG, PNG, GIF, WEBP.
-- **Formats d'image :** Le paysage (16:9) et le carre (1:1) s'affichent le mieux dans le fil.
+- **Images :** JPG, PNG, GIF ou WebP. Les formats 16:9 et 1:1 s'affichent le mieux dans le fil.
+- **Liens :** X peut refuser des liens qu'il juge dangereux.
 
-<Card title="Connecter des canaux" icon="plug" href="/channels/connecting">
-  Guide general pour connecter des comptes de reseaux sociaux.
+<Card title="Connecter des canaux" icon="plug" href="/fr/channels/connecting">
+  Guide général pour connecter vos comptes.
 </Card>

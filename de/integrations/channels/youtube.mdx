@@ -1,46 +1,49 @@
 ---
 title: YouTube
+description: "Verbinde einen YouTube-Kanal und lade Videos und Shorts mit Titel, Sichtbarkeit und den von YouTube verlangten Angaben hoch."
 icon: youtube
 ---
 
-Verbinden Sie Ihren YouTube-Kanal mit Postzee, um Videos und Shorts mit Titeln, Beschreibungen, Thumbnails und Sichtbarkeitseinstellungen hochzuladen.
+Lade aus Postzee Videos und Shorts auf deinen **YouTube-Kanal** hoch.
 
 ## Voraussetzungen
 
 - Ein **Google-Konto** mit einem **YouTube-Kanal**
 
-## Verbindung herstellen
+## So verbindest du
 
-1. Gehen Sie zu **Channels** in der oberen Navigationsleiste
-2. Klicken Sie auf **Add Channel** → **YouTube**
-3. Melden Sie sich mit Ihrem Google-Konto an
-4. Waehlen Sie den YouTube-Kanal aus, den Sie verwalten moechten
-5. Genehmigen Sie die erforderlichen Berechtigungen
-6. Ihr YouTube-Kanal erscheint in der Kanalliste
+1. Öffne [Kanäle](https://postzee.app/channels) und klicke auf **Netzwerk verbinden**.
+2. Wähle **YouTube** (Kanal).
+3. Melde dich mit Google an, wähle das Konto des Kanals und erteile die Berechtigungen.
+4. Der Kanal erscheint in deiner Liste.
 
-## Unterstuetzte Inhaltstypen
+## Was du veröffentlichen kannst
 
 | Typ | Beschreibung |
 |-----|-------------|
-| **Video** | Standard-Video-Upload mit Titel, Beschreibung und Tags |
-| **Short** | Vertikales Kurzform-Video (9:16, bis zu 60 Sekunden) |
+| **Video** | Querformat-Video (16:9) mit Titel und Beschreibung |
+| **Short** | Kurzes Hochformat-Video (9:16). YouTube entscheidet, ob es als Short erscheint. |
 
-## Plattformspezifische Einstellungen
+Der Beitragstext wird zur Videobeschreibung (bis zu 5.000 Zeichen).
 
-| Einstellung | Optionen | Beschreibung |
-|-------------|---------|-------------|
-| **Title** | Text (2-100 Zeichen) | Videotitel -- erforderlich fuer alle YouTube-Uploads |
-| **Visibility** | Public, Private, Unlisted | Wer Ihr Video sehen kann |
-| **Thumbnail** | Bild-Upload | Benutzerdefiniertes Video-Thumbnail |
-| **Tags** | Text-Tags | Durchsuchbare Schluesselwoerter fuer die Auffindbarkeit |
+## Beitragseinstellungen
+
+| Einstellung | Beschreibung |
+|-------------|-------------|
+| **Videotitel** | Pflicht, 2 bis 100 Zeichen |
+| **Sichtbarkeit** | **Öffentlich**, **Privat** oder **Nicht gelistet** |
+| **Veränderte oder synthetische Inhalte** | Aktivieren, wenn das Video realistische Personen, Orte oder Ereignisse zeigt, die mit KI erstellt oder verändert wurden |
+| **Enthält bezahlte Werbung** | Aktivieren, wenn das Video bezahlte Produktplatzierung, Sponsoring oder Empfehlungen enthält |
+| **Speziell für Kinder** | Aktivieren, wenn das Video für Kinder gemacht ist |
+
+Tags und ein eigenes Thumbnail lassen sich über die [API](/de/api-reference/posts) senden; im Editor der App kommen sie bald.
 
 ## Tipps
 
-- **Titel ist erforderlich:** YouTube verlangt einen Titel fuer jedes Video. Postzee fordert Sie auf, einen hinzuzufuegen, falls Sie es vergessen.
-- **Thumbnails:** Benutzerdefinierte Thumbnails verbessern die Klickrate erheblich. Laden Sie ein Bild mit 1280x720 Pixeln hoch.
-- **Seitenverhaeltnisse:** Verwenden Sie 16:9 fuer Standardvideos und 9:16 fuer Shorts.
-- **Tags:** Fuegen Sie relevante Tags hinzu, damit YouTubes Algorithmus Ihre Inhalte empfiehlt.
+- **Titel ist Pflicht:** Postzee lässt dich ohne Titel nicht auf YouTube veröffentlichen.
+- **Angaben:** Beantworte die Fragen zu synthetischen Inhalten, bezahlter Werbung und Kindern ehrlich; YouTube kann eigene Kennzeichnungen oder Einschränkungen anwenden.
+- **Thumbnails:** Lehnt YouTube ein eigenes Thumbnail ab (Konto nicht verifiziert oder Bild zu groß), wird das Video trotzdem veröffentlicht.
 
-<Card title="Kanaele verbinden" icon="plug" href="/channels/connecting">
-  Allgemeine Anleitung zum Verbinden von Social-Media-Konten.
+<Card title="Kanäle verbinden" icon="plug" href="/de/channels/connecting">
+  Allgemeine Anleitung zum Verbinden deiner Konten.
 </Card>

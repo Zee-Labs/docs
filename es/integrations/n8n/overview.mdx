@@ -1,53 +1,45 @@
 ---
-title: Integración n8n
+title: Integración con n8n
+description: "Automatiza publicaciones y generación con IA con el nodo comunitario de Postzee para n8n."
 icon: arrows-rotate
 ---
 
-Automatiza tus flujos de trabajo de redes sociales con el **nodo personalizado de n8n** de Postzee. Crea posts, genera medios con IA, gestiona canales y construye pipelines de automatización complejos — todo sin escribir código.
+Automatiza tus redes sociales con el **nodo comunitario de Postzee para n8n**: publica y programa posts, genera imágenes y videos con IA, crea videos con avatar de HeyGen y consulta los resultados de los Reels de prueba de Instagram, todo sin escribir código.
 
 ## ¿Qué es n8n?
 
-[n8n](https://n8n.io) es una plataforma de automatización de flujos de trabajo de código abierto. Te permite conectar aplicaciones y servicios con flujos de trabajo visuales. El nodo personalizado de n8n de Postzee lleva todas las funciones de Postzee a tus pipelines de automatización.
-
-## Qué puedes automatizar
-
-Con el nodo de Postzee para n8n, puedes:
-
-- **Crear y programar posts** en cualquier canal conectado
-- **Generar imágenes con IA** con cualquiera de los 16 modelos de imagen de Postzee
-- **Generar videos con IA** con más de 30 modelos de video
-- **Generar videos de avatar** con HeyGen
-- **Subir archivos** a tu biblioteca de medios
-- **Listar canales** para seleccionar destinos de publicación dinámicamente
-- **Consultar estado de trabajos** para esperar a que la generación IA se complete
-- **Obtener posts** para recuperar contenido programado o publicado existente
-- **Eliminar posts** para limpiar contenido
+[n8n](https://n8n.io) es una plataforma de automatización de flujos de trabajo. Conectas apps en flujos visuales; el nodo de Postzee lleva Postzee a esos flujos.
 
 ## Operaciones disponibles
 
 | Operación | Descripción |
 |-----------|-------------|
-| **Create Post** | Programa, publica o guarda como borrador un post en uno o más canales |
-| **Delete Post** | Elimina un post programado o publicado |
-| **Generate Image** | Genera una imagen con IA (asíncrono — devuelve ID de trabajo) |
-| **Generate Video** | Genera un video con IA (asíncrono — devuelve ID de trabajo) |
-| **Generate Avatar Video** | Crea un video de avatar con HeyGen |
-| **Get Channels** | Lista todos los canales de redes sociales conectados |
-| **Get Posts** | Recupera posts programados y publicados |
-| **Job Status** | Consulta el progreso de trabajos de generación asíncronos |
-| **Upload File** | Sube una imagen o video a la biblioteca de medios |
+| **Create Post** | Publica ahora, programa o guarda un borrador en un canal, con los ajustes de cada red |
+| **Delete Post** | Elimina un post por ID |
+| **Generate Image with AI** | Genera de 1 a 4 imágenes a partir de un prompt (devuelve un ID de job) |
+| **Generate Video with AI** | Genera un video a partir de un prompt o una imagen (devuelve un ID de job) |
+| **Generate Avatar Video (HeyGen)** | Crea un video con un avatar que habla usando tu cuenta de HeyGen |
+| **Job Status** | Consulta un job de generación y obtiene los medios cuando están listos |
+| **Upload File** | Sube una imagen o un video a tu biblioteca de medios |
+| **Get Channels** | Lista tus canales conectados |
+| **Get Posts** | Lista los posts de un rango de fechas |
+| **Get Instagram Trial Reel Results** | Lee los resultados de un Reel de prueba de Instagram |
 
 ## Requisitos
 
-- Una **cuenta de Postzee** con un plan de pago (Standard o superior)
-- Una **instancia de n8n** (autoalojada o n8n Cloud)
-- Una **clave API de Postzee** (créala en Configuración → pestaña API)
+- Una **cuenta de Postzee** en un plan con API pública (**Standard o superior**). Para publicar también necesitas un plan con la suite social.
+- Una **instancia de n8n** (self-hosted o n8n Cloud) que permita nodos comunitarios.
+- Tu **clave de API de Postzee**, en [Configuración → Conexiones y API → API y MCP](https://postzee.app/settings/account/api).
+
+<Note>
+Estas páginas describen la versión 2.1 del nodo. Se está preparando una nueva versión mayor, organizada por recurso (Post, Channel, Image, Video, Avatar, Media, Job, Prompt, Account, Customer); esta documentación se actualizará cuando se publique.
+</Note>
 
 <CardGroup cols={2}>
-  <Card title="Guía de Configuración" icon="wrench" href="/integrations/n8n/setup">
-    Instala el nodo de Postzee y configura las credenciales.
+  <Card title="Configuración" icon="wrench" href="/es/integrations/n8n/setup">
+    Instala el nodo y agrega tus credenciales.
   </Card>
-  <Card title="Operaciones" icon="list" href="/integrations/n8n/operations">
-    Referencia detallada de las 9 operaciones.
+  <Card title="Operaciones" icon="list" href="/es/integrations/n8n/operations">
+    Parámetros de cada operación.
   </Card>
 </CardGroup>
