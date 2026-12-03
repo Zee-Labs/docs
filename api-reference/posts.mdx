@@ -115,6 +115,8 @@ print(response.status_code, response.json())
 
 <Note>
 **Time zone.** `date` is read as a local time in your team's time zone, set in [Preferences](/settings/preferences) (UTC when none is set). Send it without an offset, such as `2026-12-15T14:00:00`. An offset or `Z` suffix does not change the time zone used.
+
+**Coming soon (December 2026):** a numeric offset such as `-03:00` will be read as that exact moment. Dates sent without an offset keep working exactly as described here, so that is the safe format to use.
 </Note>
 
 <Note>
@@ -128,7 +130,7 @@ Each item in `image` needs the `id` and `path` of a file from your media library
 - From an [upload](/api-reference/media#upload-file): use the `id` and `path` of the response.
 - From an [AI generation](/api-reference/jobs): use `medias[].id` and `medias[].path` of the finished job.
 
-The `path` must end in `.png`, `.jpg`, `.jpeg`, `.gif` or `.mp4`. Optional fields: `alt` (alternative text) and `thumbnail` (cover image URL for videos).
+The file in `path` must be `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp4`, `.mov` or `.webm` (a query string after the file name is fine), and a full URL must start with `http://` or `https://`. When a network does not take a format, Postzee adapts it on publish: WebP images (and PNG on Instagram) are converted to JPEG. WebM videos are refused by Instagram, Threads, X, LinkedIn, Pinterest and Reddit. Optional fields: `alt` (alternative text) and `thumbnail` (cover image URL for videos).
 
 ### Platform settings
 

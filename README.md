@@ -7,9 +7,10 @@ Official documentation for [Postzee](https://postzee.app), the AI creation and s
 ## Development
 
 ```bash
-npm install
 npx mintlify dev --port 3004
 ```
+
+No install step is needed: the Mintlify CLI runs through `npx`.
 
 Opens at [localhost:3004](http://localhost:3004).
 

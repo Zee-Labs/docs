@@ -115,6 +115,8 @@ print(response.status_code, response.json())
 
 <Note>
 **Fuso horário.** O campo `date` é lido como horário local no fuso horário do seu Time, definido em [Preferências](/pt-BR/settings/preferences) (UTC quando nenhum estiver definido). Envie-o sem deslocamento (offset), como `2026-12-15T14:00:00`. Um offset ou o sufixo `Z` não altera o fuso horário usado.
+
+**Em breve (dezembro de 2026):** um offset numérico como `-03:00` passará a ser lido como aquele instante exato. Datas enviadas sem offset continuam funcionando exatamente como descrito aqui, por isso esse é o formato seguro.
 </Note>
 
 <Note>
@@ -128,7 +130,7 @@ Cada item de `image` precisa do `id` e do `path` de um arquivo da sua biblioteca
 - De um [upload](/pt-BR/api-reference/media): use o `id` e o `path` da resposta.
 - De uma [geração com IA](/pt-BR/api-reference/jobs): use `medias[].id` e `medias[].path` do job concluído.
 
-O `path` deve terminar em `.png`, `.jpg`, `.jpeg`, `.gif` ou `.mp4`. Campos opcionais: `alt` (texto alternativo) e `thumbnail` (URL da imagem de capa dos vídeos).
+O arquivo em `path` deve ser `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp4`, `.mov` ou `.webm` (uma query string depois do nome do arquivo não atrapalha), e uma URL completa deve começar com `http://` ou `https://`. Quando uma rede não aceita um formato, o Postzee adapta na publicação: imagens WebP (e PNG no Instagram) são convertidas para JPEG. Vídeos WebM são recusados por Instagram, Threads, X, LinkedIn, Pinterest e Reddit. Campos opcionais: `alt` (texto alternativo) e `thumbnail` (URL da imagem de capa dos vídeos).
 
 ### Configurações da plataforma
 

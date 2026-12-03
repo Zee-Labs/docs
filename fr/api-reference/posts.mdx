@@ -115,6 +115,8 @@ print(response.status_code, response.json())
 
 <Note>
 **Fuseau horaire.** `date` est interprétée comme une heure locale dans le fuseau horaire de votre équipe, défini dans les [Préférences](/fr/settings/preferences) (UTC si aucun n'est défini). Envoyez-la sans décalage, par exemple `2026-12-15T14:00:00`. Un décalage ou un suffixe `Z` ne change pas le fuseau horaire utilisé.
+
+**Bientôt (décembre 2026) :** un décalage numérique comme `-03:00` sera lu comme cet instant exact. Les dates envoyées sans décalage continuent de fonctionner exactement comme décrit ici : c'est donc le format sûr.
 </Note>
 
 <Note>
@@ -128,7 +130,7 @@ Chaque élément de `image` a besoin de l'`id` et du `path` d'un fichier de votr
 - Depuis un [envoi de fichier](/fr/api-reference/media) : utilisez l'`id` et le `path` de la réponse.
 - Depuis une [génération IA](/fr/api-reference/jobs) : utilisez `medias[].id` et `medias[].path` du job terminé.
 
-Le `path` doit se terminer par `.png`, `.jpg`, `.jpeg`, `.gif` ou `.mp4`. Champs facultatifs : `alt` (texte alternatif) et `thumbnail` (URL de l'image de couverture pour les vidéos).
+Le fichier de `path` doit être `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp4`, `.mov` ou `.webm` (une query string après le nom du fichier ne pose pas de problème), et une URL complète doit commencer par `http://` ou `https://`. Quand un réseau n'accepte pas un format, Postzee l'adapte à la publication : les images WebP (et PNG sur Instagram) sont converties en JPEG. Instagram, Threads, X, LinkedIn, Pinterest et Reddit refusent les vidéos WebM. Champs facultatifs : `alt` (texte alternatif) et `thumbnail` (URL de l'image de couverture pour les vidéos).
 
 ### Paramètres par plateforme
 

@@ -115,6 +115,8 @@ print(response.status_code, response.json())
 
 <Note>
 **Zona horaria.** `date` se interpreta como hora local en la zona horaria de tu equipo, definida en [Preferencias](/es/settings/preferences) (UTC si no hay ninguna). Envíala sin desfase, por ejemplo `2026-12-15T14:00:00`. Un desfase o el sufijo `Z` no cambia la zona horaria utilizada.
+
+**Próximamente (diciembre de 2026):** un desfase numérico como `-03:00` se leerá como ese instante exacto. Las fechas enviadas sin desfase siguen funcionando exactamente como se describe aquí, así que ese es el formato seguro.
 </Note>
 
 <Note>
@@ -128,7 +130,7 @@ Cada elemento de `image` necesita el `id` y el `path` de un archivo de tu biblio
 - Desde una [subida](/es/api-reference/media): usa el `id` y el `path` de la respuesta.
 - Desde una [generación con IA](/es/api-reference/jobs): usa `medias[].id` y `medias[].path` del job terminado.
 
-El `path` debe terminar en `.png`, `.jpg`, `.jpeg`, `.gif` o `.mp4`. Campos opcionales: `alt` (texto alternativo) y `thumbnail` (URL de la imagen de portada para videos).
+El archivo de `path` debe ser `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp4`, `.mov` o `.webm` (una query string después del nombre del archivo no es problema), y una URL completa debe empezar por `http://` o `https://`. Cuando una red no acepta un formato, Postzee lo adapta al publicar: las imágenes WebP (y PNG en Instagram) se convierten a JPEG. Instagram, Threads, X, LinkedIn, Pinterest y Reddit rechazan los videos WebM. Campos opcionales: `alt` (texto alternativo) y `thumbnail` (URL de la imagen de portada para videos).
 
 ### Configuración por plataforma
 

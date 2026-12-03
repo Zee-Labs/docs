@@ -115,6 +115,8 @@ print(response.status_code, response.json())
 
 <Note>
 **Zeitzone.** `date` wird als Ortszeit in der Zeitzone Ihres Teams gelesen, die in den [Präferenzen](/de/settings/preferences) festgelegt wird (UTC, wenn keine festgelegt ist). Senden Sie den Wert ohne Offset, etwa `2026-12-15T14:00:00`. Ein Offset oder das Suffix `Z` ändert die verwendete Zeitzone nicht.
+
+**Demnächst (Dezember 2026):** Ein numerischer Offset wie `-03:00` wird als genau dieser Zeitpunkt gelesen. Datumswerte ohne Offset funktionieren weiterhin genau wie hier beschrieben, daher ist das das sichere Format.
 </Note>
 
 <Note>
@@ -128,7 +130,7 @@ Jedes Element in `image` benötigt die `id` und den `path` einer Datei aus Ihrer
 - Aus einem [Upload](/de/api-reference/media): Verwenden Sie `id` und `path` der Antwort.
 - Aus einer [KI-Generierung](/de/api-reference/jobs): Verwenden Sie `medias[].id` und `medias[].path` des abgeschlossenen Jobs.
 
-Der `path` muss auf `.png`, `.jpg`, `.jpeg`, `.gif` oder `.mp4` enden. Optionale Felder: `alt` (Alternativtext) und `thumbnail` (URL des Titelbilds für Videos).
+Die Datei in `path` muss `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.mp4`, `.mov` oder `.webm` sein (ein Query-String nach dem Dateinamen ist kein Problem), und eine vollständige URL muss mit `http://` oder `https://` beginnen. Wenn ein Netzwerk ein Format nicht annimmt, passt Postzee es beim Veröffentlichen an: WebP-Bilder (und PNG bei Instagram) werden in JPEG umgewandelt. WebM-Videos werden von Instagram, Threads, X, LinkedIn, Pinterest und Reddit abgelehnt. Optionale Felder: `alt` (Alternativtext) und `thumbnail` (URL des Titelbilds für Videos).
 
 ### Plattformeinstellungen
 
