@@ -64,7 +64,7 @@ Génère des images de façon asynchrone et renvoie un `jobId`.
 Certains modèles affichent des options supplémentaires : **Rendering Speed**, **Style** et **Negative Prompt** (Ideogram V3), **Style** ou **Output Format** (Recraft, le vectoriel coûte plus cher), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra), **Resolution** (Nano Banana 3).
 
 <Note>
-L'option **Resolution** et les ratios `4:1`, `1:4`, `8:1` et `1:8` nécessitent la version 3.3.0 ou ultérieure du paquet `n8n-nodes-postzee`. Nano Banana 3 apparaît dans la liste des modèles de toutes les versions, car la liste est chargée depuis Postzee. Dans les versions antérieures, définissez la résolution dans **Model Parameters (JSON)** : `{"resolution": "4K"}`.
+L'option **Resolution** et les ratios `4:1`, `1:4`, `8:1` et `1:8` nécessitent la version 3.3.0 ou ultérieure du paquet `n8n-nodes-postzee`. Depuis la version 3.0.0, Nano Banana 3 apparaît dans la liste des modèles sans mise à jour, car la liste est chargée depuis Postzee. Dans les versions 3.0.0 à 3.2.x, définissez la résolution dans **Model Parameters (JSON)** : `{"resolution": "4K"}`.
 </Note>
 
 **Réponse :** `{ "jobId": "...", "status": "processing" }`. Utilisez **Job Status** pour récupérer l'image.
