@@ -222,7 +222,7 @@ console.log(jobId);
 
 </CodeGroup>
 
-At launch this request costs 184 credits: 176 for the 2K image plus 8 for the reference image.
+At launch this request costs 184 credits: 176 for the 2K image plus 8 for the reference image. To check the price before generating, send the same body to `POST /estimate/image` (see below).
 
 ### Response
 
@@ -235,6 +235,88 @@ At launch this request costs 184 credits: 176 for the 2K image plus 8 for the re
 ```
 
 Poll the job with [Get job status](/api-reference/jobs).
+
+---
+
+## Estimate image cost
+
+```
+POST /public/v1/estimate/image
+```
+
+Returns how many credits a **Generate image** request costs, without generating anything or spending credits. Send the same body as `POST /generate-image`: the model, aspect ratio, `modelParams` (such as the Nano Banana 3 resolution), reference images and avatar all count toward the price. The estimate is exactly what one image will be charged.
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/estimate/image \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "This sneaker on a wet city street at night, neon reflections, empty space for text on the right",
+    "aspectRatio": "4:1",
+    "imageUrls": ["https://example.com/sneaker.jpg"],
+    "modelParams": { "resolution": "2K" }
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/estimate/image', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'nano-banana-3',
+    prompt: 'This sneaker on a wet city street at night, neon reflections, empty space for text on the right',
+    aspectRatio: '4:1',
+    imageUrls: ['https://example.com/sneaker.jpg'],
+    modelParams: { resolution: '2K' },
+  }),
+});
+const { credits, willExceedBalance, shortfall } = await response.json();
+if (willExceedBalance) console.log(`Credits missing: ${shortfall}`);
+else console.log(`Credits: ${credits}`);
+```
+
+</CodeGroup>
+
+### Response
+
+```json
+{
+  "credits": 184,
+  "currentBalance": 5200,
+  "willExceedBalance": false,
+  "shortfall": 0
+}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `credits` | number | Credits the request costs (one image) |
+| `currentBalance` | number | Credits your team has available now |
+| `willExceedBalance` | boolean | `true` when `credits` is greater than `currentBalance`: the generation would fail with `INSUFFICIENT_CREDITS` |
+| `shortfall` | number | Credits missing to run it (`0` when the balance is enough) |
+
+In this example, Nano Banana 3 in 2K costs 176 credits and the reference image adds 8: 184 in total.
+
+### Errors
+
+| Status | Cause |
+|--------|-------|
+| `400` | **Generate image** would refuse the request: an unknown model, a ratio or resolution the model does not offer, too many reference images, and so on. The body has `"error": "invalid_generation"`, the reason in `message` and, when there is one, the same `code` and `params` the generation returns. Nothing is charged |
+
+```json
+{
+  "error": "invalid_generation",
+  "message": "Resolution 8K is not available for nano-banana-3. Use 1K, 2K, 4K.",
+  "code": "GEN_RESOLUTION_UNAVAILABLE",
+  "params": { "value": "8K", "model": "nano-banana-3", "allowed": "1K, 2K, 4K" }
+}
+```
 
 ---
 
