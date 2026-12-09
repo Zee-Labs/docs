@@ -54,13 +54,18 @@ Gera imagens de forma assíncrona e devolve um `jobId`.
 
 | Parâmetro | Obrigatório | Descrição |
 |-----------|:---:|-------------|
-| **Model** | Sim | Modelo de imagem, ex.: Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
+| **Model** | Sim | Modelo de imagem, ex.: Nano Banana 3, Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
 | **Prompt** | Sim | Descrição da imagem |
 | **Quantity** | Não | De 1 a 4 imagens com o mesmo prompt. Mais de 1 cria um grupo. |
 | **Reference Images** | Não | URLs de imagens que a IA deve usar como referência (logos, produtos) |
-| **Aspect Ratio** | Não | Escolha de acordo com a rede onde você vai publicar |
+| **Aspect Ratio** | Não | Escolha de acordo com a rede onde você vai publicar. `4:1`, `1:4`, `8:1` e `1:8` (banners e faixas) são exclusivas do Nano Banana 3 |
+| **Resolution** (Options) | Não | Nano Banana 3: **1K** (quando não definida), **2K** ou **4K**. Resoluções maiores custam mais. Não é enviada para outros modelos |
 
-Alguns modelos mostram opções extras: **Rendering Speed**, **Style** e **Negative Prompt** (Ideogram V3), **Style** ou **Output Format** (Recraft; vetor custa mais), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra).
+Alguns modelos mostram opções extras: **Rendering Speed**, **Style** e **Negative Prompt** (Ideogram V3), **Style** ou **Output Format** (Recraft; vetor custa mais), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra), **Resolution** (Nano Banana 3).
+
+<Note>
+A opção **Resolution** e as proporções `4:1`, `1:4`, `8:1` e `1:8` exigem a versão 3.3.0 ou superior do pacote `n8n-nodes-postzee`. O Nano Banana 3 aparece na lista de modelos de qualquer versão, porque a lista é carregada do Postzee. Em versões anteriores, defina a resolução em **Model Parameters (JSON)**: `{"resolution": "4K"}`.
+</Note>
 
 **Resposta:** `{ "jobId": "...", "status": "processing" }`. Use **Job Status** para obter a imagem.
 

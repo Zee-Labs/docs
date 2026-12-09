@@ -166,7 +166,7 @@ print(response.json()["jobId"])
 |-----------|------|:---:|-------------|
 | `model` | string | Yes | Image model ID. See [Image models](/ai-models/image-models) or `GET /image-models` |
 | `prompt` | string | Yes | What to generate (at least 5 characters) |
-| `aspectRatio` | string | No | One of `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4`, `21:9`, `3:2`, `2:3`, `9:21`. Each model supports a subset; an unsupported ratio returns `400` with `code: "GEN_ASPECT_UNAVAILABLE"` |
+| `aspectRatio` | string | No | One of `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4`, `21:9`, `3:2`, `2:3`, `9:21`, `4:1`, `1:4`, `8:1`, `1:8`. Each model supports a subset; an unsupported ratio returns `400` with `code: "GEN_ASPECT_UNAVAILABLE"`. The banner and strip ratios `4:1`, `1:4`, `8:1` and `1:8` are Nano Banana 3 only |
 | `imageUrls` | string[] | No | Public URLs of reference images, for models that accept references (up to 8, fewer on some models). Extra references can add to the cost |
 | `modelParams` | object | No | Model options (see below) |
 | `avatarId` | string | No | ID of a [Digital Avatar](/api-reference/avatars). Its reference images are added so the image keeps the same character. Use a model that accepts reference images |
@@ -182,6 +182,47 @@ print(response.json()["jobId"])
 | `recraft-v4`, `recraft-v4-pro` | `outputFormat` | `"vector"` for an SVG instead of a raster image (costs more) |
 | `recraft-v4`, `recraft-v4-pro` | `colors`, `background_color` | Hex colors, such as `["#5B21B6"]` and `"#FFFFFF"` |
 | `recraft-v3` | `style`, `colors` | A Recraft style preset (default `"realistic_image"`); hex colors |
+| `nano-banana-3` | `resolution` | `"1K"` (default), `"2K"` or `"4K"`. Each resolution has its own price: 136, 176 or 424 credits per image at launch, plus 8 per reference image. Another value returns `400` with `code: "GEN_RESOLUTION_UNAVAILABLE"`, before any charge |
+
+### Example: Nano Banana 3 in 2K with a reference image
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/generate-image \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "This sneaker on a wet city street at night, neon reflections, empty space for text on the right",
+    "aspectRatio": "4:1",
+    "imageUrls": ["https://example.com/sneaker.jpg"],
+    "modelParams": { "resolution": "2K" }
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/generate-image', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'nano-banana-3',
+    prompt: 'This sneaker on a wet city street at night, neon reflections, empty space for text on the right',
+    aspectRatio: '4:1',
+    imageUrls: ['https://example.com/sneaker.jpg'],
+    modelParams: { resolution: '2K' },
+  }),
+});
+const { jobId } = await response.json();
+console.log(jobId);
+```
+
+</CodeGroup>
+
+At launch this request costs 184 credits: 176 for the 2K image plus 8 for the reference image.
 
 ### Response
 
@@ -356,6 +397,8 @@ Returns the image models you can use now. Retired models are not listed.
   }
 ]
 ```
+
+Models with resolution tiers (Nano Banana 3) also return `resolutions` (`["1K", "2K", "4K"]`), `defaultResolution` (`"1K"`, used when `modelParams.resolution` is omitted) and `aspectRatios` (the ratios they accept).
 
 ## List video models
 

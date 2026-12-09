@@ -235,7 +235,7 @@ A única fonte confiável de preços. **Sempre responde em créditos.**
 | `type` | string | Sim | `"image"` ou `"video"` |
 | `model` | string | Sim | Id do modelo em `POSTZEE_LIST_MODELS_DETAILED` |
 | `duration` | number | Não | Segundos (vídeo) |
-| `resolution` | string | Não | `"480p"`, `"540p"`, `"720p"`, `"1080p"` ou `"4k"` (vídeo) |
+| `resolution` | string | Não | Vídeo: `"480p"`, `"540p"`, `"720p"`, `"1080p"` ou `"4k"`. Nano Banana 3: `"1K"`, `"2K"` ou `"4K"` |
 | `quality` | string | Não | `"standard"` ou `"high"` nos modelos que oferecem |
 | `generateAudio` | boolean | Não | Muda o preço nos modelos com áudio opcional |
 | `voiceControl` | boolean | Não | Kling 2.6 / 3.0 Pro |
@@ -324,9 +324,10 @@ A geração é **assíncrona**: a ferramenta devolve um `jobId` e você consulta
 |-----------|------|:---:|-------------|
 | `prompt` | string | Sim | Descrição da imagem (até 20.000 caracteres) |
 | `model` | string | Sim | Id do modelo em `POSTZEE_LIST_MODELS_DETAILED` (tipo `image`). Ignorado quando `loraId` é informado. |
-| `aspectRatio` | string | Não | Ex.: `"1:1"`, `"4:5"`, `"9:16"`, `"16:9"`, `"4:3"`. Padrão `"1:1"` |
+| `aspectRatio` | string | Não | Ex.: `"1:1"`, `"4:5"`, `"9:16"`, `"16:9"`, `"4:3"`. O Nano Banana 3 também aceita `"4:1"`, `"1:4"`, `"8:1"` e `"1:8"`. Padrão `"1:1"` |
 | `imageUrls` | string[] | Não | Até 8 imagens de referência (URLs `https` ou URIs `data:`) para imagem para imagem |
 | `quality` | string | Não | GPT Image 2: `"low"`, `"medium"` ou `"high"` (padrão) |
+| `resolution` | string | Não | Nano Banana 3: `"1K"`, `"2K"` ou `"4K"`. Se omitido, vale a resolução do id do modelo (veja abaixo). Ignorado pelos outros modelos |
 | `style` | string | Não | Recraft V3/V4: `"realistic_image"`, `"digital_illustration"`, `"vector_illustration"` |
 | `renderingSpeed` | string | Não | Ideogram V3: `"turbo"`, `"balanced"` ou `"quality"` |
 | `negativePrompt` | string | Não | O que deixar de fora |
@@ -335,6 +336,28 @@ A geração é **assíncrona**: a ferramenta devolve um `jobId` e você consulta
 | `avatarReferenceKinds` | string[] | Não | Quais ângulos do avatar usar, ex.: `["front", "profile-left", "body-full"]`. Omita para escolher automaticamente. |
 | `loraId` | string | Não | Influenciador de `POSTZEE_LIST_LORAS`. Gera com aquela identidade. |
 | `loraScale` | number | Não | Força da identidade do influenciador, de 0 a 2 (padrão 0,9) |
+
+#### Resoluções do Nano Banana 3
+
+Escolha a resolução com `resolution`. Cada resolução também tem seu próprio id de modelo, usado quando `resolution` é omitido; um `resolution` explícito prevalece sobre o id do modelo. `POSTZEE_LIST_MODELS_DETAILED` devolve `resolutions` e `defaultResolution` para esses modelos.
+
+| Resolução | Id do modelo (quando `resolution` é omitido) | Créditos por imagem |
+|------------|------|------------------:|
+| 1K | `nano-banana-3` | 136 |
+| 2K | `nano-banana-3-2k` | 176 |
+| 4K | `nano-banana-3-4k` | 424 |
+
+Cada imagem de referência em `imageUrls` (até 8) adiciona 8 créditos. Envie o mesmo `model` e `resolution` para `POSTZEE_ESTIMATE_GENERATION_COST` para saber o preço exato antes de gerar; a resposta traz a `resolution` usada no cálculo. Uma resolução desconhecida retorna erro antes de qualquer cobrança. Um banner 4K a partir da foto de um produto:
+
+```json
+{
+  "model": "nano-banana-3",
+  "resolution": "4K",
+  "prompt": "The product from the reference on a marble counter, soft morning light, empty space for a headline on the left",
+  "aspectRatio": "4:1",
+  "imageUrls": ["https://example.com/product.jpg"]
+}
+```
 
 **Resposta (sucesso):**
 ```json

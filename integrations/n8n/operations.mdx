@@ -54,13 +54,18 @@ Generates images asynchronously and returns a `jobId`.
 
 | Parameter | Required | Description |
 |-----------|:---:|-------------|
-| **Model** | Yes | Image model, e.g. Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
+| **Model** | Yes | Image model, e.g. Nano Banana 3, Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
 | **Prompt** | Yes | Description of the image |
 | **Quantity** | No | 1 to 4 images from the same prompt. More than 1 creates a group. |
 | **Reference Images** | No | Image URLs the AI should use as reference (logos, products) |
-| **Aspect Ratio** | No | Choose it for the network where you will publish |
+| **Aspect Ratio** | No | Choose it for the network where you will publish. `4:1`, `1:4`, `8:1` and `1:8` (banners and strips) are Nano Banana 3 only |
+| **Resolution** (Options) | No | Nano Banana 3: **1K** (when not set), **2K** or **4K**. Higher resolutions cost more. Not sent to other models |
 
-Some models show extra options: **Rendering Speed**, **Style** and **Negative Prompt** (Ideogram V3), **Style** or **Output Format** (Recraft, vector costs more), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra).
+Some models show extra options: **Rendering Speed**, **Style** and **Negative Prompt** (Ideogram V3), **Style** or **Output Format** (Recraft, vector costs more), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra), **Resolution** (Nano Banana 3).
+
+<Note>
+The **Resolution** option and the `4:1`, `1:4`, `8:1` and `1:8` ratios need version 3.3.0 or later of the `n8n-nodes-postzee` package. Nano Banana 3 appears in the model list of every version, because the list is loaded from Postzee. In earlier versions, set the resolution with **Model Parameters (JSON)**: `{"resolution": "4K"}`.
+</Note>
 
 **Returns:** `{ "jobId": "...", "status": "processing" }`. Use **Job Status** to get the image.
 

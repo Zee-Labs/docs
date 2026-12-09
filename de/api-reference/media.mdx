@@ -166,7 +166,7 @@ print(response.json()["jobId"])
 |-----------|-----|:---:|--------------|
 | `model` | string | Ja | ID des Bildmodells. Siehe [Bildmodelle](/de/ai-models/image-models) oder `GET /image-models` |
 | `prompt` | string | Ja | Was generiert werden soll (mindestens 5 Zeichen) |
-| `aspectRatio` | string | Nein | Einer der Werte `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4`, `21:9`, `3:2`, `2:3`, `9:21`. Jedes Modell unterstützt nur eine Teilmenge; ein nicht unterstütztes Seitenverhältnis liefert `400` mit `code: "GEN_ASPECT_UNAVAILABLE"` |
+| `aspectRatio` | string | Nein | Einer der Werte `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `4:5`, `5:4`, `21:9`, `3:2`, `2:3`, `9:21`, `4:1`, `1:4`, `8:1`, `1:8`. Jedes Modell unterstützt nur eine Teilmenge; ein nicht unterstütztes Seitenverhältnis liefert `400` mit `code: "GEN_ASPECT_UNAVAILABLE"`. Die Banner- und Streifenformate `4:1`, `1:4`, `8:1` und `1:8` gibt es nur bei Nano Banana 3 |
 | `imageUrls` | string[] | Nein | Öffentliche URLs von Referenzbildern für Modelle, die Referenzen akzeptieren (bis zu 8, bei manchen Modellen weniger). Zusätzliche Referenzen können die Kosten erhöhen |
 | `modelParams` | object | Nein | Modelloptionen (siehe unten) |
 | `avatarId` | string | Nein | ID eines [Digitalen Avatars](/de/api-reference/avatars). Seine Referenzbilder werden hinzugefügt, damit das Bild denselben Charakter behält. Verwenden Sie ein Modell, das Referenzbilder akzeptiert |
@@ -182,6 +182,47 @@ print(response.json()["jobId"])
 | `recraft-v4`, `recraft-v4-pro` | `outputFormat` | `"vector"` für eine SVG statt eines Rasterbilds (kostet mehr) |
 | `recraft-v4`, `recraft-v4-pro` | `colors`, `background_color` | Hex-Farben, etwa `["#5B21B6"]` und `"#FFFFFF"` |
 | `recraft-v3` | `style`, `colors` | Ein Recraft-Stil-Preset (Standard `"realistic_image"`); Hex-Farben |
+| `nano-banana-3` | `resolution` | `"1K"` (Standard), `"2K"` oder `"4K"`. Jede Auflösung hat ihren eigenen Preis: zum Start 136, 176 oder 424 Credits pro Bild, plus 8 pro Referenzbild. Ein anderer Wert liefert `400` mit `code: "GEN_RESOLUTION_UNAVAILABLE"`, bevor etwas abgebucht wird |
+
+### Beispiel: Nano Banana 3 in 2K mit einem Referenzbild
+
+<CodeGroup>
+
+```bash curl
+curl -X POST https://api.postzee.app/public/v1/generate-image \
+  -H "Authorization: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "This sneaker on a wet city street at night, neon reflections, empty space for text on the right",
+    "aspectRatio": "4:1",
+    "imageUrls": ["https://example.com/sneaker.jpg"],
+    "modelParams": { "resolution": "2K" }
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.postzee.app/public/v1/generate-image', {
+  method: 'POST',
+  headers: {
+    Authorization: process.env.POSTZEE_API_KEY,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    model: 'nano-banana-3',
+    prompt: 'This sneaker on a wet city street at night, neon reflections, empty space for text on the right',
+    aspectRatio: '4:1',
+    imageUrls: ['https://example.com/sneaker.jpg'],
+    modelParams: { resolution: '2K' },
+  }),
+});
+const { jobId } = await response.json();
+console.log(jobId);
+```
+
+</CodeGroup>
+
+Zum Start kostet diese Anfrage 184 Credits: 176 für das 2K-Bild plus 8 für das Referenzbild.
 
 ### Antwort
 
@@ -356,6 +397,8 @@ Gibt die Bildmodelle zurück, die Sie aktuell verwenden können. Eingestellte Mo
   }
 ]
 ```
+
+Modelle mit Auflösungsstufen (Nano Banana 3) liefern zusätzlich `resolutions` (`["1K", "2K", "4K"]`), `defaultResolution` (`"1K"`, gilt ohne `modelParams.resolution`) und `aspectRatios` (die unterstützten Seitenverhältnisse).
 
 ## Videomodelle auflisten
 

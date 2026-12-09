@@ -4,7 +4,7 @@ description: "Les modèles d'image IA disponibles dans Postzee : GPT Image 2 et 
 icon: image
 ---
 
-Postzee propose **13 modèles d'image IA** issus de plusieurs familles. Chacun a ses points forts : photoréalisme, texte dans l'image, design et art vectoriel, ou haute résolution. Tous fonctionnent à partir d'un prompt texte ; la plupart acceptent aussi des images de référence pour retoucher une photo ou garder un produit ou un personnage cohérent.
+Postzee propose **14 modèles d'image IA** issus de plusieurs familles. Chacun a ses points forts : photoréalisme, texte dans l'image, design et art vectoriel, ou haute résolution. Tous fonctionnent à partir d'un prompt texte ; la plupart acceptent aussi des images de référence pour retoucher une photo ou garder un produit ou un personnage cohérent.
 
 <Note>
 Le coût exact en crédits de chaque génération s'affiche sur le bouton **Générer** avant que vous ne confirmiez. Les coûts dépendent du modèle, de l'option de qualité, du ratio d'aspect et du nombre d'images de référence. Voir [Tarifs](/fr/ai-models/pricing).
@@ -17,6 +17,7 @@ Le coût exact en crédits de chaque génération s'affiche sur le bouton **Gén
 | **Nano Banana** | `nano-banana` | Photoréalisme rapide et économique, aperçus | Oui | Faible |
 | **Nano Banana 2** | `nano-banana-2` | Photos réalistes, lifestyle et photos produit | Oui | Moyen |
 | **Nano Banana 2.1** | `nano-banana-2.1` | Retouche photo avec références, personnages cohérents | Oui (jusqu'à 8) | Faible |
+| **Nano Banana 3** | `nano-banana-3` | Retouches précises avec références, texte dans l'image, images en 2K et 4K, bannières | Oui (jusqu'à 8) | Moyen à élevé, selon la résolution |
 | **Nano Banana Pro** | `nano-banana-pro` | Photoréalisme premium et photographie éditoriale | Oui | Moyen |
 | **GPT Image 2** | `gpt-image-2` | Mélange de texte et de visuels, composition fiable | Oui | Très faible à élevé, selon la qualité |
 | **GPT Image 2.5** | `gpt-image-2.5` | Texte dans l'image, version finale pour publication | Oui (jusqu'à 8) | Très faible à moyen, selon la qualité |
@@ -35,7 +36,22 @@ Les modèles d'image de Google. Excellents pour les personnes, produits et scèn
 - **Nano Banana** : l'option la moins chère, idéale pour les brouillons et les aperçus.
 - **Nano Banana 2** : le choix du quotidien pour les photos réalistes.
 - **Nano Banana 2.1** : très performant pour la retouche avec jusqu'à 8 images de référence ; chaque référence ajoute un petit coût.
+- **Nano Banana 3** : le modèle le plus récent de la famille. Crée et retouche des images avec jusqu'à 8 références, en 1K, 2K ou 4K, y compris aux formats bannière et bande.
 - **Nano Banana Pro** : la meilleure qualité de la famille.
+
+### Nano Banana 3
+
+Nano Banana 3 crée des images à partir d'un prompt et les retouche avec jusqu'à **8 images de référence** (un produit, une personne, un logo, un lieu). Il garde les personnages et les produits cohérents et gère bien les textes courts dans l'image.
+
+| Résolution | Crédits par image | Idéal pour |
+|------------|------------------:|------------|
+| **1K** | 136 | Publications sur les réseaux, brouillons et tests |
+| **2K** | 176 | Publications nettes, publicités et miniatures |
+| **4K** | 424 | Impression, grands écrans et publication finale |
+
+- Chaque image de référence ajoute **8 crédits**.
+- Ratios : `1:1`, `4:5`, `5:4`, `3:4`, `4:3`, `2:3`, `3:2`, `9:16`, `16:9` et `21:9`, plus les formats bannière et bande `4:1`, `8:1`, `1:4` et `1:8`. Tous les ratios coûtent le même prix.
+- Ce sont les prix de lancement. Le bouton **Générer** affiche toujours le coût exact avant que vous ne confirmiez.
 
 ## Famille GPT Image
 
@@ -73,6 +89,8 @@ La sortie vectorielle (SVG) coûte plus cher que la sortie matricielle, mais s'a
 
 Chaque modèle prend en charge au minimum `1:1`, `4:5`, `5:4`, `4:3`, `3:4`, `16:9` et `9:16`. Certains prennent aussi en charge `3:2`, `2:3` et `21:9` (Nano Banana 2.1, FLUX 1.1 Ultra, GPT Image 2.5). FLUX 1.1 Ultra ne propose pas `4:5` ni `5:4`.
 
+**Nano Banana 3** prend en charge tous ces ratios et c'est le seul modèle qui propose les formats bannière et bande `4:1`, `8:1`, `1:4` et `1:8`.
+
 | Ratio | Usage typique |
 |-------|---------------|
 | `4:5` | Fil Instagram et LinkedIn, carrousels |
@@ -80,6 +98,8 @@ Chaque modèle prend en charge au minimum `1:1`, `4:5`, `5:4`, `4:3`, `3:4`, `16
 | `9:16` | Stories, Reels, TikTok, Shorts |
 | `16:9` | Miniatures YouTube, X, posts en format paysage |
 | `2:3` | Pinterest |
+| `4:1`, `8:1` | Bannières de site web et LinkedIn, en-têtes d'e-mail (Nano Banana 3) |
+| `1:4`, `1:8` | Bandes verticales, bannières latérales et écrans verticaux (Nano Banana 3) |
 
 ## Personnages cohérents
 
@@ -98,6 +118,8 @@ Ces modèles ont été retirés de Postzee. Les requêtes qui les utilisent sont
 ## Utiliser les modèles via l'API
 
 Utilisez l'ID du tableau comme `model` dans [Générer une image](/fr/api-reference/media). `GET /public/v1/image-models` renvoie toujours la liste à jour.
+
+Pour Nano Banana 3, choisissez la résolution avec `modelParams.resolution` : `"1K"` (utilisée si elle est omise), `"2K"` ou `"4K"`.
 
 <CardGroup cols={2}>
   <Card title="Modèles vidéo" icon="video" href="/fr/ai-models/video-models">

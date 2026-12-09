@@ -54,13 +54,18 @@ Generiert Bilder asynchron und liefert eine `jobId`.
 
 | Parameter | Pflicht | Beschreibung |
 |-----------|:---:|-------------|
-| **Model** | Ja | Bildmodell, z. B. Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
+| **Model** | Ja | Bildmodell, z. B. Nano Banana 3, Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
 | **Prompt** | Ja | Beschreibung des Bildes |
 | **Quantity** | Nein | 1 bis 4 Bilder aus demselben Prompt. Mehr als 1 erzeugt eine Gruppe. |
 | **Reference Images** | Nein | Bild-URLs, die die KI als Referenz nutzen soll (Logos, Produkte) |
-| **Aspect Ratio** | Nein | Wähle es passend zum Netzwerk, in dem du veröffentlichst |
+| **Aspect Ratio** | Nein | Wähle es passend zum Netzwerk, in dem du veröffentlichst. `4:1`, `1:4`, `8:1` und `1:8` (Banner und Streifen) gibt es nur bei Nano Banana 3 |
+| **Resolution** (Options) | Nein | Nano Banana 3: **1K** (ohne Angabe), **2K** oder **4K**. Höhere Auflösungen kosten mehr. Wird an andere Modelle nicht gesendet |
 
-Manche Modelle zeigen zusätzliche Optionen: **Rendering Speed**, **Style** und **Negative Prompt** (Ideogram V3), **Style** oder **Output Format** (Recraft, Vektor kostet mehr), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra).
+Manche Modelle zeigen zusätzliche Optionen: **Rendering Speed**, **Style** und **Negative Prompt** (Ideogram V3), **Style** oder **Output Format** (Recraft, Vektor kostet mehr), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra), **Resolution** (Nano Banana 3).
+
+<Note>
+Die Option **Resolution** und die Seitenverhältnisse `4:1`, `1:4`, `8:1` und `1:8` erfordern Version 3.3.0 oder neuer des Pakets `n8n-nodes-postzee`. Nano Banana 3 erscheint in der Modellliste jeder Version, weil die Liste aus Postzee geladen wird. In älteren Versionen setzt du die Auflösung über **Model Parameters (JSON)**: `{"resolution": "4K"}`.
+</Note>
 
 **Antwort:** `{ "jobId": "...", "status": "processing" }`. Hol das Bild mit **Job Status** ab.
 

@@ -54,13 +54,18 @@ Génère des images de façon asynchrone et renvoie un `jobId`.
 
 | Paramètre | Requis | Description |
 |-----------|:---:|-------------|
-| **Model** | Oui | Modèle d'image, par ex. Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
+| **Model** | Oui | Modèle d'image, par ex. Nano Banana 3, Nano Banana 2, Nano Banana Pro, GPT Image 2, FLUX.2 [Pro], Ideogram V3, Recraft V4 |
 | **Prompt** | Oui | Description de l'image |
 | **Quantity** | Non | 1 à 4 images à partir du même prompt. Au-delà de 1, un groupe est créé. |
 | **Reference Images** | Non | URL d'images que l'IA doit utiliser comme référence (logos, produits) |
-| **Aspect Ratio** | Non | À choisir selon le réseau où vous publierez |
+| **Aspect Ratio** | Non | À choisir selon le réseau où vous publierez. `4:1`, `1:4`, `8:1` et `1:8` (bannières et bandes) sont réservés à Nano Banana 3 |
+| **Resolution** (Options) | Non | Nano Banana 3 : **1K** (si non définie), **2K** ou **4K**. Les résolutions plus élevées coûtent plus cher. Non envoyée aux autres modèles |
 
-Certains modèles affichent des options supplémentaires : **Rendering Speed**, **Style** et **Negative Prompt** (Ideogram V3), **Style** ou **Output Format** (Recraft, le vectoriel coûte plus cher), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra).
+Certains modèles affichent des options supplémentaires : **Rendering Speed**, **Style** et **Negative Prompt** (Ideogram V3), **Style** ou **Output Format** (Recraft, le vectoriel coûte plus cher), **Quality** (GPT Image 2), **Enhance Prompt** (FLUX), **Raw Mode** (FLUX 1.1 Ultra), **Resolution** (Nano Banana 3).
+
+<Note>
+L'option **Resolution** et les ratios `4:1`, `1:4`, `8:1` et `1:8` nécessitent la version 3.3.0 ou ultérieure du paquet `n8n-nodes-postzee`. Nano Banana 3 apparaît dans la liste des modèles de toutes les versions, car la liste est chargée depuis Postzee. Dans les versions antérieures, définissez la résolution dans **Model Parameters (JSON)** : `{"resolution": "4K"}`.
+</Note>
 
 **Réponse :** `{ "jobId": "...", "status": "processing" }`. Utilisez **Job Status** pour récupérer l'image.
 
